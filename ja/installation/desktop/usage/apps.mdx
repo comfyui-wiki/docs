@@ -3,20 +3,22 @@ title: "Comfy Desktop アプリ: すぐに使えるツールを実行"
 description: "Comfy Desktop で既製のアプリを見つけて開き、Comfy Cloud またはローカルビルドで実行し、そのワークフローを ComfyUI で開き、いつクレジットを消費するかを確認します。"
 icon: "shapes"
 sidebarTitle: "アプリ"
-translationSourceHash: e055166a
+translationSourceHash: caa3d434
 translationFrom: installation/desktop/usage/apps.mdx
 translationBlockHashes:
-  "_intro": 5bfc3c3a
-  "Find an app": 0d058b54
-  "Run an app": aca88b77
+  "_intro": 8ebd8046
+  "Find an app": ae52a06d
+  "Run an app": 582e41e0
   "Switch or leave an app": 33de7a07
-  "Where apps run": 598aae0b
+  "Follow runs from the title bar": 5f599550
+  "Where apps run": 58b34d8a
   "Credits": 2ce1074b
   "Open an app's Workflow in ComfyUI": e9ead672
   "Save and view results": 31fcde04
   "Ask for an app": db7be4ea
-  "Troubleshoot": 0328af7c
+  "Troubleshoot": 4ec78407
 ---
+
 Comfyデスクトップのアプリは、Comfy が提供するすぐに使えるツールです。各アプリはシンプルなインターフェースで1つのジョブを実行します。ワークフローを構築することなく、画像、ビデオ、またはテキストを追加して実行するだけです。アプリは Comfyデスクトップ内で開き、Comfy Cloud またはお使いの GPU 上で動作します。
 
 ![Comfyデスクトップの Apps ページ。番号付き: 1 右上の Search apps 入力欄、2 BETA タグ・名前・説明が付いたアプリカード、3 Missing an app? カードと Ask for an app](/images/desktop/usage/comfy-desktop-apps-page.png)
@@ -95,14 +97,29 @@ Comfyデスクトップのアプリは、Comfy が提供するすぐに使える
 
 ウィンドウには一度に1つのアプリしか表示できません。別のアプリを開くと、開いているアプリが置き換わります。アプリの外に移動するリンクは、ブラウザで開きます。
 
+## タイトルバーから実行を追跡する
+
+アプリを開いている間、**タイトルバー**にそのアプリが表示されます。アプリ名、複数のアプリが動作中のときは **3 running**、実行が終わってまだ結果を見ていないときは **2 apps are ready** です。回転するアイコンは実行中、点はまだ見ていない結果を示します。
+
+そのラベルをクリックすると実行一覧が開きます。実行は **Comfy Cloud** と **This computer** に分けて表示され、各行には次の情報が出ます。
+
+- アプリと現在のステップ（例: **Step 2 of 4**）と、その下の細い進行バー。
+- 順番待ちの間は **Waiting**、**Next**、**3 runs ahead**。
+- 実行が経過した時間。
+- 行にポインタを合わせるか、キーボードでフォーカスすると表示される停止ボタン。
+
+終わった行は **Done**、**Failed**、**Stopped** のいずれかです。行をクリックするとそのアプリが開きます。**Finished · 2** は終了した実行を折りたたみ、**Other apps** は開いているが待機中のアプリを一覧します。
+
+停止ボタンはその実行だけを止め、確認は求めません。停止してもアプリは開いたままなので、もう一度実行できます。
+
 ## アプリの実行場所
 
-**実行場所を選択**では、2つの場所を提供します:
+**実行場所を選択**では、2つの場所から選べます:
 
 ![Generate ボタンの上に開いた Choose where to run メニュー、番号付き: 1 Comfy Cloud（Runs on Comfy's cloud GPUs）、2 This computer（Runs on your own GPU）](/images/desktop/usage/comfy-desktop-apps-where-to-run.png)
 
-1. **Comfy Cloud**: アプリはComfyのクラウドGPU上で実行されます。Comfyアカウントが必要で、ログインしていない場合はアプリがログインを求めます。詳細は[ログインしてComfy Cloudを開く](/ja/installation/desktop/overview#ログインしてcomfy-cloudを開く)を参照してください。
-2. **このコンピューター**: アプリは自分のGPU上で、ローカルビルドの1つを使用して実行されます。Comfyデスクトップは、アプリが要求するビルドを選択し、なければ実行中のビルド、それもなければ最後に使用したビルドを選択します。また、アプリが必要とするComfyUIバージョンより古いビルドはスキップします。そのビルドをComfyUIウィンドウなしでバックグラウンドで起動します。アプリ専用に起動されたビルドは、何もすることがない状態が10分続くと停止します。
+1. **Comfy Cloud**: アプリはComfyのクラウドGPU上で実行されます。Comfyアカウントが必要で、ログインしていない場合はアプリがログインを求めます。詳細は[ログインしてComfy Cloudを開く](/ja/installation/desktop/install#ログインしてcomfy-cloudを開く)を参照してください。
+2. **このコンピューター**: アプリは自分のGPU上で、ローカルビルドの1つを使用して実行されます。Comfyデスクトップは、アプリが要求するビルドを選択し、なければ実行中のビルド、それもなければ最後に使用したビルドを選択します。また、アプリが必要とするComfyUIバージョンより古いビルドはスキップします。そして、そのビルドをComfyUIウィンドウなしでバックグラウンドで起動します。アプリ専用に起動されたビルドは、何もすることがない状態が10分続くと停止します。
 
 アプリはリモートビルドやレガシーデスクトップビルドでは実行されません。ローカルビルドを追加するには、[ビルド](/ja/installation/desktop/usage/instance-management#新しいビルドをインストール)を参照してください。
 
@@ -144,9 +161,6 @@ Comfyデスクトップのアプリは、Comfy が提供するすぐに使える
 ## トラブルシューティング
 
 <AccordionGroup>
-  <Accordion title="アプリがサイドバーに表示されない">
-    お使いのComfy Desktopではまだアプリを利用できません。アプリはComfy側で有効化されるもので、設定できる項目はありません。代わりに**ホーム**にサンプルのワークフローが表示されます。
-  </Accordion>
   <Accordion title="アプリが読み込まれない">
     **アプリ**ページに**アプリが読み込まれませんでした**と表示される、または**ホーム**に**アプリを読み込めませんでした。接続を確認して、もう一度お試しください。**と表示される場合は、インターネット接続を確認してから**再試行**をクリックしてください。
   </Accordion>

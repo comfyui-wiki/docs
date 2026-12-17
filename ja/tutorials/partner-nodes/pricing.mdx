@@ -3,41 +3,41 @@ title: "Partner Node 価格"
 description: "Anthropic、OpenAI、Kling、Luma など全プロバイダーの Partner Node クレジット価格。モデル、トークン種別、生成種別ごとに分類。"
 sidebarTitle: "料金"
 mode: "wide"
-translationSourceHash: 5d8c72ff
+translationSourceHash: 686e475e
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
   "Anthropic": 76466de9
   "Beeble": d1b19f61
-  "BFL": a422b66a
-  "Bria": c46c21d8
-  "Breeze": ff1ae6e1
-  "ByteDance": f692d95a
+  "BFL": e16ba33d
+  "Bria": fdc972a8
+  "Breeze": f55a4832
+  "ByteDance": f138038e
   "Clarity AI": 3d568b52
   "Creatify": be26edaf
   "ElevenLabs": ec04b00a
-  "FishAudio": 24ec3ea0
-  "Google": 27b2bf3c
+  "FishAudio": 7fc83458
+  "Google": 7f629304
   "HappyHorse": bceb584a
-  "HeyGen": 94ecfde1
+  "HeyGen": 2ecabef6
   "Higgsfield": eed76dcb
   "Hitpaw": 320c0537
   "Ideogram": 32233375
   "Krea": 5cd8e461
-  "Kling": 639796e9
-  "Lightricks": 312acb4d
-  "Luma": 22c5ff53
+  "Kling": d464c1ac
+  "Lightricks": 9d79af8f
+  "Luma": cafb42a3
   "Magnific": 4000e7e1
-  "Meshy": 7bbfb83f
+  "Meshy": 438a6665
   "Meta": a253fe9a
   "Mirelo": 2055c18a
-  "Minimax": a223208e
-  "OpenAI": e7ac0a88
+  "Minimax": 730b6d8b
+  "OpenAI": 6216ddb0
   "OpenRouter": 3de75ece
   "Patina": d489c37e
   "Pika": 66ba8620
   "Pixverse": 9c47b6e5
-  "Pruna": e2615854
+  "Pruna": 0fb74380
   "Quiver": f84ffa99
   "Qwen": 22dbe478
   "Recraft": 73791cd5
@@ -47,17 +47,19 @@ translationBlockHashes:
   "Sandbase": fa5364de
   "Sonilo": 66cc2806
   "sync.so": 590402a9
-  "Tencent": cbe22aa6
+  "Tencent": 89e72f90
   "Topaz": f557fb17
-  "Tripo": 8e712809
+  "Tripo": 0f44565f
   "TypeSafe": 414b3128
-  "VEED": 1818bad3
+  "VEED": 3d0c016d
   "Vidu": be19d9ca
-  "Wan": b007edae
+  "Viggle": cfdc2e05
+  "Wan": 28ffdb27
   "WaveSpeed": 349a7c9d
-  "xAI": a4deb7e3
+  "xAI": 256bf501
   "Cloud GPU": e228bb68
 ---
+
 
 以下の表は、現在のパートナーノードの料金を一覧表示したものです。すべての価格はクレジット単位です。
 
@@ -139,6 +141,17 @@ translationBlockHashes:
 | FLUX 3 Image | 2K     | 30.17             |
 | FLUX 3 Image | 4K     | 183.15            |
 
+### 画像: FLUX 3.1 Image
+
+合計クレジット = 選択した `mode` と `resolution` における **クレジット / 画像**。
+
+| ノード         | mode    | 1K   | 1.5K  | 2K    | 2.5K  | 3.5K  | 4K    |
+| :------------- | :------ | :--- | :---- | :---- | :---- | :---- | :---- |
+| FLUX 3.1 Image | fast    | 4.53 | 7.24  | 12.07 | 19.91 | 26.85 | 33.19 |
+| FLUX 3.1 Image | quality | 9.05 | 12.67 | 18.10 | 39.22 | 61.25 | 84.48 |
+
+`match image 1` は画像1のサイズを最大4Kまで保ち、表の最も近いサイズで課金されます。1K ≈ 1 MP、1.5K ≈ 2 MP、2K ≈ 4 MP、2.5K ≈ 8 MP、3.5K ≈ 12 MP、4K ≈ 16 MP。参照画像は最大10枚（マスク使用時は9枚）までで、料金は変わりません。
+
 ### 動画: FLUX 3
 
 合計クレジット = **（クレジット / 秒）× `duration`**（`duration` は5〜20秒または `auto`）。
@@ -157,6 +170,21 @@ translationBlockHashes:
 | Flux 3 Video Continuation | 1080p      | 159.92        |
 | Flux 3 Video Continuation | 1440p      | 196.12        |
 | Flux 3 Video Continuation | 2160p      | 286.64        |
+
+### 動画: FLUX 3.1
+
+合計クレジット = **（クレジット / 秒）× `duration`**（`duration` は5〜20秒）。ローンチ価格はこの表の半額で、2026年12月23日（00:00 UTC）まで適用されます。その後2027年1月6日（00:00 UTC）までは4分の3です。以下の表は標準価格で、同日から適用されます。
+
+| ノード                      | mode    | 720p  | 1080p | 1440p | 2160p  |
+| :-------------------------- | :------ | ----: | ----: | ----: | -----: |
+| Flux 3.1 Text to Video      | fast    | 30.17 | 60.35 | 78.45 | 117.67 |
+| Flux 3.1 Text to Video      | quality | 36.21 | 66.38 | 84.48 | 123.71 |
+| Flux 3.1 Image to Video     | fast    | 30.17 | 60.35 | 78.45 | 117.67 |
+| Flux 3.1 Image to Video     | quality | 36.21 | 66.38 | 84.48 | 123.71 |
+| Flux 3.1 Reference to Video | fast    | 33.19 | 63.36 | 84.48 | 126.73 |
+| Flux 3.1 Reference to Video | quality | 39.22 | 69.40 | 90.52 | 132.76 |
+
+**Reference to Video** は表に示した高い方のレートで課金され、参照は最大8件まで使えます。プロンプトでは `@Image1`、`@Video1`、`@Audio1` として参照します。
 
 ### 動画: FLUX 3 Max
 
@@ -212,8 +240,11 @@ translationBlockHashes:
 | Bria ガイド付き背景除去 | 9.05 / 実行 |
 | Bria 商品の手持ち | 12.07 / 実行 |
 | Bria バーチャル試着 | 12.07 / 実行 |
+| Bria 高精度アップスケール | 24.14 – 72.42 / 実行 |
 
 Bria 画像背景除去は RMBG 2.0 と RMBG 3.0 で同じ料金です。
+
+Bria 高精度アップスケールは倍率 1.15 未満なら 24.14 クレジットの定額です。それ以上の倍率は出力面積に応じて課金され、1.65 倍未満で最大 48.28、1.65 倍以上で最大 72.42 クレジットになります。出力は 70 メガピクセルまでです。
 
 ### 動画
 
@@ -227,7 +258,13 @@ Bria 画像背景除去は RMBG 2.0 と RMBG 3.0 で同じ料金です。
 
 ## Breeze
 
-Breeze の音声ノードはすべて **9.05 クレジット / 1K 課金文字** で課金され、CJK の文字は 2 文字として数えます。テキスト読み上げとボイスデザインは入力したテキストで課金されます。ボイスクローン、リミックス、ローカライズも同じ単価ですが、文字数は実行後にのみ分かります。リミックスとローカライズは生成されたプレビューテキスト、クローンはベンダーが報告する課金単位です。そのため、これら3つのノードのバッジはおよそ **0.66–2.66**、**0.72–1.52**、**0.76–2.29** クレジットの範囲を示します。
+Breeze の音声ノードはすべて **9.05 クレジット / 1K 課金文字** で課金され、CJK の文字は 2 文字として数えます。
+
+| ノード | 課金する文字 |
+| :--- | :--- |
+| テキスト読み上げ、ボイスデザイン | 入力したテキスト。 |
+| ボイスクローン | ベンダーが報告する課金単位。 |
+| リミックス、ローカライズ | 生成されたプレビューテキスト。 |
 
 | ノード                    | クレジット    |
 | :------------------------ | :------------ |
@@ -257,7 +294,7 @@ Breeze の音声ノードはすべて **9.05 クレジット / 1K 課金文字**
 
 | モデル                                                | クレジット / 画像      |
 | :-------------------------------------------------- | :------------------- |
-| seedream 5.5（`seedream-5-5-261028`）                | 6.03 (1K) / 10.56 (2K) |
+| seedream 5.5（`seedream-5-5-261028`）                | 6.03 (1K) / 10.56 (2K) / 23.84 (4K) |
 | seedream 5.0 pro（`seedream-5-0-pro-260628`）       | 9.50 (1K) / 18.99 (2K) |
 | seedream 5.0 flash（`seedream-5-0-flash-260915`）   | 5.43                 |
 | seedream 5.0 lite（`seedream-5-0-260128`）          | 7.39                 |
@@ -267,7 +304,7 @@ Breeze の音声ノードはすべて **9.05 クレジット / 1K 課金文字**
 | Seedream 5.0 Pro レイヤー分離                       | 6.79 (1K, 1.5K) / 13.58 (2K) |
 | Seedream 5.0 Flash レイヤー分離                     | 5.43                 |
 
-Seedream 5.0 Proは解像度ベースの課金方式を採用しています：**1K**（≤2.61MP、**9.50クレジット**）および**2K**（>2.61MP、**18.99クレジット**）。Seedream 5.0 Flash は解像度にかかわらず 1 枚あたり **5.43 クレジット** の定額です。各リクエストの最初の画像は無料です。最初の画像を超える追加画像（出力画像と入力/参照画像の両方を含む）には、**0.63クレジット**が加算されます。**Seedream 5.5** は約2.6MPまでが1枚 **6.03クレジット**、それを超えると **10.56クレジット**で、参照画像を1枚つなぐごとに **2.41クレジット**が加算されます。 **Seedream 5.5 レイヤー分離** は 1K/1.5K で **6.03クレジット**、2K で **10.56クレジット**、実行あたりの画像数で課金されます。
+Seedream 5.0 Proは解像度ベースの課金方式を採用しています：**1K**（≤2.61MP、**9.50クレジット**）および**2K**（>2.61MP、**18.99クレジット**）。Seedream 5.0 Flash は解像度にかかわらず 1 枚あたり **5.43 クレジット** の定額です。各リクエストの最初の画像は無料です。最初の画像を超える追加画像（出力画像と入力/参照画像の両方を含む）には、**0.63クレジット**が加算されます。**Seedream 5.5** は約2.6MPまでが1枚 **6.03クレジット**、約4.6MPまでが **10.56クレジット**、それを超えると **23.84クレジット**で、参照画像を1枚つなぐごとに **2.41クレジット**が加算されます。 **Seedream 5.5 レイヤー分離** は 1K/1.5K で **6.03クレジット**、2K で **10.56クレジット**、実行あたりの画像数で課金されます。
 
 ### 画像: ByteDance Image（非推奨）
 
@@ -387,6 +424,14 @@ Seedream 5.0 Proは解像度ベースの課金方式を採用しています：*
 | seedance-1-0-lite-i2v-250428 | 480p       | 35.87 – 37.98    |
 | seedance-1-0-lite-i2v-250428 | 720p       | 78.07 – 86.51    |
 
+### 動画: ByteDance Talking Avatar
+
+出力動画の秒数で課金されます。動画の長さは入力音声と同じで、秒単位に切り上げます。
+
+| ノード                   | モデル        | クレジット / 秒 |
+| :----------------------- | :------------ | :------------ |
+| ByteDance Talking Avatar | OmniHuman 2.0 | 21.12         |
+
 ### 動画: ByteDance vCube Video Enhance
 
 強化後の出力時間（秒単位）で課金されます。以下のレートは 30 fps 以下の場合の1秒あたりのレートです。31 から 60 fps ならレートは2倍、60 fps を超えると4倍になります。**ソース**解像度またはフレームレートを選択した場合、レートはソース動画に応じて変化します（おおよそ 1× から 4×）。
@@ -410,7 +455,30 @@ Seedream 5.0 Proは解像度ベースの課金方式を採用しています：*
 
 | ノード | クレジット |
 | :--- | :------ |
-| ByteDanceSeedAudio | ~45.26 / 分 |
+| ByteDanceSeedAudio | 45.26 / 分 |
+
+### 音声: ByteDance Seed Audio 1.5
+
+生成または処理した音声の分数で課金されます。合計クレジット = **クレジット / 分 × 課金分数**。動画系のノードは入力動画の長さ（4〜360秒）で課金されます。
+
+| ノード | クレジット |
+| :--- | :------ |
+| ByteDanceSeedAudio15 | 45.26 / 分 |
+| ByteDanceSeedAudio15VideoToAudio | 271.56 / 分 |
+| ByteDanceSeedAudio15VideoTranslation | 181.04 / 分 |
+| ByteDanceSeedAudio15StemSeparation | 45.26 / 分 |
+
+**Stem Separation** は常にボーカル、エフェクト、音楽の3ステムを返し、課金は返された各トラックを数えます。1ステムあたり1分の料金を小数第2位に丸めると **15.09 クレジット** です。上の表の **45.26 クレジット/分** は、入力音声1分に対する3ステムの合計を、同じく小数第2位に丸めた値です。
+
+### 音声: ByteDance Seed TTS 3.0
+
+入力したテキストの文字数で課金されます。CJK文字は2文字として数えます。
+
+| ノード | クレジット |
+| :--- | :------ |
+| ByteDance Seed TTS 3.0 | 6.03 / 1K文字 |
+
+`[laughs]` や `[whispering]` などの音声タグは読み上げられませんが、課金対象の文字数には含まれます。1回の実行で最大10,000文字まで入力できます。
 
 ## Clarity AI
 
@@ -480,16 +548,32 @@ Text to Sound Effects は 1 分あたりのレートを指定した `duration`�
 
 <Note>
 Drama 3 は 2026 年 10 月 13 日から 11 月 12 日まで、導入レートの約 **3.02** クレジット / 1K バイトで課金されました。表の `drama-3` 行は標準価格で、2026 年 11 月 13 日から適用されます。
+
+Fish Audio は 2026 年 12 月 31 日に `s1` を廃止します。この日以降、`s1` のリクエストは同じレートで `s2.1-pro` が処理するため、テキスト読み上げのレートは変わりません。
+
+`transcribe-2-pro` は 2027 年 1 月 1 日 08:00（UTC）まで、導入レートの約 **0.30** クレジット / 分で課金されます。表の行は標準レートで、この日から適用されます。
 </Note>
 
 | ノード                             | モデル           | クレジット       |
 | :------------------------------- | :--------------- | :--------------- |
-| Fish Audio Text to Speech        | s2.1-pro, s1     | ~4.53 / 1Kバイト |
+| Fish Audio Text to Speech        | s2.1-pro, s3-pro, s1 | ~4.53 / 1Kバイト |
 | Fish Audio Text to Speech        | drama-3          | ~7.54 / 1Kバイト |
-| Fish Audio Speech to Text        | —                | ~1.81 / 分       |
+| Fish Audio Speech to Text        | transcribe-1-pro | ~1.81 / 分       |
+| Fish Audio Speech to Text        | transcribe-2-pro | ~0.80 / 分       |
 | Fish Audio Instant Voice Clone   | —                | 無料             |
 
 ## Google
+
+### オーディオ: Google Gemini
+
+生成した音声の分数で課金されます。レートは概算です。
+
+| ノード                                        | モデル                                               | クレジット |
+| :-------------------------------------------- | :--------------------------------------------------- | :--------- |
+| Google Gemini Text to Speech / Text to Dialog | Gemini 3.8 Flash（`gemini-3.8-flash-tts`）           | 8.15 / 分  |
+| Google Gemini Text to Speech / Text to Dialog | Gemini 3.8 Flash-Lite（`gemini-3.8-flash-lite-tts`） | 5.43 / 分  |
+
+**Text to Speech** は 1 つの音声で最大 5,000 文字を読み上げます。**Text to Dialog** は 2 人の台本を 1 行 1 発話としてダイアログトラックにします。どちらのノードも同じモデルなら同じレートです。
 
 ### チャット: Google Gemini
 
@@ -528,6 +612,29 @@ Drama 3 は 2026 年 10 月 13 日から 11 月 12 日まで、導入レート�
 | Nano Banana 2（`gemini-3.1-flash-image`）         |             0.1266 |                      0.7596 | 15.19                       |
 | Nano Banana 2 Lite（`gemini-3.1-flash-lite-image`）|           0.0633 |                     0.3798 | 7.60                        |
 | [Nano Banana 2.1](/ja/development/comfy-router/models/google/gemini-nano-banana-2-1/code)（`gemini-nano-banana-2.1`） |             0.4526 |                      2.263 | 9.05                        |
+
+#### 画像: Nano Banana 3
+
+生成した画像1枚ごとの課金です。3つの列はノードの `thinking_level` の値で、レベルが上がるほど固定額が加算されます。
+
+| ノード | 解像度 | クレジット / 枚（MINIMAL） | クレジット / 枚（MEDIUM） | クレジット / 枚（HIGH） |
+| :--- | :--------- | ------------------------: | -----------------------: | ---------------------: |
+| Gemini Nano Banana 3 | 1K | 10.14 | 12.40 | 13.87 |
+| Gemini Nano Banana 3 | 2K | 15.21 | 17.47 | 18.94 |
+| Gemini Nano Banana 3 | 4K | 34.22 | 36.48 | 37.95 |
+| Gemini Nano Banana 3 | 8K | 102.65 | 104.91 | 106.38 |
+
+カスタムの幅と高さは2Kの料金になります。最大14枚の参照画像を入力できます。
+
+**Nano Banana 3 SVG** は、SVG内で生成された各ラスターレイヤーを、そのレイヤーの解像度の出力画像として課金します。SVGマークアップと思考トークンは別途課金されます。フラット化したプレビューは無料です。
+
+| ノード | 思考レベル | クレジット / 実行 |
+| :--- | :------------- | ------------: |
+| Gemini Nano Banana 3 SVG | MINIMAL | 10.55 – 42.2 |
+| Gemini Nano Banana 3 SVG | MEDIUM | 37.98 – 94.95 |
+| Gemini Nano Banana 3 SVG | HIGH | 84.4 – 189.9 |
+
+SVGノードの `resolution` は図に埋め込む写真の解像度だけを変え、料金は変わりません。
 
 ### 動画: Google Gemini Omni
 
@@ -602,26 +709,22 @@ Drama 3 は 2026 年 10 月 13 日から 11 月 12 日まで、導入レート�
 | HeyGen Video Translate      | スピードモード、音声のみ                          | 2.87 / 秒        |
 | HeyGen Video Translate      | スピードモード                                  | 4.07 / 秒        |
 | HeyGen Text to Speech       | N/A                                            | ~0.20 / 秒       |
-| HeyGen Video 1.0 Reference to Video | 480p、参照素材なし                       | 3.02 / 秒        |
-| HeyGen Video 1.0 Reference to Video | 768p、参照素材なし                       | 5.43 / 秒       |
-| HeyGen Video 1.0 Reference to Video | 1080p、参照素材なし                      | 12.07 / 秒       |
-| HeyGen Video 1.0 Reference to Video | 2K、参照素材なし                         | 15.09 / 秒       |
-| HeyGen Video 1.0 Reference to Video | 480p、参照素材あり                       | 10.56 / 秒       |
+| HeyGen Video 1.0 Reference to Video | 480p、参照素材なし                       | 6.03 / 秒        |
+| HeyGen Video 1.0 Reference to Video | 768p、参照素材なし                       | 10.56 / 秒       |
+| HeyGen Video 1.0 Reference to Video | 1080p または 2K、参照素材なし            | 22.63 / 秒       |
+| HeyGen Video 1.0 Reference to Video | 480p、参照素材あり                       | 7.54 / 秒        |
 | HeyGen Video 1.0 Reference to Video | 768p、参照素材あり                       | 15.09 / 秒       |
-| HeyGen Video 1.0 Reference to Video | 1080p または 2K、参照素材あり               | 27.16 / 秒       |
-| HeyGen Video 1.0 Reference to Video | 3枚目以降の参照画像                         | 6.03 / 枚        |
-| HeyGen Video 1.0 Image to Video     | 480p                              | 3.02 / 秒        |
-| HeyGen Video 1.0 Image to Video     | 768p                              | 5.43 / 秒       |
-| HeyGen Video 1.0 Image to Video     | 1080p                             | 12.07 / 秒       |
-| HeyGen Video 1.0 Image to Video     | 2K                                | 15.09 / 秒       |
-| HeyGen Video 1.0 Image to Video     | 15 秒超、480p                        | 13.58 / 秒       |
-| HeyGen Video 1.0 Image to Video     | 15 秒超、768p                        | 22.63 / 秒       |
-| HeyGen Video 1.0 Image to Video     | 15 秒超、1080p または 2K                | 31.68 / 秒       |
+| HeyGen Video 1.0 Reference to Video | 1080p、参照素材あり                      | 24.14 / 秒       |
+| HeyGen Video 1.0 Reference to Video | 2K、参照素材あり                         | 28.66 / 秒       |
+| HeyGen Video 1.0 Reference to Video | 3枚目以降の参照画像                      | 12.07 / 枚       |
+| HeyGen Video 1.0 Image to Video     | 480p                                     | 6.03 / 秒        |
+| HeyGen Video 1.0 Image to Video     | 768p                                     | 10.56 / 秒       |
+| HeyGen Video 1.0 Image to Video     | 1080p または 2K                          | 22.63 / 秒       |
 | HeyGen Voice 1.0 Instant Clone      | N/A                                            | 無料              |
 | HeyGen Voice 1.0 Text to Speech     | `heygen-voice-1`                               | 9.05 / 1K文字     |
 | HeyGen Voice 1.0 Text to Speech     | `heygen-voice-1-turbo`                         | 2.26 / 1K文字     |
-| HeyGen Decision (Yes/No, Choice, Score) | `heygen-decision-1`                            | 21.12 / 1Mトークン |
-| HeyGen Decision (Yes/No, Choice, Score) | `heygen-decision-1-turbo`                      | 12.67 / 1Mトークン |
+| HeyGen Decision (Yes/No, Choice, Score) | `heygen-decision-1`                            | 42.24 / 1Mトークン |
+| HeyGen Decision (Yes/No, Choice, Score) | `heygen-decision-1-turbo`                      | 27.16 / 1Mトークン |
 
 **テキスト読み上げの料金**: 2026 年 11 月 1 日（00:00 UTC）までは、1K 文字あたり約 **4.53** クレジット（`heygen-voice-1`）、**1.21** クレジット（`heygen-voice-1-turbo`）の提供開始料金が適用されました。上表は標準価格で、その時点から適用されます。
 
@@ -629,10 +732,11 @@ Drama 3 は 2026 年 10 月 13 日から 11 月 12 日まで、導入レート�
 
 アバタービデオは、選択したアバタールックのタイプ（Digital Twin / Photo Avatar / Studio Avatar）のレートで秒単位で課金されます。**オート**はルックに応じてエンジンを自動選択するため、レートは上記の全範囲に及びます。カスタムアバターID はそのタイプに応じて課金されます。**HeyGen Avatar 6**は Reference to Video と Identity to Video の 2 ノードに対応し、どちらも同じレートです。
 
-**HeyGen Decision** は **Yes/No**・**Choice**・**Score** の 3 ノードに対応し、いずれも同じレートです。課金されるのは入力トークンのみで、質問文と、接続したテキスト・画像・動画・音声が対象です。回答そのものは別途課金されません。トークン数はグラフ構築時には分からないため、ノードのバッジは実行ごとの見積もりではなくトークン単価を表示します。上表は提供開始料金で、`heygen-decision-1` が 1M 入力トークンあたり **21.12** クレジット、`heygen-decision-1-turbo` が **12.67** クレジット、2026 年 12 月 1 日（08:00 UTC）まで適用されます。それ以降の標準価格は 1M 入力トークンあたり **42.24** / **27.16** クレジットです。
-**期間限定**: 50%オフのプロモーション料金は 2026 年 12 月 1 日（00:00 UTC）まで適用されます。上表の Video 1.0 の行は現行のプロモーション料金です。長尺クリップのレートはすでに標準価格です。2026 年 12 月 1 日（00:00 UTC）以降は標準価格が適用されます。参照素材なしおよび Image to Video（15秒以下）は毎秒 **6.03 / 10.86 / 24.14 / 30.17** クレジット、参照素材ありは毎秒 **21.12 / 30.17 / 54.31** クレジット、3枚目以降の参照画像は1枚あたり **12.07クレジット** です。長尺クリップのレートは変わりません。
+**HeyGen Decision** は **Yes/No**・**Choice**・**Score** の 3 ノードに対応し、いずれも同じレートです。課金されるのは入力トークンのみで、質問文と、接続したテキスト・画像・動画・音声が対象です。回答そのものは別途課金されません。トークン数はグラフ構築時には分からないため、ノードのバッジは実行ごとの見積もりではなくトークン単価を表示します。提供開始時の 50% 割引は 2026 年 12 月 1 日（08:00 UTC）に終了し、上表は標準価格です。
 
-HeyGen Video 1.0 のクリップは 5〜30 秒で、秒単位で課金されます。15 秒を超えるクリップは、両ノードとも参照素材を接続していない場合に長尺の行のレートで課金されます。参照素材を接続している場合、15秒超は利用できません。画像または動画を1つでも接続すると、最初の2枚に1枚あたりの追加料金がなくても、**Reference to Video** は参照素材ありのレートに切り替わります。最初の2枚の参照画像は無料で、3枚目以降は1枚あたり **6.03クレジット** が加算されます（この加算は 2026 年 12 月 1 日（00:00 UTC）以降 **12.07クレジット** になります）。参照映像は合計15秒まで、参照素材ありの秒単価で課金されます。
+**HeyGen Video 1.0** はクリップ全体を解像度ごとの毎秒単価で課金し、参照素材を接続すると単価が上がります。提供開始時の 50% 割引は 2026 年 11 月 30 日に終了し、上表は標準価格です。
+
+HeyGen Video 1.0 のクリップは 5〜30 秒で、毎秒課金されます。単価は解像度だけで決まり、クリップが長くなっても変わりません。参照素材を接続している場合、15秒超は利用できません。画像または動画を1つでも接続すると、最初の2枚に1枚あたりの追加料金がなくても、**Reference to Video** は参照素材ありのレートに切り替わります。最初の2枚の参照画像は無料で、3枚目以降は1枚あたり **12.07クレジット** が加算されます。参照映像は合計15秒まで、参照素材ありの秒単価で課金されます。
 
 `auto_duration` は `duration` の代わりにプロンプト内のセリフの長さを使用します（8〜30 秒、参照素材を接続した場合は 8〜15 秒に参照映像の長さが加算されます）。**1080p** と **2K** 出力には `16:9` または `9:16` のアスペクト比が必要で、`auto` は参照メディアがない場合にのみこれらの解像度で使用できます。
 
@@ -873,7 +977,7 @@ HeyGen Video 1.0 のクリップは 5〜30 秒で、秒単位で課金されま�
 
 参照動画なしの列には HDR 料金が含まれています。参照動画を接続する場合、**1080p HDR** は参照動画のレートに加えて出力1秒あたり **14.18** クレジット、**4k HDR** は **23.53** クレジットが加算されます。
 
-**Kling 4.0 Edit Video** は常に低い（参照動画の）レートで課金されます。**クレジット = 単価 ×（入力動画の秒数 + 参照動画の秒数）**。出力は入力と同じ長さになるため、参照動画がない場合は入力1秒あたり **単価の2倍** です。参照動画がある場合も実際の料金はこの式に従います。ライブバッジは動画の長さを参照できないため、入力1秒あたり **1倍〜2倍** の範囲を表示します。参照画像に1枚あたりの追加料金はありません。
+**Kling 4.0 Edit Video** は参照動画の低いレートで課金されます。**クレジット = 単価 ×（入力動画の秒数 + 参照動画の秒数）**。参照動画がない場合、出力は入力と同じ長さなので、入力1秒あたり **単価の2倍** です。参照画像に1枚あたりの追加料金はありません。
 
 | モデル          | 解像度    | 単価（クレジット / 秒） | 参照動画なし                       | 参照動画あり                                 |
 | :-------------- | :-------- | ----------------------: | :--------------------------------- | :------------------------------------------- |
@@ -1053,8 +1157,21 @@ HeyGen Video 1.0 のクリップは 5〜30 秒で、秒単位で課金されま�
 | LTX Video Upscale    | 1080p  | 24.14           |
 | LTX Video Upscale    | 4k     | 90.52           |
 | LTX Video Upscale    | 8k     | 362.08          |
+| LTX Video Compositing | ≤720       | 60.35           |
+| LTX Video Compositing | ≤1080      | 120.69          |
+| LTX Video Compositing | ≤1440      | 241.38          |
+| LTX Video Compositing | ≤2176      | 482.77          |
+| LTX Video Shot Edit  | 720p   | 36.21           |
+| LTX Video Shot Edit  | 1080p  | 51.29           |
 
-**AlphaGen** は入力動画の秒数で課金され、料金帯は入力の短辺（幅と高さのうち小さい方）で決まります。短辺が1080ピクセル未満の入力は1080p料金になります。**SDR to HDR** も入力動画の秒数で課金され、入力の画素数を収めることができる最小の解像度帯にスナップします。ライブの ComfyUI バッジは入力解像度を参照できないため、範囲のみを表示します（AlphaGen は **30.17–301.73** クレジット/秒、SDR to HDR は **120.69–482.77** クレジット/秒）。実際の課金は表の 3 段階の料金です。**AlphaGen** は最大10秒、**Reframe** は最大60秒の動画を受け付け、**SDR to HDR** と **Upscale** は解像度ごとにフレーム数を制限します（SDR to HDR は1080pで273フレーム、Upscale は2,401フレーム）。
+| ノード | 課金 | 上限 |
+| :--- | :--- | :--- |
+| AlphaGen | 入力動画の秒数で課金され、料金帯は入力の短辺（幅と高さのうち小さい方）で決まります。短辺が1080ピクセル未満の入力は1080p料金になります。 | 最大10秒。 |
+| SDR to HDR | 入力動画の秒数で課金されます。入力は、画素数を収めることができる最小の解像度帯にスナップします。 | 1080pで273フレーム。 |
+| Reframe | 指定した解像度で、入力動画の秒数で課金されます。 | 最大60秒。 |
+| Upscale | 指定した解像度で、入力動画の秒数で課金されます。 | 最大2,401フレーム。 |
+| Compositing | 入力動画の短辺に応じて、入力動画の秒数で課金されます。短辺が720未満の入力は ≤720 の料金になり、開始した秒は1秒分として課金されます。 | 20〜60 fps、最大20秒、最大3840×2176。 |
+| Shot Edit | 動画の秒数で課金されます。720p は **36.21** クレジット/秒、1080p は **51.29** クレジット/秒です。 | 20〜30 fps、最大241フレーム、最大1920×1080。 |
 
 ## Luma
 
@@ -1081,7 +1198,7 @@ HeyGen Video 1.0 のクリップは 5〜30 秒で、秒単位で課金されま�
 | ray-3.2     | reframe    | 720p       | 25.32 / 秒                                       |
 | ray-3.2     | reframe    | 1080p      | 75.96 / 秒                                       |
 
-**Luma Ray 3.2** Image to Video および Extend Video は常に **5秒** の価格で課金されます。
+**Luma Ray 3.2** Text to Video および Keyframes to Video は選択した長さで課金され、Image to Video および Extend Video は常に **5秒** の価格で課金されます。
 
 ### 画像
 
@@ -1091,8 +1208,6 @@ HeyGen Video 1.0 のクリップは 5〜30 秒で、秒単位で課金されま�
 | uni-1          | edit       | 9.16 / 実行 + 0.63 / 参照画像（≤ 8）  |
 | uni-1-max      | generation | 21.10 / 実行 + 0.63 / 参照画像（≤ 9） |
 | uni-1-max      | edit       | 21.73 / 実行 + 0.63 / 参照画像（≤ 8） |
-
-参照画像の追加料金は、USDで小数点第4位に丸めた後、クレジットに変換されます。
 
 ## Magnific
 
@@ -1134,22 +1249,33 @@ HeyGen Video 1.0 のクリップは 5〜30 秒で、秒単位で課金されま�
 | Meshy: Multi-Image to Model   | テクスチャ（8K）       | 422.4 / 実行 |
 | Meshy: Rig Model              | —                      | 60.35 / 実行 |
 | Meshy: Animate Model          | —                      | 36.21 / 実行 |
+| Meshy: Video to Motion        | —                      | 60.35 / 秒 |
 | Meshy: Texture Model          | 2K、4K テクスチャ      | 120.7 / 実行 |
 | Meshy: Texture Model          | 8K テクスチャ          | 181.0 / 実行 |
 | Meshy: Texture Multi-View     | 2K、4K テクスチャ      | 120.7 / 実行 |
 | Meshy: Texture Multi-View     | 8K テクスチャ          | 181.0 / 実行 |
 | Meshy: Texture Model (N1)     | 2K テクスチャ          | 120.7 / 実行 |
-| Meshy: Text to Model (Smart Topology)  | —             | 60.35 / 実行 |
-| Meshy: Image to Model (Smart Topology) | テクスチャなし | 60.35 / 実行 |
-| Meshy: Image to Model (Smart Topology) | テクスチャ（2K、4K） | 181.0 / 実行 |
-| Meshy: Image to Model (Smart Topology) | テクスチャ（8K） | 241.4 / 実行 |
+| Meshy: Text to Model (Smart Topology) | `meshy-t2.5` | 60.35 / 実行 |
+| Meshy: Text to Model (Smart Topology) | `meshy-t3-preview` | 120.7 / 実行 |
+| Meshy: Image to Model (Smart Topology) | `meshy-t2.5`, テクスチャなし | 60.35 / 実行 |
+| Meshy: Image to Model (Smart Topology) | `meshy-t2.5`, テクスチャ（2K、4K） | 181.0 / 実行 |
+| Meshy: Image to Model (Smart Topology) | `meshy-t2.5`, テクスチャ（8K） | 241.4 / 実行 |
+| Meshy: Image to Model (Smart Topology) | `meshy-t3-preview`, テクスチャなし | 120.7 / 実行 |
+| Meshy: Image to Model (Smart Topology) | `meshy-t3-preview`, テクスチャ（2K、4K） | 241.4 / 実行 |
+| Meshy: Image to Model (Smart Topology) | `meshy-t3-preview`, テクスチャ（8K） | 301.7 / 実行 |
 | Meshy: Image to Relief        | —                      | 241.4 / 実行 |
+| Meshy: Edit Model             | —                      | 241.4 / 実行 |
+| Meshy: Rigging Check          | —                      | 12.07 / 実行 |
 
-Ultra モード（Meshy 7.1、Meshy 7、`latest` モデルで利用可能）は 60.3 クレジットを追加します: Text to Model 301.7 / 実行、Image to Model 422.4 / 実行（2K、4K テクスチャ）または 482.7 / 実行（8K テクスチャ）、Multi-Image to Model 422.4 / 実行（2K、4K テクスチャ）または 482.7 / 実行（8K テクスチャ）。ウルトラパスの解像度（`2k`、または Meshy 7.1 と `latest` の `4k`）は価格に影響しません。
+Ultra モード（Meshy 7.5、Meshy 7.1、Meshy 7、`latest` モデルで利用可能）は 60.3 クレジットを追加します: Text to Model 301.7 / 実行、Image to Model 422.4 / 実行（2K、4K テクスチャ）または 482.7 / 実行（8K テクスチャ）、Multi-Image to Model 422.4 / 実行（2K、4K テクスチャ）または 482.7 / 実行（8K テクスチャ）。ウルトラパスの解像度（`2k`、または Meshy 7.5、Meshy 7.1 と `latest` の `4k`）は価格に影響しません。
 
 **Meshy: Text to Model** はドラフトメッシュを作成します。返された `meshy_task_id` に対して **Meshy: Refine Draft Model** を実行してテクスチャを適用します。**Meshy: Image to Model** および **Meshy: Multi-Image to Model** は、`should_texture` が有効な場合、1ステップでテクスチャを適用できます。
 
 **Meshy: Texture Model (N1)** は 1〜4 枚の参照ビューからテクスチャを付け、常に 2K テクスチャで出力するため、ビューの枚数に関わらず価格は変わりません。**Meshy: Image to Relief** は写真から浮き彫りモデルと 16 ビット深度マップを作り、接続した出力だけを生成します。
+
+**Smart Topology** ノードは指定した面数でゲーム向けメッシュを直接生成します。`meshy-t2.5` は三角形を出力し、`meshy-t3-preview` は四角形にも対応します。四角形は FBX 出力で保持され、GLB では三角形分割されます。
+
+**Meshy: Edit Model** は1文のプロンプトで未テクスチャのモデルの形を作り直し、リギングの上限を超えるハイポリゴン GLB を出力します。**Meshy: Rigging Check** は完成したモデルをリギング・アニメーションできるかを返すので、**Meshy: Rig Model** の前に実行します。 **Meshy: Video to Motion** は、2〜60 秒の 1 人分の動画を **Meshy: Animate Model** 用のモーションクリップに変換し、その動画の秒数で課金されます。
 
 ## Meta
 
@@ -1185,8 +1311,12 @@ Ultra モード（Meshy 7.1、Meshy 7、`latest` モデルで利用可能）は 
 | MiniMax H3 2K再生成              | MiniMax H3                    | —          | 15.09 / 秒                            |
 | MiniMax H3 テキストからビデオ | MiniMax H3 Max                 | 480P       | 15.09 / 秒                          |
 | MiniMax H3 テキストからビデオ | MiniMax H3 Max                 | 768P       | 24.14 / 秒                          |
+| MiniMax H3 テキストからビデオ | MiniMax H3 Max Turbo           | 480P       | 7.54 / 秒                          |
+| MiniMax H3 テキストからビデオ | MiniMax H3 Max Turbo           | 768P       | 12.07 / 秒                          |
 | MiniMax H3 最初と最後のフレームからビデオ | MiniMax H3 Max          | 480P       | 15.09 / 秒                          |
 | MiniMax H3 最初と最後のフレームからビデオ | MiniMax H3 Max          | 768P       | 24.14 / 秒                          |
+| MiniMax H3 最初と最後のフレームからビデオ | MiniMax H3 Max Turbo    | 480P       | 7.54 / 秒                          |
+| MiniMax H3 最初と最後のフレームからビデオ | MiniMax H3 Max Turbo    | 768P       | 12.07 / 秒                          |
 | MiniMax H3 リファレンスからビデオ | MiniMax H3 Max               | 480P       | 15.09 / 秒                          |
 | MiniMax H3 リファレンスからビデオ | MiniMax H3 Max               | 768P       | 24.14 / 秒                          |
 | MiniMax H3 Max 人物置換        | MiniMax H3 Max                       | 768P       | 90.52 / 秒                                                         |
@@ -1214,9 +1344,13 @@ Ultra モード（Meshy 7.1、Meshy 7、`latest` モデルで利用可能）は 
 
 **MiniMax Hailuo 02 Video** は1080Pでは **6秒** のみサポートします。
 
-**MiniMax H3** は秒単位で課金されます（4〜15秒）。**MiniMax H3 リファレンスからビデオ** は、5枚を超える参照画像1枚につき12.07クレジット、参照ビデオは27.16クレジット/秒（768P）または39.22クレジット/秒（2K）で課金されます（1本あたり2秒から、合計最大15秒、概算）。**MiniMax H3 コンテキストIR** は、**入力トークン100万あたり 271.56クレジット**、**出力トークン100万あたり 1,086.23クレジット** で課金されます。ノードバッジはグラフ作成時にトークン数を把握できないため、おおよその範囲として **4.22**（テキストのみ）、**10.55**（最初と最後のフレーム）、**12.66–23.21**（参照メディア）を表示します。
+| ノード | 課金 |
+| :--- | :--- |
+| MiniMax H3 | 秒単位。長さは4〜15秒。 |
+| MiniMax H3 リファレンスからビデオ | 参照画像が5枚を超えると、1枚につき **12.07** クレジットを加算します。参照ビデオは768Pで **27.16** クレジット/秒、2Kで **39.22** クレジット/秒です。参照ビデオ1本は少なくとも2秒として数え、合計は最大15秒です。 |
+| MiniMax H3 コンテキストIR | 入力トークン100万あたり **271.56** クレジット、出力トークン100万あたり **1,086.23** クレジット。 |
 
-**MiniMax H3 Max** は上表の秒単価で課金されます。**テキストからビデオ**、**最初と最後のフレームからビデオ**、**リファレンスからビデオ** の出力は **5〜15秒** です。**リップシンク** は 5〜約899秒の音声に対応し、出力が15秒を超える場合は下記の **1.2×** 倍率が適用されます。
+**MiniMax H3 Max** は上表の秒単価で課金されます。**テキストからビデオ**、**最初と最後のフレームからビデオ**、**リファレンスからビデオ** の出力は **5〜15秒** です。**MiniMax H3 Max Turbo** は、上表の Max の秒単価のおよそ半分で課金される、より速く安価な H3 Max オプションで、テキストからビデオ、最初と最後のフレームからビデオ、動画延長のノードで選択できます。**リップシンク** は 5〜約899秒の音声に対応し、出力が15秒を超える場合は下記の **1.2×** 倍率が適用されます。
 
 **MiniMax H3 Max リファレンスからビデオ** の課金は2つの部分から成ります：出力ビデオは上表の秒単価で、参照入力はトークン単位で課金されます。リクエスト内のすべての画像・動画・音声から発生するトークンは合算され、1つの無料枠を共有します：
 
@@ -1281,8 +1415,6 @@ DALL·E と Sora は固定の画像あたりまたは秒あたりのレートを
 
 | モデル         | トークンタイプ     | クレジット / 100万 |
 | :------------ | :------------- | :----------- |
-| gpt-image-1.5 | 入力          | 1688         |
-| gpt-image-1.5 | 出力（画像）      | 6752         |
 | gpt-image-2   | 入力          | 2025.6       |
 | gpt-image-2   | 出力（画像）      | 7600         |
 
@@ -1299,9 +1431,9 @@ DALL·E と Sora は固定の画像あたりまたは秒あたりのレートを
 | gpt-image-2.5-sunburst       | 入力（テキスト） | 1508.65      |
 | gpt-image-2.5-sunburst       | 出力（画像）   | 9051.9       |
 
-`gpt-image-1` は OpenAI GPT Image ノードでは提供されなくなりました。`gpt-image-1.5` または `gpt-image-2` から選んでください。どちらのレートも下の表にあります。
+`gpt-image-1` と `gpt-image-1.5` は OpenAI GPT Image ノードでは提供されなくなりました。`gpt-image-2` 以降のモデルを選んでください。
 
-出力トークン数はサイズと品質に応じて変動します（例：1024x1024 の `low` は約196出力トークンで、`gpt-image-1.5` では約1.32クレジット）。1024x1024 の参照画像 1 枚あたり約 2.47 クレジットの画像入力が追加され、プロンプトテキストはテキスト入力レートで課金されます。生成枚数（`n`）に応じて合計が比例します。
+出力トークン数はサイズと品質に応じて変動します（例：1024x1024 の `low` は約196出力トークン）。1024x1024 の参照画像 1 枚あたり、入力レートで画像入力トークンが追加され、プロンプトテキストはテキスト入力レートで課金されます。生成枚数（`n`）に応じて合計が比例します。
 
 **GPT Image 2.6** モデル（`gpt-image-2.6-flare`、`gpt-image-2.6-sunburst`）は同じレート表を使用します。以下は 1024x1024 の画像 1 枚あたりのクレジットです。
 
@@ -1529,72 +1661,73 @@ PixVerse V6 ノードは、1〜15 秒の動画をオプションのネイティ�
 
 ## Pruna
 
-Pruna P-Video-2 は生成動画の秒あたりで課金されます。合計クレジット = **(クレジット / 秒) × `duration`**（`duration` は 1〜20 秒または `auto`。音声を接続すると動画は音声の長さに追従します）。価格は概算です。
+Pruna P-Video-2 は生成されるビデオの秒単位で課金されます。合計クレジット = **(クレジット / 秒) × `duration`**（`duration` は 1〜20 秒または `auto`。オーディオを接続すると、ビデオはオーディオの長さに追従します）。価格は概算です。
 
-| ノード                      | 解像度 | draft | クレジット / 秒 |
-| :------------------------- | :--------- | :---- | :------------ |
-| Pruna P-Video-2 Text to Video | 720p    | オフ  | 7.54          |
-|                            | 720p       | オン  | 4.53          |
-|                            | 1080p      | オフ  | 15.09         |
-|                            | 1080p      | オン  | 9.05          |
-| Pruna P-Video-2 Image to Video | 720p    | オフ  | 7.54          |
-|                            | 720p       | オン  | 4.53          |
-|                            | 1080p      | オフ  | 15.09         |
-|                            | 1080p      | オン  | 9.05          |
+| ノード | 解像度 | ドラフト | クレジット / 秒 |
+| :--- | :--- | :--- | :--- |
+| Pruna P-Video-2 Text to Video | 720p | オフ | 7.54 |
+|  | 720p | オン | 4.53 |
+|  | 1080p | オフ | 15.09 |
+|  | 1080p | オン | 9.05 |
+| Pruna P-Video-2 Image to Video | 720p | オフ | 7.54 |
+|  | 720p | オン | 4.53 |
+|  | 1080p | オフ | 15.09 |
+|  | 1080p | オン | 9.05 |
 
 ### ビデオ：P-Video-2 Pro Reference to Video
 
-Reference to Video は出力動画の秒あたりで課金され、レートは `mode` と `resolution` によって決まります。出力は 5〜14 秒です。
+Reference to Video は出力ビデオの秒単位で課金され、レートは `mode` と `resolution` によって決まります。出力は 5〜14 秒です。
 
 | モード | 解像度 | クレジット / 秒 |
-| :----- | :----- | :-------------- |
-| speed  | 480p   | 6.03            |
-| speed  | 768p   | 10.56           |
-| speed  | 1080p  | 16.6            |
-| speed  | 2k     | 22.63           |
-| speed  | 4k     | 34.7            |
-| cost   | 480p   | 4.53            |
-| cost   | 768p   | 7.54            |
-| cost   | 1080p  | 13.58           |
-| cost   | 2k     | 19.61           |
-| cost   | 4k     | 31.68           |
+| :--- | :--- | :--- |
+| speed | 480p | 6.03 |
+| speed | 768p | 10.56 |
+| speed | 1080p | 16.6 |
+| speed | 2k | 22.63 |
+| speed | 4k | 34.7 |
+| cost | 480p | 4.53 |
+| cost | 768p | 7.54 |
+| cost | 1080p | 13.58 |
+| cost | 2k | 19.61 |
+| cost | 4k | 31.68 |
 
-参照画像 1 枚につき `speed` では 3.02 クレジット、`cost` では 1.51 クレジットが加算され、最初と最後のフレームも 1 枚として数えます。参照動画は出力の長さに 0.5 秒を加えた分が課金され、480p では `speed` が 1 秒あたり 12.07 クレジット、`cost` が 9.05 クレジット、480p を超える場合は 18.1 クレジットです。1 本あたり最低 2 秒、参照動画の合計は最大 15 秒です。参照音声は `speed` で 1 秒あたり 0.75 クレジット、`cost` で 0.45 クレジット、最大 15 秒です。
+参照画像 1 枚につき、`speed` では 3.02 クレジット、`cost` では 1.51 クレジットが加算され、最初または最後のフレームも 1 枚として数えます。参照ビデオは、出力の長さに 0.5 秒を加えた分が課金され、480p では `speed` が 1 秒あたり 12.07 クレジット、`cost` が 1 秒あたり 9.05 クレジット、480p を超える場合は 1 秒あたり 18.1 クレジットです。1 本あたり最低 2 秒、すべてのビデオを通じて合計 15 秒です。参照オーディオは `speed` で 1 秒あたり 0.75 クレジット、`cost` で 1 秒あたり 0.45 クレジットが加算され、最大 15 秒です。
 
 ### ビデオ：P-Video-2 Pro Avatar
 
-P-Video-2 Pro Avatar はリップシンクする音声の秒あたりで課金されます。読み上げるスクリプトか接続した音声のいずれかで、どちらも 3 分で打ち切られます。`2k` は 150 秒、`4k` は 60 秒が上限です。
+P-Video-2 Pro Avatar はリップシンクする音声の秒単位で課金されます。読み上げるスクリプトまたは接続したオーディオのいずれかで、どちらも 3 分で打ち切られます。`2k` は 150 秒、`4k` は 60 秒が上限です。
 
 | 解像度 | クレジット / 秒 |
-| :----- | :-------------- |
-| 480p   | 6.03            |
-| 768p   | 12.07           |
-| 1080p  | 18.1            |
-| 2k     | 24.14           |
-| 4k     | 36.21           |
+| :--- | :--- |
+| 480p | 6.03 |
+| 768p | 12.07 |
+| 1080p | 18.1 |
+| 2k | 24.14 |
+| 4k | 36.21 |
 
 ### ビデオ：P-Video Upscale
 
-Pruna P-Video Upscale は出力動画の秒あたりで課金されます。合計クレジット = **(クレジット / 秒) × 出力時間**。レートは `target` によって変わり、30 fps を超える出力は 2 倍のレートになります。ソースがターゲットより大きい場合は元のサイズのまま出力されます。
+Pruna P-Video Upscale は出力ビデオの秒単位で課金されます。合計クレジット = **(クレジット / 秒) × 出力の長さ**。レートは `target` によって変わり、30 fps を超える出力は 2 倍のレートになります。ソースがターゲットより大きい場合は、元のサイズのまま出力されます。
 
 `720p`、`1080p`、`2K`、`4K` には 2026 年 11 月 12 日（17:00 UTC）まで、1 秒あたり 1.51、3.02、6.03、12.07 クレジットの導入レートが適用されました。以下の表は標準レートで、同日から適用されます。
 
-| target | ターゲットサイズ | クレジット / 秒 |
-| :----- | :--------------- | :-------------- |
-| 720p   | 約 0.9 MP        | 3.02            |
-| 1080p  | 約 2.1 MP        | 6.03            |
-| 2K     | 約 3.7 MP        | 12.07           |
-| 4K     | 約 8.3 MP        | 24.14           |
+| ターゲット | ターゲットサイズ | クレジット / 秒 |
+| :--- | :--- | :--- |
+| 720p | 約 0.9 MP | 3.02 |
+| 1080p | 約 2.1 MP | 6.03 |
+| 2K | 約 3.7 MP | 12.07 |
+| 4K | 約 8.3 MP | 24.14 |
+
 #### turbo
 
-2026 年 11 月 30 日（17:00 UTC）から、`turbo` は独自の低いレートで課金され、30 fps を超える出力も 2 倍になりません。それ以前は、turbo を有効にしても上表の標準レートが適用されます。
+2026 年 11 月 30 日（17:00 UTC）から、`turbo` は独自の低いレートで課金され、30 fps を超える出力は 2 倍になりません。それ以前は、turbo 実行には上記の標準レートが適用されていました。
 
-| target | クレジット / 秒 |
-| :----- | :-------------- |
-| 720p   | 1.06            |
-| 1080p  | 2.11            |
-| 2K     | 4.22            |
-| 4K     | 8.45            |
+| ターゲット | クレジット / 秒 |
+| :--- | :--- |
+| 720p | 1.06 |
+| 1080p | 2.11 |
+| 2K | 4.22 |
+| 4K | 8.45 |
 
 ## Quiver
 
@@ -1800,6 +1933,21 @@ Text to Music の長さは 1～360 秒です。Music 1.5 は `auto` で歌詞に
 
 マルチビューは、`image_left`、`image_right`、または `image_back` が接続されている場合の **Hunyuan3D: Image(s) to Model** にのみ適用されます。
 
+### 3D: Hunyuan3D 3.6
+
+**Hunyuan3D 3.6: Text to Model** と **Hunyuan3D 3.6: Image(s) to Model** は `generate_type` に応じた固定レートで1回ごとに課金されます。テクスチャ解像度、PBR、ベイクしたライティングは価格に影響しません。
+
+| ノード | generate_type | マルチビュー画像 | クレジット |
+| :--- | :------------ | :--------------- | :------ |
+| Hunyuan3D 3.6: Text to Model | Geometry | — | 241.38 / 実行 |
+| Hunyuan3D 3.6: Text to Model | Normal | — | 603.46 / 実行 |
+| Hunyuan3D 3.6: Image(s) to Model | Geometry | 未接続 | 181.04 / 実行 |
+| Hunyuan3D 3.6: Image(s) to Model | Geometry | 接続済み | 241.38 / 実行 |
+| Hunyuan3D 3.6: Image(s) to Model | Normal | 未接続 | 422.42 / 実行 |
+| Hunyuan3D 3.6: Image(s) to Model | Normal | 接続済み | 603.46 / 実行 |
+
+マルチビューは `image_left`、`image_right`、`image_back` のいずれかが接続されている場合に適用されます。
+
 ### 3D: 後処理
 
 | ノード                       | クレジット      |
@@ -1851,7 +1999,7 @@ Text to Music の長さは 1～360 秒です。Music 1.5 は `auto` で歌詞に
 
 ## Tripo
 
-レガシー生成価格はおおよそのものです。ノードは内部のTripoクレジットを **クレジット × 0.01** でUSDに変換します。
+このセクションの価格はおおよそのものです。
 
 <Warning>
   **廃止**：`v1.4-20240625` モデルバージョンは、ComfyUI v0.34.0+ で Tripo ノードの `TripoModelVersion` 列挙型から削除され、選択できなくなりました。`v2.5-20250123` も `TripoModelVersion` および `TripoTextureModelVersion` から削除され、選択できなくなりました。これらの廃止バージョンの価格はドキュメントから削除されました。既存のワークフローは、生成では `v3.1-20260211` へ、テクスチャでは `v3.0-20250812` へ移行してください（生成では v3.0 も引き続き利用できます）。v1.4 のドラフト専用だった **Tripo: Refine Draft model** ノードも削除されました。
@@ -1861,70 +2009,86 @@ Text to Music の長さは 1～360 秒です。Music 1.5 は `auto` で歌詞に
 
 ### 生成: v3.0 / v3.1
 
-`model_version` **v3.0-20250812** または **v3.1-20260211** の同じノード。**`geometry_quality: detailed`** は、以下のテクスチャ行の上に **+42.2 / 実行** を追加します。
+`model_version` **v3.0-20250812** または **v3.1-20260211** の同じノード。**`geometry_quality: detailed`** は、以下のテクスチャ行の上に **+60.35 / 実行** を追加します。
 
 **Tripo: Text to Model**
 
 | テクスチャ | テクスチャ品質 | ジオメトリ品質 | クレジット     |
 | :------ | :-------------- | :--------------- | :---------- |
-| オフ    | standard        | standard         | 21.1 / 実行  |
-| オフ    | standard        | detailed         | 63.3 / 実行  |
-| オン     | standard        | standard         | 42.2 / 実行  |
-| オン     | detailed        | standard         | 63.3 / 実行  |
-| オン     | standard        | detailed         | 84.4 / 実行  |
-| オン     | detailed        | detailed         | 105.5 / 実行 |
-| オン     | extreme         | standard         | 84.4 / 実行  |
-| オン     | extreme         | detailed         | 126.6 / 実行 |
+| オフ    | standard        | standard         | 30.17 / 実行 |
+| オフ    | standard        | detailed         | 90.52 / 実行 |
+| オン     | standard        | standard         | 60.35 / 実行 |
+| オン     | detailed        | standard         | 90.52 / 実行 |
+| オン     | standard        | detailed         | 120.69 / 実行 |
+| オン     | detailed        | detailed         | 150.87 / 実行 |
+| オン     | extreme         | standard         | 120.69 / 実行 |
+| オン     | extreme         | detailed         | 181.04 / 実行 |
 
 **Tripo: Image to Model** および **Tripo: Multiview to Model**
 
 | テクスチャ | テクスチャ品質 | ジオメトリ品質 | クレジット     |
 | :------ | :-------------- | :--------------- | :---------- |
-| オフ    | standard        | standard         | 42.2 / 実行  |
-| オフ    | standard        | detailed         | 84.4 / 実行  |
-| オン     | standard        | standard         | 63.3 / 実行  |
-| オン     | detailed        | standard         | 84.4 / 実行  |
-| オン     | standard        | detailed         | 105.5 / 実行 |
-| オン     | detailed        | detailed         | 126.6 / 実行 |
-| オン     | extreme         | standard         | 105.5 / 実行 |
-| オン     | extreme         | detailed         | 147.7 / 実行 |
+| オフ    | standard        | standard         | 60.35 / 実行 |
+| オフ    | standard        | detailed         | 120.69 / 実行 |
+| オン     | standard        | standard         | 90.52 / 実行 |
+| オン     | detailed        | standard         | 120.69 / 実行 |
+| オン     | standard        | detailed         | 150.87 / 実行 |
+| オン     | detailed        | detailed         | 181.04 / 実行 |
+| オン     | extreme         | standard         | 150.87 / 実行 |
+| オン     | extreme         | detailed         | 211.21 / 実行 |
 
-`quad` アドオン（+10.55 / 実行）は **Tripo: Text to Model** および **Tripo: Image to Model** のみに適用されます。`smart_low_poly` はこのセクションの生成ノードに **+21.1 / 実行** を追加し、`face_limit` の上限を 20,000（`quad` 使用時は 10,000）に制限します。
+`quad` アドオン（+15.09 / 実行）は **Tripo: Text to Model** および **Tripo: Image to Model** のみに適用されます。`smart_low_poly` はこのセクションの生成ノードに **+30.17 / 実行** を追加し、`face_limit` の上限を 20,000（`quad` 使用時は 10,000）に制限します。
+
+### 生成: H3.5
+
+`model_version` **v3.5-20261108** は Text to Model、Image to Model、Multiview to Model で使用できます。3つのノードは `texture` と品質設定に応じた同一料金です。このバージョンでは `quad` と `smart_low_poly` は価格に影響せず、`upscale` は生成前に画像を拡大しますが料金は変わりません。
+
+| テクスチャ | テクスチャ品質 | ジオメトリ品質 | クレジット |
+| :------ | :-------------- | :--------------- | :---------- |
+| オフ | — | standard | 90.52 / 実行 |
+| オフ | — | detailed | 135.78 / 実行 |
+| オン | standard | standard | 120.69 / 実行 |
+| オン | standard | detailed | 165.95 / 実行 |
+| オン | detailed | standard | 150.87 / 実行 |
+| オン | detailed | detailed | 196.12 / 実行 |
+| オン | extreme | standard | 181.04 / 実行 |
+| オン | extreme | detailed | 226.30 / 実行 |
 
 ### 生成: P1
 
 | モデル        | 出力モード   | テクスチャ品質 | クレジット（テキスト） | クレジット（画像 / マルチビュー） |
 | :----------- | :------------ | :-------------- | :------------- | :-------------------------- |
-| P1-20260311  | Geometry only | —               | 63.3 / 実行     | 84.4 / 実行                  |
-|              | Textured      | standard        | 84.4 / 実行     | 105.5 / 実行                 |
-|              | Textured      | detailed        | 105.5 / 実行    | 126.6 / 実行                 |
+| P1-20260311  | Geometry only | —               | 90.52 / 実行    | 120.69 / 実行                |
+|              | Textured      | standard        | 120.69 / 実行   | 150.87 / 実行                |
+|              | Textured      | detailed        | 150.87 / 実行   | 181.04 / 実行                |
+|              | Textured      | extreme         | 181.04 / 実行   | 211.21 / 実行                |
 
 ### 後処理
 
 | ノード                         | クレジット      |
 | :--------------------------- | :----------- |
-| Tripo: Texture model         | 21.1 / 実行（standard）、42.2 / 実行（detailed）、63.3 / 実行（extreme） |
-| Tripo: Rig model             | 52.75 / 実行  |
+| Tripo: Texture model         | 30.17 / 実行（standard）、60.35 / 実行（detailed）、90.52 / 実行（extreme） |
+| Tripo: Rig model             | 75.43 / 実行  |
 | Tripo: Rig Check             | 無料         |
-| Tripo: Retarget rigged model | 21.1 / 実行   |
-| Tripo: Segment Model         | 84.4 / 実行   |
-| Tripo: Smart Segment         | 116.05 / 実行（モデルから）、179.35 / 実行（画像から、生成を含む） |
-| Tripo: Complete Mesh Parts   | 105.5 / 実行  |
-| Tripo: Retopology            | 63.3 / 実行   |
-| Tripo: Smart UV              | 42.2 / 実行   |
-| Tripo: Convert model         | 10.55 / 実行（basic）、21.1 / 実行（advanced options） |
+| Tripo: Retarget rigged model | 30.17 / 実行  |
+| Tripo: Segment Model         | 120.69 / 実行 |
+| Tripo: Smart Segment         | 165.95 / 実行（モデルから）、256.47 / 実行（画像から、生成を含む） |
+| Tripo: Complete Mesh Parts   | 150.87 / 実行 |
+| Tripo: Retopology            | 90.52 / 実行  |
+| Tripo: Smart UV              | 60.35 / 実行  |
+| Tripo: Convert model         | 15.09 / 実行（basic）、30.17 / 実行（advanced options） |
 | Tripo: Import Model          | 無料         |
 
 **Tripo: Smart UV** は UV レイアウトを展開し直し、既存のテクスチャを再ベイクします。入力モデルは 80,000 三角形以下（四角形は 2 つと数えます）にしてください。それを超えるモデルは **Tripo: Retopology** か、より小さな `face_limit` で先に減らします。
 
-**Tripo: Convert model** は、`quad` がオンの場合、`face_limit` が設定されている場合、`texture_size` ≠ 4096の場合、`texture_format` ≠ JPEGの場合、`flatten_bottom` または `pivot_to_center_bottom` がオンの場合、`flatten_bottom_threshold` ≠ 0の場合、または `scale_factor` ≠ 1の場合に **21.1 / 実行** を請求します。それ以外の場合は **10.55 / 実行**。
+**Tripo: Convert model** は、`quad` がオンの場合、`face_limit` が設定されている場合、`texture_size` ≠ 4096の場合、`texture_format` ≠ JPEGの場合、`flatten_bottom` または `pivot_to_center_bottom` がオンの場合、`flatten_bottom_threshold` ≠ 0の場合、または `scale_factor` ≠ 1の場合に **30.17 / 実行** を請求します。それ以外の場合は **15.09 / 実行**。
 
 ### マルチビュー
 
 | ノード                        | クレジット      |
 | :-------------------------- | :----------- |
-| Tripo: Image to Multiview   | 21.1 / 実行   |
-| Tripo: Edit Multiview       | 10.55 / 実行 / 編集ビュー |
+| Tripo: Image to Multiview   | 30.17 / 実行  |
+| Tripo: Edit Multiview       | 15.09 / 実行 / 編集ビュー |
 
 **Tripo: Image to Multiview** と **Tripo: Edit Multiview** の v3 API バージョンも同じレートで課金されます。
 
@@ -1935,10 +2099,10 @@ P2 ノード（**Tripo P2: Text to Model**、**Tripo P2: Image to Model**、**Tr
 
 | texture  | クレジット  |
 | :------- | :---------- |
-| none     | 211 / 実行   |
-| standard | 232.1 / 実行 |
-| detailed | 253.2 / 実行 |
-| extreme  | 274.3 / 実行 |
+| none     | 301.73 / 実行 |
+| standard | 331.9 / 実行 |
+| detailed | 362.08 / 実行 |
+| extreme  | 392.25 / 実行 |
 
 ## TypeSafe
 
@@ -1954,6 +2118,9 @@ P2 ノード（**Tripo P2: Text to Model**、**Tripo P2: Image to Model**、**Tr
 | :--------------------------- | :----------------------- | :---------------- |
 | VEED Fabric 1.0              | 480p                     | 24.14 / 秒        |
 | VEED Fabric 1.0              | 720p                     | 45.26 / 秒        |
+| VEED Fabric H3               | 768p                     | 37.72 / 秒        |
+| VEED Fabric H3               | 1080p                    | 60.35 / 秒        |
+| VEED Fabric H3               | 2K                       | 75.43 / 秒        |
 | VEED Lipsync 2.0             | —                        | 21.12 / 秒        |
 | VEED Remove Video Background | fast、エッジ調整オフ     | 2.41 / 30フレーム |
 | VEED Remove Video Background | fast、エッジ調整オン     | 3.62 / 30フレーム |
@@ -1965,7 +2132,7 @@ P2 ノード（**Tripo P2: Text to Model**、**Tripo P2: Image to Model**、**Tr
 | VEED Dubbing                 | standard                 | 33.19 / 秒        |
 | VEED Dubbing                 | pro                      | 54.31 / 秒        |
 
-動画ジョブは入力の長さで課金されます。**VEED Fabric 1.0** は音声トラック（最大 300 秒）、**VEED Lipsync 2.0** は新しい音声（最大 600 秒）、**VEED Dubbing** は翻訳後のトラック（最大 599 秒）で課金され、**VEED Remove Video Background** は 60 秒まで、**VEED Clean Audio** と **VEED Clean Audio (in Video)** は 1 分単位で最大 30 分まで課金されます。
+動画ジョブは入力の長さで課金されます。**VEED Fabric 1.0** は音声トラック（最大 300 秒）、**VEED Fabric H3** は音声トラック（1〜14 秒）、**VEED Lipsync 2.0** は新しい音声（最大 600 秒）、**VEED Dubbing** は翻訳後のトラック（最大 599 秒）で課金され、**VEED Remove Video Background** は 60 秒まで、**VEED Clean Audio** と **VEED Clean Audio (in Video)** は 1 分単位で最大 30 分まで課金されます。
 
 ## Vidu
 
@@ -2026,6 +2193,20 @@ P2 ノード（**Tripo P2: Text to Model**、**Tripo P2: Image to Model**、**Tr
 | :------ | :--------- |
 | viduq1  | 84.4 / 実行 |
 
+## Viggle
+
+出力動画の秒数で課金されます。Video Remix の入力クリップは最大 90 秒、透過ノードは最大 60 秒です。
+
+| ノード                           | クレジット |
+| :------------------------------- | :--------- |
+| Viggle Video Remix               | 3.02 / 秒  |
+| Viggle Video Remix (Transparent) | 3.02 / 秒  |
+| Viggle Remake (`normal`)         | 3.02 / 秒  |
+| Viggle Remake (`planner`)        | 15.09 / 秒 |
+| Viggle Remake (`agent`)          | 30.17 / 秒 |
+
+Viggle Remake は `normal` と `planner` で 5〜16 秒の駆動動画を受け付け、`agent` では最大 60 秒、出力は 24 fps です。`normal` が最も安価で、480p で出力し、シーンのスタイルが変わる場合があり、`planner` と `agent` は約 736p で出力します。
+
 ## Wan
 
 <Note>
@@ -2055,7 +2236,35 @@ P2 ノード（**Tripo P2: Text to Model**、**Tripo P2: Image to Model**、**Tr
 | wan2.6-r2v                                                     | 720p       | 21.1 / 秒（出力 + 入力2〜5秒） |
 |                                                                | 1080p      | 31.65 / 秒（出力 + 入力2〜5秒） |
 
-**Wan 2.6 Reference to Video** と **Wan 2.7 continuation** は、出力時間に入力の **2〜5秒** を加えた秒数を、表と同じ秒単価で課金します。**Wan 2.7 Reference to Video** は、出力時間のみから、出力時間に入力 **5秒** を加えた範囲です。**Wan 2.7 Edit** は入力と出力を表の単価で課金します。**Wan 3.0** は表の秒単価で課金され、`duration` が `auto` のときはその秒単価が表示され、それ以外では選択した時間から `min(duration + 15, 30)` 秒までの範囲になります。
+これらのノードは表の単価で課金されます。
+
+| ノード | 課金秒数 |
+| :--- | :--- |
+| Wan 2.6 Reference to Video と Wan 2.7 Video Continuation | 出力時間に、入力の2〜5秒を加えた秒数。 |
+| Wan 2.7 Reference to Video | 出力時間に、最大5秒までの入力動画を加えた秒数。参照ビデオがない場合は出力時間のみ。 |
+| Wan 2.7 Edit | 入力秒数と出力秒数の合計。 |
+| Wan 3.0 Reference to Video | 出力秒数と参照ビデオの秒数の合計。参照ビデオは合計15秒までで、入力と出力の合計は30秒までです。選択した `duration` はその長さから `min(duration + 15, 30)` 秒まで課金されます。`duration` が `auto` のときは、秒単価 × 生成された長さです。 |
+| Wan 3.0 Image to Video | 出力時間。参照ビデオはありません。 |
+
+#### HappyWan
+
+`happywan` と `happywan-prime` はこの 4 ノードで使います。`happywan` は入力と出力で同じ単価を使います。
+
+| ノード | 課金秒数 |
+| :--- | :--- |
+| Reference to Video | 参照ビデオがない場合は `duration` × 出力の単価です。`auto` は秒単価で課金されます。参照ビデオを接続すると、クレジット = 入力動画の秒数 × 入力動画の単価 + 出力動画の秒数 × 出力の単価です。 |
+| Image to Video | `duration` × 出力の単価です。`auto` は秒単価で課金されます。 |
+| Video Edit | 入力動画の秒数 × 入力動画の単価 + 編集後のクリップ全体の秒数 × 出力の単価。 |
+| Video Extend | 入力動画の秒数 × 入力動画の単価 + 追加部分だけの秒数 × 出力の単価。 |
+
+| モデル         | 解像度 | クレジット / 秒 | 入力ビデオ接続時のクレジット / 秒 |
+| :------------- | :----- | :-------------- | :-------------------------------- |
+| happywan       | 480P   | 15.09 / 秒      | 15.09 / 秒                        |
+| happywan       | 720P   | 30.17 / 秒      | 30.17 / 秒                        |
+| happywan       | 1080P  | 60.35 / 秒      | 60.35 / 秒                        |
+| happywan-prime | 480P   | 20.52 / 秒      | 12.31 / 秒                |
+| happywan-prime | 720P   | 42.24 / 秒      | 25.35 / 秒                |
+| happywan-prime | 1080P  | 84.48 / 秒      | 50.69 / 秒                |
 
 ## WaveSpeed
 
@@ -2114,7 +2323,10 @@ P2 ノード（**Tripo P2: Text to Model**、**Tripo P2: Image to Model**、**Tr
 |                            | 720p       | 21.12 / 秒 出力 + 0.603 / 参照画像                     |
 | grok-imagine-video（extend）| —          | 6.03–45.26 入力 + 15.09 × 延長時間 秒 出力 / 実行      |
 
-**Extend** は延長 1 秒あたり **15.09クレジット** に加え、ソース動画の入力分として 2 秒なら **6.03クレジット**、15 秒なら **45.26クレジット** を課金します（ソース動画は 2〜15 秒である必要があります）。ライブバッジはソースの長さを参照できないため、この **6.03–45.26** の入力範囲に、延長秒数分の料金を加えて表示します。
+| 項目 | クレジット |
+| :--- | :--- |
+| 延長 | 延長1秒あたり **15.09** クレジット。 |
+| ソース動画 | 2秒のソースは **6.03** クレジット、15秒のソースは **45.26** クレジット。ソース動画は2〜15秒である必要があります。 |
 
 ## クラウド GPU
 
