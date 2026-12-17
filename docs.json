@@ -2,6 +2,13 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "ComfyUI",
+  "description": "Official documentation for ComfyUI, the open source node-based app for image, video, audio and 3D generation, plus Comfy Cloud and the Comfy Router API.",
+  "markdown": {
+    "instructions": [
+      "Comfy Router is Comfy's pay-per-use API for hosted image, video, audio, 3D and text models. It is built for app builders and coding agents and does not require ComfyUI or a Comfy Cloud subscription.",
+      "For Comfy Router prices, model rankings and comparisons with other APIs, use https://router.comfy.org/. For building with the Router API, start at https://docs.comfy.org/development/comfy-router/quickstart."
+    ]
+  },
   "icons": {
     "library": "fontawesome"
   },
@@ -847,6 +854,12 @@
                             ]
                           },
                           {
+                            "group": "fal",
+                            "pages": [
+                              "tutorials/partner-nodes/fal/recast-pro"
+                            ]
+                          },
+                          {
                             "group": "Google",
                             "pages": [
                               "tutorials/partner-nodes/google/gemini-omni-flash-1-2",
@@ -890,6 +903,7 @@
                           {
                             "group": "Kling",
                             "pages": [
+                              "tutorials/partner-nodes/kling/kling-4-5-preview",
                               "tutorials/partner-nodes/kling/kling-image-4-0",
                               "tutorials/partner-nodes/kling/kling-4-0",
                               "tutorials/partner-nodes/kling/kling-3-0",
@@ -939,8 +953,9 @@
                             "group": "PixVerse",
                             "pages": [
                               "tutorials/partner-nodes/pixverse/overview",
-                              "tutorials/partner-nodes/pixverse/pixverse-video",
-                              "tutorials/partner-nodes/pixverse/pixverse-v6"
+                              "tutorials/partner-nodes/pixverse/pixverse-v7",
+                              "tutorials/partner-nodes/pixverse/pixverse-v6",
+                              "tutorials/partner-nodes/pixverse/pixverse-video"
                             ]
                           },
                           {
@@ -974,6 +989,7 @@
                           {
                             "group": "VEED",
                             "pages": [
+                              "tutorials/partner-nodes/veed/veed-fabric-2",
                               "tutorials/partner-nodes/veed/veed-fabric-h3",
                               "tutorials/partner-nodes/veed/veed-dubbing",
                               "tutorials/partner-nodes/veed/veed-video"
@@ -995,6 +1011,12 @@
                               "tutorials/partner-nodes/vidu/vidu-q2",
                               "tutorials/partner-nodes/vidu/vidu-q3",
                               "tutorials/partner-nodes/vidu/vidu-q4-preview"
+                            ]
+                          },
+                          {
+                            "group": "Viggle",
+                            "pages": [
+                              "tutorials/partner-nodes/viggle/viggle-remake"
                             ]
                           },
                           {
@@ -1029,6 +1051,7 @@
                           {
                             "group": "Meshy",
                             "pages": [
+                              "tutorials/partner-nodes/meshy/meshy-7-5",
                               "tutorials/partner-nodes/meshy/meshy-image-to-relief",
                               "tutorials/partner-nodes/meshy/meshy-t2-5",
                               "tutorials/partner-nodes/meshy/meshy-7",
@@ -1165,36 +1188,39 @@
             "tab": "Comfy Router",
             "pages": [
               "development/comfy-router/quickstart",
+              "development/comfy-router/api",
               {
-                "group": "Router API",
+                "group": "Guides",
+                "icon": "book-open",
                 "pages": [
-                  "development/comfy-router/api",
                   "development/comfy-router/native-passthrough",
                   "development/comfy-router/discover-models",
                   "development/comfy-router/schemas",
                   "development/comfy-router/queue",
-                  "development/comfy-router/errors",
-                  "development/comfy-router/billing",
-                  "development/comfy-router/litellm",
-                  "development/comfy-router/realtime",
-                  "development/comfy-router/kling-4-0-elements-voices",
-                  "development/comfy-router/stability-migration"
+                  "development/comfy-router/errors"
                 ]
               },
               {
-                "group": "Reference",
+                "group": "Billing and spend",
+                "icon": "receipt",
                 "pages": [
-                  "development/comfy-router/reference",
-                  "development/comfy-router/headers",
-                  "development/comfy-router/limitations",
-                  {
-                    "group": "API Reference",
-                    "openapi": {
-                      "source": "router-openapi.yaml",
-                      "directory": "api-reference/router"
-                    },
-                    "pages": []
-                  }
+                  "development/comfy-router/billing",
+                  "development/comfy-router/litellm"
+                ]
+              },
+              {
+                "group": "Model guides",
+                "icon": "film",
+                "pages": [
+                  "development/comfy-router/kling-4-0-elements-voices"
+                ]
+              },
+              {
+                "group": "Realtime and migration",
+                "icon": "microphone",
+                "pages": [
+                  "development/comfy-router/realtime",
+                  "development/comfy-router/stability-migration"
                 ]
               },
               {
@@ -1291,6 +1317,7 @@
                           "development/comfy-router/models/byteplus/seed-audio-1-0-multilingual/code",
                           "development/comfy-router/models/byteplus/seed-audio-1-0/code",
                           "development/comfy-router/models/byteplus/seed-audio-1-5-261128/code",
+                          "development/comfy-router/models/byteplus/seed3d-3-0/code",
                           "development/comfy-router/models/byteplus/seedance-1-0-pro-250528/code",
                           "development/comfy-router/models/byteplus/seedance-1-0-pro-fast-251015/code",
                           "development/comfy-router/models/byteplus/seedream-4-0-250828/code",
@@ -1298,7 +1325,8 @@
                           "development/comfy-router/models/byteplus/seedream-5-0-260128/code",
                           "development/comfy-router/models/byteplus/seedream-5-0-flash-260915/code",
                           "development/comfy-router/models/byteplus/seedream-5-0-pro-260628/code",
-                          "development/comfy-router/models/byteplus/seedream-5-5-261028/code"
+                          "development/comfy-router/models/byteplus/seedream-5-5-261028/code",
+                          "development/comfy-router/models/byteplus/waffle-cone-3d/code"
                         ]
                       },
                       {
@@ -1335,7 +1363,8 @@
                           "development/comfy-router/models/fal/flux-3-max/code",
                           "development/comfy-router/models/fal/h3-max-turbo/code",
                           "development/comfy-router/models/fal/h3-max/code",
-                          "development/comfy-router/models/fal/patina/code"
+                          "development/comfy-router/models/fal/patina/code",
+                          "development/comfy-router/models/fal/recast-pro/code"
                         ]
                       },
                       {
@@ -1354,6 +1383,12 @@
                           "development/comfy-router/models/freepik/ai-skin-enhancer-creative/code",
                           "development/comfy-router/models/freepik/ai-skin-enhancer-faithful/code",
                           "development/comfy-router/models/freepik/ai-skin-enhancer-flexible/code"
+                        ]
+                      },
+                      {
+                        "group": "Gemini Decisions",
+                        "pages": [
+                          "development/comfy-router/models/gemini-decisions/gemini-decision-2/code"
                         ]
                       },
                       {
@@ -1426,6 +1461,7 @@
                           "development/comfy-router/models/kling/kling-3-0-turbo/code",
                           "development/comfy-router/models/kling/kling-4-0-flash/code",
                           "development/comfy-router/models/kling/kling-4-0/code",
+                          "development/comfy-router/models/kling/kling-4-5-preview/code",
                           "development/comfy-router/models/kling/kling-image-4-0/code",
                           "development/comfy-router/models/kling/kling-image-o1/code",
                           "development/comfy-router/models/kling/kling-long-image-4-0/code",
@@ -1455,6 +1491,7 @@
                           "development/comfy-router/models/ltx/ltx-2-5-pro/code",
                           "development/comfy-router/models/ltx/ltx-video-alpha-gen/code",
                           "development/comfy-router/models/ltx/ltx-video-compositing/code",
+                          "development/comfy-router/models/ltx/ltx-video-layout-to-render/code",
                           "development/comfy-router/models/ltx/ltx-video-shot-edit/code",
                           "development/comfy-router/models/ltx/ltx-video-to-video-hdr/code",
                           "development/comfy-router/models/ltx/ltx-video-to-video-reframe/code",
@@ -1523,6 +1560,7 @@
                           "development/comfy-router/models/openai/gpt-6-1-terra/code",
                           "development/comfy-router/models/openai/gpt-6-2-astra/code",
                           "development/comfy-router/models/openai/gpt-6-2-sol/code",
+                          "development/comfy-router/models/openai/gpt-6-3-astra/code",
                           "development/comfy-router/models/openai/gpt-6-astra/code",
                           "development/comfy-router/models/openai/gpt-6-luna/code",
                           "development/comfy-router/models/openai/gpt-6-sol/code",
@@ -1558,7 +1596,8 @@
                         "pages": [
                           "development/comfy-router/models/pixverse/v3-5/code",
                           "development/comfy-router/models/pixverse/v6-max/code",
-                          "development/comfy-router/models/pixverse/v6/code"
+                          "development/comfy-router/models/pixverse/v6/code",
+                          "development/comfy-router/models/pixverse/v7/code"
                         ]
                       },
                       {
@@ -1573,6 +1612,16 @@
                       {
                         "group": "Quiver",
                         "pages": [
+                          "development/comfy-router/models/quiver/arrow-2-5-edit-svg/code",
+                          "development/comfy-router/models/quiver/arrow-2-5-icon-edit/code",
+                          "development/comfy-router/models/quiver/arrow-2-5-icon-set/code",
+                          "development/comfy-router/models/quiver/arrow-2-5-image-to-svg/code",
+                          "development/comfy-router/models/quiver/arrow-2-5-telos-edit-svg/code",
+                          "development/comfy-router/models/quiver/arrow-2-5-telos-icon-edit/code",
+                          "development/comfy-router/models/quiver/arrow-2-5-telos-icon-set/code",
+                          "development/comfy-router/models/quiver/arrow-2-5-telos-image-to-svg/code",
+                          "development/comfy-router/models/quiver/arrow-2-5-telos/code",
+                          "development/comfy-router/models/quiver/arrow-2-5/code",
                           "development/comfy-router/models/quiver/arrow-2-telos/code",
                           "development/comfy-router/models/quiver/arrow-2/code"
                         ]
@@ -1684,7 +1733,10 @@
                           "development/comfy-router/models/tripo/v3-0-20250812-text-to-model/code",
                           "development/comfy-router/models/tripo/v3-1-20260211-image-to-model/code",
                           "development/comfy-router/models/tripo/v3-1-20260211-multiview-to-model/code",
-                          "development/comfy-router/models/tripo/v3-1-20260211-text-to-model/code"
+                          "development/comfy-router/models/tripo/v3-1-20260211-text-to-model/code",
+                          "development/comfy-router/models/tripo/v3-5-20261108-image-to-model/code",
+                          "development/comfy-router/models/tripo/v3-5-20261108-multiview-to-model/code",
+                          "development/comfy-router/models/tripo/v3-5-20261108-text-to-model/code"
                         ]
                       },
                       {
@@ -1700,6 +1752,7 @@
                           "development/comfy-router/models/veed/clean-audio-video/code",
                           "development/comfy-router/models/veed/clean-audio/code",
                           "development/comfy-router/models/veed/fabric-1-0/code",
+                          "development/comfy-router/models/veed/fabric-2-0/code",
                           "development/comfy-router/models/veed/fabric-h3/code",
                           "development/comfy-router/models/veed/lipsync-2-0/code",
                           "development/comfy-router/models/veed/video-background-removal-fast/code",
@@ -1775,6 +1828,23 @@
                         ]
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "group": "Reference",
+                "icon": "book",
+                "pages": [
+                  "development/comfy-router/reference",
+                  "development/comfy-router/headers",
+                  "development/comfy-router/limitations",
+                  {
+                    "group": "API Reference",
+                    "openapi": {
+                      "source": "router-openapi.yaml",
+                      "directory": "api-reference/router"
+                    },
+                    "pages": []
                   }
                 ]
               }
@@ -5767,6 +5837,12 @@
                             ]
                           },
                           {
+                            "group": "fal",
+                            "pages": [
+                              "zh/tutorials/partner-nodes/fal/recast-pro"
+                            ]
+                          },
+                          {
                             "group": "Google",
                             "pages": [
                               "zh/tutorials/partner-nodes/google/gemini-omni-flash-1-2",
@@ -5810,6 +5886,7 @@
                           {
                             "group": "Kling",
                             "pages": [
+                              "zh/tutorials/partner-nodes/kling/kling-4-5-preview",
                               "zh/tutorials/partner-nodes/kling/kling-image-4-0",
                               "zh/tutorials/partner-nodes/kling/kling-4-0",
                               "zh/tutorials/partner-nodes/kling/kling-3-0",
@@ -5859,8 +5936,9 @@
                             "group": "PixVerse",
                             "pages": [
                               "zh/tutorials/partner-nodes/pixverse/overview",
-                              "zh/tutorials/partner-nodes/pixverse/pixverse-video",
-                              "zh/tutorials/partner-nodes/pixverse/pixverse-v6"
+                              "zh/tutorials/partner-nodes/pixverse/pixverse-v7",
+                              "zh/tutorials/partner-nodes/pixverse/pixverse-v6",
+                              "zh/tutorials/partner-nodes/pixverse/pixverse-video"
                             ]
                           },
                           {
@@ -5894,6 +5972,7 @@
                           {
                             "group": "VEED",
                             "pages": [
+                              "zh/tutorials/partner-nodes/veed/veed-fabric-2",
                               "zh/tutorials/partner-nodes/veed/veed-fabric-h3",
                               "zh/tutorials/partner-nodes/veed/veed-dubbing",
                               "zh/tutorials/partner-nodes/veed/veed-video"
@@ -5915,6 +5994,12 @@
                               "zh/tutorials/partner-nodes/vidu/vidu-q2",
                               "zh/tutorials/partner-nodes/vidu/vidu-q3",
                               "zh/tutorials/partner-nodes/vidu/vidu-q4-preview"
+                            ]
+                          },
+                          {
+                            "group": "Viggle",
+                            "pages": [
+                              "zh/tutorials/partner-nodes/viggle/viggle-remake"
                             ]
                           },
                           {
@@ -5949,6 +6034,7 @@
                           {
                             "group": "Meshy",
                             "pages": [
+                              "zh/tutorials/partner-nodes/meshy/meshy-7-5",
                               "zh/tutorials/partner-nodes/meshy/meshy-image-to-relief",
                               "zh/tutorials/partner-nodes/meshy/meshy-t2-5",
                               "zh/tutorials/partner-nodes/meshy/meshy-7",
@@ -6085,36 +6171,39 @@
             "tab": "Comfy Router",
             "pages": [
               "zh/development/comfy-router/quickstart",
+              "zh/development/comfy-router/api",
               {
-                "group": "Router API",
+                "group": "Guides",
+                "icon": "book-open",
                 "pages": [
-                  "zh/development/comfy-router/api",
                   "zh/development/comfy-router/native-passthrough",
                   "zh/development/comfy-router/discover-models",
                   "zh/development/comfy-router/schemas",
                   "zh/development/comfy-router/queue",
-                  "zh/development/comfy-router/errors",
-                  "zh/development/comfy-router/billing",
-                  "zh/development/comfy-router/litellm",
-                  "zh/development/comfy-router/realtime",
-                  "zh/development/comfy-router/kling-4-0-elements-voices",
-                  "zh/development/comfy-router/stability-migration"
+                  "zh/development/comfy-router/errors"
                 ]
               },
               {
-                "group": "Reference",
+                "group": "Billing and spend",
+                "icon": "receipt",
                 "pages": [
-                  "zh/development/comfy-router/reference",
-                  "zh/development/comfy-router/headers",
-                  "zh/development/comfy-router/limitations",
-                  {
-                    "group": "Comfy Router API 参考文档",
-                    "openapi": {
-                      "source": "router-openapi.yaml",
-                      "directory": "zh/api-reference/router"
-                    },
-                    "pages": []
-                  }
+                  "zh/development/comfy-router/billing",
+                  "zh/development/comfy-router/litellm"
+                ]
+              },
+              {
+                "group": "Model guides",
+                "icon": "film",
+                "pages": [
+                  "zh/development/comfy-router/kling-4-0-elements-voices"
+                ]
+              },
+              {
+                "group": "Realtime and migration",
+                "icon": "microphone",
+                "pages": [
+                  "zh/development/comfy-router/realtime",
+                  "zh/development/comfy-router/stability-migration"
                 ]
               },
               {
@@ -6255,7 +6344,8 @@
                           "zh/development/comfy-router/models/fal/flux-3-max/code",
                           "zh/development/comfy-router/models/fal/h3-max-turbo/code",
                           "zh/development/comfy-router/models/fal/h3-max/code",
-                          "zh/development/comfy-router/models/fal/patina/code"
+                          "zh/development/comfy-router/models/fal/patina/code",
+                          "zh/development/comfy-router/models/fal/recast-pro/code"
                         ]
                       },
                       {
@@ -6313,6 +6403,16 @@
                         ]
                       },
                       {
+                        "group": "Hi3d",
+                        "pages": [
+                          "zh/development/comfy-router/models/hi3d/embroidery/code",
+                          "zh/development/comfy-router/models/hi3d/hi3dv3-0/code",
+                          "zh/development/comfy-router/models/hi3d/multicolor/code",
+                          "zh/development/comfy-router/models/hi3d/relief/code",
+                          "zh/development/comfy-router/models/hi3d/split/code"
+                        ]
+                      },
+                      {
                         "group": "Higgsfield",
                         "pages": [
                           "zh/development/comfy-router/models/higgsfield/higgsfield-genjutsu-motion-transfer-v1-0/code",
@@ -6336,6 +6436,7 @@
                           "zh/development/comfy-router/models/kling/kling-3-0-turbo/code",
                           "zh/development/comfy-router/models/kling/kling-4-0-flash/code",
                           "zh/development/comfy-router/models/kling/kling-4-0/code",
+                          "zh/development/comfy-router/models/kling/kling-4-5-preview/code",
                           "zh/development/comfy-router/models/kling/kling-image-4-0/code",
                           "zh/development/comfy-router/models/kling/kling-image-o1/code",
                           "zh/development/comfy-router/models/kling/kling-long-image-4-0/code",
@@ -6365,6 +6466,7 @@
                           "zh/development/comfy-router/models/ltx/ltx-2-5-pro/code",
                           "zh/development/comfy-router/models/ltx/ltx-video-alpha-gen/code",
                           "zh/development/comfy-router/models/ltx/ltx-video-compositing/code",
+                          "zh/development/comfy-router/models/ltx/ltx-video-layout-to-render/code",
                           "zh/development/comfy-router/models/ltx/ltx-video-shot-edit/code",
                           "zh/development/comfy-router/models/ltx/ltx-video-to-video-hdr/code",
                           "zh/development/comfy-router/models/ltx/ltx-video-to-video-reframe/code",
@@ -6400,6 +6502,8 @@
                           "zh/development/comfy-router/models/meshy/meshy-n1/code",
                           "zh/development/comfy-router/models/meshy/meshy-t2-5-image-to-3d/code",
                           "zh/development/comfy-router/models/meshy/meshy-t2-5/code",
+                          "zh/development/comfy-router/models/meshy/meshy-t3-preview-image-to-3d/code",
+                          "zh/development/comfy-router/models/meshy/meshy-t3-preview/code",
                           "zh/development/comfy-router/models/meshy/model-edit/code",
                           "zh/development/comfy-router/models/meshy/relief/code",
                           "zh/development/comfy-router/models/meshy/remesh/code",
@@ -6431,6 +6535,7 @@
                           "zh/development/comfy-router/models/openai/gpt-6-1-terra/code",
                           "zh/development/comfy-router/models/openai/gpt-6-2-astra/code",
                           "zh/development/comfy-router/models/openai/gpt-6-2-sol/code",
+                          "zh/development/comfy-router/models/openai/gpt-6-3-astra/code",
                           "zh/development/comfy-router/models/openai/gpt-6-astra/code",
                           "zh/development/comfy-router/models/openai/gpt-6-luna/code",
                           "zh/development/comfy-router/models/openai/gpt-6-sol/code",
@@ -6466,7 +6571,8 @@
                         "pages": [
                           "zh/development/comfy-router/models/pixverse/v3-5/code",
                           "zh/development/comfy-router/models/pixverse/v6-max/code",
-                          "zh/development/comfy-router/models/pixverse/v6/code"
+                          "zh/development/comfy-router/models/pixverse/v6/code",
+                          "zh/development/comfy-router/models/pixverse/v7/code"
                         ]
                       },
                       {
@@ -6608,6 +6714,7 @@
                           "zh/development/comfy-router/models/veed/clean-audio-video/code",
                           "zh/development/comfy-router/models/veed/clean-audio/code",
                           "zh/development/comfy-router/models/veed/fabric-1-0/code",
+                          "zh/development/comfy-router/models/veed/fabric-2-0/code",
                           "zh/development/comfy-router/models/veed/fabric-h3/code",
                           "zh/development/comfy-router/models/veed/lipsync-2-0/code",
                           "zh/development/comfy-router/models/veed/video-background-removal-fast/code",
@@ -6683,6 +6790,23 @@
                         ]
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "group": "Reference",
+                "icon": "book",
+                "pages": [
+                  "zh/development/comfy-router/reference",
+                  "zh/development/comfy-router/headers",
+                  "zh/development/comfy-router/limitations",
+                  {
+                    "group": "Comfy Router API 参考文档",
+                    "openapi": {
+                      "source": "router-openapi.yaml",
+                      "directory": "zh/api-reference/router"
+                    },
+                    "pages": []
                   }
                 ]
               }
@@ -10413,6 +10537,12 @@
                             ]
                           },
                           {
+                            "group": "fal",
+                            "pages": [
+                              "ja/tutorials/partner-nodes/fal/recast-pro"
+                            ]
+                          },
+                          {
                             "group": "Google",
                             "pages": [
                               "ja/tutorials/partner-nodes/google/gemini-omni-flash-1-2",
@@ -10456,6 +10586,7 @@
                           {
                             "group": "Kling",
                             "pages": [
+                              "ja/tutorials/partner-nodes/kling/kling-4-5-preview",
                               "ja/tutorials/partner-nodes/kling/kling-image-4-0",
                               "ja/tutorials/partner-nodes/kling/kling-4-0",
                               "ja/tutorials/partner-nodes/kling/kling-3-0",
@@ -10505,8 +10636,9 @@
                             "group": "PixVerse",
                             "pages": [
                               "ja/tutorials/partner-nodes/pixverse/overview",
-                              "ja/tutorials/partner-nodes/pixverse/pixverse-video",
-                              "ja/tutorials/partner-nodes/pixverse/pixverse-v6"
+                              "ja/tutorials/partner-nodes/pixverse/pixverse-v7",
+                              "ja/tutorials/partner-nodes/pixverse/pixverse-v6",
+                              "ja/tutorials/partner-nodes/pixverse/pixverse-video"
                             ]
                           },
                           {
@@ -10540,6 +10672,7 @@
                           {
                             "group": "VEED",
                             "pages": [
+                              "ja/tutorials/partner-nodes/veed/veed-fabric-2",
                               "ja/tutorials/partner-nodes/veed/veed-fabric-h3",
                               "ja/tutorials/partner-nodes/veed/veed-dubbing",
                               "ja/tutorials/partner-nodes/veed/veed-video"
@@ -10561,6 +10694,12 @@
                               "ja/tutorials/partner-nodes/vidu/vidu-q2",
                               "ja/tutorials/partner-nodes/vidu/vidu-q3",
                               "ja/tutorials/partner-nodes/vidu/vidu-q4-preview"
+                            ]
+                          },
+                          {
+                            "group": "Viggle",
+                            "pages": [
+                              "ja/tutorials/partner-nodes/viggle/viggle-remake"
                             ]
                           },
                           {
@@ -10595,6 +10734,7 @@
                           {
                             "group": "Meshy",
                             "pages": [
+                              "ja/tutorials/partner-nodes/meshy/meshy-7-5",
                               "ja/tutorials/partner-nodes/meshy/meshy-image-to-relief",
                               "ja/tutorials/partner-nodes/meshy/meshy-t2-5",
                               "ja/tutorials/partner-nodes/meshy/meshy-7",
@@ -10731,36 +10871,39 @@
             "tab": "Comfy Router",
             "pages": [
               "ja/development/comfy-router/quickstart",
+              "ja/development/comfy-router/api",
               {
-                "group": "Router API",
+                "group": "Guides",
+                "icon": "book-open",
                 "pages": [
-                  "ja/development/comfy-router/api",
                   "ja/development/comfy-router/native-passthrough",
                   "ja/development/comfy-router/discover-models",
                   "ja/development/comfy-router/schemas",
                   "ja/development/comfy-router/queue",
-                  "ja/development/comfy-router/errors",
-                  "ja/development/comfy-router/billing",
-                  "ja/development/comfy-router/litellm",
-                  "ja/development/comfy-router/realtime",
-                  "ja/development/comfy-router/kling-4-0-elements-voices",
-                  "ja/development/comfy-router/stability-migration"
+                  "ja/development/comfy-router/errors"
                 ]
               },
               {
-                "group": "Reference",
+                "group": "Billing and spend",
+                "icon": "receipt",
                 "pages": [
-                  "ja/development/comfy-router/reference",
-                  "ja/development/comfy-router/headers",
-                  "ja/development/comfy-router/limitations",
-                  {
-                    "group": "Comfy Router APIリファレンス",
-                    "openapi": {
-                      "source": "router-openapi.yaml",
-                      "directory": "ja/api-reference/router"
-                    },
-                    "pages": []
-                  }
+                  "ja/development/comfy-router/billing",
+                  "ja/development/comfy-router/litellm"
+                ]
+              },
+              {
+                "group": "Model guides",
+                "icon": "film",
+                "pages": [
+                  "ja/development/comfy-router/kling-4-0-elements-voices"
+                ]
+              },
+              {
+                "group": "Realtime and migration",
+                "icon": "microphone",
+                "pages": [
+                  "ja/development/comfy-router/realtime",
+                  "ja/development/comfy-router/stability-migration"
                 ]
               },
               {
@@ -10901,7 +11044,15 @@
                           "ja/development/comfy-router/models/fal/flux-3-max/code",
                           "ja/development/comfy-router/models/fal/h3-max-turbo/code",
                           "ja/development/comfy-router/models/fal/h3-max/code",
-                          "ja/development/comfy-router/models/fal/patina/code"
+                          "ja/development/comfy-router/models/fal/patina/code",
+                          "ja/development/comfy-router/models/fal/recast-pro/code"
+                        ]
+                      },
+                      {
+                        "group": "Fishaudio",
+                        "pages": [
+                          "ja/development/comfy-router/models/fishaudio/s2-1-pro/code",
+                          "ja/development/comfy-router/models/fishaudio/s3-pro/code"
                         ]
                       },
                       {
@@ -10952,6 +11103,16 @@
                         ]
                       },
                       {
+                        "group": "Hi3d",
+                        "pages": [
+                          "ja/development/comfy-router/models/hi3d/embroidery/code",
+                          "ja/development/comfy-router/models/hi3d/hi3dv3-0/code",
+                          "ja/development/comfy-router/models/hi3d/multicolor/code",
+                          "ja/development/comfy-router/models/hi3d/relief/code",
+                          "ja/development/comfy-router/models/hi3d/split/code"
+                        ]
+                      },
+                      {
                         "group": "Higgsfield",
                         "pages": [
                           "ja/development/comfy-router/models/higgsfield/higgsfield-genjutsu-motion-transfer-v1-0/code",
@@ -10975,6 +11136,7 @@
                           "ja/development/comfy-router/models/kling/kling-3-0-turbo/code",
                           "ja/development/comfy-router/models/kling/kling-4-0-flash/code",
                           "ja/development/comfy-router/models/kling/kling-4-0/code",
+                          "ja/development/comfy-router/models/kling/kling-4-5-preview/code",
                           "ja/development/comfy-router/models/kling/kling-image-4-0/code",
                           "ja/development/comfy-router/models/kling/kling-image-o1/code",
                           "ja/development/comfy-router/models/kling/kling-long-image-4-0/code",
@@ -11004,6 +11166,7 @@
                           "ja/development/comfy-router/models/ltx/ltx-2-5-pro/code",
                           "ja/development/comfy-router/models/ltx/ltx-video-alpha-gen/code",
                           "ja/development/comfy-router/models/ltx/ltx-video-compositing/code",
+                          "ja/development/comfy-router/models/ltx/ltx-video-layout-to-render/code",
                           "ja/development/comfy-router/models/ltx/ltx-video-shot-edit/code",
                           "ja/development/comfy-router/models/ltx/ltx-video-to-video-hdr/code",
                           "ja/development/comfy-router/models/ltx/ltx-video-to-video-reframe/code",
@@ -11037,7 +11200,10 @@
                           "ja/development/comfy-router/models/meshy/meshy-latest-multi-image-to-3d/code",
                           "ja/development/comfy-router/models/meshy/meshy-latest/code",
                           "ja/development/comfy-router/models/meshy/meshy-n1/code",
+                          "ja/development/comfy-router/models/meshy/meshy-t2-5-image-to-3d/code",
                           "ja/development/comfy-router/models/meshy/meshy-t2-5/code",
+                          "ja/development/comfy-router/models/meshy/meshy-t3-preview-image-to-3d/code",
+                          "ja/development/comfy-router/models/meshy/meshy-t3-preview/code",
                           "ja/development/comfy-router/models/meshy/model-edit/code",
                           "ja/development/comfy-router/models/meshy/relief/code",
                           "ja/development/comfy-router/models/meshy/remesh/code",
@@ -11069,6 +11235,7 @@
                           "ja/development/comfy-router/models/openai/gpt-6-1-terra/code",
                           "ja/development/comfy-router/models/openai/gpt-6-2-astra/code",
                           "ja/development/comfy-router/models/openai/gpt-6-2-sol/code",
+                          "ja/development/comfy-router/models/openai/gpt-6-3-astra/code",
                           "ja/development/comfy-router/models/openai/gpt-6-astra/code",
                           "ja/development/comfy-router/models/openai/gpt-6-luna/code",
                           "ja/development/comfy-router/models/openai/gpt-6-sol/code",
@@ -11104,7 +11271,8 @@
                         "pages": [
                           "ja/development/comfy-router/models/pixverse/v3-5/code",
                           "ja/development/comfy-router/models/pixverse/v6-max/code",
-                          "ja/development/comfy-router/models/pixverse/v6/code"
+                          "ja/development/comfy-router/models/pixverse/v6/code",
+                          "ja/development/comfy-router/models/pixverse/v7/code"
                         ]
                       },
                       {
@@ -11246,6 +11414,7 @@
                           "ja/development/comfy-router/models/veed/clean-audio-video/code",
                           "ja/development/comfy-router/models/veed/clean-audio/code",
                           "ja/development/comfy-router/models/veed/fabric-1-0/code",
+                          "ja/development/comfy-router/models/veed/fabric-2-0/code",
                           "ja/development/comfy-router/models/veed/fabric-h3/code",
                           "ja/development/comfy-router/models/veed/lipsync-2-0/code",
                           "ja/development/comfy-router/models/veed/video-background-removal-fast/code",
@@ -11321,6 +11490,23 @@
                         ]
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "group": "Reference",
+                "icon": "book",
+                "pages": [
+                  "ja/development/comfy-router/reference",
+                  "ja/development/comfy-router/headers",
+                  "ja/development/comfy-router/limitations",
+                  {
+                    "group": "Comfy Router APIリファレンス",
+                    "openapi": {
+                      "source": "router-openapi.yaml",
+                      "directory": "ja/api-reference/router"
+                    },
+                    "pages": []
                   }
                 ]
               }
@@ -15068,6 +15254,12 @@
                             ]
                           },
                           {
+                            "group": "fal",
+                            "pages": [
+                              "ko/tutorials/partner-nodes/fal/recast-pro"
+                            ]
+                          },
+                          {
                             "group": "Google",
                             "pages": [
                               "ko/tutorials/partner-nodes/google/gemini-omni-flash-1-2",
@@ -15111,6 +15303,7 @@
                           {
                             "group": "Kling",
                             "pages": [
+                              "ko/tutorials/partner-nodes/kling/kling-4-5-preview",
                               "ko/tutorials/partner-nodes/kling/kling-image-4-0",
                               "ko/tutorials/partner-nodes/kling/kling-4-0",
                               "ko/tutorials/partner-nodes/kling/kling-3-0",
@@ -15160,8 +15353,9 @@
                             "group": "PixVerse",
                             "pages": [
                               "ko/tutorials/partner-nodes/pixverse/overview",
-                              "ko/tutorials/partner-nodes/pixverse/pixverse-video",
-                              "ko/tutorials/partner-nodes/pixverse/pixverse-v6"
+                              "ko/tutorials/partner-nodes/pixverse/pixverse-v7",
+                              "ko/tutorials/partner-nodes/pixverse/pixverse-v6",
+                              "ko/tutorials/partner-nodes/pixverse/pixverse-video"
                             ]
                           },
                           {
@@ -15195,6 +15389,7 @@
                           {
                             "group": "VEED",
                             "pages": [
+                              "ko/tutorials/partner-nodes/veed/veed-fabric-2",
                               "ko/tutorials/partner-nodes/veed/veed-fabric-h3",
                               "ko/tutorials/partner-nodes/veed/veed-dubbing",
                               "ko/tutorials/partner-nodes/veed/veed-video"
@@ -15216,6 +15411,12 @@
                               "ko/tutorials/partner-nodes/vidu/vidu-q2",
                               "ko/tutorials/partner-nodes/vidu/vidu-q3",
                               "ko/tutorials/partner-nodes/vidu/vidu-q4-preview"
+                            ]
+                          },
+                          {
+                            "group": "Viggle",
+                            "pages": [
+                              "ko/tutorials/partner-nodes/viggle/viggle-remake"
                             ]
                           },
                           {
@@ -15250,6 +15451,7 @@
                           {
                             "group": "Meshy",
                             "pages": [
+                              "ko/tutorials/partner-nodes/meshy/meshy-7-5",
                               "ko/tutorials/partner-nodes/meshy/meshy-image-to-relief",
                               "ko/tutorials/partner-nodes/meshy/meshy-t2-5",
                               "ko/tutorials/partner-nodes/meshy/meshy-7",
@@ -15386,36 +15588,39 @@
             "tab": "Comfy Router",
             "pages": [
               "ko/development/comfy-router/quickstart",
+              "ko/development/comfy-router/api",
               {
-                "group": "Router API",
+                "group": "Guides",
+                "icon": "book-open",
                 "pages": [
-                  "ko/development/comfy-router/api",
                   "ko/development/comfy-router/native-passthrough",
                   "ko/development/comfy-router/discover-models",
                   "ko/development/comfy-router/schemas",
                   "ko/development/comfy-router/queue",
-                  "ko/development/comfy-router/errors",
-                  "ko/development/comfy-router/billing",
-                  "ko/development/comfy-router/litellm",
-                  "ko/development/comfy-router/realtime",
-                  "ko/development/comfy-router/kling-4-0-elements-voices",
-                  "ko/development/comfy-router/stability-migration"
+                  "ko/development/comfy-router/errors"
                 ]
               },
               {
-                "group": "Reference",
+                "group": "Billing and spend",
+                "icon": "receipt",
                 "pages": [
-                  "ko/development/comfy-router/reference",
-                  "ko/development/comfy-router/headers",
-                  "ko/development/comfy-router/limitations",
-                  {
-                    "group": "Comfy Router API 참조",
-                    "openapi": {
-                      "source": "router-openapi.yaml",
-                      "directory": "ko/api-reference/router"
-                    },
-                    "pages": []
-                  }
+                  "ko/development/comfy-router/billing",
+                  "ko/development/comfy-router/litellm"
+                ]
+              },
+              {
+                "group": "Model guides",
+                "icon": "film",
+                "pages": [
+                  "ko/development/comfy-router/kling-4-0-elements-voices"
+                ]
+              },
+              {
+                "group": "Realtime and migration",
+                "icon": "microphone",
+                "pages": [
+                  "ko/development/comfy-router/realtime",
+                  "ko/development/comfy-router/stability-migration"
                 ]
               },
               {
@@ -15556,7 +15761,15 @@
                           "ko/development/comfy-router/models/fal/flux-3-max/code",
                           "ko/development/comfy-router/models/fal/h3-max-turbo/code",
                           "ko/development/comfy-router/models/fal/h3-max/code",
-                          "ko/development/comfy-router/models/fal/patina/code"
+                          "ko/development/comfy-router/models/fal/patina/code",
+                          "ko/development/comfy-router/models/fal/recast-pro/code"
+                        ]
+                      },
+                      {
+                        "group": "Fishaudio",
+                        "pages": [
+                          "ko/development/comfy-router/models/fishaudio/s2-1-pro/code",
+                          "ko/development/comfy-router/models/fishaudio/s3-pro/code"
                         ]
                       },
                       {
@@ -15607,6 +15820,16 @@
                         ]
                       },
                       {
+                        "group": "Hi3d",
+                        "pages": [
+                          "ko/development/comfy-router/models/hi3d/embroidery/code",
+                          "ko/development/comfy-router/models/hi3d/hi3dv3-0/code",
+                          "ko/development/comfy-router/models/hi3d/multicolor/code",
+                          "ko/development/comfy-router/models/hi3d/relief/code",
+                          "ko/development/comfy-router/models/hi3d/split/code"
+                        ]
+                      },
+                      {
                         "group": "Higgsfield",
                         "pages": [
                           "ko/development/comfy-router/models/higgsfield/higgsfield-genjutsu-motion-transfer-v1-0/code",
@@ -15630,6 +15853,7 @@
                           "ko/development/comfy-router/models/kling/kling-3-0-turbo/code",
                           "ko/development/comfy-router/models/kling/kling-4-0-flash/code",
                           "ko/development/comfy-router/models/kling/kling-4-0/code",
+                          "ko/development/comfy-router/models/kling/kling-4-5-preview/code",
                           "ko/development/comfy-router/models/kling/kling-image-4-0/code",
                           "ko/development/comfy-router/models/kling/kling-image-o1/code",
                           "ko/development/comfy-router/models/kling/kling-long-image-4-0/code",
@@ -15659,6 +15883,7 @@
                           "ko/development/comfy-router/models/ltx/ltx-2-5-pro/code",
                           "ko/development/comfy-router/models/ltx/ltx-video-alpha-gen/code",
                           "ko/development/comfy-router/models/ltx/ltx-video-compositing/code",
+                          "ko/development/comfy-router/models/ltx/ltx-video-layout-to-render/code",
                           "ko/development/comfy-router/models/ltx/ltx-video-shot-edit/code",
                           "ko/development/comfy-router/models/ltx/ltx-video-to-video-hdr/code",
                           "ko/development/comfy-router/models/ltx/ltx-video-to-video-reframe/code",
@@ -15692,7 +15917,10 @@
                           "ko/development/comfy-router/models/meshy/meshy-latest-multi-image-to-3d/code",
                           "ko/development/comfy-router/models/meshy/meshy-latest/code",
                           "ko/development/comfy-router/models/meshy/meshy-n1/code",
+                          "ko/development/comfy-router/models/meshy/meshy-t2-5-image-to-3d/code",
                           "ko/development/comfy-router/models/meshy/meshy-t2-5/code",
+                          "ko/development/comfy-router/models/meshy/meshy-t3-preview-image-to-3d/code",
+                          "ko/development/comfy-router/models/meshy/meshy-t3-preview/code",
                           "ko/development/comfy-router/models/meshy/model-edit/code",
                           "ko/development/comfy-router/models/meshy/relief/code",
                           "ko/development/comfy-router/models/meshy/remesh/code",
@@ -15724,6 +15952,7 @@
                           "ko/development/comfy-router/models/openai/gpt-6-1-terra/code",
                           "ko/development/comfy-router/models/openai/gpt-6-2-astra/code",
                           "ko/development/comfy-router/models/openai/gpt-6-2-sol/code",
+                          "ko/development/comfy-router/models/openai/gpt-6-3-astra/code",
                           "ko/development/comfy-router/models/openai/gpt-6-astra/code",
                           "ko/development/comfy-router/models/openai/gpt-6-luna/code",
                           "ko/development/comfy-router/models/openai/gpt-6-sol/code",
@@ -15759,7 +15988,8 @@
                         "pages": [
                           "ko/development/comfy-router/models/pixverse/v3-5/code",
                           "ko/development/comfy-router/models/pixverse/v6-max/code",
-                          "ko/development/comfy-router/models/pixverse/v6/code"
+                          "ko/development/comfy-router/models/pixverse/v6/code",
+                          "ko/development/comfy-router/models/pixverse/v7/code"
                         ]
                       },
                       {
@@ -15901,6 +16131,7 @@
                           "ko/development/comfy-router/models/veed/clean-audio-video/code",
                           "ko/development/comfy-router/models/veed/clean-audio/code",
                           "ko/development/comfy-router/models/veed/fabric-1-0/code",
+                          "ko/development/comfy-router/models/veed/fabric-2-0/code",
                           "ko/development/comfy-router/models/veed/fabric-h3/code",
                           "ko/development/comfy-router/models/veed/lipsync-2-0/code",
                           "ko/development/comfy-router/models/veed/video-background-removal-fast/code",
@@ -15976,6 +16207,23 @@
                         ]
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "group": "Reference",
+                "icon": "book",
+                "pages": [
+                  "ko/development/comfy-router/reference",
+                  "ko/development/comfy-router/headers",
+                  "ko/development/comfy-router/limitations",
+                  {
+                    "group": "Comfy Router API 참조",
+                    "openapi": {
+                      "source": "router-openapi.yaml",
+                      "directory": "ko/api-reference/router"
+                    },
+                    "pages": []
                   }
                 ]
               }
@@ -19636,6 +19884,12 @@
                             ]
                           },
                           {
+                            "group": "fal",
+                            "pages": [
+                              "es/tutorials/partner-nodes/fal/recast-pro"
+                            ]
+                          },
+                          {
                             "group": "Google",
                             "pages": [
                               "es/tutorials/partner-nodes/google/gemini-omni-flash-1-2",
@@ -19679,6 +19933,7 @@
                           {
                             "group": "Kling",
                             "pages": [
+                              "es/tutorials/partner-nodes/kling/kling-4-5-preview",
                               "es/tutorials/partner-nodes/kling/kling-image-4-0",
                               "es/tutorials/partner-nodes/kling/kling-4-0",
                               "es/tutorials/partner-nodes/kling/kling-3-0",
@@ -19728,8 +19983,9 @@
                             "group": "PixVerse",
                             "pages": [
                               "es/tutorials/partner-nodes/pixverse/overview",
-                              "es/tutorials/partner-nodes/pixverse/pixverse-video",
-                              "es/tutorials/partner-nodes/pixverse/pixverse-v6"
+                              "es/tutorials/partner-nodes/pixverse/pixverse-v7",
+                              "es/tutorials/partner-nodes/pixverse/pixverse-v6",
+                              "es/tutorials/partner-nodes/pixverse/pixverse-video"
                             ]
                           },
                           {
@@ -19763,6 +20019,7 @@
                           {
                             "group": "VEED",
                             "pages": [
+                              "es/tutorials/partner-nodes/veed/veed-fabric-2",
                               "es/tutorials/partner-nodes/veed/veed-fabric-h3",
                               "es/tutorials/partner-nodes/veed/veed-dubbing",
                               "es/tutorials/partner-nodes/veed/veed-video"
@@ -19784,6 +20041,12 @@
                               "es/tutorials/partner-nodes/vidu/vidu-q2",
                               "es/tutorials/partner-nodes/vidu/vidu-q3",
                               "es/tutorials/partner-nodes/vidu/vidu-q4-preview"
+                            ]
+                          },
+                          {
+                            "group": "Viggle",
+                            "pages": [
+                              "es/tutorials/partner-nodes/viggle/viggle-remake"
                             ]
                           },
                           {
@@ -19818,6 +20081,7 @@
                           {
                             "group": "Meshy",
                             "pages": [
+                              "es/tutorials/partner-nodes/meshy/meshy-7-5",
                               "es/tutorials/partner-nodes/meshy/meshy-image-to-relief",
                               "es/tutorials/partner-nodes/meshy/meshy-t2-5",
                               "es/tutorials/partner-nodes/meshy/meshy-7",
@@ -19954,36 +20218,39 @@
             "tab": "Comfy Router",
             "pages": [
               "es/development/comfy-router/quickstart",
+              "es/development/comfy-router/api",
               {
-                "group": "Router API",
+                "group": "Guides",
+                "icon": "book-open",
                 "pages": [
-                  "es/development/comfy-router/api",
                   "es/development/comfy-router/native-passthrough",
                   "es/development/comfy-router/discover-models",
                   "es/development/comfy-router/schemas",
                   "es/development/comfy-router/queue",
-                  "es/development/comfy-router/errors",
-                  "es/development/comfy-router/billing",
-                  "es/development/comfy-router/litellm",
-                  "es/development/comfy-router/realtime",
-                  "es/development/comfy-router/kling-4-0-elements-voices",
-                  "es/development/comfy-router/stability-migration"
+                  "es/development/comfy-router/errors"
                 ]
               },
               {
-                "group": "Referencia",
+                "group": "Billing and spend",
+                "icon": "receipt",
                 "pages": [
-                  "es/development/comfy-router/reference",
-                  "es/development/comfy-router/headers",
-                  "es/development/comfy-router/limitations",
-                  {
-                    "group": "Referencia de la API",
-                    "openapi": {
-                      "source": "router-openapi.yaml",
-                      "directory": "es/api-reference/router"
-                    },
-                    "pages": []
-                  }
+                  "es/development/comfy-router/billing",
+                  "es/development/comfy-router/litellm"
+                ]
+              },
+              {
+                "group": "Model guides",
+                "icon": "film",
+                "pages": [
+                  "es/development/comfy-router/kling-4-0-elements-voices"
+                ]
+              },
+              {
+                "group": "Realtime and migration",
+                "icon": "microphone",
+                "pages": [
+                  "es/development/comfy-router/realtime",
+                  "es/development/comfy-router/stability-migration"
                 ]
               },
               {
@@ -20124,7 +20391,15 @@
                           "es/development/comfy-router/models/fal/flux-3-max/code",
                           "es/development/comfy-router/models/fal/h3-max-turbo/code",
                           "es/development/comfy-router/models/fal/h3-max/code",
-                          "es/development/comfy-router/models/fal/patina/code"
+                          "es/development/comfy-router/models/fal/patina/code",
+                          "es/development/comfy-router/models/fal/recast-pro/code"
+                        ]
+                      },
+                      {
+                        "group": "Fishaudio",
+                        "pages": [
+                          "es/development/comfy-router/models/fishaudio/s2-1-pro/code",
+                          "es/development/comfy-router/models/fishaudio/s3-pro/code"
                         ]
                       },
                       {
@@ -20175,6 +20450,16 @@
                         ]
                       },
                       {
+                        "group": "Hi3d",
+                        "pages": [
+                          "es/development/comfy-router/models/hi3d/embroidery/code",
+                          "es/development/comfy-router/models/hi3d/hi3dv3-0/code",
+                          "es/development/comfy-router/models/hi3d/multicolor/code",
+                          "es/development/comfy-router/models/hi3d/relief/code",
+                          "es/development/comfy-router/models/hi3d/split/code"
+                        ]
+                      },
+                      {
                         "group": "Higgsfield",
                         "pages": [
                           "es/development/comfy-router/models/higgsfield/higgsfield-genjutsu-motion-transfer-v1-0/code",
@@ -20198,6 +20483,7 @@
                           "es/development/comfy-router/models/kling/kling-3-0-turbo/code",
                           "es/development/comfy-router/models/kling/kling-4-0-flash/code",
                           "es/development/comfy-router/models/kling/kling-4-0/code",
+                          "es/development/comfy-router/models/kling/kling-4-5-preview/code",
                           "es/development/comfy-router/models/kling/kling-image-4-0/code",
                           "es/development/comfy-router/models/kling/kling-image-o1/code",
                           "es/development/comfy-router/models/kling/kling-long-image-4-0/code",
@@ -20227,6 +20513,7 @@
                           "es/development/comfy-router/models/ltx/ltx-2-5-pro/code",
                           "es/development/comfy-router/models/ltx/ltx-video-alpha-gen/code",
                           "es/development/comfy-router/models/ltx/ltx-video-compositing/code",
+                          "es/development/comfy-router/models/ltx/ltx-video-layout-to-render/code",
                           "es/development/comfy-router/models/ltx/ltx-video-shot-edit/code",
                           "es/development/comfy-router/models/ltx/ltx-video-to-video-hdr/code",
                           "es/development/comfy-router/models/ltx/ltx-video-to-video-reframe/code",
@@ -20260,7 +20547,10 @@
                           "es/development/comfy-router/models/meshy/meshy-latest-multi-image-to-3d/code",
                           "es/development/comfy-router/models/meshy/meshy-latest/code",
                           "es/development/comfy-router/models/meshy/meshy-n1/code",
+                          "es/development/comfy-router/models/meshy/meshy-t2-5-image-to-3d/code",
                           "es/development/comfy-router/models/meshy/meshy-t2-5/code",
+                          "es/development/comfy-router/models/meshy/meshy-t3-preview-image-to-3d/code",
+                          "es/development/comfy-router/models/meshy/meshy-t3-preview/code",
                           "es/development/comfy-router/models/meshy/model-edit/code",
                           "es/development/comfy-router/models/meshy/relief/code",
                           "es/development/comfy-router/models/meshy/remesh/code",
@@ -20292,6 +20582,7 @@
                           "es/development/comfy-router/models/openai/gpt-6-1-terra/code",
                           "es/development/comfy-router/models/openai/gpt-6-2-astra/code",
                           "es/development/comfy-router/models/openai/gpt-6-2-sol/code",
+                          "es/development/comfy-router/models/openai/gpt-6-3-astra/code",
                           "es/development/comfy-router/models/openai/gpt-6-astra/code",
                           "es/development/comfy-router/models/openai/gpt-6-luna/code",
                           "es/development/comfy-router/models/openai/gpt-6-sol/code",
@@ -20327,7 +20618,8 @@
                         "pages": [
                           "es/development/comfy-router/models/pixverse/v3-5/code",
                           "es/development/comfy-router/models/pixverse/v6-max/code",
-                          "es/development/comfy-router/models/pixverse/v6/code"
+                          "es/development/comfy-router/models/pixverse/v6/code",
+                          "es/development/comfy-router/models/pixverse/v7/code"
                         ]
                       },
                       {
@@ -20469,6 +20761,7 @@
                           "es/development/comfy-router/models/veed/clean-audio-video/code",
                           "es/development/comfy-router/models/veed/clean-audio/code",
                           "es/development/comfy-router/models/veed/fabric-1-0/code",
+                          "es/development/comfy-router/models/veed/fabric-2-0/code",
                           "es/development/comfy-router/models/veed/fabric-h3/code",
                           "es/development/comfy-router/models/veed/lipsync-2-0/code",
                           "es/development/comfy-router/models/veed/video-background-removal-fast/code",
@@ -20544,6 +20837,23 @@
                         ]
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "group": "Referencia",
+                "icon": "book",
+                "pages": [
+                  "es/development/comfy-router/reference",
+                  "es/development/comfy-router/headers",
+                  "es/development/comfy-router/limitations",
+                  {
+                    "group": "Referencia de la API",
+                    "openapi": {
+                      "source": "router-openapi.yaml",
+                      "directory": "es/api-reference/router"
+                    },
+                    "pages": []
                   }
                 ]
               }
@@ -24001,6 +24311,12 @@
                             ]
                           },
                           {
+                            "group": "fal",
+                            "pages": [
+                              "de/tutorials/partner-nodes/fal/recast-pro"
+                            ]
+                          },
+                          {
                             "group": "Google",
                             "pages": [
                               "de/tutorials/partner-nodes/google/gemini-omni-flash-1-2",
@@ -24044,6 +24360,7 @@
                           {
                             "group": "Kling",
                             "pages": [
+                              "de/tutorials/partner-nodes/kling/kling-4-5-preview",
                               "de/tutorials/partner-nodes/kling/kling-image-4-0",
                               "de/tutorials/partner-nodes/kling/kling-4-0",
                               "de/tutorials/partner-nodes/kling/kling-3-0",
@@ -24093,8 +24410,9 @@
                             "group": "PixVerse",
                             "pages": [
                               "de/tutorials/partner-nodes/pixverse/overview",
-                              "de/tutorials/partner-nodes/pixverse/pixverse-video",
-                              "de/tutorials/partner-nodes/pixverse/pixverse-v6"
+                              "de/tutorials/partner-nodes/pixverse/pixverse-v7",
+                              "de/tutorials/partner-nodes/pixverse/pixverse-v6",
+                              "de/tutorials/partner-nodes/pixverse/pixverse-video"
                             ]
                           },
                           {
@@ -24128,6 +24446,7 @@
                           {
                             "group": "VEED",
                             "pages": [
+                              "de/tutorials/partner-nodes/veed/veed-fabric-2",
                               "de/tutorials/partner-nodes/veed/veed-fabric-h3",
                               "de/tutorials/partner-nodes/veed/veed-dubbing",
                               "de/tutorials/partner-nodes/veed/veed-video"
@@ -24149,6 +24468,12 @@
                               "de/tutorials/partner-nodes/vidu/vidu-q2",
                               "de/tutorials/partner-nodes/vidu/vidu-q3",
                               "de/tutorials/partner-nodes/vidu/vidu-q4-preview"
+                            ]
+                          },
+                          {
+                            "group": "Viggle",
+                            "pages": [
+                              "de/tutorials/partner-nodes/viggle/viggle-remake"
                             ]
                           },
                           {
@@ -24183,6 +24508,7 @@
                           {
                             "group": "Meshy",
                             "pages": [
+                              "de/tutorials/partner-nodes/meshy/meshy-7-5",
                               "de/tutorials/partner-nodes/meshy/meshy-image-to-relief",
                               "de/tutorials/partner-nodes/meshy/meshy-t2-5",
                               "de/tutorials/partner-nodes/meshy/meshy-7",
@@ -24319,36 +24645,39 @@
             "tab": "Comfy Router",
             "pages": [
               "de/development/comfy-router/quickstart",
+              "de/development/comfy-router/api",
               {
-                "group": "Router API",
+                "group": "Guides",
+                "icon": "book-open",
                 "pages": [
-                  "de/development/comfy-router/api",
                   "de/development/comfy-router/native-passthrough",
                   "de/development/comfy-router/discover-models",
                   "de/development/comfy-router/schemas",
                   "de/development/comfy-router/queue",
-                  "de/development/comfy-router/errors",
-                  "de/development/comfy-router/billing",
-                  "de/development/comfy-router/litellm",
-                  "de/development/comfy-router/realtime",
-                  "de/development/comfy-router/kling-4-0-elements-voices",
-                  "de/development/comfy-router/stability-migration"
+                  "de/development/comfy-router/errors"
                 ]
               },
               {
-                "group": "Referenz",
+                "group": "Billing and spend",
+                "icon": "receipt",
                 "pages": [
-                  "de/development/comfy-router/reference",
-                  "de/development/comfy-router/headers",
-                  "de/development/comfy-router/limitations",
-                  {
-                    "group": "API-Referenz",
-                    "openapi": {
-                      "source": "router-openapi.yaml",
-                      "directory": "de/api-reference/router"
-                    },
-                    "pages": []
-                  }
+                  "de/development/comfy-router/billing",
+                  "de/development/comfy-router/litellm"
+                ]
+              },
+              {
+                "group": "Model guides",
+                "icon": "film",
+                "pages": [
+                  "de/development/comfy-router/kling-4-0-elements-voices"
+                ]
+              },
+              {
+                "group": "Realtime and migration",
+                "icon": "microphone",
+                "pages": [
+                  "de/development/comfy-router/realtime",
+                  "de/development/comfy-router/stability-migration"
                 ]
               },
               {
@@ -24392,6 +24721,7 @@
                           "de/development/comfy-router/models/black-forest-labs/flux-2-max/code",
                           "de/development/comfy-router/models/black-forest-labs/flux-2-pro/code",
                           "de/development/comfy-router/models/black-forest-labs/flux-3-1-image/code",
+                          "de/development/comfy-router/models/black-forest-labs/flux-3-1-video/code",
                           "de/development/comfy-router/models/black-forest-labs/flux-3-image/code",
                           "de/development/comfy-router/models/black-forest-labs/flux-3-video/code",
                           "de/development/comfy-router/models/black-forest-labs/flux-pro-1-0-expand/code",
@@ -24432,6 +24762,7 @@
                       {
                         "group": "BytePlus",
                         "pages": [
+                          "de/development/comfy-router/models/byteplus/dola-seed-tts-3-0/code",
                           "de/development/comfy-router/models/byteplus/dreamina-seedance-2-0-260128/code",
                           "de/development/comfy-router/models/byteplus/dreamina-seedance-2-0-fast-260128/code",
                           "de/development/comfy-router/models/byteplus/dreamina-seedance-2-0-mini/code",
@@ -24482,10 +24813,20 @@
                         "pages": [
                           "de/development/comfy-router/models/fal/crystal-upscaler/code",
                           "de/development/comfy-router/models/fal/crystal-video-upscaler/code",
+                          "de/development/comfy-router/models/fal/flux-3-max-i2v/code",
+                          "de/development/comfy-router/models/fal/flux-3-max-keyframes/code",
                           "de/development/comfy-router/models/fal/flux-3-max/code",
                           "de/development/comfy-router/models/fal/h3-max-turbo/code",
                           "de/development/comfy-router/models/fal/h3-max/code",
-                          "de/development/comfy-router/models/fal/patina/code"
+                          "de/development/comfy-router/models/fal/patina/code",
+                          "de/development/comfy-router/models/fal/recast-pro/code"
+                        ]
+                      },
+                      {
+                        "group": "Fishaudio",
+                        "pages": [
+                          "de/development/comfy-router/models/fishaudio/s2-1-pro/code",
+                          "de/development/comfy-router/models/fishaudio/s3-pro/code"
                         ]
                       },
                       {
@@ -24536,6 +24877,16 @@
                         ]
                       },
                       {
+                        "group": "Hi3d",
+                        "pages": [
+                          "de/development/comfy-router/models/hi3d/embroidery/code",
+                          "de/development/comfy-router/models/hi3d/hi3dv3-0/code",
+                          "de/development/comfy-router/models/hi3d/multicolor/code",
+                          "de/development/comfy-router/models/hi3d/relief/code",
+                          "de/development/comfy-router/models/hi3d/split/code"
+                        ]
+                      },
+                      {
                         "group": "Higgsfield",
                         "pages": [
                           "de/development/comfy-router/models/higgsfield/higgsfield-genjutsu-motion-transfer-v1-0/code",
@@ -24559,6 +24910,7 @@
                           "de/development/comfy-router/models/kling/kling-3-0-turbo/code",
                           "de/development/comfy-router/models/kling/kling-4-0-flash/code",
                           "de/development/comfy-router/models/kling/kling-4-0/code",
+                          "de/development/comfy-router/models/kling/kling-4-5-preview/code",
                           "de/development/comfy-router/models/kling/kling-image-4-0/code",
                           "de/development/comfy-router/models/kling/kling-image-o1/code",
                           "de/development/comfy-router/models/kling/kling-long-image-4-0/code",
@@ -24588,6 +24940,7 @@
                           "de/development/comfy-router/models/ltx/ltx-2-5-pro/code",
                           "de/development/comfy-router/models/ltx/ltx-video-alpha-gen/code",
                           "de/development/comfy-router/models/ltx/ltx-video-compositing/code",
+                          "de/development/comfy-router/models/ltx/ltx-video-layout-to-render/code",
                           "de/development/comfy-router/models/ltx/ltx-video-shot-edit/code",
                           "de/development/comfy-router/models/ltx/ltx-video-to-video-hdr/code",
                           "de/development/comfy-router/models/ltx/ltx-video-to-video-reframe/code",
@@ -24621,7 +24974,11 @@
                           "de/development/comfy-router/models/meshy/meshy-latest-multi-image-to-3d/code",
                           "de/development/comfy-router/models/meshy/meshy-latest/code",
                           "de/development/comfy-router/models/meshy/meshy-n1/code",
+                          "de/development/comfy-router/models/meshy/meshy-t2-5-image-to-3d/code",
                           "de/development/comfy-router/models/meshy/meshy-t2-5/code",
+                          "de/development/comfy-router/models/meshy/meshy-t3-preview-image-to-3d/code",
+                          "de/development/comfy-router/models/meshy/meshy-t3-preview/code",
+                          "de/development/comfy-router/models/meshy/model-edit/code",
                           "de/development/comfy-router/models/meshy/relief/code",
                           "de/development/comfy-router/models/meshy/remesh/code",
                           "de/development/comfy-router/models/meshy/rigging-check/code",
@@ -24652,6 +25009,7 @@
                           "de/development/comfy-router/models/openai/gpt-6-1-terra/code",
                           "de/development/comfy-router/models/openai/gpt-6-2-astra/code",
                           "de/development/comfy-router/models/openai/gpt-6-2-sol/code",
+                          "de/development/comfy-router/models/openai/gpt-6-3-astra/code",
                           "de/development/comfy-router/models/openai/gpt-6-astra/code",
                           "de/development/comfy-router/models/openai/gpt-6-luna/code",
                           "de/development/comfy-router/models/openai/gpt-6-sol/code",
@@ -24687,7 +25045,8 @@
                         "pages": [
                           "de/development/comfy-router/models/pixverse/v3-5/code",
                           "de/development/comfy-router/models/pixverse/v6-max/code",
-                          "de/development/comfy-router/models/pixverse/v6/code"
+                          "de/development/comfy-router/models/pixverse/v6/code",
+                          "de/development/comfy-router/models/pixverse/v7/code"
                         ]
                       },
                       {
@@ -24829,6 +25188,7 @@
                           "de/development/comfy-router/models/veed/clean-audio-video/code",
                           "de/development/comfy-router/models/veed/clean-audio/code",
                           "de/development/comfy-router/models/veed/fabric-1-0/code",
+                          "de/development/comfy-router/models/veed/fabric-2-0/code",
                           "de/development/comfy-router/models/veed/fabric-h3/code",
                           "de/development/comfy-router/models/veed/lipsync-2-0/code",
                           "de/development/comfy-router/models/veed/video-background-removal-fast/code",
@@ -24865,6 +25225,8 @@
                           "de/development/comfy-router/models/wan/happyhorse-1-1-i2v/code",
                           "de/development/comfy-router/models/wan/happyhorse-1-1-r2v/code",
                           "de/development/comfy-router/models/wan/happyhorse-1-1-t2v/code",
+                          "de/development/comfy-router/models/wan/happywan-prime/code",
+                          "de/development/comfy-router/models/wan/happywan/code",
                           "de/development/comfy-router/models/wan/wan2-5-i2i-preview/code",
                           "de/development/comfy-router/models/wan/wan2-5-i2v-preview/code",
                           "de/development/comfy-router/models/wan/wan2-5-t2i-preview/code",
@@ -24902,6 +25264,23 @@
                         ]
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "group": "Referenz",
+                "icon": "book",
+                "pages": [
+                  "de/development/comfy-router/reference",
+                  "de/development/comfy-router/headers",
+                  "de/development/comfy-router/limitations",
+                  {
+                    "group": "API-Referenz",
+                    "openapi": {
+                      "source": "router-openapi.yaml",
+                      "directory": "de/api-reference/router"
+                    },
+                    "pages": []
                   }
                 ]
               }
@@ -28358,6 +28737,12 @@
                             ]
                           },
                           {
+                            "group": "fal",
+                            "pages": [
+                              "ru/tutorials/partner-nodes/fal/recast-pro"
+                            ]
+                          },
+                          {
                             "group": "Google",
                             "pages": [
                               "ru/tutorials/partner-nodes/google/gemini-omni-flash-1-2",
@@ -28401,6 +28786,7 @@
                           {
                             "group": "Kling",
                             "pages": [
+                              "ru/tutorials/partner-nodes/kling/kling-4-5-preview",
                               "ru/tutorials/partner-nodes/kling/kling-image-4-0",
                               "ru/tutorials/partner-nodes/kling/kling-4-0",
                               "ru/tutorials/partner-nodes/kling/kling-3-0",
@@ -28450,8 +28836,9 @@
                             "group": "PixVerse",
                             "pages": [
                               "ru/tutorials/partner-nodes/pixverse/overview",
-                              "ru/tutorials/partner-nodes/pixverse/pixverse-video",
-                              "ru/tutorials/partner-nodes/pixverse/pixverse-v6"
+                              "ru/tutorials/partner-nodes/pixverse/pixverse-v7",
+                              "ru/tutorials/partner-nodes/pixverse/pixverse-v6",
+                              "ru/tutorials/partner-nodes/pixverse/pixverse-video"
                             ]
                           },
                           {
@@ -28485,6 +28872,7 @@
                           {
                             "group": "VEED",
                             "pages": [
+                              "ru/tutorials/partner-nodes/veed/veed-fabric-2",
                               "ru/tutorials/partner-nodes/veed/veed-fabric-h3",
                               "ru/tutorials/partner-nodes/veed/veed-dubbing",
                               "ru/tutorials/partner-nodes/veed/veed-video"
@@ -28506,6 +28894,12 @@
                               "ru/tutorials/partner-nodes/vidu/vidu-q2",
                               "ru/tutorials/partner-nodes/vidu/vidu-q3",
                               "ru/tutorials/partner-nodes/vidu/vidu-q4-preview"
+                            ]
+                          },
+                          {
+                            "group": "Viggle",
+                            "pages": [
+                              "ru/tutorials/partner-nodes/viggle/viggle-remake"
                             ]
                           },
                           {
@@ -28540,6 +28934,7 @@
                           {
                             "group": "Meshy",
                             "pages": [
+                              "ru/tutorials/partner-nodes/meshy/meshy-7-5",
                               "ru/tutorials/partner-nodes/meshy/meshy-image-to-relief",
                               "ru/tutorials/partner-nodes/meshy/meshy-t2-5",
                               "ru/tutorials/partner-nodes/meshy/meshy-7",
@@ -28676,36 +29071,39 @@
             "tab": "Comfy Router",
             "pages": [
               "ru/development/comfy-router/quickstart",
+              "ru/development/comfy-router/api",
               {
-                "group": "Router API",
+                "group": "Guides",
+                "icon": "book-open",
                 "pages": [
-                  "ru/development/comfy-router/api",
                   "ru/development/comfy-router/native-passthrough",
                   "ru/development/comfy-router/discover-models",
                   "ru/development/comfy-router/schemas",
                   "ru/development/comfy-router/queue",
-                  "ru/development/comfy-router/errors",
-                  "ru/development/comfy-router/billing",
-                  "ru/development/comfy-router/litellm",
-                  "ru/development/comfy-router/realtime",
-                  "ru/development/comfy-router/kling-4-0-elements-voices",
-                  "ru/development/comfy-router/stability-migration"
+                  "ru/development/comfy-router/errors"
                 ]
               },
               {
-                "group": "Справочник",
+                "group": "Billing and spend",
+                "icon": "receipt",
                 "pages": [
-                  "ru/development/comfy-router/reference",
-                  "ru/development/comfy-router/headers",
-                  "ru/development/comfy-router/limitations",
-                  {
-                    "group": "Справочник API",
-                    "openapi": {
-                      "source": "router-openapi.yaml",
-                      "directory": "ru/api-reference/router"
-                    },
-                    "pages": []
-                  }
+                  "ru/development/comfy-router/billing",
+                  "ru/development/comfy-router/litellm"
+                ]
+              },
+              {
+                "group": "Model guides",
+                "icon": "film",
+                "pages": [
+                  "ru/development/comfy-router/kling-4-0-elements-voices"
+                ]
+              },
+              {
+                "group": "Realtime and migration",
+                "icon": "microphone",
+                "pages": [
+                  "ru/development/comfy-router/realtime",
+                  "ru/development/comfy-router/stability-migration"
                 ]
               },
               {
@@ -28749,6 +29147,7 @@
                           "ru/development/comfy-router/models/black-forest-labs/flux-2-max/code",
                           "ru/development/comfy-router/models/black-forest-labs/flux-2-pro/code",
                           "ru/development/comfy-router/models/black-forest-labs/flux-3-1-image/code",
+                          "ru/development/comfy-router/models/black-forest-labs/flux-3-1-video/code",
                           "ru/development/comfy-router/models/black-forest-labs/flux-3-image/code",
                           "ru/development/comfy-router/models/black-forest-labs/flux-3-video/code",
                           "ru/development/comfy-router/models/black-forest-labs/flux-pro-1-0-expand/code",
@@ -28789,6 +29188,7 @@
                       {
                         "group": "BytePlus",
                         "pages": [
+                          "ru/development/comfy-router/models/byteplus/dola-seed-tts-3-0/code",
                           "ru/development/comfy-router/models/byteplus/dreamina-seedance-2-0-260128/code",
                           "ru/development/comfy-router/models/byteplus/dreamina-seedance-2-0-fast-260128/code",
                           "ru/development/comfy-router/models/byteplus/dreamina-seedance-2-0-mini/code",
@@ -28839,10 +29239,20 @@
                         "pages": [
                           "ru/development/comfy-router/models/fal/crystal-upscaler/code",
                           "ru/development/comfy-router/models/fal/crystal-video-upscaler/code",
+                          "ru/development/comfy-router/models/fal/flux-3-max-i2v/code",
+                          "ru/development/comfy-router/models/fal/flux-3-max-keyframes/code",
                           "ru/development/comfy-router/models/fal/flux-3-max/code",
                           "ru/development/comfy-router/models/fal/h3-max-turbo/code",
                           "ru/development/comfy-router/models/fal/h3-max/code",
-                          "ru/development/comfy-router/models/fal/patina/code"
+                          "ru/development/comfy-router/models/fal/patina/code",
+                          "ru/development/comfy-router/models/fal/recast-pro/code"
+                        ]
+                      },
+                      {
+                        "group": "Fishaudio",
+                        "pages": [
+                          "ru/development/comfy-router/models/fishaudio/s2-1-pro/code",
+                          "ru/development/comfy-router/models/fishaudio/s3-pro/code"
                         ]
                       },
                       {
@@ -28893,6 +29303,16 @@
                         ]
                       },
                       {
+                        "group": "Hi3d",
+                        "pages": [
+                          "ru/development/comfy-router/models/hi3d/embroidery/code",
+                          "ru/development/comfy-router/models/hi3d/hi3dv3-0/code",
+                          "ru/development/comfy-router/models/hi3d/multicolor/code",
+                          "ru/development/comfy-router/models/hi3d/relief/code",
+                          "ru/development/comfy-router/models/hi3d/split/code"
+                        ]
+                      },
+                      {
                         "group": "Higgsfield",
                         "pages": [
                           "ru/development/comfy-router/models/higgsfield/higgsfield-genjutsu-motion-transfer-v1-0/code",
@@ -28916,6 +29336,7 @@
                           "ru/development/comfy-router/models/kling/kling-3-0-turbo/code",
                           "ru/development/comfy-router/models/kling/kling-4-0-flash/code",
                           "ru/development/comfy-router/models/kling/kling-4-0/code",
+                          "ru/development/comfy-router/models/kling/kling-4-5-preview/code",
                           "ru/development/comfy-router/models/kling/kling-image-4-0/code",
                           "ru/development/comfy-router/models/kling/kling-image-o1/code",
                           "ru/development/comfy-router/models/kling/kling-long-image-4-0/code",
@@ -28945,6 +29366,7 @@
                           "ru/development/comfy-router/models/ltx/ltx-2-5-pro/code",
                           "ru/development/comfy-router/models/ltx/ltx-video-alpha-gen/code",
                           "ru/development/comfy-router/models/ltx/ltx-video-compositing/code",
+                          "ru/development/comfy-router/models/ltx/ltx-video-layout-to-render/code",
                           "ru/development/comfy-router/models/ltx/ltx-video-shot-edit/code",
                           "ru/development/comfy-router/models/ltx/ltx-video-to-video-hdr/code",
                           "ru/development/comfy-router/models/ltx/ltx-video-to-video-reframe/code",
@@ -28978,7 +29400,11 @@
                           "ru/development/comfy-router/models/meshy/meshy-latest-multi-image-to-3d/code",
                           "ru/development/comfy-router/models/meshy/meshy-latest/code",
                           "ru/development/comfy-router/models/meshy/meshy-n1/code",
+                          "ru/development/comfy-router/models/meshy/meshy-t2-5-image-to-3d/code",
                           "ru/development/comfy-router/models/meshy/meshy-t2-5/code",
+                          "ru/development/comfy-router/models/meshy/meshy-t3-preview-image-to-3d/code",
+                          "ru/development/comfy-router/models/meshy/meshy-t3-preview/code",
+                          "ru/development/comfy-router/models/meshy/model-edit/code",
                           "ru/development/comfy-router/models/meshy/relief/code",
                           "ru/development/comfy-router/models/meshy/remesh/code",
                           "ru/development/comfy-router/models/meshy/rigging-check/code",
@@ -29009,6 +29435,7 @@
                           "ru/development/comfy-router/models/openai/gpt-6-1-terra/code",
                           "ru/development/comfy-router/models/openai/gpt-6-2-astra/code",
                           "ru/development/comfy-router/models/openai/gpt-6-2-sol/code",
+                          "ru/development/comfy-router/models/openai/gpt-6-3-astra/code",
                           "ru/development/comfy-router/models/openai/gpt-6-astra/code",
                           "ru/development/comfy-router/models/openai/gpt-6-luna/code",
                           "ru/development/comfy-router/models/openai/gpt-6-sol/code",
@@ -29044,7 +29471,8 @@
                         "pages": [
                           "ru/development/comfy-router/models/pixverse/v3-5/code",
                           "ru/development/comfy-router/models/pixverse/v6-max/code",
-                          "ru/development/comfy-router/models/pixverse/v6/code"
+                          "ru/development/comfy-router/models/pixverse/v6/code",
+                          "ru/development/comfy-router/models/pixverse/v7/code"
                         ]
                       },
                       {
@@ -29186,6 +29614,7 @@
                           "ru/development/comfy-router/models/veed/clean-audio-video/code",
                           "ru/development/comfy-router/models/veed/clean-audio/code",
                           "ru/development/comfy-router/models/veed/fabric-1-0/code",
+                          "ru/development/comfy-router/models/veed/fabric-2-0/code",
                           "ru/development/comfy-router/models/veed/fabric-h3/code",
                           "ru/development/comfy-router/models/veed/lipsync-2-0/code",
                           "ru/development/comfy-router/models/veed/video-background-removal-fast/code",
@@ -29222,6 +29651,8 @@
                           "ru/development/comfy-router/models/wan/happyhorse-1-1-i2v/code",
                           "ru/development/comfy-router/models/wan/happyhorse-1-1-r2v/code",
                           "ru/development/comfy-router/models/wan/happyhorse-1-1-t2v/code",
+                          "ru/development/comfy-router/models/wan/happywan-prime/code",
+                          "ru/development/comfy-router/models/wan/happywan/code",
                           "ru/development/comfy-router/models/wan/wan2-5-i2i-preview/code",
                           "ru/development/comfy-router/models/wan/wan2-5-i2v-preview/code",
                           "ru/development/comfy-router/models/wan/wan2-5-t2i-preview/code",
@@ -29259,6 +29690,23 @@
                         ]
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "group": "Справочник",
+                "icon": "book",
+                "pages": [
+                  "ru/development/comfy-router/reference",
+                  "ru/development/comfy-router/headers",
+                  "ru/development/comfy-router/limitations",
+                  {
+                    "group": "Справочник API",
+                    "openapi": {
+                      "source": "router-openapi.yaml",
+                      "directory": "ru/api-reference/router"
+                    },
+                    "pages": []
                   }
                 ]
               }
@@ -34015,14 +34463,6 @@
       "destination": "/de/development/comfy-router/models"
     },
     {
-      "source": "/development/comfy-router/models/byteplus/seed3d-3-0/code",
-      "destination": "/development/comfy-router/models"
-    },
-    {
-      "source": "/development/comfy-router/models/byteplus/waffle-cone-3d/code",
-      "destination": "/development/comfy-router/models"
-    },
-    {
       "source": "/development/comfy-router/models/openai/gpt-5-mini/code",
       "destination": "/development/comfy-router/models"
     },
@@ -34133,6 +34573,34 @@
     {
       "source": "/ru/development/comfy-router/models/openai/o3/code",
       "destination": "/ru/development/comfy-router/models"
+    },
+    {
+      "source": "/development/comfy-router/higgsfield-byok",
+      "destination": "/development/comfy-router/billing"
+    },
+    {
+      "source": "/zh/development/comfy-router/higgsfield-byok",
+      "destination": "/zh/development/comfy-router/billing"
+    },
+    {
+      "source": "/ja/development/comfy-router/higgsfield-byok",
+      "destination": "/ja/development/comfy-router/billing"
+    },
+    {
+      "source": "/ko/development/comfy-router/higgsfield-byok",
+      "destination": "/ko/development/comfy-router/billing"
+    },
+    {
+      "source": "/es/development/comfy-router/higgsfield-byok",
+      "destination": "/es/development/comfy-router/billing"
+    },
+    {
+      "source": "/ru/development/comfy-router/higgsfield-byok",
+      "destination": "/ru/development/comfy-router/billing"
+    },
+    {
+      "source": "/de/development/comfy-router/higgsfield-byok",
+      "destination": "/de/development/comfy-router/billing"
     }
   ],
   "search": {
