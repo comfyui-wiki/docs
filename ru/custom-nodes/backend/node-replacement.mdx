@@ -2,13 +2,13 @@
 title: "Замена узлов ComfyUI: миграция устаревших узлов"
 sidebarTitle: "Замена узлов"
 description: "Регистрируйте замены в пользовательском узле: интерфейс предложит обновление устаревших, переименованных или объединённых узлов и переназначит входы и выходы."
-translationSourceHash: 2ac538b1
+translationSourceHash: 938d2acd
 translationFrom: custom-nodes/backend/node-replacement.mdx
 translationBlockHashes:
   "_intro": 0dc318ee
   "When to use": df3092ae
   "Where to register replacements": c2c95bb5
-  "Complete example": 6def7f45
+  "Complete example": 6dd7815f
   "Core examples": 77a9e90a
   "NodeReplace parameters": 22f2bd38
   "Input mapping": 573af3a3
@@ -17,6 +17,7 @@ translationBlockHashes:
   "REST API": e15f8cd2
   "Frontend behavior": 2fc5a2b5
 ---
+
 API замены узлов позволяет разработчикам пользовательских узлов определять пути миграции от устаревших узлов к их новым аналогам. Когда вы обновляете или переименовываете узлы, пользователи могут автоматически обновлять свои рабочие процессы.
 
 ## Когда использовать
@@ -84,6 +85,13 @@ class MyExtension(ComfyExtension):
 
 async def comfy_entrypoint() -> MyExtension:
     return MyExtension()
+```
+
+ComfyUI читает `comfy_entrypoint` из `__init__.py` пакета. Если вы держите точку входа в отдельном файле, реэкспортируйте её там:
+
+```python
+# __init__.py
+from .node_replacements import comfy_entrypoint
 ```
 
 ## Основные примеры
