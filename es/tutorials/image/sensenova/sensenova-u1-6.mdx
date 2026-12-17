@@ -2,15 +2,15 @@
 title: "SenseNova U1.6 en ComfyUI: texto a imagen y edición de imágenes"
 description: "Genera y edita imágenes con SenseNova U1.6 en ComfyUI: un backbone multimodal de 8B, Turbo de 8 pasos o Quality de 50 pasos, y una pasada de autocorrección."
 sidebarTitle: "SenseNova U1.6"
-translationSourceHash: ae246516
+translationSourceHash: 2bb075a4
 translationFrom: tutorials/image/sensenova/sensenova-u1-6.mdx
 translationBlockHashes:
-  "_intro": 5ebd80c8
+  "_intro": 355d40bc
   "Showcase": 54a37a3e
   "Self-correction in practice": 24c8b878
-  "Text to image workflow": ca9adc16
+  "Text to image workflow": 4c9b464f
   "Image edit workflow": 9c42a961
-  "About the prompt enhancer": 6d149e1b
+  "About the prompt enhancer": 4a49e636
 ---
 
 
@@ -28,7 +28,7 @@ También ejecuta una pasada de autocorrección autónoma. Cuando vuelve un resul
 - **Dos modos de muestreo**: Turbo con el LoRA de 8 pasos (8 pasos, CFG 1.0), o Quality sin el LoRA a 50 pasos y CFG 4.0.
 - **Estética más fina, expresión más rica**: **10% de mejora en calidad estética global frente a U1.5** en evaluaciones subjetivas, con modelos de recompensa estética entrenados por separado para retratos y escenas fotorrealistas, obra artística e infografías.
 - **Reflexión autónoma**: en tareas densas de infografía de UltraTextBench, el bucle de autocorrección logra una **mejora relativa media del 7% sobre la generación de una sola pasada**.
-- **Reescritura de prompt PE opcional**: un codificador de texto PE Qwen Image 2.1 expande un prompt corto en una descripción visual completa y rellena el texto exacto que aparece en la imagen.
+- **Reescritura de prompt PE opcional**: un codificador de texto PE Qwen3.5-9B expande un prompt corto en una descripción visual completa y rellena el texto exacto que aparece en la imagen.
 
 **Enlaces oficiales**:
 - [Hugging Face: Comfy-Org/SenseNova-U1](https://huggingface.co/Comfy-Org/SenseNova-U1) (checkpoint y LoRA de 8 pasos)
@@ -138,7 +138,7 @@ Los interruptores del lienzo seleccionan el pipeline, el LoRA Turbo y los valore
 
 **Codificador de texto (PE opcional)**
 
-- [qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors) (8.82 GB)
+- [qwen3.5_9b_sensenova_u1.6_pe_t2i_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/main/text_encoders/qwen3.5_9b_sensenova_u1.6_pe_t2i_int8_convrot.safetensors) (9.09 GB)
 
 **Ubicación de almacenamiento de los modelos**
 
@@ -150,7 +150,7 @@ Los interruptores del lienzo seleccionan el pipeline, el LoRA Turbo y los valore
 │   ├── 📂 loras/
 │   │   └── sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors
 │   └── 📂 text_encoders/
-│       └── qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors
+│       └── qwen3.5_9b_sensenova_u1.6_pe_t2i_int8_convrot.safetensors
 ```
 
 #### Ajustes de muestreo
@@ -270,4 +270,4 @@ Esta versión no incluye edición multiturno. Cada pasada es una sola instrucci�
 
 ## Sobre el ampliador de prompts
 
-SenseNova U1.6 no incluye un modelo propio para ampliar prompts. Ambos flujos cargan opcionalmente el codificador de texto PE de **Qwen Image 2.1** — `qwen3.5_9b_qwen_image_2.1_pe_t2i` para texto a imagen y `..._pe_i2i` para edición — que convierte un prompt corto en una descripción visual completa y rellena el texto exacto que debe aparecer. Desactiva **Enable PE** para trabajar con tu prompt original.
+La plantilla de texto a imagen carga el codificador de texto PE de SenseNova, `qwen3.5_9b_sensenova_u1.6_pe_t2i`. La plantilla de edición de imagen usa el codificador PE de **Qwen Image 2.1**, `qwen3.5_9b_qwen_image_2.1_pe_i2i`. Ambos reescriben un prompt corto en una descripción visual completa y rellenan el texto exacto que aparece en la imagen. Desactiva **Enable PE** para trabajar con tu prompt original.

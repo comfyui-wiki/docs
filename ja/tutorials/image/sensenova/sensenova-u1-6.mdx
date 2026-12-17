@@ -2,15 +2,15 @@
 title: "SenseNova U1.6: ComfyUI テキストからの画像生成と画像編集"
 description: "ComfyUI で SenseNova U1.6 によるテキストからの画像生成と参照画像ベースの編集を実行: 単一の 8B マルチモーダル基盤、8 ステップ Turbo または 50 ステップ Quality サンプリング。"
 sidebarTitle: "SenseNova U1.6"
-translationSourceHash: ae246516
+translationSourceHash: 2bb075a4
 translationFrom: tutorials/image/sensenova/sensenova-u1-6.mdx
 translationBlockHashes:
-  "_intro": 5ebd80c8
+  "_intro": 355d40bc
   "Showcase": 54a37a3e
   "Self-correction in practice": 24c8b878
-  "Text to image workflow": ca9adc16
+  "Text to image workflow": 4c9b464f
   "Image edit workflow": 9c42a961
-  "About the prompt enhancer": 6d149e1b
+  "About the prompt enhancer": 4a49e636
 ---
 
 
@@ -28,7 +28,7 @@ import UpdateReminder from '/snippets/ja/tutorials/update-reminder.mdx'
 - **2 つのサンプリングモード**: Turbo は 8 ステップ LoRA で 8 ステップ、CFG 1.0。Quality は LoRA を使わず 50 ステップ、CFG 4.0。
 - **繊細な美意識と豊かな表現**：主観評価で総合的な美観品質が U1.5 より **10% 向上**。人物・実写、アート作品、インフォグラフィックごとに美的報酬モデルを分けて学習しています。
 - **自律的な振り返り**：UltraTextBench の高密度インフォグラフィックで、自己修正ループは単発生成に対して平均 **7% の相対改善**をもたらします。
-- **任意の PE プロンプト書き換え**: Qwen Image 2.1 の PE テキストエンコーダーが短いプロンプトを完全な視覚的記述に展開し、画像内に入れる文字をそのまま書き出します。
+- **任意の PE プロンプト書き換え**: Qwen3.5-9B の PE テキストエンコーダーが短いプロンプトを完全な視覚的記述に展開し、画像内に入れる文字をそのまま書き出します。
 
 **公式リンク**:
 - [Hugging Face: Comfy-Org/SenseNova-U1](https://huggingface.co/Comfy-Org/SenseNova-U1)（チェックポイントと 8 ステップ LoRA）
@@ -138,7 +138,7 @@ ComfyUI を更新したら、テンプレートライブラリからテンプレ
 
 **テキストエンコーダー（PE）**
 
-- [qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors)（8.82 GB）
+- [qwen3.5_9b_sensenova_u1.6_pe_t2i_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/main/text_encoders/qwen3.5_9b_sensenova_u1.6_pe_t2i_int8_convrot.safetensors)（9.09 GB）
 
 **モデルの保存場所**
 
@@ -150,7 +150,7 @@ ComfyUI を更新したら、テンプレートライブラリからテンプレ
 │   ├── 📂 loras/
 │   │   └── sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors
 │   └── 📂 text_encoders/
-│       └── qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors
+│       └── qwen3.5_9b_sensenova_u1.6_pe_t2i_int8_convrot.safetensors
 ```
 
 #### サンプリング設定
@@ -270,4 +270,4 @@ ComfyUI を更新したら、テンプレートライブラリからテンプレ
 
 ## プロンプト拡張（PE）について
 
-SenseNova U1.6 専用のプロンプト拡張モデルはありません。この 2 つのテンプレートは任意で **Qwen Image 2.1** の PE テキストエンコーダーを読み込みます（テキストから画像は `qwen3.5_9b_qwen_image_2.1_pe_t2i`、画像編集は `..._pe_i2i`）。短いプロンプトを詳細な視覚記述に展開し、画像内に入れる文字をそのまま書き出します。**Enable PE** をオフにすれば元のプロンプトのまま生成します。
+テキストから画像のテンプレートは SenseNova の PE テキストエンコーダー `qwen3.5_9b_sensenova_u1.6_pe_t2i` を、画像編集テンプレートは **Qwen Image 2.1** の PE エンコーダー `qwen3.5_9b_qwen_image_2.1_pe_i2i` を読み込みます。どちらも短いプロンプトを完全な視覚的記述に展開し、画像内に入れる文字をそのまま補います。**Enable PE** をオフにすると、元のプロンプトのまま実行できます。

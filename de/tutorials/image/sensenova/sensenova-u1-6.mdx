@@ -2,15 +2,15 @@
 title: "SenseNova U1.6 in ComfyUI: Text zu Bild und Bildbearbeitung"
 description: "SenseNova U1.6 in ComfyUI für Text zu Bild und referenzbasierte Bildbearbeitung: ein 8B-Multimodal-Backbone, 8-Schritt-Turbo oder 50-Schritt-Quality-Sampling."
 sidebarTitle: "SenseNova U1.6"
-translationSourceHash: ae246516
+translationSourceHash: 2bb075a4
 translationFrom: tutorials/image/sensenova/sensenova-u1-6.mdx
 translationBlockHashes:
-  "_intro": 5ebd80c8
+  "_intro": 355d40bc
   "Showcase": 54a37a3e
   "Self-correction in practice": 24c8b878
-  "Text to image workflow": ca9adc16
+  "Text to image workflow": 4c9b464f
   "Image edit workflow": 9c42a961
-  "About the prompt enhancer": 6d149e1b
+  "About the prompt enhancer": 4a49e636
 ---
 import UpdateReminder from "/snippets/de/tutorials/update-reminder.mdx"
 
@@ -26,7 +26,7 @@ Zusätzlich führt es einen autonomen Selbstkorrektur-Durchlauf aus. Nachdem ein
 - **Zwei Sampling-Modi**: Turbo mit dem 8-Schritt-LoRA bei 8 Schritten und CFG 1.0 oder Quality ohne LoRA bei 50 Schritten und CFG 4.0.
 - **Verfeinerte Ästhetik, ausdrucksstärkere Ergebnisse**: **10 % Verbesserung der gesamten ästhetischen Qualität gegenüber U1.5** in subjektiven Benutzerbewertungen, wobei ästhetische Reward-Modelle getrennt für Porträts und fotorealistische Szenen, für künstlerische Arbeiten und für Infografiken abgestimmt sind.
 - **Autonome Reflexion**: Bei dichten Infografik-Aufgaben in UltraTextBench erzielt die Selbstkorrektur-Schleife eine **durchschnittliche relative Verbesserung von 7 % gegenüber einer Generierung mit einem einzigen Durchlauf**.
-- **Optionaler PE-Prompt-Rewriter**: Ein Qwen Image 2.1 PE Text-Encoder erweitert einen kurzen Prompt zu einer vollständigen visuellen Beschreibung und füllt den exakten Text im Bild ein.
+- **Optionaler PE-Prompt-Rewriter**: Ein Qwen3.5-9B PE Text-Encoder erweitert einen kurzen Prompt zu einer vollständigen visuellen Beschreibung und füllt den exakten Text im Bild ein.
 
 **Offizielle Links**:
 - [Hugging Face: Comfy-Org/SenseNova-U1](https://huggingface.co/Comfy-Org/SenseNova-U1) (Checkpoint und 8-Schritt-LoRA)
@@ -136,7 +136,7 @@ Der Workflow umfasst zwei Pipelines:
 
 **Text-Encoder (optionales PE)**
 
-- [qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors) (8.82 GB)
+- [qwen3.5_9b_sensenova_u1.6_pe_t2i_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/main/text_encoders/qwen3.5_9b_sensenova_u1.6_pe_t2i_int8_convrot.safetensors) (9.09 GB)
 
 **Speicherort der Modelle**
 
@@ -148,7 +148,7 @@ Der Workflow umfasst zwei Pipelines:
 │   ├── 📂 loras/
 │   │   └── sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors
 │   └── 📂 text_encoders/
-│       └── qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors
+│       └── qwen3.5_9b_sensenova_u1.6_pe_t2i_int8_convrot.safetensors
 ```
 
 #### Sampling-Einstellungen
@@ -267,4 +267,4 @@ Diese Version enthält keine Bearbeitung über mehrere Durchläufe. Jeder Durchl
 
 ## Über den Prompt-Enhancer
 
-SenseNova U1.6 bringt kein eigenes dediziertes Prompt-Enhancer-Modell mit. Beide Vorlagen laden optional den **Qwen Image 2.1**-PE-Textencoder: `qwen3.5_9b_qwen_image_2.1_pe_t2i` für Text zu Bild, `..._pe_i2i` für Bildbearbeitung. Dieser schreibt einen kurzen Prompt in eine vollständige visuelle Beschreibung um und ergänzt den exakten Bildtext. Schalten Sie **Enable PE** aus, um stattdessen mit Ihrem unveränderten Prompt zu arbeiten.
+Die Text-zu-Bild-Vorlage lädt den SenseNova-PE-Textencoder `qwen3.5_9b_sensenova_u1.6_pe_t2i`. Die Bildbearbeitungsvorlage verwendet den **Qwen Image 2.1**-PE-Encoder `qwen3.5_9b_qwen_image_2.1_pe_i2i`. Beide schreiben einen kurzen Prompt in eine vollständige visuelle Beschreibung um und ergänzen den exakten Bildtext. Schalten Sie **Enable PE** aus, um mit Ihrem unveränderten Prompt zu arbeiten.

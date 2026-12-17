@@ -18,7 +18,7 @@ It also runs an autonomous self-correction pass. After a result comes back, the 
 - **Two sampling modes**: Turbo with the 8-step LoRA at 8 steps and CFG 1.0, or Quality without the LoRA at 50 steps and CFG 4.0.
 - **Refined aesthetics, richer expression**: **10% improvement in overall aesthetic quality over U1.5** in subjective user evaluations, with aesthetic reward models tuned separately for portraits and photoreal scenes, for artistic work, and for infographics.
 - **Autonomous reflection**: on dense infographic tasks in UltraTextBench, the self-correction loop delivers an **average relative improvement of 7% over single-pass generation**.
-- **Optional PE prompt rewriter**: a Qwen Image 2.1 PE text encoder expands a short prompt into a full visual description and fills in the exact on-image copy.
+- **Optional PE prompt rewriter**: a Qwen3.5-9B PE text encoder expands a short prompt into a full visual description and fills in the exact on-image copy.
 
 **Official Links**:
 - [Hugging Face: Comfy-Org/SenseNova-U1](https://huggingface.co/Comfy-Org/SenseNova-U1) (checkpoint and 8-step LoRA)
@@ -128,7 +128,7 @@ On-canvas switches select the pipeline, the Turbo LoRA, and the step and CFG val
 
 **Text encoder (optional PE)**
 
-- [qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors) (8.82 GB)
+- [qwen3.5_9b_sensenova_u1.6_pe_t2i_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/main/text_encoders/qwen3.5_9b_sensenova_u1.6_pe_t2i_int8_convrot.safetensors) (9.09 GB)
 
 **Model Storage Location**
 
@@ -140,7 +140,7 @@ On-canvas switches select the pipeline, the Turbo LoRA, and the step and CFG val
 │   ├── 📂 loras/
 │   │   └── sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors
 │   └── 📂 text_encoders/
-│       └── qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors
+│       └── qwen3.5_9b_sensenova_u1.6_pe_t2i_int8_convrot.safetensors
 ```
 
 #### Sampling settings
@@ -261,4 +261,4 @@ This release does not include multi-turn editing. Each pass is a single instruct
 
 ## About the prompt enhancer
 
-SenseNova U1.6 does not ship a dedicated prompt-enhancer model of its own. Both templates optionally load the **Qwen Image 2.1** PE text encoder — `qwen3.5_9b_qwen_image_2.1_pe_t2i` for text to image, `..._pe_i2i` for image edit — which rewrites a short prompt into a full visual description and fills in the exact on-image copy. Turn **Enable PE** off to work from your raw prompt instead.
+The text-to-image template loads the SenseNova PE text encoder, `qwen3.5_9b_sensenova_u1.6_pe_t2i`. The image-edit template uses the **Qwen Image 2.1** PE encoder, `qwen3.5_9b_qwen_image_2.1_pe_i2i`. Both rewrite a short prompt into a full visual description and fill in the exact on-image copy. Turn **Enable PE** off to work from your raw prompt instead.

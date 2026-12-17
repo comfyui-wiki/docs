@@ -2,15 +2,15 @@
 title: "SenseNova U1.6: ComfyUI 텍스트 기반 이미지 생성 및 이미지 편집"
 description: "ComfyUI에서 SenseNova U1.6으로 텍스트 기반 이미지 생성과 참조 이미지 편집을 실행하세요. 단일 8B 멀티모달 백본, 8단계 Turbo 또는 50단계 Quality 샘플링을 제공합니다."
 sidebarTitle: "SenseNova U1.6"
-translationSourceHash: ae246516
+translationSourceHash: 2bb075a4
 translationFrom: tutorials/image/sensenova/sensenova-u1-6.mdx
 translationBlockHashes:
-  "_intro": 5ebd80c8
+  "_intro": 355d40bc
   "Showcase": 54a37a3e
   "Self-correction in practice": 24c8b878
-  "Text to image workflow": ca9adc16
+  "Text to image workflow": 4c9b464f
   "Image edit workflow": 9c42a961
-  "About the prompt enhancer": 6d149e1b
+  "About the prompt enhancer": 4a49e636
 ---
 
 
@@ -28,7 +28,7 @@ import UpdateReminder from '/snippets/ko/tutorials/update-reminder.mdx'
 - **두 가지 샘플링 모드**: Turbo는 8단계 LoRA로 8단계, CFG 1.0을 사용합니다. Quality는 LoRA 없이 50단계, CFG 4.0을 사용합니다.
 - **정교한 미학, 풍부한 표현**: 주관 평가에서 전반적 미학 품질이 U1.5 대비 **10% 향상**. 인물·실사, 예술 작품, 인포그래픽에 맞춰 미학 보상 모델을 따로 학습했습니다.
 - **자율적 성찰**: UltraTextBench 의 밀집 인포그래픽에서 자기 교정 루프가 단일 생성 대비 평균 **7% 상대 개선**을 냅니다.
-- **선택적 PE 프롬프트 재작성**: Qwen Image 2.1 PE 텍스트 인코더가 짧은 프롬프트를 완전한 시각 묘사로 확장하고, 이미지에 들어갈 문구를 그대로 채워 넣습니다.
+- **선택적 PE 프롬프트 재작성**: Qwen3.5-9B PE 텍스트 인코더가 짧은 프롬프트를 완전한 시각 묘사로 확장하고, 이미지에 들어갈 문구를 그대로 채워 넣습니다.
 
 **공식 링크**:
 - [Hugging Face: Comfy-Org/SenseNova-U1](https://huggingface.co/Comfy-Org/SenseNova-U1) (체크포인트와 8단계 LoRA)
@@ -138,7 +138,7 @@ ComfyUI를 업데이트한 뒤 템플릿 라이브러리에서 템플릿을 열�
 
 **텍스트 인코더 (PE)**
 
-- [qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors) (8.82 GB)
+- [qwen3.5_9b_sensenova_u1.6_pe_t2i_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/main/text_encoders/qwen3.5_9b_sensenova_u1.6_pe_t2i_int8_convrot.safetensors) (9.09 GB)
 
 **모델 저장 위치**
 
@@ -150,7 +150,7 @@ ComfyUI를 업데이트한 뒤 템플릿 라이브러리에서 템플릿을 열�
 │   ├── 📂 loras/
 │   │   └── sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors
 │   └── 📂 text_encoders/
-│       └── qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors
+│       └── qwen3.5_9b_sensenova_u1.6_pe_t2i_int8_convrot.safetensors
 ```
 
 #### 샘플링 설정
@@ -270,4 +270,4 @@ ComfyUI를 업데이트한 뒤 템플릿 라이브러리에서 템플릿을 찾�
 
 ## 프롬프트 확장(PE) 안내
 
-SenseNova U1.6 전용 프롬프트 확장 모델은 없습니다. 두 템플릿은 선택적으로 **Qwen Image 2.1** 의 PE 텍스트 인코더를 불러옵니다(텍스트 기반 이미지 생성은 `qwen3.5_9b_qwen_image_2.1_pe_t2i`, 이미지 편집은 `..._pe_i2i`). 짧은 프롬프트를 완전한 시각 묘사로 확장하고 이미지에 들어갈 문구를 그대로 채워 넣습니다. **Enable PE** 를 끄면 원래 프롬프트로 생성합니다.
+텍스트-이미지 템플릿은 SenseNova PE 텍스트 인코더 `qwen3.5_9b_sensenova_u1.6_pe_t2i`를 로드하고, 이미지 편집 템플릿은 **Qwen Image 2.1** PE 인코더 `qwen3.5_9b_qwen_image_2.1_pe_i2i`를 사용합니다. 둘 다 짧은 프롬프트를 완전한 시각 묘사로 확장하고 이미지에 들어갈 문구를 그대로 채워 넣습니다. **Enable PE**를 끄면 원래 프롬프트로 작업합니다.

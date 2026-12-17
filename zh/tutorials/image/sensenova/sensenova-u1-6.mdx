@@ -2,15 +2,15 @@
 title: "SenseNova U1.6：ComfyUI 文生图与图像编辑"
 description: "在 ComfyUI 中用 SenseNova U1.6 完成文生图与参考图编辑：单一 8B 多模态主干，8 步 Turbo 或 50 步 Quality 采样，并带自校正流程。"
 sidebarTitle: "SenseNova U1.6"
-translationSourceHash: ae246516
+translationSourceHash: 2bb075a4
 translationFrom: tutorials/image/sensenova/sensenova-u1-6.mdx
 translationBlockHashes:
-  "_intro": 5ebd80c8
+  "_intro": 355d40bc
   "Showcase": 54a37a3e
   "Self-correction in practice": 24c8b878
-  "Text to image workflow": ca9adc16
+  "Text to image workflow": 4c9b464f
   "Image edit workflow": 9c42a961
-  "About the prompt enhancer": 6d149e1b
+  "About the prompt enhancer": 4a49e636
 ---
 
 
@@ -28,7 +28,7 @@ import UpdateReminder from '/snippets/zh/tutorials/update-reminder.mdx'
 - **两种采样模式**：Turbo 使用 8 步 LoRA，8 步、CFG 1.0；Quality 不使用 LoRA，50 步、CFG 4.0。
 - **美学更细、表达更丰富**：主观评测中整体美学质量比 U1.5 提升 **10%**；人像与实拍场景、艺术作品、信息图分别训练了对应的美学奖励模型。
 - **自主反思**：在 UltraTextBench 的密集信息图任务上，自校正循环相比单次生成平均带来 **7% 的相对提升**。
-- **可选 PE 提示词重写**：Qwen Image 2.1 PE 文本编码器会把简短提示词扩展为完整的视觉描述，并补全图上文字的确切内容。
+- **可选 PE 提示词重写**：Qwen3.5-9B PE 文本编码器会把简短提示词扩展为完整的视觉描述，并补全图上文字的确切内容。
 
 **官方链接**：
 - [Hugging Face: Comfy-Org/SenseNova-U1](https://huggingface.co/Comfy-Org/SenseNova-U1)（checkpoint 与 8 步 LoRA）
@@ -138,7 +138,7 @@ import UpdateReminder from '/snippets/zh/tutorials/update-reminder.mdx'
 
 **文本编码器（PE）**
 
-- [qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors)（8.82 GB）
+- [qwen3.5_9b_sensenova_u1.6_pe_t2i_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/main/text_encoders/qwen3.5_9b_sensenova_u1.6_pe_t2i_int8_convrot.safetensors)（9.09 GB）
 
 **模型存放位置**
 
@@ -150,7 +150,7 @@ import UpdateReminder from '/snippets/zh/tutorials/update-reminder.mdx'
 │   ├── 📂 loras/
 │   │   └── sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors
 │   └── 📂 text_encoders/
-│       └── qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors
+│       └── qwen3.5_9b_sensenova_u1.6_pe_t2i_int8_convrot.safetensors
 ```
 
 #### 采样设置
@@ -270,4 +270,4 @@ import UpdateReminder from '/snippets/zh/tutorials/update-reminder.mdx'
 
 ## 关于提示词扩写（PE）
 
-SenseNova U1.6 本身没有专门的提示词扩写模型。这两条工作流是可选择地加载 **Qwen Image 2.1** 的 PE 文本编码器——文生图用 `qwen3.5_9b_qwen_image_2.1_pe_t2i`，图像编辑用 `..._pe_i2i`——它把简短提示词扩写成完整的视觉描述，并补全图上要出现的文字。把 **Enable PE** 关掉就用你自己的原始提示词。
+文生图模板加载 SenseNova 的 PE 文本编码器 `qwen3.5_9b_sensenova_u1.6_pe_t2i`，图像编辑模板则使用 **Qwen Image 2.1** 的 PE 编码器 `qwen3.5_9b_qwen_image_2.1_pe_i2i`。两者都会把简短提示词扩写成完整的视觉描述，并补全图上要出现的文字。把 **Enable PE** 关掉就用你自己的原始提示词。

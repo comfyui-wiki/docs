@@ -2,15 +2,15 @@
 title: "SenseNova U1.6 в ComfyUI: текст в изображение и редактирование изображений"
 description: "SenseNova U1.6 в ComfyUI: текст в изображение и правка по референсу, один мультимодальный бэкбон 8B, Turbo за 8 шагов или Quality за 50."
 sidebarTitle: "SenseNova U1.6"
-translationSourceHash: ae246516
+translationSourceHash: 2bb075a4
 translationFrom: tutorials/image/sensenova/sensenova-u1-6.mdx
 translationBlockHashes:
-  "_intro": 5ebd80c8
+  "_intro": 355d40bc
   "Showcase": 54a37a3e
   "Self-correction in practice": 24c8b878
-  "Text to image workflow": ca9adc16
+  "Text to image workflow": 4c9b464f
   "Image edit workflow": 9c42a961
-  "About the prompt enhancer": 6d149e1b
+  "About the prompt enhancer": 4a49e636
 ---
 import UpdateReminder from "/snippets/ru/tutorials/update-reminder.mdx"
 
@@ -26,7 +26,7 @@ import UpdateReminder from "/snippets/ru/tutorials/update-reminder.mdx"
 - **Два режима выборки**: Turbo с 8-шаговой LoRA при 8 шагах и CFG 1.0 либо Quality без LoRA при 50 шагах и CFG 4.0.
 - **Утончённая эстетика, более богатая выразительность**: **улучшение общего эстетического качества на 10% по сравнению с U1.5** в субъективных пользовательских оценках, при этом модели эстетического вознаграждения отдельно настроены для портретов и фотореалистичных сцен, для художественных работ и для инфографики.
 - **Автономная рефлексия**: на насыщенных задачах инфографики в UltraTextBench цикл самокоррекции даёт **среднее относительное улучшение на 7% по сравнению с однопроходной генерацией**.
-- **Необязательный PE-переписыватель промптов**: текстовый кодировщик Qwen Image 2.1 PE разворачивает короткий промпт в полноценное визуальное описание и вписывает точный текст, который должен быть на изображении.
+- **Необязательный PE-переписыватель промптов**: текстовый кодировщик Qwen3.5-9B PE разворачивает короткий промпт в полноценное визуальное описание и вписывает точный текст, который должен быть на изображении.
 
 **Официальные ссылки**:
 - [Hugging Face: Comfy-Org/SenseNova-U1](https://huggingface.co/Comfy-Org/SenseNova-U1) (чекпойнт и 8-шаговая LoRA)
@@ -136,7 +136,7 @@ import UpdateReminder from "/snippets/ru/tutorials/update-reminder.mdx"
 
 **Текстовый энкодер (опциональный PE)**
 
-- [qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors) (8.82 GB)
+- [qwen3.5_9b_sensenova_u1.6_pe_t2i_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/main/text_encoders/qwen3.5_9b_sensenova_u1.6_pe_t2i_int8_convrot.safetensors) (9.09 GB)
 
 **Место хранения моделей**
 
@@ -148,7 +148,7 @@ import UpdateReminder from "/snippets/ru/tutorials/update-reminder.mdx"
 │   ├── 📂 loras/
 │   │   └── sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors
 │   └── 📂 text_encoders/
-│       └── qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors
+│       └── qwen3.5_9b_sensenova_u1.6_pe_t2i_int8_convrot.safetensors
 ```
 
 #### Настройки выборки
@@ -268,4 +268,4 @@ import UpdateReminder from "/snippets/ru/tutorials/update-reminder.mdx"
 
 ## О промпт-энхансере
 
-SenseNova U1.6 не имеет собственной специализированной модели для улучшения промптов. Оба шаблона могут дополнительно загружать текстовый энкодер PE **Qwen Image 2.1** (`qwen3.5_9b_qwen_image_2.1_pe_t2i` для режима «Текст в изображение», `..._pe_i2i` для редактирования изображения), который переписывает короткий промпт в подробное визуальное описание и подставляет точный текст, который должен быть на изображении. Отключите **Enable PE**, чтобы вместо этого использовать исходный промпт.
+Шаблон «Текст в изображение» загружает PE-текстовый энкодер SenseNova `qwen3.5_9b_sensenova_u1.6_pe_t2i`. Шаблон редактирования изображения использует PE-энкодер **Qwen Image 2.1** `qwen3.5_9b_qwen_image_2.1_pe_i2i`. Оба переписывают короткий промпт в подробное визуальное описание и подставляют точный текст, который должен быть на изображении. Отключите **Enable PE**, чтобы использовать исходный промпт.
