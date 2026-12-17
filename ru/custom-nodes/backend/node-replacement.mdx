@@ -2,13 +2,13 @@
 title: "Замена узлов ComfyUI: миграция устаревших узлов"
 sidebarTitle: "Замена узлов"
 description: "Регистрируйте замены в пользовательском узле: интерфейс предложит обновление устаревших, переименованных или объединённых узлов и переназначит входы и выходы."
-translationSourceHash: 938d2acd
+translationSourceHash: 45235c8a
 translationFrom: custom-nodes/backend/node-replacement.mdx
 translationBlockHashes:
   "_intro": 0dc318ee
   "When to use": df3092ae
   "Where to register replacements": c2c95bb5
-  "Complete example": 6dd7815f
+  "Complete example": 4d8375c3
   "Core examples": 77a9e90a
   "NodeReplace parameters": 22f2bd38
   "Input mapping": 573af3a3
@@ -93,6 +93,8 @@ ComfyUI читает `comfy_entrypoint` из `__init__.py` пакета. Есл�
 # __init__.py
 from .node_replacements import comfy_entrypoint
 ```
+
+Этот реэкспорт работает только тогда, когда пакет не экспортирует `NODE_CLASS_MAPPINGS`, отличный от `None`. Если `NODE_CLASS_MAPPINGS` всё ещё присутствует, ComfyUI выбирает ветку V1-маппинга, пропускает `comfy_entrypoint`, и замены, зарегистрированные в `on_load`, никогда не выполняются. Сначала переведите пакет на точку входа V3, а затем полагайтесь на реэкспорт.
 
 ## Основные примеры
 

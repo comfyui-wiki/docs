@@ -2,13 +2,13 @@
 title: "Node-Ersetzung"
 sidebarTitle: "Node-Ersetzung"
 description: "Node-Ersetzungen registrieren, damit Nutzer von veralteten Nodes migrieren können"
-translationSourceHash: 938d2acd
+translationSourceHash: 45235c8a
 translationFrom: custom-nodes/backend/node-replacement.mdx
 translationBlockHashes:
   "_intro": 0dc318ee
   "When to use": df3092ae
   "Where to register replacements": c2c95bb5
-  "Complete example": 6dd7815f
+  "Complete example": 4d8375c3
   "Core examples": 77a9e90a
   "NodeReplace parameters": 22f2bd38
   "Input mapping": 573af3a3
@@ -93,6 +93,8 @@ ComfyUI liest `comfy_entrypoint` aus der `__init__.py` des Pakets. Wenn Sie den 
 # __init__.py
 from .node_replacements import comfy_entrypoint
 ```
+
+Diese Re-Exportierung funktioniert nur, wenn das Paket kein `NODE_CLASS_MAPPINGS` exportiert, das nicht `None` ist. Ist `NODE_CLASS_MAPPINGS` weiterhin vorhanden, wählt ComfyUI den V1-Mapping-Zweig, überspringt `comfy_entrypoint`, und die in `on_load` registrierten Ersetzungen werden nie ausgeführt. Stellen Sie das Paket zuerst auf den V3-Entrypoint um und verlassen Sie sich dann auf die Re-Exportierung.
 
 ## Beispiele aus dem Core
 

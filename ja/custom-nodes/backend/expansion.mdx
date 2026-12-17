@@ -2,10 +2,10 @@
 title: "ComfyUI ノード拡張: ノードからサブグラフを返す"
 sidebarTitle: "ノード拡張"
 description: "バックエンドのカスタムノードが自身の代わりにサブグラフを返す仕組みを解説します。戻り値の result と expand、GraphBuilder の要件、サブグラフのキャッシュ方法を扱います。"
-translationSourceHash: b78147b7
+translationSourceHash: c19cc1d4
 translationFrom: custom-nodes/backend/expansion.mdx
 translationBlockHashes:
-  "Node Expansion": 4e335a03
+  "Node Expansion": e9060e76
   "See Also": b5ebf5ed
 ---
 
@@ -19,11 +19,11 @@ translationBlockHashes:
 
 <Tip>サブグラフを作成する際には、`GraphBuilder` クラスの使用を強く推奨します。必須ではありませんが、多くの簡単なミスを防ぐことができます。</Tip>
 ```python
-def load_and_merge_checkpoints(self, checkpoint_path1, checkpoint_path2, ratio):
+def load_and_merge_checkpoints(self, ckpt_name1, ckpt_name2, ratio):
     from comfy_execution.graph_utils import GraphBuilder # 通常はファイルの先頭に
     graph = GraphBuilder()
-    checkpoint_node1 = graph.node("CheckpointLoaderSimple", ckpt_name=checkpoint_path1)
-    checkpoint_node2 = graph.node("CheckpointLoaderSimple", ckpt_name=checkpoint_path2)
+    checkpoint_node1 = graph.node("CheckpointLoaderSimple", ckpt_name=ckpt_name1)
+    checkpoint_node2 = graph.node("CheckpointLoaderSimple", ckpt_name=ckpt_name2)
     merge_model_node = graph.node("ModelMergeSimple", model1=checkpoint_node1.out(0), model2=checkpoint_node2.out(0), ratio=ratio)
     merge_clip_node = graph.node("CLIPMergeSimple", clip1=checkpoint_node1.out(1), clip2=checkpoint_node2.out(1), ratio=ratio)
     return {
@@ -32,6 +32,8 @@ def load_and_merge_checkpoints(self, checkpoint_path1, checkpoint_path2, ratio):
         "expand": graph.finalize(),
     }
 ```
+
+ここで `ckpt_name` は checkpoints ディレクトリ内のファイル名（例：`sd_xl_base_1.0.safetensors`）を受け付け、フルパスは受け付けません。
 
 この同じノードは以前、ComfyUI 内部を手動で呼び出すことで実装できましたが、拡張を使用することで、各サブノードが個別にキャッシュされるようになります（そのため、`model2` を変更しても `model1` を再ロードする必要はありません）。
 

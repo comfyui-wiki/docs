@@ -2,10 +2,10 @@
 title: "Node-Erweiterung"
 sidebarTitle: "Node-Erweiterung"
 description: "Erweitern Sie Comfy-Nodes um neue Subgraphs in Backend-Custom-Nodes. Erfahren Sie alles zu GraphBuilder-Anforderungen und Caching."
-translationSourceHash: d21a485a
+translationSourceHash: c19cc1d4
 translationFrom: custom-nodes/backend/expansion.mdx
 translationBlockHashes:
-  "Node Expansion": f5bf4616
+  "Node Expansion": e9060e76
   "See Also": b5ebf5ed
 ---
 
@@ -19,11 +19,11 @@ Zunächst ein einfaches Beispiel dafür, wie eine Node-Erweiterung aussieht:
 
 <Tip>Wir empfehlen dringend, beim Erstellen von Subgraphen die Klasse `GraphBuilder` zu verwenden. Sie ist nicht zwingend erforderlich, verhindert aber viele einfache Fehler.</Tip>
 ```python
-def load_and_merge_checkpoints(self, checkpoint_path1, checkpoint_path2, ratio):
+def load_and_merge_checkpoints(self, ckpt_name1, ckpt_name2, ratio):
     from comfy_execution.graph_utils import GraphBuilder # Normalerweise am Anfang der Datei
     graph = GraphBuilder()
-    checkpoint_node1 = graph.node("CheckpointLoaderSimple", ckpt_name=checkpoint_path1)
-    checkpoint_node2 = graph.node("CheckpointLoaderSimple", ckpt_name=checkpoint_path2)
+    checkpoint_node1 = graph.node("CheckpointLoaderSimple", ckpt_name=ckpt_name1)
+    checkpoint_node2 = graph.node("CheckpointLoaderSimple", ckpt_name=ckpt_name2)
     merge_model_node = graph.node("ModelMergeSimple", model1=checkpoint_node1.out(0), model2=checkpoint_node2.out(0), ratio=ratio)
     merge_clip_node = graph.node("CLIPMergeSimple", clip1=checkpoint_node1.out(1), clip2=checkpoint_node2.out(1), ratio=ratio)
     return {
@@ -32,6 +32,8 @@ def load_and_merge_checkpoints(self, checkpoint_path1, checkpoint_path2, ratio):
         "expand": graph.finalize(),
     }
 ```
+
+Dabei erwartet `ckpt_name` den Dateinamen des Checkpoints, wie er im Checkpoints-Verzeichnis erscheint (zum Beispiel `sd_xl_base_1.0.safetensors`), und keinen vollständigen Pfad.
 
 Derselbe Node ließ sich zwar früher auch durch manuelle Aufrufe von ComfyUI-Interna implementieren, doch mit der Erweiterung wird jeder Subnode separat im Cache gehalten (wenn Sie also `model2` ändern, müssen Sie `model1` nicht neu laden).
 

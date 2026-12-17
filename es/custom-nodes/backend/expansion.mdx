@@ -2,10 +2,10 @@
 title: "Expansión de nodos en ComfyUI: devolver subgrafos"
 sidebarTitle: "Expansión de nodos"
 description: "Haz que un nodo personalizado de backend devuelva un subgrafo en su lugar, con las claves result y expand, los helpers de GraphBuilder y las reglas de caché."
-translationSourceHash: b78147b7
+translationSourceHash: c19cc1d4
 translationFrom: custom-nodes/backend/expansion.mdx
 translationBlockHashes:
-  "Node Expansion": 4e335a03
+  "Node Expansion": e9060e76
   "See Also": b5ebf5ed
 ---
 ## Expansión de nodos
@@ -18,11 +18,11 @@ Primero, aquí tienes un ejemplo simple de cómo se ve la expansión de nodos:
 
 <Tip>Recomendamos encarecidamente usar la clase `GraphBuilder` al crear subgrafos. No es obligatorio, pero te evita cometer muchos errores fáciles.</Tip>
 ```python
-def load_and_merge_checkpoints(self, checkpoint_path1, checkpoint_path2, ratio):
+def load_and_merge_checkpoints(self, ckpt_name1, ckpt_name2, ratio):
     from comfy_execution.graph_utils import GraphBuilder # Normalmente al inicio del archivo
     graph = GraphBuilder()
-    checkpoint_node1 = graph.node("CheckpointLoaderSimple", ckpt_name=checkpoint_path1)
-    checkpoint_node2 = graph.node("CheckpointLoaderSimple", ckpt_name=checkpoint_path2)
+    checkpoint_node1 = graph.node("CheckpointLoaderSimple", ckpt_name=ckpt_name1)
+    checkpoint_node2 = graph.node("CheckpointLoaderSimple", ckpt_name=ckpt_name2)
     merge_model_node = graph.node("ModelMergeSimple", model1=checkpoint_node1.out(0), model2=checkpoint_node2.out(0), ratio=ratio)
     merge_clip_node = graph.node("CLIPMergeSimple", clip1=checkpoint_node1.out(1), clip2=checkpoint_node2.out(1), ratio=ratio)
     return {
@@ -31,6 +31,8 @@ def load_and_merge_checkpoints(self, checkpoint_path1, checkpoint_path2, ratio):
         "expand": graph.finalize(),
     }
 ```
+
+Aquí `ckpt_name` espera el nombre de archivo del checkpoint tal como aparece en su directorio de checkpoints (por ejemplo, `sd_xl_base_1.0.safetensors`), no una ruta completa.
 
 Aunque este mismo nodo antes se podía implementar llamando manualmente a las partes internas de ComfyUI, usar la expansión significa que cada subnodo se almacenará en caché por separado (así que si cambias `model2`, no tienes que volver a cargar `model1`).
 
