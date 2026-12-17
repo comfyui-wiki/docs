@@ -3,19 +3,20 @@ title: "Nodos de ComfyUI: tipos, entradas y salidas"
 sidebarTitle: "Nodos"
 description: "Los nodos son los bloques básicos de ComfyUI: módulos de Comfy Core o personalizados que conectas con enlaces para armar flujos de trabajo."
 icon: "circle"
-translationSourceHash: 0f3fccc0
+translationSourceHash: 9a43a267
 translationFrom: basic-concepts/nodes.mdx
 translationBlockHashes:
   "_intro": 07a53a8b
   "Nodes perform operations": f2d330a5
   "Different Node States": a763dcdd
   "Connections Between Nodes": 709ba6a8
-  "Node Appearance": 29b7f24e
-  "Node Context Menus": 10f42a3f
+  "Node Appearance": f76f0830
+  "Node Context Menus": 6c985bea
   "Node Selection Toolbox": c3d17c52
   "Subgraphs": 96276388
   "Custom Nodes": bf166fc9
 ---
+
 En ComfyUI, los nodos son los bloques de construcción fundamentales para ejecutar tareas. Cada nodo es un módulo construido de forma independiente, ya sea un nodo **Comfy Core** o un **nodo personalizado**, con su propia funcionalidad única. Los nodos se enlazan entre sí mediante conexiones, lo que nos permite construir funcionalidades complejas como si ensamblaras bloques LEGO.
 Las combinaciones de diferentes nodos crean las posibilidades ilimitadas de ComfyUI.
 
@@ -92,6 +93,19 @@ Te ofrecemos varias configuraciones de estilo para que personalices la aparienci
   src="/images/concepts/node/node_appearance.mp4"
 ></video>
 
+### Redimensionar filas de widgets y vistas previas
+
+Con Nodes 2.0, los widgets que se expanden por sí solos (cajas de texto, vistas previas de Markdown y texto, editores de video) y las vistas previas de medios se redimensionan de forma individual. Una fila que contiene un número, un interruptor o un selector mantiene su altura fija, y el lienzo clásico solo redimensiona el nodo completo.
+
+![Arrastrar el borde inferior de una caja de texto para aumentar su altura](/images/concepts/node/widget_resize.gif)
+
+- **Arrastra el borde inferior de una fila expandible o de una vista previa** para establecer su altura. El controlador aparece cuando pasas el cursor sobre el borde. El nodo crece junto con la fila y las demás filas conservan su altura.
+- **Arrastra una esquina del nodo** para asignar la altura sobrante a las filas y vistas previas que no tienen una altura propia.
+- **Haz doble clic en el borde inferior de una fila** para volver a ajustar esa fila a su contenido. Una caja de texto se ajusta a su texto con el ancho actual, con al menos tres líneas. Una vista previa de una sola imagen o video se ajusta a la relación de aspecto del medio, y el nodo se ensancha cuando, de otro modo, la vista previa se reduciría por debajo de su altura mínima.
+- **Haz doble clic en una esquina del nodo** para ajustar el nodo a su contenido.
+
+Las alturas que establezcas se guardan con el flujo de trabajo, por lo que un flujo de trabajo compartido o una plantilla se vuelve a abrir con los tamaños que guardó su autor. Un nodo cuyo único widget crece, como CLIP Text Encode, mantiene ese widget ocupando todo el nodo.
+
 ### Insignias del nodo
 
 ![Insignias del nodo](/images/concepts/node/badge.jpg)
@@ -141,6 +155,10 @@ A continuación se muestra una comparación entre los modos Nunca y Omitir:
 En este ejemplo de comparación, puedes ver que ambos flujos de trabajo aplican dos modelos LoRA de forma simultánea, con la diferencia de que un nodo `Load LoRA` está configurado en modo `Never` mientras que el otro está configurado en modo `Bypass`.
 - El nodo configurado en modo `Never` hace que los nodos posteriores muestren errores, porque no reciben ningún dato de entrada
 - El nodo configurado en modo `Bypass` todavía permite que los nodos posteriores reciban datos sin procesar, por lo que cargan los datos de salida del primer nodo `Load LoRA`, lo que permite que el flujo de trabajo posterior continúe ejecutándose con normalidad
+
+#### Resolución de la vista previa de imagen
+
+En [Nodes 2.0](/es/interface/nodes-2), un nodo de una sola imagen muestra las imágenes de más de 1024 px como una copia reducida. Elige **Mostrar resolución completa** en el menú contextual del nodo para cargar el original, y **Mostrar vista previa reducida** para volver. La opción solo aparece con **Reducir la escala de las vistas previas de imágenes grandes** activado en los ajustes de LiteGraph (viene activado); los nodos con varias imágenes de salida no tienen la opción y siguen ese ajuste. Requiere ComfyUI frontend 1.61.3 o posterior.
 
 ### Menú contextual de entradas y salidas
 

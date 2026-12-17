@@ -1,105 +1,81 @@
 ---
-title: "Comfy Desktop Overview"
-description: "Comfy Desktop overview: a desktop app that installs, manages, and launches multiple instances of ComfyUI, the node-based engine for generative AI."
+title: "Comfy Desktop"
+description: "What Comfy Desktop is, how it differs from running ComfyUI yourself, what it can do, and where each guide lives."
 icon: "desktop"
 sidebarTitle: "Overview"
 ---
 
-**Comfy Desktop** is a desktop application that lets you install, manage, and launch multiple ComfyUI instances from a single launcher.
+![Comfy Desktop Home: the sidebar lists Home, Templates, Apps, and a MY WORK group with Assets, Builds, ComfyUI, and Comfy Cloud, while the main area shows the Templates, Apps, and Builds rows](/images/desktop/installation/comfy-desktop-home.png)
 
-To put it simply: **Comfy Desktop** is the app that manages and launches **ComfyUI**, the node-based engine for generative AI. You don't install ComfyUI separately. Comfy Desktop handles the installation, Python environment, and dependencies for you. Each ComfyUI instance runs independently with its own version, custom nodes, and settings.
+Comfy Desktop is the app that runs ComfyUI on your computer. You do not install Python, git, or anything from a terminal: the app downloads ComfyUI, sets up its environment, and keeps each copy (a **build**) in one window.
 
-![Comfy Desktop dashboard with instance cards](/images/desktop/usage/01-homepage.png)
+It can also open Comfy Cloud, which runs the same workflows on cloud GPUs. Local builds and cloud builds sit side by side, so you pick where a workflow runs instead of switching tools.
 
-Comfy Desktop runs on **Windows 10+**, **macOS 13+ (Apple Silicon)**, and **Linux** (official `.deb` and AppImage packages). Each standalone installation requires at least **4.85 GB** of disk space and **8 GB RAM (16 GB recommended)**. Check the platform-specific pages for full details.
+## Choose where ComfyUI runs
 
-## Get Started
+Comfy Desktop runs ComfyUI in two places: on this computer as a local build, or on [Comfy Cloud](https://comfy.org/cloud). Pick the one you want before you start, because the setup screen on first launch installs a local build.
 
-Choose your platform to begin:
+| | Local build | Comfy Cloud |
+| --- | --- | --- |
+| Runs on | This computer | GPUs in the cloud, so it works on any computer |
+| Setup | The setup screen installs it on first launch | None. **Home** shows a **Comfy Cloud** card |
+| Cost | Free | Comfy Credits, spent only while the GPU runs |
+| Needs | Free disk space for the install (the setup screen shows the amount) | A Comfy account |
 
-<CardGroup cols={3}>
-  <Card title="Windows" icon="windows" href="/installation/desktop/windows">
-    Step-by-step installation guide for Windows 10 or later.
+To use only Comfy Cloud, skip the install when the setup screen opens. [Open Comfy Cloud in Comfy Desktop](/installation/desktop/install#open-comfy-cloud-in-comfy-desktop) shows how.
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="Install and uninstall" icon="download" href="/installation/desktop/install">
+    Download for macOS, Windows, or Linux, confirm the setup screen, and uninstall the app.
   </Card>
-
-  <Card title="macOS" icon="app-store" href="/installation/desktop/macos">
-    Step-by-step installation guide for macOS 13+ (Apple Silicon).
+  <Card title="Get around the app" icon="compass" href="/installation/desktop/usage/overview">
+    Home, the sidebar, the title bar, and the guided tour.
   </Card>
-
-  <Card title="Linux" icon="linux" href="/installation/desktop/linux">
-    Install the official `.deb` or AppImage, or build from source.
+  <Card title="Builds" icon="layer-group" href="/installation/desktop/usage/instance-management">
+    Install, start, stop, update, duplicate, and remove ComfyUI builds.
   </Card>
-</CardGroup>
-
-## First Launch
-
-The first time you open Comfy Desktop, a full-screen setup asks **How do you want to run Comfy?** and collects the choices it needs before anything is installed. The window stays in this setup until you finish it: if you close the app partway through, the same screen comes back on the next launch.
-
-### Cloud or Local
-
-![First-run setup asking Cloud or Local](/images/desktop/usage/first_run_cloud_local.png)
-
-Two cards cover the two ways to run ComfyUI:
-
-- **Cloud** runs ComfyUI on Comfy Cloud GPUs. Nothing is installed on your machine and there is nothing to download. The card carries a **TRY FREE** pill while free Cloud runs are available.
-- **Local** installs ComfyUI on this machine. You control the ComfyUI version, custom nodes, and startup arguments, and it runs offline.
-
-If Comfy Desktop detects that this machine's GPU is not powerful enough for most workflows, the Cloud card carries a **Recommended for your hardware** badge and neither card is preselected, so the choice is deliberate rather than a default. **Continue** stays disabled until a card is selected.
-
-### Terms and data sharing
-
-Three checkboxes sit below the cards:
-
-- **I agree to the EULA and Terms of Service**: required. Its two links open the EULA and the Terms of Service; the Privacy Policy opens from **Learn more** on the data-sharing row below. **Continue** does not proceed until this box is ticked, every time the setup runs.
-- **Help improve Comfy by sharing anonymous usage data**: optional and ticked by default. Comfy Desktop sends anonymous usage data and never collects workflow contents, prompts, generated media, or personal information. You can change this later in [Desktop Settings](/installation/desktop/usage/settings).
-- **Opt in to beta features and help test what ships next**: optional and ticked by default, and available only while data sharing is on. Clearing data sharing also clears this box.
-
-### Express Install
-
-![First-run setup with Local selected](/images/desktop/usage/first_run_local_selected.png)
-
-When **Local** is selected, an **Express Install with recommended settings** checkbox appears. It is cleared by default, so the install wizard shows the ComfyUI version, install location, and startup options before anything is written to disk. Tick it to skip that step and install a Standalone instance with the recommended settings. Comfy Desktop then names the hardware it detected under the checkbox, so you can clear it if the detected GPU is not the one you want to use.
-
-### Migrating an existing install
-
-If Comfy Desktop finds a Legacy Desktop installation on the machine, a **Migrate existing instance** checkbox appears next to Express Install, ticked by default. Leave it ticked to bring your workflows, models, and settings over when you continue, see [Migrate from Legacy Desktop](/installation/desktop/usage/migrate) for what moves. Clear it to install a fresh instance instead. With both checkboxes cleared, Comfy Desktop asks once more before the install starts: select **Migrate** to bring the Legacy Desktop install over, or **Start Fresh** to install a clean instance and leave the existing projects in place.
-
-### Chinese mirrors
-
-When the app runs in Chinese, the setup adds one question after **Continue**: **Enable Chinese Mirrors?** Select **Enable Mirrors** to clone Git repositories from `gitcode.com` and fetch PyPI packages from Aliyun and Tencent mirrors instead of `github.com` and `pypi.org`, which is faster in mainland China. Select **Not now** to keep the defaults. Either answer is stored as the **Use Chinese Mirrors (Git & PyPI)** setting, so you can change it later.
-
-### After setup
-
-**Continue** saves your choices and shows a short **Preparing your install…** step.
-
-- **Cloud**: Comfy Desktop closes the setup and launches Comfy Cloud.
-- **Local**: the install wizard runs unless Express Install is on, the install shows its progress, and the finished instance appears on the dashboard.
-
-If Comfy Desktop already has a standalone, tracked, or remote installation, it skips the Cloud or Local choice and takes you straight to the dashboard once the terms are accepted. Consenting is required every time the setup runs.
-
-The setup is a full-screen takeover: the title bar is locked while it is open, and once you leave the consent step the app menu (☰) is reduced to a single **Skip Onboarding** item, which closes the setup and drops you on the dashboard without installing anything.
-
-
-## Usage Guide
-
-Once installed, learn how to use Comfy Desktop:
-
-<CardGroup cols={1}>
-  <Card title="Comfy Desktop Usage Guide" icon="book-open" href="/installation/desktop/usage/overview">
-    Dashboard overview, instance management, settings, snapshots, and more.
+  <Card title="Settings" icon="cog" href="/installation/desktop/usage/settings">
+    Language, start page, updates, shared folders, mirrors, and logs.
+  </Card>
+  <Card title="Apps and Assets" icon="grid-2" href="/installation/desktop/usage/apps">
+    Run ready-made apps, and find the images and videos your builds produced.
+  </Card>
+  <Card title="Performance tests" icon="gauge" href="/installation/desktop/usage/performance-tests">
+    Time a workflow on a build, and compare runs in Benchmarks.
+  </Card>
+  <Card title="Comfy Cloud and workspaces" icon="cloud" href="/installation/desktop/usage/workspaces-and-builds">
+    Run builds on Comfy Cloud, and keep team builds in one workspace.
+  </Card>
+  <Card title="FAQ" icon="circle-question" href="/installation/desktop/faq">
+    Short answers about Desktop, Legacy Desktop, and migrating from it.
   </Card>
 </CardGroup>
 
-## Migrate from Legacy Desktop
+## How Comfy Desktop differs from other ways to run ComfyUI
 
-If you're still using the older Legacy Desktop version (single-install desktop app), you can migrate your custom nodes, workflows, and models to the new Comfy Desktop. Your existing data is preserved. No manual migration is needed.
+| | Comfy Desktop | ComfyUI from source | Comfy Cloud |
+| --- | --- | --- | --- |
+| What you install | one app | Python, git, and the dependencies | nothing, it runs in the browser |
+| Setup | the installer does it | you follow the manual steps | sign in |
+| Several versions at once | yes, as builds | one checkout per install | one workspace per team |
+| Updates | in the app, with a snapshot first | `git pull` and reinstall | handled for you |
+| Where it runs | this computer, plus Comfy Cloud | this computer | cloud GPUs |
 
-<CardGroup cols={1}>
-  <Card title="Migration Guide" icon="arrow-right" href="/installation/desktop/usage/migrate">
-    Step-by-step guide to migrate from Legacy Desktop to Comfy Desktop.
-  </Card>
-</CardGroup>
+The app also does the jobs you would otherwise do by hand: shared model folders, model downloads, per-build startup flags, snapshots before an update, and a terminal on a build when you need one.
 
-## Open Source
+## What you can do in Comfy Desktop
 
-Comfy Desktop source is on [GitHub](https://github.com/Comfy-Org/Comfy-Desktop). It is dual-licensed: AGPL-3.0-or-later, or a commercial license from Comfy Org.
+- Install and run several ComfyUI builds side by side, each with its own version, folders, and startup arguments.
+- Update a build, and roll back with a snapshot when the new version breaks something.
+- Keep one set of shared folders for models, input, and output, or give a build its own.
+- Watch model and output downloads in the **Downloads** tray, and resume a paused transfer.
+- Run apps such as **Character Swap** or **Remove Background** without building a workflow, and browse the results in **Assets**.
+- Run the same workflow on Comfy Cloud or a remote build from the same window.
+- Time workflows with **Performance tests**, and compare runs in **Benchmarks**.
+- Ask for help from the app: **FAQ**, [build troubleshooting](/installation/desktop/usage/build-troubleshooting), and the log file.
+
+## View the source code
+
+Comfy Desktop source code is on [GitHub](https://github.com/Comfy-Org/Comfy-Desktop). It's dual-licensed: AGPL-3.0-or-later, or a commercial license from Comfy Org.

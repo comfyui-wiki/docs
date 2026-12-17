@@ -2,19 +2,19 @@
 title: "Comfy Router 기능과 한계"
 sidebarTitle: "기능과 한계"
 description: "Comfy Router 또는 파트너 프록시 선택, 장시간 실행되는 호출 대비, 복구, 속도 제한 및 자산 저장에 대해 설명합니다."
-translationSourceHash: 7d39a026
+translationSourceHash: 67de97b5
 translationFrom: development/comfy-router/limitations.mdx
 translationBlockHashes:
   "_intro": 6b871cf3
-  "What Router supports": 2cc63403
-  "Queued submission": bcbb1f7c
+  "What Router supports": 1ef495de
+  "Queued submission": 2c142256
   "Calls are cut off at a server deadline": c8724f59
   "Recovery depends on the provider": da9d8904
   "Request bodies are capped": 675b77c8
-  "Requests are rate limited per caller": 83156651
+  "Requests are rate limited per caller": e9ecdda2
   "No progress while a call runs": 75d42d8d
-  "Comfy charges and usage": 06a72e74
-  "Models without a pre-flight estimate": 0b17e7de
+  "Comfy charges and usage": b2f3b8c1
+  "Models without a pre-flight estimate": a295cd54
   "Router does not cover every partner operation": 97498758
   "Model outputs and stored assets": 06c737c1
   "Next": be85b789
@@ -31,19 +31,16 @@ translationBlockHashes:
 
 
 
-
-
-
-
 Router는 파트너 모델을 하나의 동기식 HTTP 호출로 실행하거나, 제출한 뒤 나중에 수집하는 대기 중 요청을 통해 실행합니다. 애플리케이션이 완료된 결과를 기다리거나 나중에 결과를 수집할 수 있고, 모델 자체의 입력 및 출력 필드를 처리할 수 있는 경우에 사용하십시오.
 
-## Router가 지원하는 기능
+## Router가 지원하는 항목
 
 | 요구 사항 | Router 지원 | 대안 또는 다음 단계 |
 | --- | --- | --- |
 | 하나의 요청으로 생성 | `POST /v2/models/{provider}/{model}`가 완료된 결과를 반환합니다. | [빠른 시작](/ko/development/comfy-router/quickstart)부터 시작하세요. |
-| 작업을 제출하고 나중에 수집 | 대기 중 전달: `POST /v2/models/{provider}/{model}/requests`가 폴링하고 수집할 수 있는 `request_id`를 반환합니다. 완료 webhook은 없습니다. | [큐 전송](/ko/development/comfy-router/queue)을 사용하세요. 제출 후 폴링 연산을 제공하는 파트너 프록시는 공급자 자체의 제어 기능을 노출합니다. |
+| 작업을 제출하고 나중에 수집 | 대기 중 전달: `POST /v2/models/{provider}/{model}/requests`가 폴링하여 수집할 수 있는 `request_id`를 반환합니다. 완료 webhook은 없습니다. | [대기 중 전달](/ko/development/comfy-router/queue)을 사용하세요. 제출 후 폴링 연산을 제공하는 파트너 프록시는 공급자 자체의 제어 기능을 노출합니다. |
 | 진행 상황 표시 또는 출력 스트리밍 | 호출 중에는 실시간 진행 상황, 스트리밍, 미리보기 프레임이 없습니다. | 불확정 상태를 표시하거나, 지원되는 프록시 연산을 사용하세요. |
+| 모델과 실시간으로 상호 작용 | 일부 실시간 모델은 WebSocket 또는 WebRTC를 통한 라이브 세션으로 실행되며 초 단위로 과금됩니다. | [실시간 모델](/ko/development/comfy-router/realtime)을 참고하세요. |
 | 연결이 끊긴 이후 복구 | Router가 수락된 생성에 대한 핸들을 보관한 경우 동일 키 수집을 사용할 수 있습니다. | 키를 보존하고 [재시도 가이드](/ko/development/comfy-router/errors#재시도-결과)를 따르세요. |
 | Comfy 청구 내역 대사 | 응답에 범용 Comfy 비용 또는 크레딧 잔액 필드가 없습니다. | [워크스페이스 청구](https://platform.comfy.org/settings/billing)를 사용하세요. |
 | 결과를 영구적으로 저장 | 에셋 URL은 재호스팅 및 재생된 URL을 포함해 만료될 수 있습니다. | 에셋을 다운로드하세요. [결과 에셋](/ko/development/comfy-router/reference#결과-에셋)을 참고하세요. |
@@ -57,9 +54,9 @@ Router는 파트너 모델을 하나의 동기식 HTTP 호출로 실행하거나
 
 요청을 충분히 오래 열어 둘 수 없다면 실행 대기열에 넣으세요. 공급자 자체의 제출 및 폴링 제어가 필요할 때는 [파트너 프록시](#router는-모든-파트너-작업을-처리하지-않습니다)를 사용하세요.
 
-현재 네 개의 모델이 동기 전용이며, 실행 대기열에 제출하면 `403` / `not_enabled`로 거부됩니다: `elevenlabs/eleven_sfx_v2`, `elevenlabs/eleven_v3`, `elevenlabs/eleven_v4`, `elevenlabs/eleven_v4_turbo`. 이들은 JSON 결과 문서가 아닌 원시 오디오 바이트를 응답하며, 대기 중 전달은 이를 저장할 곳이 없습니다. 동기 경로에서 실행하세요. 이 경로는 해당 바이트를 정상적으로 반환합니다.
+현재 다섯 개의 모델이 동기 전용이며, 실행 대기열에 제출하면 `403` / `not_enabled`로 거부됩니다: `elevenlabs/eleven_sfx_v2`, `elevenlabs/eleven_sfx_v3`, `elevenlabs/eleven_v3`, `elevenlabs/eleven_v4`, `elevenlabs/eleven_v4_turbo`. 이들은 JSON 결과 문서가 아닌 원시 오디오 바이트를 응답하며, 대기 중 전달은 이를 저장할 곳이 없습니다. 해당 바이트를 정상적으로 반환하는 동기 경로에서 실행하세요.
 
-네 개의 모델은 실행 대기열 전용이며, 동기 경로에서는 `403` / `not_enabled`로 거부됩니다: `ltx/ltx-video-alpha-gen`, `ltx/ltx-video-to-video-hdr`, `ltx/ltx-video-to-video-reframe`, `ltx/ltx-video-upscale`. 이들의 작업은 동기 호출이 유지되는 시간보다 오래 지속될 수 있습니다. 동일한 본문을 `POST /v2/models/ltx/{model}/requests`에 제출하고 실행 대기열에서 결과를 수집하세요.
+열두 개의 모델은 실행 대기열 전용이며, 동기 경로에서는 `403` / `not_enabled`로 거부됩니다: `fal/crystal-video-upscaler`, `fal/recast-pro`, `ltx/ltx-video-alpha-gen`, `ltx/ltx-video-compositing`, `ltx/ltx-video-shot-edit`, `ltx/ltx-video-to-video-hdr`, `ltx/ltx-video-to-video-reframe`, `ltx/ltx-video-upscale`, `pruna/p-video-2-pro-avatar`, `pruna/p-video-2-pro-reference`, `pruna/p-video-upscale`, `veed/fabric-2.0`. 이들의 작업은 동기 호출이 유지되는 시간보다 오래 지속될 수 있습니다. 동일한 본문을 `POST /v2/models/{provider}/{model}/requests`에 제출하고 실행 대기열에서 결과를 수집하세요.
 
 LTX v1 텍스트 기반 비디오 생성 및 이미지 기반 비디오 생성 연산도 같은 이유로 원시 비디오 바이트를 응답하며, 대기 중 전달도 이를 저장할 수 없습니다. 하지만 이들은 Router 모델 id를 통해서가 아니라 `/proxy/ltx/v1/…`의 [파트너 프록시](#router는-모든-파트너-작업을-처리하지-않습니다)를 통해서만 접근할 수 있습니다. 모든 `ltx/*` 카탈로그 모델은 실행 대기열에 넣을 수 있는 v2 제출 및 폴링 연산으로 해석됩니다.
 
@@ -94,9 +91,9 @@ Router는 본문이 **100 MiB(104,857,600바이트)**보다 큰 요청을 거부
 | 응답 | 원인 | 조치 |
 | --- | --- | --- |
 | `429` / `concurrency_limit_exceeded` | 동시 호출이 너무 많거나, 약정 지출(committed-spend) 상한 아래의 여유가 부족합니다. | 동시 작업을 줄이세요. 지출 헤더를 보면 지출 상한과 호출 수 제한을 구분할 수 있습니다. |
-| `429` / `rate_limited` | 요청 허용량이 소진되었습니다. | 재시도하기 전에 `Retry-After`를 기다리세요. |
+| `429` / `rate_limited` | 요청 허용량이 소진되었거나, 모델 공급자가 생성을 시작하기 이전에 호출에 속도 제한을 건 경우(`X-Comfy-Upstream-Status: 429`)입니다. | 재시도하기 이전에 `Retry-After`를 기다리세요. 공급자의 제한에는 공급자가 해당 헤더를 보낸 경우에만, 그리고 동기 경로에서만 `Retry-After`가 포함됩니다. |
 
-요청 속도 제한은 모든 Router 작업에 적용됩니다. 호출(invocation), 카탈로그 및 스키마 읽기, 비용 추정, 그리고 대기 중인 제출, 상태, 결과, 취소 호출이 여기에 포함되며, 생성 이전에 거부된 요청도 포함됩니다. 이 제한은 소스 IP가 아니라 인증된 호출자를 따릅니다. 호출자의 공급자 키를 사용한 호출은 예외이며, 공급자 측 제한은 여전히 적용됩니다. 대기 중인 요청을 폴링하면 다른 호출과 동일한 허용량을 소모하므로, 촘촘한 루프를 돌리기보다 상태 읽기에서 제안하는 간격으로 폴링하세요. `rate_limited` 거부는 대기 중인 요청에 아무런 변화도 주지 않습니다. 요청은 계속 실행되며, 거부된 취소는 아무것도 취소하지 않았으므로 `Retry-After` 이후에 다시 보내야 합니다.
+요청 속도 제한은 모든 Router 작업에 적용됩니다. 호출, 카탈로그 및 스키마 읽기, 비용 추정, 그리고 대기 중인 제출, 상태, 결과, 취소 호출이 여기에 포함되며, 생성 이전에 거부된 요청도 포함됩니다. 이 제한은 소스 IP가 아니라 인증된 호출자를 따릅니다. 호출자의 공급자 키를 사용한 호출은 예외이며, 공급자 측 제한은 여전히 적용됩니다. 대기 중인 요청을 폴링하면 다른 호출과 동일한 허용량을 소모하므로, 촘촘한 루프를 돌리기보다 상태 읽기에서 제안하는 간격으로 폴링하세요. `rate_limited` 거부는 대기 중인 요청에 아무런 변화도 주지 않습니다. 요청은 계속 실행되며, 거부된 취소는 아무것도 취소하지 않았으므로 `Retry-After` 이후에 다시 보내야 합니다. 공급자의 `429`로 종료된 대기 중인 요청은 다릅니다. 해당 요청의 상태 읽기는 `COMPLETED` 상태와 `error_type: rate_limited`를 보고하고, 결과 읽기는 `Retry-After`도 `X-Comfy-Upstream-Status`도 없이 `429` / `rate_limited`로 응답합니다. 이 요청은 끝난 것이며 기다려도 응답이 바뀌지 않으므로 다시 제출하세요.
 
 카탈로그와 스키마 읽기를 캐시하세요. 이 읽기를 `ETag`와 `If-None-Match`로 재검증하세요. 재시도 및 약정 지출 필드에 대해서는 [헤더](/ko/development/comfy-router/headers)를 참고하세요.
 
@@ -110,41 +107,59 @@ Router는 최종 응답만 반환하며, 스트리밍되는 토큰, 서버 전�
 
 ## Comfy 요금 및 사용량
 
-응답에는 공급자 사용량 또는 비용 필드가 포함될 수 있습니다. 이는 보편적인 Comfy 요금을 나타내지 않습니다. `X-Comfy-Credits-Used`는 선택 사항입니다. 헤더가 누락되었다는 것은 비용이 보고되지 않았음을 뜻할 뿐, 실행이 무료였다는 뜻은 아닙니다. 재생된 응답(`Idempotent-Replayed: true`)에는 다시 요금이 부과되지 않지만 원본 실행의 수치를 다시 기재할 수 있으므로, 하나의 `Idempotency-Key`에 대한 재시도 전체에 걸쳐 이 헤더를 합산해서는 안 됩니다. 잔액, 사용량, 청구서는 Comfy 플랫폼을 사용하세요.
+응답에는 공급자 사용량 또는 비용 필드가 포함될 수 있습니다. 이는 보편적인 Comfy 요금을 나타내지 않습니다. `X-Comfy-Credits-Used`는 선택 사항입니다. 헤더가 누락되었다는 것은 비용이 보고되지 않았음을 뜻할 뿐, 실행이 무료였다는 뜻은 아닙니다. 재생된 응답(`Idempotent-Replayed: true`)에는 다시 요금이 부과되지 않습니다. 원본 응답에 `X-Comfy-Credits-Used`가 있었던 경우 재생 응답은 같은 수치를 (기록된 그대로, 재산정 없이) 다시 기재하므로, 하나의 `Idempotency-Key`에 대한 재시도 전체에 걸쳐 이 헤더를 합산해서는 안 됩니다. 타임아웃 또는 연결 끊김으로 완료되기 전에 끊긴 동기 호출을 이어받은 재시도도 `Idempotent-Replayed: true`로 표시되며 다시 요금이 부과되지 않습니다. 이 재시도는 동일한 생성 작업을 기다리고, 요금이 확인되면 해당 요금을 포함합니다. 이 요금은 해당 생성 작업이 완료되었을 때 산정되며, 끊긴 원본에는 요금이 없었더라도 마찬가지입니다. 잔액, 사용량, 청구서는 Comfy 플랫폼을 사용하세요.
 
-카탈로그는 가격 없이 `billing.charges_on_policy_rejection`을 비롯한 청구 관련 사실 정보를 제공합니다. `yes`, `no`, `unknown`을 명시적으로 처리하세요. 값이 `yes`일 때 동기식 `content_policy_violation` 오류는 `X-Comfy-Credits-Used`를 포함할 수 있습니다. 공급자가 모델의 생성된 출력을 거부했고 Comfy가 그 거부된 생성에 대한 사용량을 기록한 경우에는 이 헤더가 포함되어 해당 수량을 담습니다. 입력 측 거부, 동일 키 재생, 그리고 헤더의 소수점 두 자리로 표시하기에 너무 작은 청구 금액은 이 헤더를 포함하지 않습니다. 헤더가 없는 거부는 보고되지 않은 것이지 무료인 것이 아닙니다. 자세한 내용은 [billing](/ko/development/comfy-router/billing#모델-청구-정보)을 참조하세요.
+카탈로그는 `billing.charges_on_policy_rejection`을 비롯한 청구 관련 사실 정보를 제공하지만 가격은 제공하지 않습니다. `yes`, `no`, `unknown`을 명시적으로 처리하세요. 값이 `yes`일 때 동기식 `content_policy_violation` 오류는 `X-Comfy-Credits-Used`를 포함할 수 있습니다. 이 헤더는 공급자가 모델의 생성된 출력을 거부했고 Comfy가 그 거부된 생성에 대한 사용량을 기록한 경우에 포함되며, 해당 수량을 담습니다. 요금이 부과된 거부에 대한 동일 키 재생은 `Idempotent-Replayed: true`와 함께 같은 수량을 다시 기재합니다. 입력 측 거부에는 이 헤더가 포함되지 않으며, 헤더가 없는 거부는 보고되지 않은 것이지 무료인 것이 아닙니다. 자세한 내용은 [billing](/ko/development/comfy-router/billing#모델-청구-정보)을 참조하세요.
 
-실행 전에 가격을 확인하려면 `POST /v2/models/{provider}/{model}/estimate`를 호출하거나, 대기 중인 제출의 `201` 응답에서 `estimate` 객체를 읽으세요. 배포에서 추정 기능이 꺼져 있으면 이 경로는 `error_type: not_enabled`와 함께 `403`을 반환하고, 제출 응답에서는 `estimate`가 생략됩니다. 각 추정치는 Comfy의 표준 정가로 산정되며(공급자가 보고하는 비용으로 청구되는 모델은 대신 공급자의 공개 가격표에서 가격이 산정됩니다. 해당 가격표가 금액을 완전히 결정하는 옵트인한 소수 모델 집합에서는 `exact`, 그 외의 경우에는 `estimated`이며, 가격표만으로 금액이 완전히 결정되는 일부 견적도 여기에 포함됩니다), 계약 또는 고객별 요율을 반영하지 않습니다. 협상된 가격이 있는 워크스페이스에는 정가가 견적되고 계약 요율이 청구됩니다. 이 수치는 추정치일 뿐 최종 청구 금액이 아니며, 워크스페이스의 사용량 및 청구 기록에 정산된 금액이 최종입니다. 이는 가격 고정도 아닙니다. 자체 공급자 키로 실행한 경우에는 `/estimate`가 그 실행의 수치를 반환하더라도 Comfy가 요금을 청구하지 않으며, `unknown` 추정치에는 수치가 없는데 이는 무료라는 뜻이 아닙니다. `X-Comfy-Credits-Used`는 실행에 대한 반올림된 사후 수치일 뿐 영수증이 아닙니다. `exact`, `estimated`, `unknown`을 읽는 방법은 [실행 전 비용 추정](/ko/development/comfy-router/reference#실행-전-비용-예상)을 참조하세요. 실행 전에 가격을 산정할 수 없는 모델은 [사전 추정치가 없는 모델](#사전-견적이-없는-모델)에 나열되어 있습니다.
+실행 전에 가격을 확인하려면 `POST /v2/models/{provider}/{model}/estimate`를 호출하거나, 대기 중인 제출의 `201` 응답에서 `estimate` 객체를 읽으세요. 배포에서 추정 기능이 꺼져 있으면 이 경로는 `error_type: not_enabled`와 함께 `403`을 반환하고, 제출 응답에서는 `estimate`가 생략됩니다. 각 추정치는 Comfy의 표준 정가로 산정되며(공급자가 보고하는 비용으로 청구되는 모델은 대신 공급자의 공개 가격표에서 가격이 산정됩니다. 해당 가격표가 금액을 완전히 결정하는 옵트인한 소수 모델 집합에서는 `exact`, 그 외의 경우에는 `estimated`이며, 가격표만으로 금액이 완전히 결정되는 일부 견적도 여기에 포함됩니다), 계약 또는 고객별 요율을 반영하지 않습니다. 협상된 가격이 있는 워크스페이스에는 정가가 견적되고 계약 요율이 청구됩니다. 이 수치는 추정치일 뿐 최종 청구 금액이 아니며, 워크스페이스의 사용량 및 청구 기록에 정산된 금액이 최종입니다. 이는 가격 고정도 아닙니다. 자체 공급자 키로 실행한 경우에는 `/estimate`가 그 실행의 수치를 반환하더라도 Comfy가 요금을 청구하지 않으며, `unknown` 추정치에는 수치가 없는데 이는 무료라는 뜻이 아닙니다. `X-Comfy-Credits-Used`는 실행에 대한 반올림된 사후 수치일 뿐 영수증이 아닙니다. `exact`, `estimated`, `unknown`을 읽는 방법은 [실행 전 비용 추정](/ko/development/comfy-router/reference#실행-전-비용-예상)을 참조하세요. 실행 전에 가격을 산정할 수 없는 모델은 [사전 견적이 없는 모델](#사전-견적이-없는-모델)에 나열되어 있습니다.
+
+ElevenLabs는 이 기능이 활성화된 워크스페이스에서 자체 키 사용을 지원합니다. 이러한 워크스페이스에서 이루어지는 모든 `elevenlabs/*` 호출은 자체 ElevenLabs API 키로 실행되며 Comfy가 아니라 ElevenLabs에서 청구됩니다. 전달하는 모든 `voice_id`는 Comfy의 것이 아니라 자체 ElevenLabs 계정(또는 ElevenLabs의 음성 라이브러리)에 속해야 합니다. 이러한 워크스페이스에서 음성 목록(`GET /proxy/elevenlabs/v2/voices`)은 자체 계정의 음성, 즉 cloned, generated, professional, premade 음성을 반환하고 전달한 `category` 필터를 적용합니다. 반면 자체 키가 없으면 premade 음성만 나열합니다. `/proxy/elevenlabs/v1/voices/add`로 복제한 음성은 자체 ElevenLabs 계정에 저장됩니다. ElevenLabs가 거부한 키는 `401` / `byok_credential_rejected`로 응답합니다.
 
 ## 사전 견적이 없는 모델
 
-Router는 아직 아래 모델에 대한 호출 비용을 실행 전에 안정적으로 산정할 수 없으므로, 이들 모델에 대해서는 `/estimate`와 대기 중인 제출의 `estimate`가 `source: unknown`으로 응답할 것으로 예상해야 합니다. 다만 일부 모델은 특정 요청 본문에 대해서는 값을 반환할 수도 있습니다. `unknown`은 실행이 무료라는 뜻이 아니라, 값이 제시되지 않았다는 뜻입니다. [Comfy 요금 및 사용량](#comfy-요금-및-사용량) 규칙은 여전히 적용됩니다. 자체 공급자 키로 실행한 경우 Comfy에서 과금하지 않으며, `X-Comfy-Credits-Used`는 선택 사항이므로 헤더가 누락되었다면 비용이 보고되지 않았다는 뜻입니다. 여기에 나열되지 않은 모델도 특정 요청 본문에 대해 `unknown`으로 응답할 수 있으므로, 모든 견적에서 `source`를 확인하세요.
+Router는 아직 아래 모델에 대한 호출 비용을 실행 전에 안정적으로 산정할 수 없으므로, `/estimate`와 대기 중인 제출의 `estimate`가 해당 모델에 대해 `source: unknown`을 반환할 것으로 예상해야 합니다. 다만 일부 모델은 특정 요청 본문에 대해서는 수치를 반환할 수 있습니다. `unknown`은 수치가 제공되지 않았다는 의미이지, 실행이 무료라는 의미가 아닙니다. [Comfy 요금 및 사용량](#comfy-요금-및-사용량) 규칙은 여전히 적용됩니다: 자체 공급자 키로 실행한 경우 Comfy가 청구하지 않으며, `X-Comfy-Credits-Used`는 선택 사항이므로 헤더가 누락되었다면 비용이 보고되지 않았다는 뜻입니다. 여기에 나열되지 않은 모델도 특정 요청 본문에 대해서는 `unknown`을 반환할 수 있으므로, 모든 견적에서 `source`를 확인하세요.
 
-이 목록은 견적 적용 범위가 늘어나면 줄어듭니다. 이 목록은 Router 자체의 가격 책정 코드에서 생성되며, 공개적으로 사용할 수 없는 모델은 나열되지 않습니다.
+견적 지원 범위가 넓어질수록 이 목록은 줄어듭니다. 이 목록은 Router 자체 가격 코드에서 생성되며, 공개적으로 사용할 수 없는 모델은 나열되지 않습니다.
 
-{/* BEGIN GENERATED: models without a pre-flight estimate. Do not hand-edit; regenerate with -update-quote-coverage-docs. */}
+{/* BEGIN GENERATED: 사전 견적이 없는 모델. 직접 편집하지 마세요. -update-quote-coverage-docs로 다시 생성하세요. */}
 
 - **bfl**: `bfl/erase-v1`, `bfl/video-edit-v1`, `bfl/video-upscale-v1`, `bfl/vto-v1`
-- **fal**: `fal/fal-seedance-2.0`, `fal/fal-seedance-2.5`
+
+- **fal**: `fal/crystal-video-upscaler` (실행 중 측정된 입력 미디어의 길이 또는 크기를 기준으로 가격 책정), `fal/fal-seedance-2.0`, `fal/fal-seedance-2.5`, `fal/patina`, `fal/recast-pro` (실행 중 측정된 입력 미디어의 길이 또는 크기를 기준으로 가격 책정)
+
 - **heygen**: `heygen/starfish`
-- **ideogram**: `ideogram/ideogram-v3`, `ideogram/ideogram-v4`
-- **kelly**: `kelly/kelly-seedance-2.0`, `kelly/kelly-seedance-2.0-fast`, `kelly/kelly-seedance-2.5`
-- **kling**: `kling/kling-4.0`, `kling/kling-image-4.0`, `kling/kling-long-image-4.0`, `kling/videos-avatar-image2video`, `kling/videos-lip-sync`
-- **ltx**: `ltx/ltx-video-alpha-gen`, `ltx/ltx-video-to-video-hdr`, `ltx/ltx-video-to-video-reframe`, `ltx/ltx-video-upscale`
-- **minimax**: `minimax/minimax-gpt-image-2`, `minimax/minimax-gpt-image-2.5-flare`, `minimax/minimax-gpt-image-2.5-sunburst`, `minimax/minimax-gpt-image-2.6-flare`, `minimax/minimax-gpt-image-2.6-sunburst`, `minimax/minimax-h3-image`, `minimax/minimax-h3-image-highspeed`
+
+- **kling**: `kling/kling-long-image-4.0`, `kling/videos-avatar-image2video`, `kling/videos-lip-sync`
+
+- **ltx**: `ltx/ltx-video-alpha-gen` (실행 중 측정된 입력 미디어의 길이 또는 크기를 기준으로 가격 책정), `ltx/ltx-video-compositing` (실행 중 측정된 입력 미디어의 길이 또는 크기를 기준으로 가격 책정), `ltx/ltx-video-layout-to-render` (실행 중 측정된 입력 미디어의 길이 또는 크기를 기준으로 가격 책정), `ltx/ltx-video-shot-edit` (실행 중 측정된 입력 미디어의 길이 또는 크기를 기준으로 가격 책정), `ltx/ltx-video-to-video-hdr` (실행 중 측정된 입력 미디어의 길이 또는 크기를 기준으로 가격 책정), `ltx/ltx-video-to-video-reframe` (실행 중 측정된 입력 미디어의 길이 또는 크기를 기준으로 가격 책정), `ltx/ltx-video-upscale` (실행 중 측정된 입력 미디어의 길이 또는 크기를 기준으로 가격 책정)
+
+- **minimax**: `minimax/minimax-h3-image` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `minimax/minimax-h3-image-highspeed` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정)
+
 - **openai**: `openai/gpt-image-1.5`
-- **openrouter**: `openrouter/chat-completions`
-- **pika**: `pika/pika-nano-banana-2`, `pika/pika-nano-banana-pro`
-- **pixverse**: `pixverse/v3.5`, `pixverse/v6`, `pixverse/v6-max`
-- **quiver**: `quiver/arrow-2`, `quiver/arrow-2-telos`
-- **runware**: `runware/runware-gpt-image-2`, `runware/runware-gpt-image-2.5-flare`, `runware/runware-gpt-image-2.5-sunburst`, `runware/runware-nano-banana-2`, `runware/runware-nano-banana-pro`, `runware/runware-seedance-2.0`, `runware/runware-seedance-2.5`
-- **synclabs**: `synclabs/sync-3`
-- **veed**: `veed/video-background-removal`, `veed/video-background-removal-fast`, `veed/video-background-removal-green-screen`
-- **wavespeed**: `wavespeed/wavespeed-gpt-image-2`, `wavespeed/wavespeed-gpt-image-2.5-flare`, `wavespeed/wavespeed-gpt-image-2.5-sunburst`
+
+- **openrouter**: `openrouter/images`
+
+- **pika**: `pika/pika-nano-banana-2` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `pika/pika-nano-banana-pro` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정)
+
+- **pixverse**: `pixverse/v3.5` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `pixverse/v6` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `pixverse/v6-max` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `pixverse/v7` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정)
+
+- **pruna**: `pruna/p-video-2-pro-avatar` (실행 중 측정된 입력 미디어의 길이 또는 크기를 기준으로 가격 책정), `pruna/p-video-upscale` (실행 중 측정된 입력 미디어의 길이 또는 크기를 기준으로 가격 책정)
+
+- **quiver**: `quiver/arrow-2` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `quiver/arrow-2-telos` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정)
+
+- **runware**: `runware/runware-gpt-image-2` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `runware/runware-gpt-image-2.5-flare` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `runware/runware-gpt-image-2.5-sunburst` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `runware/runware-nano-banana-2` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `runware/runware-nano-banana-pro` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `runware/runware-seedance-2.0` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `runware/runware-seedance-2.5` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정)
+
+- **synclabs**: `synclabs/sync-3` (실행 중 측정된 입력 미디어의 길이 또는 크기를 기준으로 가격 책정)
+
+- **tripo**: `tripo/p1-20260311-image-to-model` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `tripo/p1-20260311-multiview-to-model` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `tripo/p1-20260311-text-to-model` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `tripo/p2-20260801-image-to-model` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `tripo/p2-20260801-multiview-to-model` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `tripo/p2-20260801-text-to-model` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `tripo/v3.0-20250812-image-to-model` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `tripo/v3.0-20250812-multiview-to-model` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `tripo/v3.0-20250812-text-to-model` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `tripo/v3.1-20260211-image-to-model` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `tripo/v3.1-20260211-multiview-to-model` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정), `tripo/v3.1-20260211-text-to-model` (실행 이후 공급자가 보고한 사용량을 기준으로 가격 책정)
+
+- **veed**: `veed/video-background-removal` (실행 중 측정된 입력 미디어의 길이 또는 크기를 기준으로 가격 책정), `veed/video-background-removal-fast` (실행 중 측정된 입력 미디어의 길이 또는 크기를 기준으로 가격 책정), `veed/video-background-removal-green-screen` (실행 중 측정된 입력 미디어의 길이 또는 크기를 기준으로 가격 책정)
+
+- **viggle**: `viggle/jst-2-scene` (실행 이후 공급자가 보고하는 사용량을 기준으로 요금 산정), `viggle/jst-2-scene-view` (실행 이후 공급자가 보고하는 사용량을 기준으로 요금 산정), `viggle/motion-capture` (실행 중 측정된 입력 미디어의 길이 또는 크기를 기준으로 요금 산정), `viggle/remake` (실행 중 측정된 입력 미디어의 길이 또는 크기를 기준으로 요금 산정), `viggle/text-to-motion` (실행 이후 공급자가 보고하는 사용량을 기준으로 요금 산정), `viggle/video-remix` (실행 중 측정된 입력 미디어의 길이 또는 크기를 기준으로 요금 산정)
 
 {/* END GENERATED: models without a pre-flight estimate */}
 
-`openai/gpt-image-2`, `openai/gpt-image-2.5-flare`, `openai/gpt-image-2.5-sunburst`, `openai/gpt-image-2.6-flare`, `openai/gpt-image-2.6-sunburst`의 편집 작업에도 사전 견적이 없습니다. 이들 모델 중 하나로 보내는 편집 호출이나 입력 이미지를 함께 전달하는 생성 호출은 `source: unknown`으로 응답합니다. 이들 모델로 보내는 텍스트 전용 생성 호출은 견적이 산정되므로 위 목록에 포함되어 있지 않습니다.
+`openai/gpt-image-2`, `openai/gpt-image-2.5-flare`, `openai/gpt-image-2.5-sunburst`, `openai/gpt-image-2.6-flare`, `openai/gpt-image-2.6-sunburst`에 대한 편집에도 사전 견적이 없습니다. 이 모델 중 하나에 대한 편집 호출이나 입력 이미지를 포함한 생성 호출은 `source: unknown`을 반환합니다. 이들에 대한 텍스트 전용 생성 호출은 견적이 산출되며, 그래서 위 목록에 포함되지 않은 것입니다. `openai/gpt-image-2.6-flare`과 `openai/gpt-image-2.6-sunburst`에서의 SVG 생성(`output_format: "svg"`) 역시 `source: unknown`을 반환합니다. SVG를 작성하는 모델의 토큰이 호출 이전에는 알려지지 않기 때문입니다.
 
 ## Router는 모든 파트너 작업을 처리하지 않습니다
 
@@ -158,7 +173,9 @@ Router는 모델을 실행합니다. 파일 업로드, 계정 조회, 에셋 관
 - **다른 링크가 허용되지 않는 환경**에서는 모든 항목이 업로드의 `image_url`이어야 합니다. Router는 링크가 호스트가 정확히 `app-uploads.krea.ai`인 `https` URL로 파싱되는지만 확인합니다(다른 호스트도, 명시적 포트도 없어야 함): 직접 호스팅하는 공개 `https` URL을 포함한 다른 모든 링크는 모델이 실행되기 전에 "image_urls must be image_url values returned by POST /proxy/krea/assets"라는 메시지와 함께 `400` `invalid_input`으로 거부되므로, 대신 이미지를 업로드하세요. 해당 검사를 통과했지만 실제 업로드가 아닌 링크(만료됨, 삭제됨 또는 잘못 입력됨)는 여전히 통과하며, Router는 이미지 크기를 읽지 못해 `400`이 아닌 `5xx` 오류로 응답합니다. Router가 읽을 수 없는 업로드된 이미지(예: 지원되는 이미지가 아니거나 크기 헤더가 처음 2 MiB 안에 없음)도 여기서는 `400`이 아닌 `5xx`(Router에서는 `500` `internal_error`)로 실패하며, 여전히 이미지가 문제이므로 다시 업로드해도 도움이 되지 않습니다.
 - **서버가 시작된 직후**, 어떤 규칙이 적용되는지 파악하기 전에는 `app-uploads.krea.ai` 링크가 아닌 모든 `https` URL이 `503`(Router에서는 `service_unavailable`)으로 실패할 수 있으며, 이는 재시도해도 안전합니다(대기 중인 요청은 이 경우 자동으로 재시도됩니다).
 
-Router는 각 참조의 처음 2 MiB만 읽어 크기를 찾으므로, 그 창 안에서 크기 정보를 끝까지 읽지 못하는 이미지(예: 2 MiB가 넘는 내장 메타데이터를 가진 JPEG, 또는 투명도 데이터가, 투명도가 없으면 첫 번째 이미지 데이터 청크의 시작이 2 MiB를 넘어 위치하는 팔레트 PNG, 예를 들어 2 MiB가 넘는 텍스트나 색상 프로필 청크 뒤에 있는 경우)는 크기 헤더가 처음 2 MiB 안에 없다는 `400`으로 거부되며, 업로드해도 도움이 되지 않습니다: 먼저 큰 메타데이터 없이 다시 저장하거나, 팔레트 PNG를 비팔레트(truecolor) PNG로 저장하세요. 국제화된 호스트 이름은 ASCII(퓨니코드) 형식으로 보내세요. 예를 들어 `bücher.de` 대신 `xn--bcher-kva.de`를 사용하세요: Router는 기록된 그대로 호스트를 조회하며, 비ASCII 이름은 존재하지 않는 호스트로 거부됩니다.업로드는 모든 환경에서 동작하므로 이식성 있는 선택입니다. 항상 업로드가 반환한 그대로의 `image_url`을 전달하세요. 이미지가 아직 공개 `https` URL에 없다면 먼저 업로드하세요:
+Router는 각 참조의 처음 2 MiB만 읽어 크기를 찾으므로, 그 창 안에서 크기 정보를 끝까지 읽지 못하는 이미지(예: 2 MiB가 넘는 내장 메타데이터를 가진 JPEG, 또는 투명도 데이터가, 투명도가 없으면 첫 번째 이미지 데이터 청크의 시작이 2 MiB를 넘어 위치하는 팔레트 PNG, 예를 들어 2 MiB가 넘는 텍스트나 색상 프로필 청크 뒤에 있는 경우)는 크기 헤더가 처음 2 MiB 안에 없다는 `400`으로 거부되며, 업로드해도 도움이 되지 않습니다: 먼저 큰 메타데이터 없이 다시 저장하거나, 팔레트 PNG를 비팔레트(truecolor) PNG로 저장하세요. 국제화된 호스트 이름은 ASCII(퓨니코드) 형식으로 보내세요. 예를 들어 `bücher.de` 대신 `xn--bcher-kva.de`를 사용하세요: Router는 기록된 그대로 호스트를 조회하며, 비ASCII 이름은 존재하지 않는 호스트로 거부됩니다.
+
+업로드는 모든 환경에서 동작하므로 이식성 있는 선택입니다. 항상 업로드가 반환한 그대로의 `image_url`을 전달하세요. 이미지가 아직 공개 `https` URL에 없다면 먼저 업로드하세요:
 
 1. 각 참조 이미지를 `multipart/form-data`로 업로드하고, 이미지는 폼 필드 `file`에 담습니다(JPEG, PNG 또는 WebP, 최대 75 MB). Router에서와 동일한 방식으로 `X-API-Key` 또는 `Authorization: Bearer`를 사용해 인증하세요.
 
