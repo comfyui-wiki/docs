@@ -2,14 +2,15 @@
 title: "P Video Upscale を Comfy Router で使用する"
 description: "Comfy Router 経由で pruna/p-video-upscale を呼び出します。エンドポイント、リクエスト形状、Router が返すレスポンスについて説明します。"
 sidebarTitle: "P Video Upscale"
-translationSourceHash: 63d4dce8
+translationSourceHash: c984ea98
 translationFrom: development/comfy-router/models/pruna/p-video-upscale/code.mdx
 translationBlockHashes:
-  "_intro": 0052456f
-  "Quick start": d9c60f08
-  "Schema": 12da36fe
+  "_intro": b5f99b75
+  "Quick start": 4a1fb1ee
+  "Schema": 55c2385c
   "Examples": 5758b8ad
 ---
+
 {/* 生成済みファイル。`pnpm code-pages:gen` により router-schemas/pruna/p-video-upscale.json から生成されています。 */}
 
 import RouterCodeFooter from "/snippets/ja/comfy-router/model-code-footer.mdx";
@@ -18,62 +19,19 @@ import RouterCodeFooter from "/snippets/ja/comfy-router/model-code-footer.mdx";
 
 **入力：** ビデオ · **出力：** ビデオ + オーディオ
 
+<Warning>
+このモデルはキューのみに対応しています。以下のスニペットと同様に、リクエストを `POST https://api.comfy.org/v2/models/pruna/p-video-upscale/requests` に送信し、結果をポーリングしてください。同期ルート（`POST /v2/models/pruna/p-video-upscale`）は `403` / `not_enabled` を返します。[キュー配信](/ja/development/comfy-router/queue) では、ステータス、キャンセル、結果の収集について説明しています。
+</Warning>
+
 ## クイックスタート
 
 [Comfy ワークスペース](https://platform.comfy.org/profile/api-keys?onboarding=router)でキーを作成し、`COMFY_API_KEY` としてエクスポートします。Python と TypeScript のスニペットは Comfy SDK（`pip install comfy-sdk` と `npm install @comfyorg/sdk`）を使用しています。cURL のスニペットは同じ呼び出しを生の HTTP で行うものです。
 
 **モデル ID:** `pruna/p-video-upscale`
 
-**エンドポイント:** `POST https://api.comfy.org/v2/models/pruna/p-video-upscale`
+**エンドポイント:** `POST https://api.comfy.org/v2/models/pruna/p-video-upscale/requests`
 
-<Tabs defaultTabIndex={1}>
-  <Tab title="結果を待つ">
-<CodeGroup>
-```python Python
-from comfy_sdk import Comfy
-
-# 環境変数から COMFY_API_KEY を読み取ります。
-# SDK は冪等性キーを自動的に作成し、自動リトライ時に再利用します。
-with Comfy() as client:
-    result = client.models.run(
-        "pruna/p-video-upscale",
-        {
-            "input": {
-                "target": "1080p",
-                "video": "https://example.com/source.mp4",
-            },
-        },
-    )
-
-print(result)
-```
-
-```typescript TypeScript
-import { comfy } from "@comfyorg/sdk";
-
-// 環境変数から COMFY_API_KEY を読み取ります。
-// SDK は冪等性キーを自動的に作成し、自動リトライ時に再利用します。
-const { data } = await comfy.models.run("pruna/p-video-upscale", {
-  input: {
-    target: "1080p",
-    video: "https://example.com/source.mp4",
-  },
-});
-
-console.log(data);
-```
-
-```bash cURL
-curl https://api.comfy.org/v2/models/pruna/p-video-upscale \
-  -H "X-API-Key: $COMFY_API_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
-  -H "Content-Type: application/json" \
-  -d "{\"input\": {\"target\":\"1080p\",\"video\":\"https://example.com/source.mp4\"}}"
-```
-</CodeGroup>
-  </Tab>
-  <Tab title="キューに送信して後で収集する">
-同じボディを `POST https://api.comfy.org/v2/models/pruna/p-video-upscale/requests` に送信します。Router は実行が受け付けられるとすぐに `201` と `request_id` を返し、結果は準備ができ次第、このプロセスからでも別のプロセスからでも収集できます。[キュー配信](/ja/development/comfy-router/queue)では、ステータス、キャンセル、収集の流れを説明します。
+Router は実行が受け付けられるとすぐに `201` と `request_id` を返し、結果は準備ができ次第、このプロセスからでも別のプロセスからでも収集できます。
 
 <CodeGroup>
 ```python Python
@@ -150,15 +108,13 @@ curl https://api.comfy.org/v2/models/pruna/p-video-upscale/requests/$REQUEST_ID 
   -H "X-API-Key: $COMFY_API_KEY"
 ```
 </CodeGroup>
-  </Tab>
-</Tabs>
 
 ## スキーマ
 
 ### 入力
 
 <ParamField body="input" type="object" required>
-  P-Video-Upscale のパラメータ。ジョブは返却されたビデオの秒数に応じて課金され、返却されたファイルから計測して 1 秒単位で切り上げられます。料金レートは `target` と、出力フレームレートが 30 fps を超えるかどうかで決まります。`fps` を省略した場合、出力は `video` のフレームレートを維持するため、そのレートで料金ティアが決まります。`turbo` ジョブはフレームレートに関係なく、その `target` の turbo レートで課金されます。安全フィルタは常に有効で、リクエスト内の `enable_safety_filter` の値は無視されます。
+  P-Video-Upscale のパラメータ。ジョブは返却されたビデオの秒数に応じて課金され、返却されたファイルから計測して 1 秒単位で切り上げられます。料金レートは、返却されたビデオのサイズ (`target`、またはソースがすでに `target` より大きい場合は返却時のより大きいティア (4k を超える場合は 4k として課金)) と、出力フレームレートが 30 fps を超えるかどうかによって決まります。`fps` を省略した場合、出力は `video` のフレームレートを維持するため、そのレートでティアが決まります。`turbo` ジョブはフレームレートに関係なく、そのサイズの turbo レートで課金されます。安全フィルタは常に有効で、リクエスト内の `enable_safety_filter` の値は無視されます。
 </ParamField>
 
 <ParamField body="input.fps" type="integer">
@@ -168,7 +124,7 @@ curl https://api.comfy.org/v2/models/pruna/p-video-upscale/requests/$REQUEST_ID 
 </ParamField>
 
 <ParamField body="input.target" type="string" default="&quot;1080p&quot;">
-  出力解像度プリセット: 720p、1080p、2k、4k。プリセットはピクセル面積を設定します。16:9 でないビデオはアスペクト比を維持します。すでにターゲットより大きいビデオは縮小されません。
+  出力解像度プリセット: 720p、1080p、2k、4k。プリセットはピクセル面積を設定します。16:9 でないビデオはアスペクト比を維持します。すでにターゲットより大きいビデオは縮小されず、返却時のより大きいティアで課金されます (4k を超える場合は 4k として課金)。
 
   指定可能な値: `720p`, `1080p`, `2k`, `4k`
 </ParamField>

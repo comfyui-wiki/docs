@@ -3,12 +3,12 @@ title: "Comfy Cloud にカスタムビルドを追加する"
 sidebarTitle: "カスタムビルド"
 description: "Comfy Cloud 上で独自のカスタムノードを使ってワークフローを実行します。ビルドを作成し、エディタからデプロイを実行し、LoRA をアップロードし、デプロイを削除します。"
 icon: "puzzle-piece"
-translationSourceHash: 61f349dc
+translationSourceHash: 32a72ce2
 translationFrom: development/deploy/cloud-custom-builds.mdx
 translationBlockHashes:
   "_intro": e3391d5a
   "Create a Build from your Workflow": b1e881b7
-  "Add your own LoRA or model": cae3c2a2
+  "Add your own LoRA or model": a02d3811
   "Stop or delete your deployment": c6996c1e
   "Next steps": 8e7e9a10
 ---
@@ -20,7 +20,7 @@ Build をデプロイすると、Comfy Cloud がそれらのノードをすべ�
 <Note>
   Comfy Cloud がすでにサポートしているノードで自分の LoRA やその他のモデルを使う場合、Build は必要ありません。代わりにモデルを**モデルライブラリ**にアップロードしてください。詳しくは[自分の LoRA やモデルを追加する](#自分の-lora-やモデルを追加する)を参照してください。
 
-  新しい Build バージョンを作成せずに、すでに稼働中のデプロイにモデルを追加するには、[稼働中のデプロイにモデルを追加する](/ja/development/serverless/overview#add-a-model-to-a-running-deployment)を参照してください。
+  新しい Build バージョンを作成せずに、すでに稼働中のデプロイにモデルを追加するには、[稼働中のデプロイにモデルを追加する](/ja/development/serverless/overview#comfy-cli)を参照してください。
 </Note>
 
 ### 前提条件
@@ -136,7 +136,7 @@ Build を作成する前に、以下を用意してください。
 モデルをアップロードする前に、次の要件を満たしていることを確認してください。
 
 - **有効な Pro、Creator、Team、または Enterprise プラン**: モデルをアップロードするには、ワークスペースにこれらのいずれかのプランが必要です。
-- **2 GB 以下の `.safetensors` ファイル**: SDXL や Flux などのより大きなベースモデルは、ビルドに含めるか、直接[デプロイに追加](/ja/development/serverless/overview#add-a-model-to-a-running-deployment)してください。
+- **2 GB 以下の `.safetensors` ファイル**: SDXL や Flux などのより大きなベースモデルは、ビルドに含めるか、直接[デプロイに追加](/ja/development/serverless/overview#comfy-cli)してください。
 
 <Warning>
   ライブラリモデルが利用可能になる前に作成された一部のデプロイでは、これらを読み込めません。ライブラリモデルを使用するには、新しいデプロイを作成してください。古いデプロイでは、ジョブが `Library model "<file name>" is unavailable on this deployment. Retry the job. If it still fails, contact support with the job ID.` で失敗することがあります。
@@ -148,11 +148,12 @@ Comfy Cloud エディタまたは開発者プラットフォームからアッ�
 
 <Tabs>
   <Tab title="クラウドエディタ">
-    1. **実行**の左にあるクラウドメニューで、**実行先**に **Comfy Cloud** が選択されていることを確認します。デプロイでは、**モデルライブラリ**に**インポート**ボタンはありません。
-    2. **左サイドバー**で**モデルライブラリ**をクリックし、次に**インポート**をクリックします。
-    3. **ファイルを選択**をクリックするか、`.safetensors` ファイルをダイアログにドラッグします。
-    4. **このモデルの種類は何ですか？**で、LoRA の場合は **LoRA** のままにし、ファイルに合う種類を選択します。
-    5. **アップロード**をクリックします。ダイアログに _モデルのインポートに成功しました。_ と表示されたら、**完了**をクリックします。
+    1. **左サイドバー**で**モデルライブラリ**をクリックします。
+       - **Comfy Cloud** では**インポート**をクリックします。
+       - デプロイでは **+**（このデプロイにモデルを追加）をクリックします。ダイアログは既定でそのデプロイに書き込みます。Comfy Cloud でも動くコピーが必要ならワークスペースライブラリに切り替えます。
+    2. **ファイルを選択**をクリックするか、`.safetensors` ファイルをダイアログにドラッグします。
+    3. **このモデルの種類は何ですか？**で、LoRA の場合は **LoRA** のままにし、ファイルに合う種類を選択します。
+    4. **アップロード**をクリックします。ライブラリへのアップロードは _モデルのインポートに成功しました。_ で終わり、デプロイへのアップロードは**デプロイに追加中...**の後に **Ready** と表示され、ファイルはローダーの一覧に現れます。
 
     ![my\_style\_lora\_9e2417.safetensors（97.37 MB）を選択し、「このモデルの種類は何ですか？」を LoRA に設定したモデルインポートダイアログ。戻るとアップロードのボタンがある](/images/development/serverless/library-models-editor-import.png)
 
@@ -188,7 +189,7 @@ Comfy Cloud エディタまたは開発者プラットフォームからアッ�
 ![Load Checkpoint と Load LoRA (Model and CLIP) ノードを含むワークフロー。lora\_name にアップロードした LoRA が選択され、キューパネルの先頭行に Downloading my\_style\_lora\_9e2417.safetensors 0 B of 97.37 MB と表示されている](/images/development/serverless/library-models-editor-downloading.png)
 
 <Tip>
-  デプロイでは、最初の実行時にモデルがダウンロードされ、キューのそのジョブの行に `Downloading <file name>` と表示されます。同じ GPU が稼働している間の後続のジョブはダウンロードをスキップします。デプロイが後から起動する GPU はモデルを再びダウンロードします。ダウンロードを省略するには、モデルをビルドに追加するか、[デプロイに追加](/ja/development/serverless/overview#add-a-model-to-a-running-deployment)してください。
+  デプロイでは、最初の実行時にモデルがダウンロードされ、キューのそのジョブの行に `Downloading <file name>` と表示されます。同じ GPU が稼働している間の後続のジョブはダウンロードをスキップします。デプロイが後から起動する GPU はモデルを再びダウンロードします。ダウンロードを省略するには、モデルをビルドに追加するか、[デプロイに追加](/ja/development/serverless/overview#comfy-cli)してください。
 </Tip>
 
 ジョブがモデルを見つけられるように、次のルールに従ってください。

@@ -2,14 +2,15 @@
 title: "Comfy Router で Image Edit Erase By Text を使用する"
 description: "Comfy Router 経由で bria/image-edit-erase-by-text を呼び出します: エンドポイント、リクエスト形状、および Router が返すレスポンスについて説明します。"
 sidebarTitle: "Image Edit Erase By Text"
-translationSourceHash: 0df18f9d
+translationSourceHash: 76987f61
 translationFrom: development/comfy-router/models/bria/image-edit-erase-by-text/code.mdx
 translationBlockHashes:
   "_intro": 38824332
   "Quick start": 123ca9f4
-  "Schema": da65ffdf
+  "Schema": 39e3fa74
   "Examples": da52e39a
 ---
+
 
 
 
@@ -160,6 +161,10 @@ curl https://api.comfy.org/v2/models/bria/image-edit-erase-by-text/requests/$REQ
   削除するオブジェクトのテキスト記述 (例: "the lamp")。
 </ParamField>
 
+<ParamField body="sync" type="boolean">
+  false または省略する必要があります。Bria の同期モード (true) は、Comfy Router でもこの操作固有の `/proxy/` ルートでも、転送されることなく拒否されます。Comfy Router はディスパッチ前に戻りモードを固定し、呼び出し内で結果をポーリングします。また、`/proxy/` ルートはポーリング用の request_id と status_url を返します。
+</ParamField>
+
 Router が `GET /v2/models/bria/image-edit-erase-by-text/openapi.json` で提供するスキーマから生成されています。これは、リクエストがプロバイダーに到達する前に Router が呼び出しを検証する際に使用するドキュメントと同じものです。
 
 ### 出力
@@ -209,7 +214,7 @@ Router が `GET /v2/models/bria/image-edit-erase-by-text/openapi.json` で提供
 </ResponseField>
 
 <ResponseField name="result.structured_prompt" type="string">
-  詳細な JSON 構造化プロンプト。
+  詳細な JSON 構造化プロンプト。構造化プロンプトを保持しない COMPLETED の結果では null になります。キーが省略されるのではなく、null を保持した状態で存在するため Nullable です。bria/image-upscale-exact で実際に確認されています。
 </ResponseField>
 
 <ResponseField name="result.video_url" type="string">
@@ -219,7 +224,7 @@ Router が `GET /v2/models/bria/image-edit-erase-by-text/openapi.json` で提供
 <ResponseField name="status" type="string">
   リクエストの現在のステータス。
 
-  指定可能な値: `IN_PROGRESS`、`COMPLETED`、`ERROR`、`UNKNOWN`
+  取り得る値: `IN_PROGRESS`、`COMPLETED`、`ERROR`、`UNKNOWN`
 </ResponseField>
 
 ## 例
