@@ -306,6 +306,8 @@ That makes context windows a fit for a long take of a scene that holds still: a 
 
 The carry is what changes the join. Content in the overlap moves forward from the previous window instead of being re-invented, so a long text-to-video shot stays continuous. The pass count is unchanged: a step runs once per window with or without the setting.
 
+With `sequential_steps` on, the preview fills in one window at a time: the remaining windows look like noise until their turn, then any remaining joint steps blend the complete take. A run that still shows noise past the first window is sampling in order, not failing.
+
 FreeNoise is ignored whenever `sequential_steps` is above 0, the joint finish included, because the carry already joins the windows. `carry_frames` is a frame count on the **17k+5** grid, and a value at or above `context_overlap` holds the whole overlap. A value at or above the scheduler's step count samples window by window to the end, and a clip that fits one window is unaffected.
 
 ### Inpainting and extension with latent noise masks (#15375)

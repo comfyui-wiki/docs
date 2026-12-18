@@ -59,6 +59,8 @@ Links are `fl2va` (T2V/I2V); `ref2va` files are in the same folder at the same s
 
 If VRAM is tight, step down a size: CPU offload costs more than precision tradeoffs. On RTX 30-series, INT8 matrix ops are ~2× FP16 and there is no FP8 path, so INT8 often beats FP8 at the same file size.
 
+Community quants smaller than the INT8 builds shrink the file further, but they buy memory, not speed: sampling is compute-bound, so a lower bit width adds compute instead of removing it, and INT8 is the fastest matrix path. Reach for one only when the weights do not fit otherwise. With enough system RAM to hold the weights, ComfyUI offloads them and H3 runs on a 4 GB GPU, only slower.
+
 H3 also needs video and audio VAEs: [video fp16 / int8_convrot](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae) and [audio fp32](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_audio_vae_fp32.safetensors). Templates use int8 video + fp32 audio; int8 video decodes ~2× faster on ComfyUI 0.36.0+. Swap files on `VAELoader` like the diffusion model.
 
 ## Workflow index

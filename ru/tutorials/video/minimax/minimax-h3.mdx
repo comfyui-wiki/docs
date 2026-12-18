@@ -2,13 +2,13 @@
 title: "MiniMax H3 в ComfyUI: генерация видео с открытыми весами"
 description: "Открытая модель MiniMax H3 в ComfyUI: рабочие процессы текст в видео, изображение в видео и видео по референсу, нативное стереоаудио и ускорение Sage Attention."
 sidebarTitle: "Обзор"
-translationSourceHash: f7abb4b6
+translationSourceHash: a131b1e8
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
   "Key features": 8ca92280
   "Getting started": ced94a98
-  "Choosing the checkpoint precision": 4a53fdf9
+  "Choosing the checkpoint precision": 83105324
   "Workflow index": bdc3b9f8
   "Setting the output resolution": 8b9bf85a
   "Clip length": 2d495d82
@@ -73,6 +73,8 @@ import UpdateReminder from "/snippets/ru/tutorials/update-reminder.mdx";
 Ссылки ведут на `fl2va` (T2V/I2V); файлы `ref2va` лежат в той же папке и имеют те же размеры. **Внимание Comfy Kitchen не может работать с чекпойнтами `int8_convrot`**; используйте с этим бэкендом сборку `bf16`.
 
 Если VRAM не хватает, уменьшите размер на ступень: выгрузка на CPU обходится дороже, чем компромисс по точности. На серии RTX 30 матричные операции INT8 выполняются примерно в 2 раза быстрее FP16, а пути FP8 нет, поэтому при одинаковом размере файла INT8 часто выигрывает у FP8.
+
+Квантования сообщества, которые меньше INT8-сборок, ещё сильнее уменьшают файл, но покупают память, а не скорость: сэмплирование ограничено вычислениями, поэтому меньшая разрядность не снижает, а увеличивает объём вычислений, а INT8 остаётся самым быстрым матричным путём. Берите меньшее квантование, только когда веса иначе не помещаются. Если системной RAM хватает для весов, ComfyUI выгружает их туда, и H3 работает на GPU с 4 ГБ, просто медленнее.
 
 H3 также требует VAE для видео и аудио: [видео fp16 / int8_convrot](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae) и [аудио fp32](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_audio_vae_fp32.safetensors). Шаблоны используют видео int8 + аудио fp32; видео int8 декодируется примерно в 2 раза быстрее на ComfyUI 0.36.0+. Меняйте файлы в `VAELoader` так же, как у модели диффузии.
 

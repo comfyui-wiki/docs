@@ -2,14 +2,14 @@
 title: "MiniMax H3：ComfyUI 原生文生视频、图生视频与参考生视频工作流"
 description: "在 ComfyUI 中运行 MiniMax H3 原生视频工作流：文生视频、图生视频与参考生视频三个模板，含帧锚定与潜在噪声蒙版。"
 sidebarTitle: "原生工作流"
-translationSourceHash: 4d65f4b1
+translationSourceHash: 3035799f
 translationFrom: tutorials/video/minimax/minimax-h3-native.mdx
 translationBlockHashes:
   "_intro": dde651e5
   "MiniMax H3 Text to Video (T2V)": 43af8188
   "MiniMax H3 Image to Video (I2V)": 2a06e3fa
   "MiniMax H3 Reference to Video (R2V)": 3faa7b7c
-  "Advanced workflows with the native nodes": 805d894d
+  "Advanced workflows with the native nodes": a1dc94bf
 ---
 本页涵盖三个基础 MiniMax H3 模板及原生节点高级技巧。能力与模板选择见 [MiniMax H3 概览](/zh/tutorials/video/minimax/minimax-h3)。
 
@@ -312,6 +312,8 @@ ComfyUI/
 `sequential_steps` 让前 N 步按窗口逐个采样，其余步联合采样。每个窗口接续上一个窗口结束时的状态，并固定其末尾 `carry_frames` 帧，不再用重叠结果去融合。这两项由 [#17993](https://github.com/Comfy-Org/ComfyUI/pull/17993) 引入，**0.47.3** 及更早的版本没有。
 
 接续改变的是衔接处。重叠区的内容从上一个窗口带过来，不再重新生成，长镜头的文生视频因此能保持连续。计算量不变：无论是否启用，每一步都按窗口各跑一次。
+
+开启 `sequential_steps` 后，预览会逐个窗口填出结果：其余窗口在轮到自己之前显示为噪波，剩余的联合步骤再把整段画面融合起来。第一个窗口之后仍显示噪波的运行是在按顺序采样，不是出错。
 
 `sequential_steps` 大于 0 时完全不应用 FreeNoise，包括最后的联合阶段，因为接续本身已经衔接了窗口。`carry_frames` 是 **17k+5** 网格上的帧数，取值不小于 `context_overlap` 时保留整个重叠区；取值不小于调度器的步数时，整段都逐窗口采样。只占一个窗口的片段不受影响。
 

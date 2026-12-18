@@ -2,13 +2,13 @@
 title: "MiniMax H3: ComfyUI オープンウェイトの動画生成"
 description: "ComfyUI でオープンウェイトの MiniMax H3 を使用: テキストから動画、画像から動画、参照から動画のワークフロー、ネイティブステレオオーディオ、Sage Attention による高速化。"
 sidebarTitle: "概要"
-translationSourceHash: f7abb4b6
+translationSourceHash: a131b1e8
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
   "Key features": 8ca92280
   "Getting started": ced94a98
-  "Choosing the checkpoint precision": 4a53fdf9
+  "Choosing the checkpoint precision": 83105324
   "Workflow index": bdc3b9f8
   "Setting the output resolution": 8b9bf85a
   "Clip length": 2d495d82
@@ -73,6 +73,8 @@ VRAM に収まる最小ビルドを選びます。`UNETLoader` のファイル�
 リンクは T2V/I2V の `fl2va` です。`ref2va` は同フォルダ・同サイズ。**Comfy Kitchen attention は `int8_convrot` checkpoint を実行できません**。そのバックエンドでは `bf16` を選んでください。
 
 VRAM が足りない場合は 1 段下げます。CPU offload は精度より遅いです。RTX 30 系では INT8 行列が FP16 の約 2×で FP8 経路がないため、同サイズでは INT8 が FP8 より速いことが多いです。
+
+INT8 ビルドより小さいコミュニティ量子化はファイルをさらに小さくしますが、得られるのはメモリで、速度ではありません。サンプリングは計算律速なので、ビット幅を下げると計算は減らずに増え、INT8 が最速の行列経路です。重みがどうしても収まらないときだけ、小さい量子化を選んでください。重みを保持できるシステム RAM があれば、ComfyUI は重みをオフロードし、H3 は 4 GB の GPU でも動きます。遅いだけです。
 
 動画・音声 VAE も必要です: [動画 fp16 / int8_convrot](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae) と [音声 fp32](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_audio_vae_fp32.safetensors)。テンプレートは int8 動画 + fp32 音声; int8 動画は ComfyUI 0.36.0+ でデコード約 2×。拡散モデルと同様に `VAELoader` で差し替えます。
 
