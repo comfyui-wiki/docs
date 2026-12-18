@@ -1886,6 +1886,7 @@ Fast edit/remix models use a flat base rate; upscale does not change the display
 | Gen-2.5    |                                                                                                         | Extreme-High  | off            | 316.5 / run  |
 | Gen-2.5    |                                                                                                         | any           | on             | +168.8 / run |
 | Gen-2      | Rodin 3D Generate - Regular Generate, Detail Generate, Smooth Generate, Sketch Generate, Gen-2 Generate | —             | —              | 84.4 / run   |
+| — | Rodin 3D Rigging, Rodin 3D Smart Low-Poly | — | — | 226.3 / run |
 
 **HighPack** (`addon_highpack`) adds **168.8** credits on top of the Gen-2.5 base rate for that mode.
 
@@ -1991,18 +1992,20 @@ Multiview applies only to **Hunyuan3D: Image(s) to Model** when `image_left`, `i
 
 ### 3D: Hunyuan3D 3.6
 
-**Hunyuan3D 3.6: Text to Model** and **Hunyuan3D 3.6: Image(s) to Model** bill one flat rate per run by `generate_type`. Texture resolution, PBR and baked lighting do not change the price.
+**Hunyuan3D 3.6: Text to Model** and **Hunyuan3D 3.6: Image(s) to Model** bill one flat rate per run by `generate_type`, texture resolution and, for Image(s) to Model, connected multiview images. PBR and baked lighting do not change the price.
 
-| Node | generate_type | Multiview images | Credits |
-| :--- | :------------ | :--------------- | :------ |
-| Hunyuan3D 3.6: Text to Model | Geometry | — | 241.38 / run |
-| Hunyuan3D 3.6: Text to Model | Normal | — | 603.46 / run |
-| Hunyuan3D 3.6: Image(s) to Model | Geometry | not connected | 181.04 / run |
-| Hunyuan3D 3.6: Image(s) to Model | Geometry | connected | 241.38 / run |
-| Hunyuan3D 3.6: Image(s) to Model | Normal | not connected | 422.42 / run |
-| Hunyuan3D 3.6: Image(s) to Model | Normal | connected | 603.46 / run |
+| Node | generate_type | Texture resolution | Multiview images | Credits |
+| :--- | :------------ | :----------------- | :--------------- | :------ |
+| Hunyuan3D 3.6: Text to Model | Geometry | — | — | 181.04 / run |
+| Hunyuan3D 3.6: Text to Model | Normal | `2k`, `4k` | — | 422.42 / run |
+| Hunyuan3D 3.6: Text to Model | Normal | `8k` | — | 452.6 / run |
+| Hunyuan3D 3.6: Image(s) to Model | Geometry | — | — | 150.87 / run |
+| Hunyuan3D 3.6: Image(s) to Model | Normal | `2k`, `4k` | not connected | 392.25 / run |
+| Hunyuan3D 3.6: Image(s) to Model | Normal | `2k`, `4k` | connected | 512.94 / run |
+| Hunyuan3D 3.6: Image(s) to Model | Normal | `8k` | not connected | 422.42 / run |
+| Hunyuan3D 3.6: Image(s) to Model | Normal | `8k` | connected | 543.11 / run |
 
-Multiview applies when `image_left`, `image_right` or `image_back` is connected.
+Multiview applies when `image_left`, `image_right` or `image_back` is connected, and changes the rate only for Normal output. Geometry output is untextured, so it bills the same with or without multiview images.
 
 ### 3D: Post-processing
 

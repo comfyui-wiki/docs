@@ -3,7 +3,7 @@ title: "Preise für Partner-Nodes"
 description: "Preise für Partner-Nodes in Credits: alle Anbieter wie Anthropic, OpenAI, Kling und Luma, aufgeschlüsselt nach Modell, Token-Typ und Generierungstyp."
 sidebarTitle: "Preise"
 mode: "wide"
-translationSourceHash: 522f95ad
+translationSourceHash: 4da34c99
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -44,12 +44,12 @@ translationBlockHashes:
   "Recast": 08972adb
   "Recraft": 73791cd5
   "Reve": 02eb39a9
-  "Rodin 3D": 2eb41834
+  "Rodin 3D": 6db2ae40
   "Runway": bd14d7ff
   "Sandbase": fa5364de
   "Sonilo": 66cc2806
   "sync.so": 590402a9
-  "Tencent": 89e72f90
+  "Tencent": 1b8145ac
   "Topaz": f557fb17
   "Tripo": 0f44565f
   "TypeSafe": 414b3128
@@ -1944,6 +1944,7 @@ Die Fast-Edit-/Remix-Modelle verwenden einen pauschalen Basis-Tarif; Upscale än
 | Gen-2.5    |                                                                                                         | Extreme-High  | off            | 316.5 / Durchlauf  |
 | Gen-2.5    |                                                                                                         | any           | on             | +168.8 / Durchlauf |
 | Gen-2      | Rodin 3D Generate - Regular Generate, Detail Generate, Smooth Generate, Sketch Generate, Gen-2 Generate | —             | —              | 84.4 / Durchlauf   |
+| — | Rodin 3D Rigging, Rodin 3D Smart Low-Poly | — | — | 226.3 / Durchlauf |
 
 **HighPack** (`addon_highpack`) fügt **168.8** Credits zusätzlich zum Grundtarif von Gen-2.5 für den jeweiligen Modus hinzu.
 
@@ -2049,18 +2050,20 @@ Multiview gilt nur für **Hunyuan3D: Image(s) to Model**, wenn `image_left`, `im
 
 ### 3D: Hunyuan3D 3.6
 
-**Hunyuan3D 3.6: Text to Model** und **Hunyuan3D 3.6: Image(s) to Model** berechnen je nach `generate_type` einen pauschalen Tarif pro Durchlauf. Texturauflösung, PBR und gebackene Beleuchtung ändern den Preis nicht.
+**Hunyuan3D 3.6: Text to Model** und **Hunyuan3D 3.6: Image(s) to Model** berechnen je nach `generate_type`, Texturauflösung und bei Image(s) to Model je nach verbundenen Multiview-Bildern einen pauschalen Tarif pro Durchlauf. PBR und gebackene Beleuchtung ändern den Preis nicht.
 
-| Node | generate_type | Multiview-Bilder | Credits |
-| :--- | :------------ | :--------------- | :------ |
-| Hunyuan3D 3.6: Text to Model | Geometry | – | 241.38 / Durchlauf |
-| Hunyuan3D 3.6: Text to Model | Normal | – | 603.46 / Durchlauf |
-| Hunyuan3D 3.6: Image(s) to Model | Geometry | nicht verbunden | 181.04 / Durchlauf |
-| Hunyuan3D 3.6: Image(s) to Model | Geometry | verbunden | 241.38 / Durchlauf |
-| Hunyuan3D 3.6: Image(s) to Model | Normal | nicht verbunden | 422.42 / Durchlauf |
-| Hunyuan3D 3.6: Image(s) to Model | Normal | verbunden | 603.46 / Durchlauf |
+| Node | generate_type | Texturauflösung | Multiview-Bilder | Credits |
+| :--- | :------------ | :-------------- | :--------------- | :------ |
+| Hunyuan3D 3.6: Text to Model | Geometry | – | – | 181.04 / Durchlauf |
+| Hunyuan3D 3.6: Text to Model | Normal | `2k`, `4k` | – | 422.42 / Durchlauf |
+| Hunyuan3D 3.6: Text to Model | Normal | `8k` | – | 452.6 / Durchlauf |
+| Hunyuan3D 3.6: Image(s) to Model | Geometry | – | – | 150.87 / Durchlauf |
+| Hunyuan3D 3.6: Image(s) to Model | Normal | `2k`, `4k` | nicht verbunden | 392.25 / Durchlauf |
+| Hunyuan3D 3.6: Image(s) to Model | Normal | `2k`, `4k` | verbunden | 512.94 / Durchlauf |
+| Hunyuan3D 3.6: Image(s) to Model | Normal | `8k` | nicht verbunden | 422.42 / Durchlauf |
+| Hunyuan3D 3.6: Image(s) to Model | Normal | `8k` | verbunden | 543.11 / Durchlauf |
 
-Multiview gilt, wenn `image_left`, `image_right` oder `image_back` verbunden ist.
+Multiview gilt, wenn `image_left`, `image_right` oder `image_back` verbunden ist, und ändert nur die Rate für Normal-Ausgabe. Die Geometry-Ausgabe ist untexturiert und kostet daher mit oder ohne Multiview-Bilder gleich viel.
 
 ### 3D: Nachbearbeitung
 

@@ -3,7 +3,7 @@ title: "Partner Node 定价"
 description: "各提供商（包括 Anthropic、OpenAI、Kling 和 Luma）的 Partner Node 积分定价，按模型、Token 类型和生成类型细分。"
 sidebarTitle: "定价"
 mode: "wide"
-translationSourceHash: 522f95ad
+translationSourceHash: 4da34c99
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -44,12 +44,12 @@ translationBlockHashes:
   "Recast": 08972adb
   "Recraft": 73791cd5
   "Reve": 02eb39a9
-  "Rodin 3D": 2eb41834
+  "Rodin 3D": 6db2ae40
   "Runway": bd14d7ff
   "Sandbase": fa5364de
   "Sonilo": 66cc2806
   "sync.so": 590402a9
-  "Tencent": 89e72f90
+  "Tencent": 1b8145ac
   "Topaz": f557fb17
   "Tripo": 0f44565f
   "TypeSafe": 414b3128
@@ -1944,6 +1944,7 @@ Pruna P-Video Upscale 按输出视频的秒数计费。总积分 = **(积分 / �
 | Gen-2.5    |                                                                                                         | 极致高  | 关闭            | 316.5 / 次  |
 | Gen-2.5    |                                                                                                         | 任意           | 开启             | +168.8 / 次 |
 | Gen-2      | Rodin 3D 生成 - 常规生成, 精细生成, 平滑生成, 草图生成, Gen-2 生成 | —             | —              | 84.4 / 次   |
+| — | Rodin 3D Rigging, Rodin 3D Smart Low-Poly | — | — | 226.3 / 次 |
 
 **HighPack**（`addon_highpack`）在该模式的 Gen-2.5 基础费率之上增加 **168.8** 积分。
 
@@ -2049,18 +2050,20 @@ Gen4 Turbo：**5s** 或 **10s**。总积分 = **(积分/秒) × `duration`**。
 
 ### 3D：Hunyuan3D 3.6
 
-**Hunyuan3D 3.6: 文本转模型** 和 **Hunyuan3D 3.6: 图像转模型** 按 `generate_type` 每次运行收取固定费用。纹理分辨率、PBR 和烘焙光照都不影响价格。
+**Hunyuan3D 3.6: 文本转模型** 和 **Hunyuan3D 3.6: 图像转模型** 按 `generate_type`、纹理分辨率以及（仅图像转模型）已连接的多视图图片每次运行收取固定费用。PBR 和烘焙光照不影响价格。
 
-| 节点 | generate_type | 多视图图片 | 积分 |
-| :--- | :------------ | :--------------- | :------ |
-| Hunyuan3D 3.6: 文本转模型 | Geometry | — | 241.38 / 次 |
-| Hunyuan3D 3.6: 文本转模型 | Normal | — | 603.46 / 次 |
-| Hunyuan3D 3.6: 图像转模型 | Geometry | 未连接 | 181.04 / 次 |
-| Hunyuan3D 3.6: 图像转模型 | Geometry | 已连接 | 241.38 / 次 |
-| Hunyuan3D 3.6: 图像转模型 | Normal | 未连接 | 422.42 / 次 |
-| Hunyuan3D 3.6: 图像转模型 | Normal | 已连接 | 603.46 / 次 |
+| 节点 | generate_type | 纹理分辨率 | 多视图图片 | 积分 |
+| :--- | :------------ | :--------- | :--------- | :--- |
+| Hunyuan3D 3.6: 文本转模型 | Geometry | — | — | 181.04 / 次 |
+| Hunyuan3D 3.6: 文本转模型 | Normal | `2k`, `4k` | — | 422.42 / 次 |
+| Hunyuan3D 3.6: 文本转模型 | Normal | `8k` | — | 452.6 / 次 |
+| Hunyuan3D 3.6: 图像转模型 | Geometry | — | — | 150.87 / 次 |
+| Hunyuan3D 3.6: 图像转模型 | Normal | `2k`, `4k` | 未连接 | 392.25 / 次 |
+| Hunyuan3D 3.6: 图像转模型 | Normal | `2k`, `4k` | 已连接 | 512.94 / 次 |
+| Hunyuan3D 3.6: 图像转模型 | Normal | `8k` | 未连接 | 422.42 / 次 |
+| Hunyuan3D 3.6: 图像转模型 | Normal | `8k` | 已连接 | 543.11 / 次 |
 
-当 `image_left`、`image_right` 或 `image_back` 已连接时，多视图生效。
+当 `image_left`、`image_right` 或 `image_back` 已连接时，多视图生效，且仅影响 Normal 输出的价格。Geometry 输出不带纹理，因此连接多视图图片与否费率相同。
 
 ### 3D：后处理
 

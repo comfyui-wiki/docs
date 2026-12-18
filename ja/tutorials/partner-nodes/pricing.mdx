@@ -3,7 +3,7 @@ title: "Partner Node 価格"
 description: "Anthropic、OpenAI、Kling、Luma など全プロバイダーの Partner Node クレジット価格。モデル、トークン種別、生成種別ごとに分類。"
 sidebarTitle: "料金"
 mode: "wide"
-translationSourceHash: 522f95ad
+translationSourceHash: 4da34c99
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -44,12 +44,12 @@ translationBlockHashes:
   "Recast": 08972adb
   "Recraft": 73791cd5
   "Reve": 02eb39a9
-  "Rodin 3D": 2eb41834
+  "Rodin 3D": 6db2ae40
   "Runway": bd14d7ff
   "Sandbase": fa5364de
   "Sonilo": 66cc2806
   "sync.so": 590402a9
-  "Tencent": 89e72f90
+  "Tencent": 1b8145ac
   "Topaz": f557fb17
   "Tripo": 0f44565f
   "TypeSafe": 414b3128
@@ -1945,6 +1945,7 @@ Fast edit/remixモデルはフラットな基本レートを使用します。�
 | Gen-2.5    |                                                                                                         | Extreme-High  | オフ            | 316.5 / 実行  |
 | Gen-2.5    |                                                                                                         | any           | オン           | +168.8 / 実行 |
 | Gen-2      | Rodin 3D Generate - Regular Generate, Detail Generate, Smooth Generate, Sketch Generate, Gen-2 Generate | —             | —              | 84.4 / 実行   |
+| — | Rodin 3D Rigging, Rodin 3D Smart Low-Poly | — | — | 226.3 / 実行 |
 
 **HighPack**（`addon_highpack`）は、そのモードのGen-2.5基本レートに **168.8** クレジットを追加します。
 
@@ -2050,18 +2051,20 @@ Text to Music の長さは 1～360 秒です。Music 1.5 は `auto` で歌詞に
 
 ### 3D: Hunyuan3D 3.6
 
-**Hunyuan3D 3.6: Text to Model** と **Hunyuan3D 3.6: Image(s) to Model** は `generate_type` に応じた固定レートで1回ごとに課金されます。テクスチャ解像度、PBR、ベイクしたライティングは価格に影響しません。
+**Hunyuan3D 3.6: Text to Model** と **Hunyuan3D 3.6: Image(s) to Model** は `generate_type`、テクスチャ解像度、そして Image(s) to Model では接続されたマルチビュー画像に応じた固定レートで1回ごとに課金されます。PBR とベイクしたライティングは価格に影響しません。
 
-| ノード | generate_type | マルチビュー画像 | クレジット |
-| :--- | :------------ | :--------------- | :------ |
-| Hunyuan3D 3.6: Text to Model | Geometry | — | 241.38 / 実行 |
-| Hunyuan3D 3.6: Text to Model | Normal | — | 603.46 / 実行 |
-| Hunyuan3D 3.6: Image(s) to Model | Geometry | 未接続 | 181.04 / 実行 |
-| Hunyuan3D 3.6: Image(s) to Model | Geometry | 接続済み | 241.38 / 実行 |
-| Hunyuan3D 3.6: Image(s) to Model | Normal | 未接続 | 422.42 / 実行 |
-| Hunyuan3D 3.6: Image(s) to Model | Normal | 接続済み | 603.46 / 実行 |
+| ノード | generate_type | テクスチャ解像度 | マルチビュー画像 | クレジット |
+| :--- | :------------ | :--------------- | :--------------- | :------ |
+| Hunyuan3D 3.6: Text to Model | Geometry | — | — | 181.04 / 実行 |
+| Hunyuan3D 3.6: Text to Model | Normal | `2k`, `4k` | — | 422.42 / 実行 |
+| Hunyuan3D 3.6: Text to Model | Normal | `8k` | — | 452.6 / 実行 |
+| Hunyuan3D 3.6: Image(s) to Model | Geometry | — | — | 150.87 / 実行 |
+| Hunyuan3D 3.6: Image(s) to Model | Normal | `2k`, `4k` | 未接続 | 392.25 / 実行 |
+| Hunyuan3D 3.6: Image(s) to Model | Normal | `2k`, `4k` | 接続済み | 512.94 / 実行 |
+| Hunyuan3D 3.6: Image(s) to Model | Normal | `8k` | 未接続 | 422.42 / 実行 |
+| Hunyuan3D 3.6: Image(s) to Model | Normal | `8k` | 接続済み | 543.11 / 実行 |
 
-マルチビューは `image_left`、`image_right`、`image_back` のいずれかが接続されている場合に適用されます。
+マルチビューは `image_left`、`image_right`、`image_back` のいずれかが接続されている場合に適用され、料金が変わるのは Normal 出力のみです。Geometry 出力はテクスチャなしのため、マルチビュー画像の有無で料金は同じです。
 
 ### 3D: 後処理
 

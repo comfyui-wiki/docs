@@ -3,7 +3,7 @@ title: "Цены на партнёрские узлы"
 description: "Цены партнёрских узлов в кредитах для всех провайдеров, включая Anthropic, OpenAI, Kling и Luma, с разбивкой по моделям, типам токенов и генерации."
 sidebarTitle: "Цены"
 mode: "wide"
-translationSourceHash: 522f95ad
+translationSourceHash: 4da34c99
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -44,12 +44,12 @@ translationBlockHashes:
   "Recast": 08972adb
   "Recraft": 73791cd5
   "Reve": 02eb39a9
-  "Rodin 3D": 2eb41834
+  "Rodin 3D": 6db2ae40
   "Runway": bd14d7ff
   "Sandbase": fa5364de
   "Sonilo": 66cc2806
   "sync.so": 590402a9
-  "Tencent": 89e72f90
+  "Tencent": 1b8145ac
   "Topaz": f557fb17
   "Tripo": 0f44565f
   "TypeSafe": 414b3128
@@ -1947,6 +1947,7 @@ Pruna P-Video Upscale тарифицируется за секунду выхо�
 | Gen-2.5    |                                                                                                         | Extreme-High  | off            | 316.5 / запуск  |
 | Gen-2.5    |                                                                                                         | any           | on             | +168.8 / запуск |
 | Gen-2      | Rodin 3D Generate - Regular Generate, Detail Generate, Smooth Generate, Sketch Generate, Gen-2 Generate | —             | —              | 84.4 / запуск   |
+| — | Rodin 3D Rigging, Rodin 3D Smart Low-Poly | — | — | 226.3 / запуск |
 
 **HighPack** (`addon_highpack`) добавляет **168.8** кредитов к базовой ставке Gen-2.5 для этого режима.
 
@@ -2052,18 +2053,20 @@ Multiview применяется только к **Hunyuan3D: Image(s) to Model*
 
 ### 3D: Hunyuan3D 3.6
 
-**Hunyuan3D 3.6: Text to Model** и **Hunyuan3D 3.6: Image(s) to Model** тарифицируются фиксированной ставкой за запуск по `generate_type`. Разрешение текстуры, PBR и запечённое освещение на цену не влияют.
+**Hunyuan3D 3.6: Text to Model** и **Hunyuan3D 3.6: Image(s) to Model** тарифицируются фиксированной ставкой за запуск по `generate_type`, разрешению текстуры и, для Image(s) to Model, по подключённым изображениям Multiview. PBR и запечённое освещение на цену не влияют.
 
-| Узел | generate_type | Изображения Multiview | Кредиты |
-| :--- | :------------ | :-------------------- | :------ |
-| Hunyuan3D 3.6: Text to Model | Geometry | — | 241.38 / запуск |
-| Hunyuan3D 3.6: Text to Model | Normal | — | 603.46 / запуск |
-| Hunyuan3D 3.6: Image(s) to Model | Geometry | не подключены | 181.04 / запуск |
-| Hunyuan3D 3.6: Image(s) to Model | Geometry | подключены | 241.38 / запуск |
-| Hunyuan3D 3.6: Image(s) to Model | Normal | не подключены | 422.42 / запуск |
-| Hunyuan3D 3.6: Image(s) to Model | Normal | подключены | 603.46 / запуск |
+| Узел | generate_type | Разрешение текстуры | Изображения Multiview | Кредиты |
+| :--- | :------------ | :------------------ | :-------------------- | :------ |
+| Hunyuan3D 3.6: Text to Model | Geometry | — | — | 181.04 / запуск |
+| Hunyuan3D 3.6: Text to Model | Normal | `2k`, `4k` | — | 422.42 / запуск |
+| Hunyuan3D 3.6: Text to Model | Normal | `8k` | — | 452.6 / запуск |
+| Hunyuan3D 3.6: Image(s) to Model | Geometry | — | — | 150.87 / запуск |
+| Hunyuan3D 3.6: Image(s) to Model | Normal | `2k`, `4k` | не подключены | 392.25 / запуск |
+| Hunyuan3D 3.6: Image(s) to Model | Normal | `2k`, `4k` | подключены | 512.94 / запуск |
+| Hunyuan3D 3.6: Image(s) to Model | Normal | `8k` | не подключены | 422.42 / запуск |
+| Hunyuan3D 3.6: Image(s) to Model | Normal | `8k` | подключены | 543.11 / запуск |
 
-Multiview применяется, когда подключён `image_left`, `image_right` или `image_back`.
+Multiview применяется, когда подключён `image_left`, `image_right` или `image_back`, и меняет ставку только для вывода Normal. Вывод Geometry не содержит текстуры, поэтому стоит одинаково с изображениями Multiview и без них.
 
 ### 3D: постобработка
 
