@@ -2,23 +2,24 @@
 title: "Capacidades y límites de Comfy Router"
 sidebarTitle: "Capacidades y límites"
 description: "Elige Router o un proxy socio, planifica llamadas largas y entiende la recuperación, los límites de tasa y el almacenamiento de recursos."
-translationSourceHash: 67de97b5
+translationSourceHash: d5ccd79b
 translationFrom: development/comfy-router/limitations.mdx
 translationBlockHashes:
   "_intro": 6b871cf3
   "What Router supports": 1ef495de
-  "Queued submission": 2c142256
+  "Queued submission": 65cf4eff
   "Calls are cut off at a server deadline": c8724f59
   "Recovery depends on the provider": da9d8904
   "Request bodies are capped": 675b77c8
   "Requests are rate limited per caller": e9ecdda2
   "No progress while a call runs": 75d42d8d
   "Comfy charges and usage": b2f3b8c1
-  "Models without a pre-flight estimate": a295cd54
+  "Models without a pre-flight estimate": 042b5fec
   "Router does not cover every partner operation": 97498758
   "Model outputs and stored assets": 06c737c1
   "Next": be85b789
 ---
+
 
 
 
@@ -61,7 +62,7 @@ Si tu solicitud no puede permanecer abierta el tiempo suficiente, ponla en cola.
 
 Cinco modelos son solo síncronos por ahora y se rechazan con `403` / `not_enabled` si los envías a la cola: `elevenlabs/eleven_sfx_v2`, `elevenlabs/eleven_sfx_v3`, `elevenlabs/eleven_v3`, `elevenlabs/eleven_v4` y `elevenlabs/eleven_v4_turbo`. Devuelven bytes de audio sin procesar en lugar de un documento de resultado JSON, que la entrega en cola no tiene dónde almacenar. Ejecútalos en la ruta síncrona, que devuelve esos bytes con normalidad.
 
-Doce modelos solo admiten la entrega en cola y se rechazan con `403` / `not_enabled` en la ruta síncrona: `fal/crystal-video-upscaler`, `fal/recast-pro`, `ltx/ltx-video-alpha-gen`, `ltx/ltx-video-compositing`, `ltx/ltx-video-shot-edit`, `ltx/ltx-video-to-video-hdr`, `ltx/ltx-video-to-video-reframe`, `ltx/ltx-video-upscale`, `pruna/p-video-2-pro-avatar`, `pruna/p-video-2-pro-reference`, `pruna/p-video-upscale` y `veed/fabric-2.0`. Sus tareas pueden superar el tiempo que se mantiene abierta una llamada síncrona. Envía el mismo cuerpo a `POST /v2/models/{provider}/{model}/requests` y recoge el resultado de la cola.
+Trece modelos solo admiten la entrega en cola y se rechazan con `403` / `not_enabled` en la ruta síncrona: `fal/crystal-video-upscaler`, `fal/recast-pro`, `ltx/ltx-video-alpha-gen`, `ltx/ltx-video-compositing`, `ltx/ltx-video-shot-edit`, `ltx/ltx-video-to-video-hdr`, `ltx/ltx-video-to-video-reframe`, `ltx/ltx-video-upscale`, `meta/muse-video-2.0`, `pruna/p-video-2-pro-avatar`, `pruna/p-video-2-pro-reference`, `pruna/p-video-upscale` y `veed/fabric-2.0`. Sus tareas pueden superar el tiempo que se mantiene abierta una llamada síncrona. Envía el mismo cuerpo a `POST /v2/models/{provider}/{model}/requests` y recoge el resultado de la cola.
 
 Las operaciones de texto a video e imagen a video de LTX v1 devuelven bytes de video sin procesar por la misma razón, y la entrega en cola tampoco puede almacenarlos, pero solo están disponibles mediante el [proxy de socio](#router-no-cubre-todas-las-operaciones-de-los-socios) en `/proxy/ltx/v1/…`, no mediante un id de modelo de Router: todos los modelos del catálogo `ltx/*` resuelven a la operación v2 de envío y consulta que se puede poner en cola.
 
@@ -132,6 +133,8 @@ Esta lista se reduce a medida que crece la cobertura de estimaciones. Se genera 
 
 - **fal**: `fal/crystal-video-upscaler` (con precio según la duración o el tamaño de tu medio de entrada medido durante la ejecución), `fal/fal-seedance-2.0`, `fal/fal-seedance-2.5`, `fal/patina`, `fal/recast-pro` (con precio según la duración o el tamaño de tu medio de entrada medido durante la ejecución)
 
+- **gemini-decisions**: `gemini-decisions/gemini-decision-2` (con precio según el uso que el proveedor reporta después de la ejecución)
+
 - **heygen**: `heygen/starfish`
 
 - **kling**: `kling/kling-long-image-4.0`, `kling/videos-avatar-image2video`, `kling/videos-lip-sync`
@@ -150,13 +153,11 @@ Esta lista se reduce a medida que crece la cobertura de estimaciones. Se genera 
 
 - **pruna**: `pruna/p-video-2-pro-avatar` (con precio según la duración o el tamaño de tu medio de entrada medido durante la ejecución), `pruna/p-video-upscale` (con precio según la duración o el tamaño de tu medio de entrada medido durante la ejecución)
 
-- **quiver**: `quiver/arrow-2` (con precio según el uso que el proveedor reporta después de la ejecución), `quiver/arrow-2-telos` (con precio según el uso que el proveedor reporta después de la ejecución)
+- **quiver**: `quiver/arrow-2` (con precio según el uso que el proveedor reporta después de la ejecución), `quiver/arrow-2-telos` (con precio según el uso que el proveedor reporta después de la ejecución), `quiver/arrow-2.5` (con precio según el uso que el proveedor reporta después de la ejecución), `quiver/arrow-2.5-edit-svg` (con precio según el uso que el proveedor reporta después de la ejecución), `quiver/arrow-2.5-icon-edit` (con precio según el uso que el proveedor reporta después de la ejecución), `quiver/arrow-2.5-icon-set` (con precio según el uso que el proveedor reporta después de la ejecución), `quiver/arrow-2.5-image-to-svg` (con precio según el uso que el proveedor reporta después de la ejecución), `quiver/arrow-2.5-telos` (con precio según el uso que el proveedor reporta después de la ejecución), `quiver/arrow-2.5-telos-edit-svg` (con precio según el uso que el proveedor reporta después de la ejecución), `quiver/arrow-2.5-telos-icon-edit` (con precio según el uso que el proveedor reporta después de la ejecución), `quiver/arrow-2.5-telos-icon-set` (con precio según el uso que el proveedor reporta después de la ejecución), `quiver/arrow-2.5-telos-image-to-svg` (con precio según el uso que el proveedor reporta después de la ejecución)
 
 - **runware**: `runware/runware-gpt-image-2` (con precio según el uso que el proveedor reporta después de la ejecución), `runware/runware-gpt-image-2.5-flare` (con precio según el uso que el proveedor reporta después de la ejecución), `runware/runware-gpt-image-2.5-sunburst` (con precio según el uso que el proveedor reporta después de la ejecución), `runware/runware-nano-banana-2` (con precio según el uso que el proveedor reporta después de la ejecución), `runware/runware-nano-banana-pro` (con precio según el uso que el proveedor reporta después de la ejecución), `runware/runware-seedance-2.0` (con precio según el uso que el proveedor reporta después de la ejecución), `runware/runware-seedance-2.5` (con precio según el uso que el proveedor reporta después de la ejecución)
 
-- **synclabs**: `synclabs/sync-3` (con precio según la duración o el tamaño de tu medio de entrada medido durante la ejecución)
-
-- **tripo**: `tripo/p1-20260311-image-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/p1-20260311-multiview-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/p1-20260311-text-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/p2-20260801-image-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/p2-20260801-multiview-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/p2-20260801-text-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/v3.0-20250812-image-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/v3.0-20250812-multiview-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/v3.0-20250812-text-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/v3.1-20260211-image-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/v3.1-20260211-multiview-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/v3.1-20260211-text-to-model` (con precio según el uso que el proveedor reporta después de la ejecución)
+- **synclabs**: `synclabs/sync-3` (con precio según la duración o el tamaño de tu medio de entrada medido durante la ejecución)- **tripo**: `tripo/p1-20260311-image-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/p1-20260311-multiview-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/p1-20260311-text-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/p2-20260801-image-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/p2-20260801-multiview-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/p2-20260801-text-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/v3.0-20250812-image-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/v3.0-20250812-multiview-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/v3.0-20250812-text-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/v3.1-20260211-image-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/v3.1-20260211-multiview-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/v3.1-20260211-text-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/v3.5-20261108-image-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/v3.5-20261108-multiview-to-model` (con precio según el uso que el proveedor reporta después de la ejecución), `tripo/v3.5-20261108-text-to-model` (con precio según el uso que el proveedor reporta después de la ejecución)
 
 - **veed**: `veed/video-background-removal` (con precio según la duración o el tamaño de tu medio de entrada medido durante la ejecución), `veed/video-background-removal-fast` (con precio según la duración o el tamaño de tu medio de entrada medido durante la ejecución), `veed/video-background-removal-green-screen` (con precio según la duración o el tamaño de tu medio de entrada medido durante la ejecución)
 

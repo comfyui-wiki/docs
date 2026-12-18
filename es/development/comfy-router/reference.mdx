@@ -2,18 +2,19 @@
 title: "Referencia de la API de Comfy Router"
 sidebarTitle: "Referencia de la API"
 description: "Todos los endpoints, parámetros, respuestas y errores de Comfy Router, según el contrato de la API de Comfy."
-translationSourceHash: f4f847b2
+translationSourceHash: 0fde964e
 translationFrom: development/comfy-router/reference.mdx
 translationBlockHashes:
   "_intro": 3f6e5d23
   "Endpoints": bed19536
   "Error buckets": 9e85e9c9
-  "Response headers": ad7ee907
+  "Response headers": 19a5ef26
   "Pre-flight cost estimates": 4f89213b
-  "Result assets": 8b1883c2
+  "Result assets": 51b99109
   "Per-model input and output schemas": 61c6bde8
-  "Schemas": 504889bb
+  "Schemas": 73ab8e99
 ---
+
 
 
 
@@ -1570,6 +1571,12 @@ Las genera el propio Router, antes de la llamada al modelo o en torno a ella.
 </ResponseField>
 
 <ResponseField name="Retry-After" type="integer">
+  Segundos de espera antes de volver a leer este resultado.
+
+  Se envía en: `503`
+</ResponseField>
+
+<ResponseField name="Retry-After" type="integer">
   Segundos de espera antes de reintentar la misma solicitud con la misma `Idempotency-Key`.
 
   Se envía en: `409`, `502`, `504`
@@ -1611,6 +1618,10 @@ Las genera el propio Router, antes de la llamada al modelo o en torno a ella.
   Se envía solo en la lectura de estado mientras `status` es `IN_PROGRESS`: la estimación de Router, en segundos enteros, de la ejecución completa de la generación una vez que el proveedor la ha aceptado (no el tiempo restante y nunca el tiempo pasado en `IN_QUEUE`).
 </ResponseField>
 
+<ResponseField name="X-Comfy-Refusal-Category" type="string">
+  Por qué se levantó un rechazo por política de contenido, como vocabulario cerrado a nivel de Router: `real_person`, `copyright`, `sexual`, `violence`, `minor_safety`.
+</ResponseField>
+
 <ResponseField name="X-Comfy-Refusal-Subject" type="string">
   A qué entrada o salida se refería un rechazo por política de contenido, como vocabulario cerrado a nivel de Router: `input`, `output`, `input_text`, `input_image`, `input_video`, `input_audio`, `output_text`, `output_image`, `output_video`, `output_audio`.
 </ResponseField>
@@ -1620,11 +1631,10 @@ Las genera el propio Router, antes de la llamada al modelo o en torno a ella.
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Dropped-Params" type="string">
-  Una sola cadena codificada en JSON que contiene un arreglo de cadenas: decodifícala con un analizador de JSON en lugar de dividirla por comas, porque es una única cadena en el cable, no un arreglo OpenAPI separado por comas, y cada entrada es una oración que lleva sus propias comas. Está presente siempre que una traducción produjo el cuerpo de la solicitud de esta llamada y no pudo expresar uno o más campos nativos con exactitud en el proveedor que la sirvió, indicando cada campo descartado y por qué, ya sea que el llamador haya pedido esa traducción con `model_provider` (`strict_mode=false`, el valor predeterminado) o que la haya ejecutado un reintento automático de `fallback_provider`.
+  Una sola cadena codificada en JSON que contiene un arreglo de cadenas. Decodifícala con un analizador de JSON en lugar de dividirla por comas, porque es una sola cadena en tránsito, no un arreglo OpenAPI separado por comas, y cada entrada es una oración que lleva sus propias comas. Está presente siempre que una traducción haya producido el cuerpo de la solicitud de esta llamada y no haya podido expresar exactamente uno o más campos nativos en el proveedor que la atendió, indicando el nombre de cada campo descartado y el porqué, ya sea que el llamador haya pedido esa traducción con `model_provider` (`strict_mode=false`, el valor predeterminado) o que la haya ejecutado un reintento automático de `fallback_provider`.
 </ResponseField>
 
-<ResponseField name="X-Comfy-Router-Fallback-Provider" type="string">
-  Presente, con el nombre del proveedor, solo cuando `fallback_provider` reintentó realmente esta llamada contra un segundo proveedor y ese reintento tuvo éxito: el proveedor que finalmente sirvió la llamada, nunca uno que se intentó y también falló.
+<ResponseField name="X-Comfy-Router-Fallback-Provider" type="string">Presente, con el nombre del proveedor, solo cuando `fallback_provider` reintentó realmente esta llamada contra un segundo proveedor y ese reintento tuvo éxito: el proveedor que finalmente sirvió la llamada, nunca uno que se intentó y también falló.
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Provider" type="string">
@@ -1652,7 +1662,7 @@ Las genera el propio Router, antes de la llamada al modelo o en torno a ella.
 </ResponseField>
 
 <ResponseField name="X-Content-Type-Options" type="string">
-  Siempre `nosniff`, en cada ejecución exitosa de un modelo de Router.
+  Siempre `nosniff`, en toda ejecución exitosa de un modelo de Router.
 </ResponseField>
 
 <ResponseField name="X-Model-Concurrency-Current" type="integer">
@@ -1712,6 +1722,7 @@ Un modelo puede devolver URL de recursos, bytes en línea o ambos. Los proveedor
 | `bfl/*` | el recurso finalizado, y el recurso de caché de borrador cuando el resultado lo incluye | 24 horas |
 | modelos de video `byteplus/*` (`seedance`, `dreamina-seedance`) | el video finalizado, y la imagen del último fotograma cuando el resultado la incluye | 24 horas |
 | `fal/h3-max`, `fal/h3-max-turbo` | el video finalizado | 24 horas |
+| `meta/muse-video-2.0` | el video finalizado | 12 horas |
 | `minimax/*` | el video finalizado | 12 horas |
 | `mio/*` | el video finalizado | 24 horas |
 | `xai/*` | cada imagen generada, y el video finalizado | 24 horas |
@@ -1759,46 +1770,26 @@ Respuesta que se devuelve cuando se crea una tarea de Kling 3.0 Turbo.
 </ResponseField>
 
 <ResponseField name="data" type="object">
-</ResponseField>
+</ResponseField>### KlingV2Output
 
-### KlingV2Options
-
-Configuración general, como la dirección de callback y las opciones de marca de agua.
-
-**Campos**
-
-<ResponseField name="callback_url" type="string">
-  URL de notificación de callback para los resultados de la tarea. El servidor notifica cuando cambia el estado de la tarea. Se ignora: comfy-api elimina este campo antes de reenviarlo; Comfy Router consulta el estado en tu nombre.
-</ResponseField>
-
-<ResponseField name="external_task_id" type="string">
-  ID de tarea personalizado. No sobrescribe el ID de tarea generado por el sistema, pero se puede usar para consultas. Debe ser único dentro de una sola cuenta de usuario. Se ignora: comfy-api elimina este campo antes de reenviarlo; Comfy Router consulta el estado en tu nombre.
-</ResponseField>
-
-<ResponseField name="watermark_info" type="object">
-  Si se deben generar al mismo tiempo resultados con marca de agua. No se admiten marcas de agua personalizadas.
-</ResponseField>
-
-### KlingV2Output
-
-Un resultado generado. Los campos presentes dependen de `type` (video, imagen, audio, voz o elemento).
+Una salida generada. Los campos presentes dependen de `type` (video, image, audio, voice o element).
 
 **Campos**
 
 <ResponseField name="type" type="string">
-  Tipo de contenido del resultado. Uno de "video", "image", "audio", "voice" o "element".
+  Tipo de contenido de la salida. Uno de "video", "image", "audio", "voice" o "element".
 </ResponseField>
 
 <ResponseField name="id" type="string">
-  ID del resultado generado por el sistema.
+  ID de salida generado por el sistema.
 </ResponseField>
 
 <ResponseField name="url" type="string">
-  URL del resultado generado (con protección contra hotlinking). Se borra después de 30 días.
+  URL del resultado generado (protegida contra hotlinking). Se elimina después de 30 días.
 </ResponseField>
 
 <ResponseField name="watermark_url" type="string">
-  URL del resultado con marca de agua (con protección contra hotlinking).
+  URL del resultado con marca de agua (protegida contra hotlinking).
 </ResponseField>
 
 <ResponseField name="duration" type="string">
@@ -1810,11 +1801,11 @@ Un resultado generado. Los campos presentes dependen de `type` (video, imagen, a
 </ResponseField>
 
 <ResponseField name="mp3_url" type="string">
-  URL del MP3 del audio generado (con protección contra hotlinking).
+  URL MP3 del audio generado (protegida contra hotlinking).
 </ResponseField>
 
 <ResponseField name="wav_url" type="string">
-  URL del WAV del audio generado (con protección contra hotlinking).
+  URL WAV del audio generado (protegida contra hotlinking).
 </ResponseField>
 
 <ResponseField name="mp3_duration" type="string">
@@ -1835,9 +1826,7 @@ Un resultado generado. Los campos presentes dependen de `type` (video, imagen, a
 
 <ResponseField name="status" type="string">
   Estado del material. Uno de "succeeded" o "deleted".
-</ResponseField>
-
-### KlingV2QueryTaskResponse
+</ResponseField>### KlingV2QueryTaskResponse
 
 Respuesta que se devuelve al consultar tareas de Kling v2 por ID.
 
@@ -1857,11 +1846,9 @@ Respuesta que se devuelve al consultar tareas de Kling v2 por ID.
 
 <ResponseField name="data" type="array of object">
   Tareas que coinciden con la consulta.
-</ResponseField>
+</ResponseField>### KlingV2Task
 
-### KlingV2Task
-
-Un registro de tarea de Kling v2.
+Un registro de tarea individual de Kling v2.
 
 **Campos**
 
@@ -1894,29 +1881,27 @@ Un registro de tarea de Kling v2.
 </ResponseField>
 
 <ResponseField name="outputs" type="array of object">
-  Salidas generadas de la tarea.
+  Salidas generadas para la tarea.
 </ResponseField>
 
 <ResponseField name="billing" type="array of object">
   Detalles de facturación de la tarea.
-</ResponseField>
-
-### KlingV4Content
+</ResponseField>### KlingV4Content
 
 Un elemento de un arreglo `contents` de Kling 4.0. Los campos presentes dependen de `type`: un elemento "prompt" lleva `text`; un elemento de fotograma, "refer_image", "feature_video" o "base_video" lleva `url`; un elemento "element" lleva `element_id` y un elemento "voice" lleva `voice_id`, cada uno con su propio `id` para que el prompt pueda referirse a él.
 
 **Campos**
 
 <ResponseField name="type" type="string" required>
-  Tipo de entrada. Imagen a video acepta solo "prompt", "first_frame", "middle_frame" y "last_frame", y rechaza cualquier otro tipo. Omni video también acepta "refer_image", "feature_video" (un video de referencia), "base_video" (el video que se va a editar, como máximo uno), "element" (un sujeto, nombrado por `element_id`) y "voice" (una voz, nombrada por `voice_id`). Kling 4.0 Flash, tanto en sus rutas /proxy de imagen a video y omni video como con el id kling/kling-4.0-flash de Comfy Router, acepta un conjunto más reducido que Kling 4.0: "prompt" y "first_frame" para imagen a video, y "prompt", "first_frame", "refer_image", "feature_video", "base_video" y "element" para omni video, sin "voice".
+  Tipo de entrada. Imagen a video acepta solo "prompt", "first_frame", "middle_frame" y "last_frame", y rechaza cualquier otro tipo. Omni video también acepta "refer_image", "feature_video" (un video de referencia), "base_video" (el video a editar, como máximo uno), "element" (un sujeto, nombrado mediante `element_id`) y "voice" (una voz, nombrada mediante `voice_id`). Kling 4.0 Flash, tanto en sus rutas /proxy de imagen a video y omni video como con el id kling/kling-4.0-flash de Comfy Router, acepta un conjunto más reducido que Kling 4.0: "prompt" y "first_frame" para imagen a video, y "prompt", "first_frame", "refer_image", "feature_video", "base_video" y "element" para omni video, sin "voice".
 </ResponseField>
 
 <ResponseField name="text" type="string">
-  Prompt de texto, cuando type es "prompt". Hasta 26,000 caracteres en inglés o 11,000 caracteres en otros idiomas; comfy-api exige de 1 a 26,000 caracteres, y Kling rechaza por su cuenta el texto no inglés más largo. Haz referencia a otro elemento escribiendo @ seguido del `id` de ese elemento: con un elemento "element" cuyo `id` sea "hero" y un elemento "voice" cuyo `id` sea "narrator", escribe por ejemplo "@hero walks into the room and @narrator says hello".
+  Prompt de texto, cuando type es "prompt". Hasta 26,000 caracteres en inglés o 11,000 caracteres que no sean en inglés; comfy-api aplica de 1 a 26,000 caracteres, y Kling mismo rechaza el texto más largo que no sea en inglés. Refiere otro elemento escribiendo @ seguido del `id` de ese elemento: con un elemento element cuyo `id` es "hero" y un elemento voice cuyo `id` es "narrator", escribe por ejemplo "@hero walks into the room and @narrator says hello".
 </ResponseField>
 
 <ResponseField name="url" type="string">
-  URL de imagen o video, cuando type es un fotograma, "refer_image", "feature_video" o "base_video". Las imágenes también pueden ser Base64. Las imágenes son .jpg, .jpeg o .png de hasta 30MB, de al menos 300px por lado, con una relación de aspecto entre 2:5 y 5:2. Los videos son .mp4 o .mov de hasta 300MB y de 3 a 30 segundos de duración.
+  URL de imagen o video, cuando type es un fotograma, "refer_image", "feature_video" o "base_video". Las imágenes también pueden ser Base64. Las imágenes son .jpg, .jpeg o .png de hasta 30MB, con al menos 300px por lado y una relación de aspecto entre 2:5 y 5:2. Los videos son .mp4 o .mov de hasta 300MB y de 3 a 30 segundos de duración.
 </ResponseField>
 
 <ResponseField name="id" type="string">
@@ -1924,34 +1909,30 @@ Un elemento de un arreglo `contents` de Kling 4.0. Los campos presentes dependen
 </ResponseField>
 
 <ResponseField name="element_id" type="string">
-  ID de elemento de Kling, cuando type es "element". Un elemento es un sujeto (un personaje o un objeto) que ya existe en Kling; este elemento lo nombra y no lo sube. Kling limita los ID de elemento a la cuenta de Kling que los creó, así que un ID creado en otra cuenta de Kling no se resuelve. Hasta 7 elementos por solicitud de omni video. Un elemento de personaje de video se factura a la tarifa de entrada de video; comfy-api no puede distinguirlo a partir del `element_id`, así que la estimación puede contarlo a la tarifa menor.
+  ID de elemento de Kling, cuando type es "element". Un elemento es un sujeto (un personaje o un objeto) que ya existe en Kling; este elemento lo nombra y no lo sube. Kling limita los IDs de elemento a la cuenta de Kling que los creó, así que un ID creado en otra cuenta de Kling no se resuelve. Hasta 7 elementos por solicitud de omni video. Un elemento de personaje de video se factura a la tarifa de entrada de video; la estimación usa el reference_type almacenado del elemento propio de quien llama para distinguir los dos, así que un body que nombre cualquier otro id no obtiene estimación. Kling 4.0 Flash (sus rutas /proxy y el id kling/kling-4.0-flash del Router) no resuelve elementos para la estimación, así que un body de Flash que nombre cualquier elemento no obtiene estimación.
 </ResponseField>
 
 <ResponseField name="voice_id" type="string">
-  ID de voz de Kling, cuando type es "voice": una voz predefinida de Kling o una voz personalizada. Kling limita los ID de voz personalizada a la cuenta de Kling que los creó. Hasta 3 voces por solicitud de omni video. Kling 4.0 Flash (sus rutas /proxy y el id kling/kling-4.0-flash de Router) no acepta elementos "voice".
-</ResponseField>
+  ID de voz de Kling, cuando type es "voice": una voz predefinida de Kling o una voz personalizada. Kling limita los IDs de voz personalizados a la cuenta de Kling que los creó. Hasta 3 voces por solicitud de omni video. Kling 4.0 Flash (sus rutas /proxy y el id kling/kling-4.0-flash del Router) no acepta elementos voice.
+</ResponseField>### KlingV4FlashImage2VideoRequest
 
-### KlingV4FlashImage2VideoRequest
-
-Cuerpo de la solicitud para una generación de imagen a video de Kling 4.0 Flash a partir de una imagen del primer fotograma. La relación de aspecto sigue a la imagen. `settings.duration` y `settings.resolution` son obligatorios para que la solicitud nunca caiga en los valores predeterminados propios de Kling.
+Cuerpo de la solicitud para una generación de imagen a video con Kling 4.0 Flash a partir de una imagen de primer fotograma. La relación de aspecto sigue a la imagen. `settings.duration` y `settings.resolution` son requeridos para que la solicitud nunca recurra a los valores predeterminados de Kling.
 
 **Campos**
 
 <ResponseField name="contents" type="array of object" required>
-  El prompt y una imagen del primer fotograma. El tipo de cada elemento es "prompt" o "first_frame".
+  El prompt y una imagen de primer fotograma. El tipo de cada elemento es "prompt" o "first_frame".
 </ResponseField>
 
 <ResponseField name="settings" type="object" required>
-  Configuración de salida, como resolución y duración.
+  Configuración de salida, como la resolución y la duración.
 </ResponseField>
 
 <ResponseField name="options" type="object">
-  Configuración general, como la dirección de callback y las opciones de marca de agua.
-</ResponseField>
+  Configuración general, como las opciones de marca de agua. `callback_url` y `external_task_id` no son compatibles: ambos se eliminan, tanto en el nivel superior como dentro de `options`, antes de que la solicitud llegue a Kling. Consulta el estado usando el id de tarea de la respuesta de envío. Un `options` null explícito se trata como ausente.
+</ResponseField>### KlingV4FlashOmniVideoRequest
 
-### KlingV4FlashOmniVideoRequest
-
-Cuerpo de la solicitud para una generación omni-video de Kling 4.0 Flash. Hasta 15 entradas en total, con como máximo 10 imágenes, 5 videos (como máximo 1 "base_video") y 7 elementos. Una solicitud con "feature_video", "base_video" o un elemento de personaje de video se factura a la tarifa de entrada de video. `settings.resolution` es obligatorio, y también lo es `settings.duration` a menos que `contents` contenga un "base_video", para que la solicitud nunca caiga en los valores predeterminados propios de Kling.
+Cuerpo de la solicitud para una generación de video omni con Kling 4.0 Flash. Hasta 15 entradas en total, con un máximo de 10 imágenes, 5 videos (como máximo 1 "base_video") y 7 elementos. Una solicitud con un "feature_video", un "base_video" o un elemento de personaje en video se factura a la tarifa de entrada de video. `settings.resolution` es requerido, y también lo es `settings.duration` a menos que `contents` contenga un "base_video", para que la solicitud nunca caiga en los valores predeterminados propios de Kling.
 
 **Campos**
 
@@ -1964,17 +1945,15 @@ Cuerpo de la solicitud para una generación omni-video de Kling 4.0 Flash. Hasta
 </ResponseField>
 
 <ResponseField name="options" type="object">
-  Configuración general, como la dirección de callback y las opciones de marca de agua.
-</ResponseField>
+  Configuración general, como las opciones de marca de agua. `callback_url` y `external_task_id` no son compatibles: ambos se eliminan, en el nivel superior y dentro de `options`, antes de que la solicitud llegue a Kling. Consulta el estado por el id de la tarea que aparece en la respuesta de envío. Un `options` null explícito se trata como ausente.
+</ResponseField>### KlingV4FlashText2VideoRequest
 
-### KlingV4FlashText2VideoRequest
-
-Cuerpo de la solicitud para una generación de texto a video de Kling 4.0 Flash. `settings.duration` y `settings.resolution` son obligatorios para que la solicitud nunca caiga en los valores predeterminados propios de Kling. Kling 4.0 Flash solo renderiza 720p, de 3 a 20 segundos.
+Cuerpo de la solicitud para una generación de texto a video con Kling 4.0 Flash. `settings.duration` y `settings.resolution` son obligatorios para que la solicitud nunca caiga en los valores predeterminados propios de Kling. Kling 4.0 Flash solo genera en 720p, de 3 a 20 segundos.
 
 **Campos**
 
 <ResponseField name="prompt" type="string" required>
-  Prompt que puede incluir descripciones positivas y negativas. Hasta 26.000 caracteres en inglés o 11.000 caracteres que no sean inglés; comfy-api exige de 1 a 26.000 caracteres, y el propio Kling rechaza el texto no inglés más largo.
+  Prompt que puede incluir descripciones positivas y negativas. Hasta 26,000 caracteres en inglés o 11,000 en otros idiomas; comfy-api exige de 1 a 26,000 caracteres y Kling rechaza el texto no inglés más largo.
 
   1–26000 caracteres
 </ResponseField>
@@ -1984,12 +1963,10 @@ Cuerpo de la solicitud para una generación de texto a video de Kling 4.0 Flash.
 </ResponseField>
 
 <ResponseField name="options" type="object">
-  Configuración general, como las opciones de marca de agua. No se admiten `options.callback_url` ni `options.external_task_id`; Comfy Router rechaza una solicitud que establezca cualquiera de ellos dentro de `options`. Un `callback_url` o `external_task_id` de nivel superior no forma parte de este esquema y se elimina antes de que la solicitud llegue a Kling. Un `options` null explícito se trata como ausente.
-</ResponseField>
+  Configuración general, como las opciones de marca de agua. `callback_url` y `external_task_id` no son compatibles: ambos se eliminan, tanto en el nivel superior como dentro de `options`, antes de que la solicitud llegue a Kling. Consulta el estado por el id de tarea de la respuesta de envío. Un `options` nulo explícito cuenta como ausente.
+</ResponseField>### KlingV4Image2VideoRequest
 
-### KlingV4Image2VideoRequest
-
-Cuerpo de la solicitud para una generación de imagen a video con Kling 4.0 a partir de imágenes de primer, intermedio y último fotograma. La relación de aspecto sigue a las imágenes. El prompt es un elemento `contents` de tipo "prompt"; un `prompt` de nivel superior se rechaza en lugar de ignorarse. `settings.duration` y `settings.resolution` son obligatorios para que la solicitud nunca recurra a los valores predeterminados de Kling, que son la configuración más costosa.
+Cuerpo de la solicitud para una generación de imagen a video de Kling 4.0 a partir de imágenes de primer, intermedio y último fotograma. La relación de aspecto sigue a las imágenes. El prompt es un elemento de `contents` de tipo "prompt"; se rechaza un `prompt` de nivel superior en lugar de ignorarlo. `settings.duration` y `settings.resolution` son obligatorios para que la solicitud nunca recurra a los valores predeterminados propios de Kling, que son la configuración más costosa.
 
 **Campos**
 
@@ -1998,16 +1975,14 @@ Cuerpo de la solicitud para una generación de imagen a video con Kling 4.0 a pa
 </ResponseField>
 
 <ResponseField name="settings" type="object" required>
-  Configuración de salida, como la resolución y la duración.
+  Configuración de salida, como resolución y duración.
 </ResponseField>
 
 <ResponseField name="options" type="object">
-  Configuración general, como las opciones de marca de agua. `options.callback_url` y `options.external_task_id` no son compatibles con Kling 4.0; Comfy Router rechaza una solicitud que establezca cualquiera de los dos dentro de `options`. Un `options` nulo explícito se trata como ausente.
-</ResponseField>
+  Configuración general, como las opciones de marca de agua. No se admiten `callback_url` ni `external_task_id`: ambos se eliminan, en el nivel superior y dentro de `options`, antes de que la solicitud llegue a Kling. Consulta el estado mediante el id de tarea de la respuesta de envío. Un `options` null explícito se trata como ausente.
+</ResponseField>### KlingV4OmniVideoRequest
 
-### KlingV4OmniVideoRequest
-
-Cuerpo de la solicitud para una generación de video omni de Kling 4.0. El prompt es un elemento `contents` de tipo "prompt"; un `prompt` de nivel superior se rechaza en lugar de ignorarse. Hasta 15 entradas en total, con un máximo de 10 imágenes, 5 videos, 7 elementos y 3 voces. Una solicitud con un "feature_video", un "base_video" o un elemento de personaje en video se factura a la tarifa de entrada de video. `settings.resolution` es requerido, y también `settings.duration` a menos que `contents` contenga un "base_video", de modo que la solicitud nunca recurre a los valores predeterminados de Kling, que son la configuración más costosa.
+Cuerpo de la solicitud para una generación de video omni con Kling 4.0. El prompt es un elemento `contents` de tipo "prompt"; un `prompt` de nivel superior se rechaza en lugar de ignorarse. Hasta 15 entradas en total, con un máximo de 10 imágenes, 5 videos, 7 elementos y 3 voces. Una solicitud con un "feature_video", un "base_video" o un elemento de personaje de video se factura a la tarifa de entrada de video. `settings.resolution` es obligatorio, y también lo es `settings.duration` a menos que `contents` contenga un "base_video", de modo que la solicitud nunca recurra a los valores predeterminados de Kling, que son la configuración más costosa.
 
 **Campos**
 
@@ -2020,93 +1995,79 @@ Cuerpo de la solicitud para una generación de video omni de Kling 4.0. El promp
 </ResponseField>
 
 <ResponseField name="options" type="object">
-  Configuración general, como las opciones de marca de agua. `options.callback_url` y `options.external_task_id` no son compatibles con Kling 4.0; Comfy Router rechaza una solicitud que establezca cualquiera de los dos dentro de `options`. Un `options` con null explícito se trata como ausente.
-</ResponseField>
+  Configuración general, como las opciones de marca de agua. `callback_url` y `external_task_id` no son compatibles: ambos se eliminan, tanto en el nivel superior como dentro de `options`, antes de que la solicitud llegue a Kling. Consulta el estado mediante el id de tarea de la respuesta de envío. Un `options` nulo explícito se trata como ausente.
+</ResponseField>### KlingV4Text2VideoOptions
 
-### KlingV4Text2VideoOptions
-
-Configuración general, como las opciones de marca de agua. `options.callback_url` y `options.external_task_id` no son compatibles con Kling 4.0; Comfy Router rechaza cualquier solicitud que establezca alguno de ellos dentro de `options`. Un `callback_url` o un `external_task_id` de nivel superior no forma parte de este esquema y se elimina antes de que la solicitud llegue a Kling.
+Configuración general, como las opciones de marca de agua. `callback_url` y `external_task_id` no son compatibles. `/v2/models` rechaza una solicitud que establezca cualquiera de los dos dentro de `options`; `/v2/native` y `/proxy` eliminan ambos antes de que la solicitud llegue a Kling.
 
 **Campos**
 
 <ResponseField name="watermark_info" type="object">
-  Indica si se deben generar resultados con marca de agua al mismo tiempo. No se admiten marcas de agua personalizadas. Un null explícito se trata como ausente, igual que lo hacen la comprobación de Kling 4.0 en /proxy y Kling.
-</ResponseField>
-
-### KlingV4Text2VideoRequest
+  Indica si se deben generar resultados con marca de agua al mismo tiempo. No se admiten marcas de agua personalizadas. Un null explícito se trata como ausente, tal como lo hacen la comprobación de Kling 4.0 en /proxy y Kling.
+</ResponseField>### KlingV4Text2VideoRequest
 
 Cuerpo de la solicitud para una generación de texto a video con Kling 4.0. `settings.duration` y `settings.resolution` son requeridos para que la solicitud nunca recurra a los valores predeterminados de Kling, que son la configuración más costosa.
 
 **Campos**
 
 <ResponseField name="prompt" type="string" required>
-  Prompt que puede incluir descripciones positivas y negativas. Hasta 26,000 caracteres en inglés u 11,000 caracteres en otros idiomas; comfy-api aplica un límite de 1 a 26,000 caracteres, y Kling rechaza el texto más largo que no esté en inglés.
+  Prompt que puede incluir descripciones positivas y negativas. Hasta 26,000 caracteres en inglés o 11,000 caracteres que no sean en inglés; comfy-api exige entre 1 y 26,000 caracteres, y Kling rechaza el texto que no sea en inglés más largo.
 
   1–26000 caracteres
 </ResponseField>
 
 <ResponseField name="settings" type="object" required>
-  Configuración de salida, como la resolución, la relación de aspecto y la duración.
+  Configuración de salida, como resolución, relación de aspecto y duración.
 </ResponseField>
 
 <ResponseField name="options" type="object">
-  Configuración general, como las opciones de marca de agua. `options.callback_url` y `options.external_task_id` no son compatibles con Kling 4.0; Comfy Router rechaza una solicitud que establezca cualquiera de ellos dentro de `options`. Un `callback_url` o `external_task_id` de nivel superior no forma parte de este esquema y se elimina antes de que la solicitud llegue a Kling. Un valor `null` explícito en `options` se trata como ausente, igual que lo hacen la comprobación de Kling 4.0 en /proxy y Kling.
-</ResponseField>
+  Configuración general, como las opciones de marca de agua. `callback_url` y `external_task_id` no son compatibles: ambos se eliminan, tanto en el nivel superior como dentro de `options`, antes de que la solicitud llegue a Kling. Consulta el estado mediante el id de la tarea en la respuesta de envío. Un `options` nulo explícito se trata como ausente, igual que lo hacen la comprobación de Kling 4.0 en /proxy y Kling.
+</ResponseField>### RouterAsset
 
-### RouterAsset
-
-Una salida guardada, nombrada por el id del recurso con el que se importó, en `RouterQueueStatusFields.assets`. Es una comodidad sobre `asset_outputs`, que incluye una entrada para cada salida cuyo `RouterAssetOutput.status` sea `saved`, en el mismo orden.
+Una salida guardada, nombrada por el id de recurso con el que se importó, en `RouterQueueStatusFields.assets`. Una alternativa simplificada a `asset_outputs`, que incluye una entrada por cada salida cuyo `RouterAssetOutput.status` es `saved`, en el mismo orden.
 
 **Campos**
 
 <ResponseField name="asset_id" type="string" required>
   El id del recurso en la biblioteca de recursos de Cloud.
-</ResponseField>
+</ResponseField>### RouterAssetOutput
 
-### RouterAssetOutput
-
-El resultado de guardado propio de una salida generada, en `RouterQueueStatusFields.asset_outputs`. Solo lo redacta Router: `reason` nunca es texto de un socio, contenido de salida ni una URL.
+El resultado de guardado propio de una salida generada, en `RouterQueueStatusFields.asset_outputs`. Redactado únicamente por Router: `reason` nunca es texto del socio, contenido de la salida ni una URL.
 
 **Campos**
 
 <ResponseField name="output_index" type="integer" required>
-  La posición de la salida en el documento de salida propio de la solicitud, el mismo índice con el que se hace referencia a esa salida en otras partes de ese documento.
+  La posición de la salida en el documento de salidas de la propia solicitud, el mismo índice con el que se hace referencia a esa salida en otras partes de ese documento.
 </ResponseField>
 
 <ResponseField name="status" type="RouterAssetOutputStatus" required>
-  Indica si se guardó una salida generada, en `RouterAssetOutput.status`. Siempre es una respuesta final para esa salida en particular: nunca `pending` ni `saving`, que describen el guardado en su conjunto (`RouterAssetSaveStatus`) en lugar del resultado propio de una salida individual.
+  Si una salida generada se guardó, en `RouterAssetOutput.status`. Siempre es una respuesta final para esa salida: nunca `pending` ni `saving`, que describen el guardado en su conjunto (`RouterAssetSaveStatus`) y no el resultado propio de una salida individual.
 
   Tipo: [`RouterAssetOutputStatus`](#routerassetoutputstatus)
 </ResponseField>
 
 <ResponseField name="asset_id" type="string">
-  El id del asset con el que se guardó esta salida, en la biblioteca de assets de Cloud. Presente solo cuando `status` es `saved`.
+  El id del recurso con el que se guardó esta salida, en la biblioteca de recursos de Cloud. Presente solo cuando `status` es `saved`.
 </ResponseField>
 
 <ResponseField name="reason" type="string">
-  Un motivo, redactado por Router, por el que no se guardó esta salida. Presente solo cuando `status` no es `saved`.
-</ResponseField>
+  Un motivo redactado por Router por el que esta salida no se guardó. Presente solo cuando `status` no es `saved`.
+</ResponseField>### RouterAssetOutputStatus
 
-### RouterAssetOutputStatus
+Indica si se guardó una salida generada, en `RouterAssetOutput.status`. Siempre es una respuesta final para esa salida en particular: nunca `pending` ni `saving`, que describen el guardado en su conjunto (`RouterAssetSaveStatus`) en lugar del resultado propio de una salida individual.
 
-Indica si un resultado generado se guardó, en `RouterAssetOutput.status`. Siempre es una respuesta final para ese resultado: nunca `pending` ni `saving`, que describen el guardado en su conjunto (`RouterAssetSaveStatus`) y no el desenlace propio de un resultado individual.
+Tipo: `string`### RouterAssetSaveStatus
 
-Tipo: `string`
+Indica en qué punto está el guardado de la salida generada de una solicitud `persist_outputs`, en `RouterQueueStatusFields.asset_save_status`. `pending` - aceptada, el guardado aún no ha comenzado. `saving` - iniciado, sin finalizar. `saved` - todas las salidas se guardaron. `failed` - ninguna salida se guardó. `partial` - algunas salidas se guardaron y otras no; consulta `asset_outputs` para ver cuáles y por qué. `not_applicable` - no había nada que guardar: la ejecución falló o se canceló, o el espacio de trabajo está bajo retención cero de datos. Un guardado `failed` o `partial` nunca cambia el `status` ni el `error_type` de la propia solicitud, el cargo, ni el resultado almacenado; una solicitud que generó correctamente sigue `COMPLETED` sin `error_type`, sin importar cómo terminó su guardado.
 
-### RouterAssetSaveStatus
+Tipo: `string`### RouterBilledWorkspace
 
-Indica el estado del guardado de la salida generada de una solicitud `persist_outputs`, en el campo `RouterQueueStatusFields.asset_save_status`. `pending`: solicitud admitida, el guardado no ha comenzado. `saving`: iniciado, no finalizado. `saved`: se guardaron todas las salidas. `failed`: no se guardó ninguna salida. `partial`: algunas salidas se guardaron y otras no; consulta `asset_outputs` para saber cuáles y por qué. `not_applicable`: no había nada que guardar: la ejecución falló o se canceló, o el espacio de trabajo está bajo retención de datos cero. Un guardado `failed` o `partial` nunca cambia el `status` ni el `error_type` de la propia solicitud, el cobro ni el resultado almacenado: una solicitud que se generó correctamente permanece `COMPLETED` sin `error_type`, sin importar cómo haya terminado su guardado.
-
-Tipo: `string`
-
-### RouterBilledWorkspace
-
-La cartera que se habría cobrado a una llamada rechazada, en `RouterErrorResponse.billed_workspace`. Responde a «¿qué cartera está vacía?»: no es necesariamente el espacio de trabajo que la interfaz del llamador tiene Seleccionado en este momento, y la credencial personal de un Miembro del Equipo nombra aquí su cartera personal incluso mientras un Equipo con fondos está abierto. Presente solo junto con `denied_reason`.
+La billetera que habría recibido el cobro de una llamada rechazada, en `RouterErrorResponse.billed_workspace`. Responde a "¿qué billetera está vacía?": no es necesariamente el espacio de trabajo que la interfaz del llamador tiene seleccionado en ese momento, y la credencial personal de un miembro del equipo nombra aquí su billetera personal incluso mientras hay un equipo con fondos abierto. Presente solo junto con `denied_reason`.
 
 **Campos**
 
 <ResponseField name="id" type="string">
-  El id del espacio de trabajo de Comfy Cloud. Ausente en la vía Clásica.
+  El id del espacio de trabajo de Cloud. Ausente en el carril clásico.
 </ResponseField>
 
 <ResponseField name="type" type="string" required>
@@ -2114,23 +2075,19 @@ La cartera que se habría cobrado a una llamada rechazada, en `RouterErrorRespon
 </ResponseField>
 
 <ResponseField name="rail" type="string">
-  `legacy` cuando la llamada factura al cliente Metronome previo al espacio de trabajo del llamador en lugar de a un espacio de trabajo de Comfy Cloud; ese cliente no tiene id de espacio de trabajo. Ausente para un espacio de trabajo de Comfy Cloud.
-</ResponseField>
+  `legacy` cuando la llamada factura al cliente de Metronome anterior a los espacios de trabajo del llamador en lugar de a un espacio de trabajo de Cloud; ese cliente no tiene id de espacio de trabajo. Ausente para un espacio de trabajo de Cloud.
+</ResponseField>### RouterChargesOnPolicyRejection
 
-### RouterChargesOnPolicyRejection
+Indica si se cobra un rechazo por política de contenido para este modelo. Trata un valor Desconocido como potencialmente cobrado.
 
-Indica si se cobra un rechazo por política de contenido para este modelo. Trata un valor desconocido como posiblemente cobrado.
+Tipo: `string`### RouterCostEstimate
 
-Tipo: `string`
-
-### RouterCostEstimate
-
-Una estimación previa de lo que costará esta llamada, en dólares estadounidenses, calculada antes del despacho al precio de lista estándar de Comfy o, en el caso de un modelo cuyo costo factura el proveedor, a partir de la lista de precios publicada por el proveedor. En ese caso de costo reportado por el proveedor, `source: exact` solo se devuelve para un pequeño conjunto de modelos que lo han aceptado, y solo cuando la lista de precios publicada determina por completo la cifra (todos los campos que influyen en el precio estaban indicados, o quedaron en un valor predeterminado que no puede cambiarla); cualquier otra cotización de costo reportado por el proveedor es `estimated`, incluidas algunas que la lista determinaría por completo. En cualquier caso, la ejecución se factura por el importe que reporte el proveedor al finalizar, nunca por la cifra cotizada de forma literal. No refleja tarifas de contrato ni específicas del cliente: a un espacio de trabajo con precios negociados se le cotiza el precio de lista y se le cobra su tarifa contractual, y `source: exact` entonces significa exacto al precio de lista, no el cargo de ese espacio de trabajo. No es el cargo final: el cargo liquidado en los registros de uso y facturación de tu espacio de trabajo es lo que pagas. `X-Comfy-Credits-Used`, que se reporta después de la ejecución, es una cifra a posteriori redondeada, no un recibo. `source` indica cuánto confiar en el número: `exact` lleva `amount`; `free` lleva `amount` "0" (la tarifa de precios valora esta solicitud en cero); `estimated` lleva `min_amount` y `max_amount` y ningún `amount`; `unknown` no lleva ninguno de los dos y sí un `reason`. Nunca interpretes un `amount` ausente como gratis. No es un bloqueo de precio: consulta `pricing_as_of`.
+Es una estimación previa de lo que costará esta llamada, en dólares estadounidenses, con el precio fijado antes del despacho según la tarifa estándar de Comfy, o, para un modelo que se cobra al costo que reporta su proveedor, según la lista de precios publicada por el proveedor. En ese caso de reporte del proveedor, `source: exact` solo se devuelve para un pequeño conjunto de modelos que lo han aceptado, y solo cuando la lista de precios publicada determina por completo la cifra (todos los campos que influyen en el precio se declararon, o quedaron en un valor predeterminado que no puede cambiarla); cualquier otra cotización reportada por el proveedor es `estimated`, incluso algunas que la lista determinaría por completo. En cualquiera de los dos casos, la ejecución se cobra por el monto que reporta el proveedor una vez que termina, nunca por la cifra cotizada al pie de la letra. No refleja tarifas contractuales ni específicas del cliente: a un espacio de trabajo con precios negociados se le cotiza el precio de lista y se le cobra su tarifa contractual, y `source: exact` entonces significa exacto al precio de lista, no el cargo de ese espacio de trabajo. No es el cargo final: lo que pagas es el cargo liquidado que aparece en los registros de uso y facturación de tu espacio de trabajo. `X-Comfy-Credits-Used`, que se informa después de la ejecución, es una cifra redondeada a posteriori, no un recibo. `source` indica cuánto confiar en el número: `exact` incluye `amount`; `free` incluye `amount` "0" (la tarifa valora esta solicitud en cero); `estimated` incluye `min_amount` y `max_amount` y no incluye `amount`; `unknown` no incluye ninguno de los dos e incluye un `reason`. Nunca interpretes un `amount` ausente como gratis. No es un precio garantizado: consulta `pricing_as_of`.
 
 **Campos**
 
 <ResponseField name="source" type="string" required>
-  `exact` | `estimated` | `free` | `unknown`; interpreta cualquier otro valor como `unknown`. Tanto `exact` como `estimated` etiquetan una estimación; ninguno es el cargo final. `free` significa que la tarifa de precios valora esta solicitud en cero, por lo que `amount` es "0". `unknown` no lleva ninguna cifra.
+  `exact` | `estimated` | `free` | `unknown`; interpreta cualquier otro valor como `unknown`. Tanto `exact` como `estimated` etiquetan una estimación; ninguna de las dos es el cargo final. `free` significa que la tarifa valora esta solicitud en cero, así que `amount` es "0". `unknown` no incluye ninguna cifra.
 </ResponseField>
 
 <ResponseField name="currency" type="string" required>
@@ -2138,19 +2095,19 @@ Una estimación previa de lo que costará esta llamada, en dólares estadouniden
 </ResponseField>
 
 <ResponseField name="amount" type="string">
-  El costo estimado en dólares como una cadena decimal, por ejemplo "0.04", con hasta 8 decimales y sin exponente. Un precio cobrable inferior a un centavo nunca se representa como "0"; solo una cotización `free` indica "0". Presente solo cuando `source` es `exact` o `free`. No es el cargo final: lo es el cargo liquidado en los registros de uso y facturación de tu espacio de trabajo.
+  El costo estimado en dólares como una cadena decimal, por ejemplo "0.04", con hasta 8 decimales y sin exponente. Un precio cobrable menor a un centavo nunca se muestra como "0"; solo una cotización `free` se lee "0". Presente solo cuando `source` es `exact` o `free`. No es el cargo final: lo es el cargo liquidado en los registros de uso y facturación de tu espacio de trabajo.
 </ResponseField>
 
 <ResponseField name="min_amount" type="string">
-  El extremo inferior de la estimación en dólares como una cadena decimal. Es una estimación, no un mínimo garantizado: una llamada puede facturarse menos, por ejemplo cuando el proveedor devuelve menos de lo que pidió la solicitud (como ninguna imagen), cuando la estimación es un precio típico aprendido de llamadas anteriores, o cuando el precio no aumenta de forma constante con la cantidad solicitada. Presente solo cuando `source` es `estimated`.
+  El extremo inferior de la estimación en dólares como una cadena decimal. Es una estimación, no un piso garantizado: una llamada puede cobrarse menos, por ejemplo cuando el proveedor devuelve menos de lo que solicitó la petición (como ninguna imagen), cuando la estimación es un precio típico aprendido de llamadas anteriores, o cuando el precio no aumenta de forma constante con la cantidad solicitada. Presente solo cuando `source` es `estimated`.
 </ResponseField>
 
 <ResponseField name="max_amount" type="string">
-  El extremo superior de la estimación en dólares como una cadena decimal. Es una estimación, no un tope garantizado: una llamada puede facturarse más, por ejemplo cuando el proveedor devuelve más de lo solicitado (como más imágenes de las pedidas), cuando la estimación se aprende de llamadas anteriores, o cuando el precio no aumenta de forma constante con la cantidad solicitada. Presente solo cuando `source` es `estimated`.
+  El extremo superior de la estimación en dólares como una cadena decimal. Es una estimación, no un tope garantizado: una llamada puede cobrarse más, por ejemplo cuando el proveedor devuelve más de lo solicitado (como más imágenes de las pedidas), cuando la estimación se aprende de llamadas anteriores, o cuando el precio no aumenta de forma constante con la cantidad solicitada. Presente solo cuando `source` es `estimated`.
 </ResponseField>
 
 <ResponseField name="amount_cents" type="number">
-  La misma cifra en centavos de dólar, sin redondear, para cálculos. Presente junto con `amount`.
+  La misma cifra en centavos de dólar, sin redondear, para hacer cálculos. Presente junto con `amount`.
 
   double
 </ResponseField>
@@ -2168,106 +2125,99 @@ Una estimación previa de lo que costará esta llamada, en dólares estadouniden
 </ResponseField>
 
 <ResponseField name="credits" type="number">
-  `amount` en créditos de Comfy usando la conversión de la plataforma ($1 = 211 créditos), redondeado a 2 decimales: la cifra que se espera que lleve `X-Comfy-Credits-Used` para una cotización `exact` de al menos 0.005 créditos (por debajo de eso, el encabezado conserva hasta 6 decimales, así que puede llevar una cifra distinta de cero donde esto dice `0`). Ese encabezado es una cifra a posteriori redondeada, no un recibo; el cargo liquidado en los registros de uso y facturación de tu espacio de trabajo es el definitivo.
+  `amount` en créditos de Comfy usando la conversión de la plataforma ($1 = 211 créditos), redondeado a 2 decimales: la cifra que se espera que incluya `X-Comfy-Credits-Used` para una cotización `exact` de al menos 0.005 créditos (por debajo de eso, el encabezado conserva hasta 6 decimales, así que puede incluir una cifra distinta de cero donde esto se lee `0`). Ese encabezado es una cifra redondeada a posteriori, no un recibo; el cargo liquidado en los registros de uso y facturación de tu espacio de trabajo es definitivo.
 
   double
 </ResponseField>
 
 <ResponseField name="provider" type="string" required>
-  El tramo de proveedor al que corresponde esta cotización. En un envío en cola, es el tramo que se ejecutará. Cuando quien llama no indicó ningún `model_provider`, Comfy Router selecciona el proveedor que presta el servicio, y este valor puede ser `comfy` (lo que significa que Comfy Router eligió el tramo) en lugar del nombre de un proveedor específico.
+  El tramo de proveedor al que corresponde esta cotización. En un envío en cola, es el tramo que se ejecutará. Cuando quien llama no indicó ningún `model_provider`, Comfy Router selecciona el proveedor que presta el servicio, y este valor puede ser `comfy`, lo que significa que Comfy Router eligió el tramo, en lugar de un nombre de proveedor específico.
 </ResponseField>
 
 <ResponseField name="model" type="RouterModelId" required>
-  Un ID canónico de modelo de Comfy Router, `{provider}/{model}`, exactamente el valor que direcciona el modelo en `POST /v2/models/{provider}/{model}`, de modo que quien llama puede interpolarlo en esa ruta sin volver a derivarlo de nada. Su `pattern` es `RouterProviderSegment` y `RouterModelSegment` unidos por una sola `/`, y `maxLength` es su suma más ese separador.
+  Un ID de modelo canónico de Comfy Router, `{provider}/{model}`, exactamente el valor que direcciona el modelo en `POST /v2/models/{provider}/{model}`, de modo que quien llama puede interpolarlo en esa ruta sin volver a derivarlo de nada. Su `pattern` es `RouterProviderSegment` y `RouterModelSegment` unidos por una sola `/`, y `maxLength` es su suma más ese separador.
 
   Tipo: [`RouterModelId`](#routermodelid) -- ID de modelo, por ejemplo `anthropic/claude-opus-4-6`, hasta 193 caracteres
 </ResponseField>
 
 <ResponseField name="pricing_as_of" type="string" required>
-  Cuándo se obtuvo la tarifa de precios con la que se cotizó esto. La estimación no es un bloqueo de precio: la ejecución se cobra a las tarifas vigentes cuando se tarifica, no en este instante. Una cotización `estimated` tomada de la lista de precios publicada por el proveedor (un modelo cuyo costo factura el proveedor) lleva en su lugar la fecha en que se leyó esa lista. Una cotización cuya cantidad facturable se predice a partir de un calendario publicado por el proveedor y luego se tarifica con la tarifa de precios lleva la más antigua entre la fecha de lectura de ese calendario y el momento de obtención de la tarifa, tanto para una respuesta `exact` como para una `estimated` (un modelo cuyos créditos factura el proveedor es el caso `estimated`). Siempre que no se leyó ninguna tarifa de precios (`reason: pricing_unavailable`, `byok`, o una llamada `not_quotable` que no puede cotizarse con ninguna tarifa), esto indica cuándo se respondió la cotización.
+  Cuándo se obtuvo la tarifa con la que se cotizó esta estimación. La estimación no es un precio garantizado: a la ejecución se le cobran las tarifas vigentes cuando se valora, no las de este instante. Una cotización `estimated` tomada de la lista de precios publicada por el proveedor (un modelo que se cobra al costo que reporta su proveedor) incluye en su lugar la fecha en que se leyó esa lista. Una cotización cuya cantidad facturable se predice a partir de un calendario publicado por el proveedor y luego se valora con la tarifa incluye la más antigua entre la fecha de lectura de ese calendario y la hora de obtención de la tarifa, tanto para una respuesta `exact` como para una `estimated` (un modelo que se cobra los créditos que reporta su proveedor es el caso `estimated`). Siempre que no se haya leído ninguna tarifa (`reason: pricing_unavailable`, `byok` o una llamada `not_quotable` que no se puede valorar con ninguna tarifa), esto es el momento en que se respondió la cotización.
 
   date-time
-</ResponseField>
+</ResponseField><ResponseField name="reason" type="string">
+  Presente solo cuando `source` es `unknown`: `not_quotable` (Router no puede cotizar esta llamada antes de que se ejecute: su precio depende de lo que el proveedor informe de vuelta, o el cuerpo no acota una cantidad facturable), `unpriced_model` (la tarifa de precios no asigna precio a esta solicitud), `byok` (solo en envíos en cola: la ejecución usa tu propia clave del proveedor, así que Comfy no factura nada por ella) o `pricing_unavailable` (solo en envíos en cola: no se pudo leer la tarifa de precios cuando la solicitud fue admitida; esto es transitorio y la ejecución se sigue facturando como de costumbre). Interpreta cualquier otro valor como `not_quotable`.
+</ResponseField>### RouterErrorResponse
 
-<ResponseField name="reason" type="string">
-  Presente solo cuando `source` es `unknown`: `not_quotable` (Router no puede calcular el precio de esta llamada antes de que se ejecute: su precio depende de lo que el proveedor informe de vuelta, o el cuerpo no delimita una cantidad facturable), `unpriced_model` (la tarjeta de tarifas no asigna precio a esta solicitud), `byok` (solo en envíos en cola: la ejecución usa tu propia clave de proveedor, así que Comfy no cobra nada por ella), o `pricing_unavailable` (solo en envíos en cola: no se pudo leer la tarjeta de tarifas cuando se admitió la solicitud; esto es transitorio y la ejecución se cobra igual que siempre). Interpreta cualquier otro valor como `not_quotable`.
-</ResponseField>
-
-### RouterErrorResponse
-
-Cuerpo de error para fallos de autenticación, acceso, búsqueda de modelo, cuota y transporte del proveedor.
+Cuerpo de error para fallos de autenticación, acceso, búsqueda de modelos, cuota y transporte del proveedor.
 
 **Campos**
 
 <ResponseField name="detail" type="string" required>
-  Descripción legible del fallo, segura para mostrar a un usuario final. No se analiza automáticamente: ramifica según `error_type`. Para `model_not_found` en un modelo retirado, `detail` dice `<id> was retired on <YYYY-MM-DD>; use <successor>` cuando hay un sucesor registrado y visible para quien llama, o solo `<id> was retired on <YYYY-MM-DD>` cuando no lo hay, en lugar de la lista habitual de sugerencias. Un sucesor nombrado aquí siempre es un ID de catálogo activo al que la llamada puede redirigirse. Un modelo cuya fecha de retirada todavía está en el futuro no está retirado: sigue apareciendo en `GET /v2/models` y sigue siendo ejecutable hasta esa fecha. Como el resto de `detail`, este texto de retirada es para mostrar y no conlleva ninguna garantía de compatibilidad. Dos excepciones documentadas a la regla de no analizar automáticamente: en `POST /v2/models/{provider}/{model}` el `409` se responde a tres condiciones no relacionadas que comparten el bucket `invalid_input`, y solo `detail` las distingue: un `detail` que empieza por "this request's `image` selects the edit operation" es el rechazo de `model_provider` en multipart, y un `detail` que empieza por `this request resolved a BYOK credential` es el rechazo de `model_provider` por BYOK; ninguno se resuelve con una nueva `Idempotency-Key`. Cualquier otro `409` de `invalid_input` en esa ruta es el conflicto de clave. Ambos prefijos son términos de contrato estables y se pueden comparar. En ningún otro sitio ramificar según `detail` conlleva una garantía de compatibilidad.
+  Descripción legible por humanos del fallo, segura de mostrar a un usuario final. No se procesa de forma mecánica: ramifica según `error_type`. Para `model_not_found` en un modelo retirado, `detail` dice `<id> was retired on <YYYY-MM-DD>; use <successor>` cuando hay un sucesor registrado y visible para quien llama, o solo `<id> was retired on <YYYY-MM-DD>` cuando no lo hay, en lugar de la lista habitual de sugerencias. Un sucesor nombrado aquí es siempre un ID de catálogo activo al que se puede redirigir la llamada. Un modelo cuya fecha de fin de soporte aún está en el futuro no está retirado: sigue apareciendo en `GET /v2/models` y sigue siendo ejecutable hasta esa fecha. Como el resto de `detail`, esta redacción de retiro es para mostrar y no ofrece ninguna garantía de compatibilidad. Dos excepciones documentadas a la regla de no procesar mecánicamente: en `POST /v2/models/{provider}/{model}` el `409` responde a tres condiciones no relacionadas que comparten el bucket `invalid_input`, y solo `detail` las distingue: un `detail` que empieza con "this request's `image` selects the edit operation" es el rechazo de `model_provider` en multipart, y un `detail` que empieza con `this request resolved a BYOK credential` es el rechazo de `model_provider` por BYOK; ninguno se resuelve con una nueva `Idempotency-Key`. Cualquier otro `409` de `invalid_input` en esa ruta es el conflicto de clave. Ambos prefijos son términos de contrato estables y se pueden comparar. En ningún otro lugar ramificar según `detail` ofrece una garantía de compatibilidad.
 </ResponseField>
 
 <ResponseField name="error_type" type="RouterErrorType" required>
-  Bucket grueso y legible por máquina para un fallo del Router, replicado en el encabezado de respuesta `X-Comfy-Error-Type` para que quien llama pueda ramificar sin analizar el cuerpo. El conjunto está cerrado en veinticinco valores: los siete buckets de nivel de solicitud `invalid_input`, `content_policy_violation`, `provider_error`, `provider_timeout`, `insufficient_credits`, `budget_exceeded` y `model_not_found`, más los de nivel de transporte `unauthorized`, `forbidden`, `concurrency_limit_exceeded`, `client_disconnected`, `internal_error`, `deadline_exceeded`, `not_enabled`, `service_unavailable`, `budget_check_unavailable`, `rate_limited`, `cancelled`, `queue_timeout`, `request_not_found`, `queue_backlog_full` y `result_expired`, más los de nivel de solicitud `byok_credential_rejected`, `no_output` y `persist_outputs_forbidden`. "Cerrado" describe el conjunto tal como está documentado hoy, no un límite que se mantenga para siempre: se espera que el conjunto crezca, y por eso esto es deliberadamente una cadena simple y no un `enum`, de modo que un cliente debe tratar cualquier valor no reconocido como `internal_error` en lugar de hacer un switch exhaustivo sobre la lista anterior y romperse con la próxima adición.
+  Bucket grueso y legible por máquinas para un fallo de Router, replicado en el encabezado de respuesta `X-Comfy-Error-Type` para que quien llama pueda ramificar sin analizar el cuerpo. El conjunto está cerrado en veinticinco valores: los siete buckets de nivel de solicitud `invalid_input`, `content_policy_violation`, `provider_error`, `provider_timeout`, `insufficient_credits`, `budget_exceeded` y `model_not_found`, más los de nivel de transporte `unauthorized`, `forbidden`, `concurrency_limit_exceeded`, `client_disconnected`, `internal_error`, `deadline_exceeded`, `not_enabled`, `service_unavailable`, `budget_check_unavailable`, `rate_limited`, `cancelled`, `queue_timeout`, `request_not_found`, `queue_backlog_full` y `result_expired`, más los de nivel de solicitud `byok_credential_rejected`, `no_output` y `persist_outputs_forbidden`. Cerrado describe el conjunto tal como está documentado hoy, no un límite que se mantenga para siempre: se espera que el conjunto crezca, por lo que este es deliberadamente una cadena simple y no un `enum`, así que un cliente debe tratar cualquier valor no reconocido como `internal_error` en lugar de ramificar de forma exhaustiva sobre la lista anterior y romperse con la próxima adición.
 
   Tipo: [`RouterErrorType`](#routererrortype)
 </ResponseField>
 
 <ResponseField name="upstream_detail" type="string">
-  Un motivo acotado y saneado para un rechazo `invalid_input`, o la frase de moderación del proveedor para un `content_policy_violation`. En la ruta síncrona es el motivo que dio el proveedor del modelo, y está presente solo cuando `X-Comfy-Upstream-Status` es un `4xx` o `2xx` del proveedor y se cumple una de dos condiciones. O bien `error_type` es `invalid_input`, es decir, el proveedor rechazó la solicitud por malformada y dijo por qué; o bien `error_type` es `content_policy_violation` y el rechazo del proveedor es una de un conjunto fijo de frases de moderación que el Router reconoce, como `Azure MAI blocked this request through content moderation.`; el Router nunca reenvía el texto libre de un rechazo. Normalmente ese estado es un `4xx`; es un `2xx` para un proveedor que informa de una generación rechazada dentro de un sobre de éxito (un sondeo de tarea fallida de BytePlus es HTTP `200` con el motivo en su cuerpo). El Router lee el motivo solo de algunos proveedores, así que ramifica según su presencia. Está ausente en cualquier otro fallo, incluidos los `5xx` del proveedor, los fallos de transporte, otros rechazos de política de contenido y cualquier rechazo que el Router haya levantado sobre sí mismo, y replica el encabezado `X-Comfy-Upstream-Detail`. La recogida en cola (`GET /v2/models/{provider}/{model}/requests/{request_id}`) de una ejecución que terminó en `invalid_input` o `content_policy_violation` lleva el mismo motivo en este campo en cada recogida mientras la solicitud se conserva, y la lectura de estado lo lleva como `RouterQueueStatusFields.upstream_detail`. Una solicitud de un espacio de trabajo con retención cero de datos es la excepción: su primera recogida elimina el motivo, así que una recogida o lectura de estado posterior responde el mismo `error_type` (y, en la recogida, `detail`) sin él. Esas lecturas no envían ninguno de los dos encabezados. La recogida en cola también usa este campo para el motivo propio del Router cuando el Router rechazó la solicitud antes de enviarla al proveedor y puede indicar por qué en una frase, que la ruta síncrona responde en `detail`; un rechazo que nombra campos individuales no lleva ninguno.
+  Un motivo acotado y saneado para un rechazo `invalid_input`, o la frase de moderación del proveedor para un `content_policy_violation`. En la ruta síncrona es el motivo que dio el proveedor del modelo, y está presente solo cuando `X-Comfy-Upstream-Status` es un `4xx` o `2xx` del proveedor y se cumple una de dos cosas. O bien `error_type` es `invalid_input` (es decir, el proveedor rechazó la solicitud por malformada e indicó por qué), o bien `error_type` es `content_policy_violation` y el rechazo del proveedor es una de un conjunto fijo de frases de moderación que Router reconoce, como `Azure MAI blocked this request through content moderation.`; Router nunca reenvía el texto libre de un rechazo. Normalmente ese estado es un `4xx`; es un `2xx` para un proveedor que informa una generación rechazada dentro de un sobre de éxito (una consulta de tarea fallida de BytePlus es HTTP `200` con el motivo en su cuerpo). Router solo lee el motivo de algunos proveedores, así que ramifica según su presencia. Está ausente en todos los demás fallos, incluidos `5xx` del proveedor, fallos de transporte, otros rechazos de política de contenido y cualquier rechazo que Router haya generado por sí mismo, y replica el encabezado `X-Comfy-Upstream-Detail`. La consulta de recolección en cola (`GET /v2/models/{provider}/{model}/requests/{request_id}`) de una ejecución que terminó en `invalid_input` o `content_policy_violation` lleva el mismo motivo en este campo en cada recolección mientras la solicitud se conserva, y la lectura de estado lo lleva como `RouterQueueStatusFields.upstream_detail`. Una solicitud de un espacio de trabajo con retención cero es la excepción: su primera recolección elimina el motivo, así que una recolección posterior o una lectura de estado responden el mismo `error_type` (y, en la recolección, `detail`) sin él. Esas lecturas no envían ninguno de los dos encabezados. La recolección en cola también usa este campo para el motivo propio de Router cuando Router rechazó la solicitud antes de enviarla al proveedor y puede indicar por qué en una sola frase, que la ruta síncrona responde en `detail`; un rechazo que nombra campos individuales no lo lleva.
 </ResponseField>
 
 <ResponseField name="refusal_subject" type="string">
-  A qué entrada o salida se refería un rechazo de política de contenido, como vocabulario cerrado de nivel de Router: `input`, `output`, `input_text`, `input_image`, `input_video`, `input_audio`, `output_text`, `output_image`, `output_video`, `output_audio`. Los valores simples `input` / `output` nombran el lado cuando el proveedor no nombró una modalidad. Presente solo cuando `error_type` es `content_policy_violation` y el proveedor nombró el sujeto rechazado con un código legible por máquina; ausente en caso contrario. Nunca es texto del proveedor. Nombrado hoy para los rechazos de BytePlus, Runway, BFL, Gemini, Veo, Vertex, xAI y Wan, y para los rechazos de Gemini de los segmentos Nano Banana del MiniMax Router; un proveedor cuyo rechazo no dice de qué lado se trataba lo deja ausente. El resultado de una solicitud en cola también lo nombra, excepto para BytePlus, cuyos rechazos en cola lo dejan ausente. Replica el encabezado `X-Comfy-Refusal-Subject`.
+  Qué entrada o salida era el tema de un rechazo de política de contenido, como vocabulario cerrado a nivel de Router: `input`, `output`, `input_text`, `input_image`, `input_video`, `input_audio`, `output_text`, `output_image`, `output_video`, `output_audio`. Los valores simples `input` / `output` nombran el lado cuando el proveedor no nombró una modalidad. Presente solo cuando `error_type` es `content_policy_violation` y el proveedor nombró el sujeto rechazado con un código legible por máquinas; ausente en caso contrario. Nunca es texto del proveedor. Se nombra hoy para rechazos de BytePlus, Runway, BFL, Gemini, Veo, Vertex, xAI y Wan, y para los rechazos de Gemini de los segmentos Nano Banana de MiniMax Router; un proveedor cuyo rechazo no dice de qué lado se trataba lo deja ausente. La lectura del resultado de una solicitud en cola también lo nombra, excepto BytePlus, cuyos rechazos en cola lo dejan ausente. Replica el encabezado `X-Comfy-Refusal-Subject`.
+</ResponseField>
+
+<ResponseField name="refusal_category" type="string">Por qué se levantó un rechazo de política de contenido, como vocabulario cerrado a nivel del Router: `real_person`, `copyright`, `sexual`, `violence`, `minor_safety`. Presente solo cuando `error_type` es `content_policy_violation` y el proveedor nombró el motivo con un código legible por máquina; ausente en caso contrario, incluso para un rechazo genérico que no nombra ningún motivo. Nunca es texto del proveedor. Hoy se nombra para los rechazos de BytePlus (`.PrivacyInformation` es `real_person`, `.PolicyViolation` es `copyright`) y de Wan (`FaceDetectionSuspect` es `real_person`, `IPInfringementSuspect` es `copyright`); `sexual`, `violence` y `minor_safety` están reservados para proveedores cuyos códigos los nombran. Se envía solo en la ruta síncrona, y solo donde el despliegue lo habilita; la lectura del resultado de una solicitud en cola todavía no lo lleva. Cuando está presente, `detail` normalmente termina con una frase que nombra el motivo, pero una frase del Router más específica puede reemplazarla, así que lee el motivo desde este campo y no desde `detail`. Refleja el encabezado `X-Comfy-Refusal-Category`.
 </ResponseField>
 
 <ResponseField name="budget" type="RouterSpendBudgetDetail">
-  El presupuesto agotado. Los identificadores, el modo y los importes son visibles para los Owners del espacio de trabajo.
+  El presupuesto agotado. Los identificadores, el modo y los montos son visibles para los Propietarios del espacio de trabajo.
 
   Tipo: [`RouterSpendBudgetDetail`](#routerspendbudgetdetail)
-</ResponseField><ResponseField name="blocking_budgets" type="array of RouterSpendBudgetDetail">
-  Todos los presupuestos duros agotados, visibles para el Propietario del espacio de trabajo.
+</ResponseField>
+
+<ResponseField name="blocking_budgets" type="array of RouterSpendBudgetDetail">
+  Todos los presupuestos estrictos agotados, visibles para el Propietario del espacio de trabajo.
 
   Tipo: array de [`RouterSpendBudgetDetail`](#routerspendbudgetdetail)
 </ResponseField>
 
 <ResponseField name="denied_reason" type="string">
-  La rama de política de facturación para una denegación de gasto de un nodo Socio: `no_funds` cuando la billetera facturada está vacía, `unspecified` cuando la llamada se rechazó sin una lectura de fondos que lo indique. Presente solo cuando `error_type` es `insufficient_credits` y el despliegue informa datos de la billetera; ausente en caso contrario. Un código legible por máquina, no texto para mostrar: muestra `detail` y ramifica según este valor.
+  La rama de política de facturación para una denegación de gasto de un nodo socio: `no_funds` cuando la billetera facturada está vacía, `unspecified` cuando la llamada se rechazó sin una lectura de fondos que lo indique. Presente solo cuando `error_type` es `insufficient_credits` y el despliegue informa datos de la billetera; ausente en caso contrario. Es un código legible por máquina, no texto para mostrar: muestra `detail` y ramifica según este campo.
 </ResponseField>
 
 <ResponseField name="billed_workspace" type="RouterBilledWorkspace">
-  La billetera a la que se habría cobrado una llamada rechazada, en `RouterErrorResponse.billed_workspace`. Responde "¿qué billetera está vacía?" : no es necesariamente el espacio de trabajo que la UI del solicitante tiene Seleccionado en ese momento, y la credencial personal de un Miembro del Equipo nombra aquí su billetera personal incluso mientras un Equipo con fondos está abierto. Presente solo junto con `denied_reason`.
+  La billetera que una llamada rechazada habría facturado, en `RouterErrorResponse.billed_workspace`. Responde a "¿qué billetera está vacía?": no es necesariamente el espacio de trabajo que la interfaz de quien llama tiene seleccionado en ese momento, y una credencial personal de un miembro del equipo nombra aquí su billetera personal incluso mientras hay un equipo con fondos abierto. Presente solo junto con `denied_reason`.
 
   Tipo: [`RouterBilledWorkspace`](#routerbilledworkspace)
 </ResponseField>
 
 <ResponseField name="credential_kind" type="string">
-  Cómo se autenticó la solicitud rechazada: `personal_api_key`, `team_api_key`, `personal_session` o `team_session`. Responde "¿a qué credencial Cambiar para cobrar a la otra billetera?". No es un permiso y no otorga nada. Presente solo junto con `denied_reason`.
-</ResponseField>
+  Cómo se autenticó la solicitud rechazada: `personal_api_key`, `team_api_key`, `personal_session` o `team_session`. Responde a "¿a qué credencial cambio para facturar a la otra billetera?". No es un permiso y no otorga nada. Presente solo junto con `denied_reason`.
+</ResponseField>### RouterErrorType
 
-### RouterErrorType
+Categoría de error del Router legible por máquina, también enviada en el encabezado `X-Comfy-Error-Type`.
 
-Categoría de error del Router legible por máquina, que también se envía en el encabezado `X-Comfy-Error-Type`.
-
-Tipo: `string`
-
-### RouterModelBilling
+Tipo: `string`### RouterModelBilling
 
 Comportamiento de facturación que debes revisar antes de invocar un modelo. No incluye precios ni uso.
 
 **Campos**
 
 <ResponseField name="charges_on_policy_rejection" type="RouterChargesOnPolicyRejection" required>
-  Indica si una llamada que este modelo rechaza por motivos de política de contenido se cobra de todos modos al solicitante. Los proveedores difieren, la diferencia es invisible en el momento de la llamada, y un usuario que ve un error y un cargo por la misma llamada no tenía forma de saberlo, así que se declara por modelo, antes de la llamada, en lugar de dejarlo al folclore de cada proveedor. Cuando es `yes`, un error `content_policy_violation` en la ruta síncrona puede incluir `X-Comfy-Credits-Used`: lo incluye cuando el proveedor rechazó la salida generada por el modelo y Comfy registró uso para esa generación rechazada, y lleva esa cantidad. Una repetición con la misma clave de ese rechazo (`Idempotent-Replayed: true`) repite la misma cantidad y no se cobra de nuevo. Un rechazo del lado de la entrada no lo incluye; un rechazo sin el encabezado no se reporta, lo que no prueba que haya sido gratis.
+  Indica si una llamada que este modelo rechaza por motivos de política de contenido se cobra de todos modos al solicitante. Los proveedores difieren, la diferencia es invisible al momento de la llamada, y un usuario que ve un error y un cargo por la misma llamada no tiene forma de haberlo sabido, así que se indica por modelo, antes de la llamada, en lugar de dejarlo a la costumbre no escrita de cada proveedor. Cuando es `yes`, un error `content_policy_violation` en la ruta síncrona puede incluir `X-Comfy-Credits-Used`: lo incluye cuando el proveedor rechazó la salida generada por el modelo y Comfy registró uso para esa generación rechazada, y lleva esa cantidad. Una repetición con la misma clave de ese rechazo (`Idempotent-Replayed: true`) vuelve a declarar la misma cantidad y no se cobra de nuevo. Un rechazo del lado de la entrada no lo incluye; un rechazo sin el encabezado no se reporta, no es prueba de que haya sido gratis.
 
   Tipo: [`RouterChargesOnPolicyRejection`](#routerchargesonpolicyrejection)
-</ResponseField>
+</ResponseField>### RouterModelDetail
 
-### RouterModelDetail
+Detalle por modelo para un modelo de Comfy Router: todo lo que el listado del catálogo reporta para él, más los campos por modelo que solo incluye la ruta de modelo único.
 
-Detalle por modelo de un modelo de Comfy Router: todo lo que el listado del catálogo reporta para él, más los campos por modelo que solo incluye la ruta de modelo individual.
+Compone [`RouterModelListEntry`](#routermodellistentry), [`RouterModelDetailFields`](#routermodeldetailfields).
 
-Combina [`RouterModelListEntry`](#routermodellistentry) y [`RouterModelDetailFields`](#routermodeldetailfields).
-
-Tipo: `object`
-
-### RouterModelDetailFields
+Tipo: `object`### RouterModelDetailFields
 
 Campos opcionales que devuelve el endpoint de detalles del modelo.
 
@@ -2277,69 +2227,59 @@ Campos opcionales que devuelve el endpoint de detalles del modelo.
   URL del documento OpenAPI de este modelo, incluidos sus esquemas de entrada y salida.
 
   URL HTTPS, p. ej. `https://api.comfy.org/v2/models/bfl/flux-2-pro/openapi.json`, hasta 2048 caracteres
-</ResponseField>
+</ResponseField>### RouterModelId
 
-### RouterModelId
+El ID de modelo que se usa en `POST /v2/models/{provider}/{model}`.
 
-El ID del modelo que se usa en `POST /v2/models/{provider}/{model}`.
-
-Tipo: `string`. ID del modelo, por ejemplo, `anthropic/claude-opus-4-6`. Hasta 193 caracteres.
-
-### RouterModelInput
+Tipo: `string`: ID de modelo, p. ej. `anthropic/claude-opus-4-6`, hasta 193 caracteres### RouterModelInput
 
 El objeto de entrada del modelo. Consulta el documento OpenAPI del modelo seleccionado para ver los campos y la validación.
 
-Tipo: `object`
+Tipo: `object`### RouterModelInputSchemaDocument
 
-### RouterModelInputSchemaDocument
+Un documento OpenAPI independiente para la entrada y salida de un modelo.
 
-Un documento OpenAPI independiente para la entrada y la salida de un modelo.
-
-Tipo: `object`
-
-### RouterModelListEntry
+Tipo: `object`### RouterModelListEntry
 
 El ID de un modelo y sus datos de facturación.
 
 **Campos**
 
 <ResponseField name="id" type="RouterModelId" required>
-  Un ID de modelo canónico de Comfy Router, `{provider}/{model}`: exactamente el valor que direcciona el modelo en `POST /v2/models/{provider}/{model}`, de modo que quien llama puede interpolarlo en esa ruta sin volver a derivarlo de nada. Su `pattern` es `RouterProviderSegment` y `RouterModelSegment` unidos por un único `/`, y `maxLength` es su suma más ese separador.
+  Un ID de modelo canónico de Comfy Router, `{provider}/{model}`: exactamente el valor que direcciona el modelo en `POST /v2/models/{provider}/{model}`, de modo que quien llama puede interpolarlo en esa ruta sin volver a derivarlo de nada más. Su `pattern` es `RouterProviderSegment` y `RouterModelSegment` unidos por una sola `/`, y `maxLength` es su suma más ese separador.
 
   Tipo: [`RouterModelId`](#routermodelid) -- ID de modelo, p. ej. `anthropic/claude-opus-4-6`, hasta 193 caracteres
 </ResponseField>
 
 <ResponseField name="provider" type="RouterProviderSegment" required>
-  Segmento `provider` en minúsculas del ID de modelo canónico `{provider}/{model}`: el socio cuyo modelo se está direccionando. El parámetro de ruta `provider` de la ruta de invocación y el campo `provider` de una entrada de catálogo hacen referencia a este mismo esquema, y eso es lo que evita que los ID listados y los ID aceptados se desvíen entre sí.
+  Segmento `provider` en minúsculas del ID de modelo canónico `{provider}/{model}`: el socio cuyo modelo se está direccionando. El parámetro de ruta `provider` de la ruta de invocación y el campo `provider` de una entrada de catálogo referencian este mismo esquema, y eso es lo que evita que los IDs listados y los IDs aceptados se desalineen.
 
   Tipo: [`RouterProviderSegment`](#routerprovidersegment) -- Slug alfanumérico, p. ej. `anthropic`, hasta 64 caracteres
 </ResponseField>
 
 <ResponseField name="model" type="RouterModelSegment" required>
-  Segmento `model` en minúsculas del ID de modelo canónico `{provider}/{model}`: el modelo que se ejecuta dentro de ese proveedor. Lo comparten el parámetro de ruta `model` de la ruta de invocación y el campo `model` de una entrada de catálogo, por la misma razón de no desviación que `RouterProviderSegment`.
+  Segmento `model` en minúsculas del ID de modelo canónico `{provider}/{model}`: el modelo que se ejecuta dentro de ese proveedor. Lo comparten el parámetro de ruta `model` de la ruta de invocación y el campo `model` de una entrada de catálogo, por la misma razón de evitar desalineaciones que `RouterProviderSegment`.
 
   Tipo: [`RouterModelSegment`](#routermodelsegment) -- Slug alfanumérico, p. ej. `claude-opus-4-6`, hasta 128 caracteres
 </ResponseField>
 
 <ResponseField name="billing" type="RouterModelBilling" required>
-  Datos de facturación por modelo que quien llama necesita antes de invocar, no precios. Las cifras de uso y costo nunca aparecen aquí.
+  Datos de facturación por modelo que quien llama necesita antes de invocar, no precios. Las cifras de uso y de costo nunca aparecen aquí.
 
   Tipo: [`RouterModelBilling`](#routermodelbilling)
 </ResponseField>
 
 <ResponseField name="schema_etag" type="string">
-  El `ETag` fuerte actual del documento `GET /v2/models/{provider}/{model}/openapi.json` de este modelo. Envíalo como `If-None-Match` en esa lectura para obtener un `304` mientras el esquema no cambie, o compáralo con el valor visto la última vez para saber qué esquemas de modelos cambiaron sin descargar todos los documentos. Falta siempre que esa lectura no vaya a responder `200` para quien llama en este momento: el servicio de esquemas no está disponible, el documento del modelo no se puede renderizar, o el modelo dejó de estar disponible para quien llama mientras se construía la respuesta. Una etiqueta ausente no es un cambio de esquema; vuelve a leer el documento del modelo para conocer su etiqueta actual.
+  El `ETag` fuerte actual del documento `GET /v2/models/{provider}/{model}/openapi.json` de este modelo. Envíalo como `If-None-Match` en esa lectura para obtener un `304` mientras el esquema no cambie, o compáralo con el valor visto la última vez para saber qué esquemas de modelos cambiaron sin tener que descargar todos los documentos. Está ausente siempre que esa lectura no vaya a responder `200` a quien llama en este momento: el servicio de esquemas no está disponible, el documento del modelo no se puede generar, o el modelo dejó de estar disponible para quien llama mientras se construía la respuesta. Una etiqueta ausente no es un cambio de esquema; vuelve a leer el documento del modelo para conocer su etiqueta actual.
 </ResponseField>
 
 <ResponseField name="realtime" type="RouterModelRealtime">
-  Cómo abrir una sesión con un modelo en tiempo real. Solo está presente en modelos en tiempo real y falta en todos los modelos que se ejecutan mediante `POST /v2/models/{provider}/{model}`: un modelo en tiempo real no se ejecuta a través de esa ruta, que rechaza su id con `model_not_found`. Lee los detalles de conexión desde aquí en lugar de construirlos a partir de una tabla de proveedores de servicio o de formatos de transmisión en el cliente.
+  Cómo abrir una sesión con un modelo de tiempo real. Solo está presente en los modelos de tiempo real y está ausente en todo modelo que se ejecuta a través de `POST /v2/models/{provider}/{model}`: un modelo de tiempo real no se ejecuta por esa ruta, que rechaza su id con `model_not_found`. Lee los detalles de conexión desde aquí en lugar de construirlos a partir de una tabla de proveedores de servicio o de formatos de conexión en el cliente.
 
   Tipo: [`RouterModelRealtime`](#routermodelrealtime)
-</ResponseField>
+</ResponseField>### RouterModelListResponse
 
-### RouterModelListResponse
-
-Una página del catálogo de modelos del Router.
+Una página del catálogo de modelos de Router.
 
 **Campos**
 
@@ -2350,43 +2290,39 @@ Una página del catálogo de modelos del Router.
 </ResponseField>
 
 <ResponseField name="has_more" type="boolean" required>
-  Indica si existe otra página después de esta. Sigue recorriendo mientras esto sea verdadero; no deduzcas el final del catálogo a partir de un `data` corto o vacío.
+  Indica si existe otra página después de esta. Sigue recorriendo mientras sea verdadero; no infieras el final del catálogo a partir de un `data` corto o vacío.
 </ResponseField>
 
 <ResponseField name="next_cursor" type="RouterPageCursor">
-  Un cursor opaco dentro de una lista del Router. Lo produce el servidor y solo se usa de ida y vuelta: no es un offset, no es un ID de modelo, no está ordenado y no es estable entre reconstrucciones del catálogo, así que analizarlo, incrementarlo o persistirlo más allá del recorrido del que proviene queda fuera del contrato. Se usa un cursor en lugar de un offset porque el catálogo es una lista cambiante: un recorrido por offset omite o repite entradas sin avisar cuando se agregan o eliminan entradas a mitad del recorrido, y quien llama no puede saber que eso ocurrió.
+  Un cursor opaco en una lista de Router. Lo produce el servidor y solo se devuelve tal cual: no es un desplazamiento, no es un ID de modelo, no está ordenado y no es estable entre reconstrucciones del catálogo, así que analizarlo, incrementarlo o persistirlo más allá del recorrido del que proviene quedan fuera del contrato. Se usa un cursor en lugar de un desplazamiento porque el catálogo es una lista cambiante: un recorrido por desplazamiento omite o repite entradas de forma silenciosa cuando se agregan o eliminan entradas a mitad del recorrido, y quien llama no puede darse cuenta de que ocurrió.
 
-  Tipo: [`RouterPageCursor`](#routerpagecursor) -- Cursor opaco devuelto como `next_cursor`, de 1–512 caracteres
+  Tipo: [`RouterPageCursor`](#routerpagecursor) -- Cursor opaco devuelto como `next_cursor`, 1–512 caracteres
 </ResponseField>
 
 <ResponseField name="limit" type="integer" required>
-  El tamaño de página realmente servido. Un `limit` solicitado por encima del máximo se recorta al máximo en lugar de rechazarse, así que puede ser menor que el valor solicitado: pagina con este número, no con el que enviaste, o supondrás filas que nunca recibiste.
+  El tamaño de página que realmente se entregó. Un `limit` solicitado por encima del máximo se limita a ese máximo en lugar de rechazarse, así que puede ser menor que el valor pedido: pagina con este número, no con el que enviaste, o asumirás filas que nunca recibiste.
 
   1–100
-</ResponseField>
-
-### RouterModelOutput
+</ResponseField>### RouterModelOutput
 
 El objeto de resultado del modelo. Consulta el esquema de salida del modelo seleccionado para conocer su forma exacta.
 
-Tipo: `object`
+Tipo: `object`### RouterModelRealtime
 
-### RouterModelRealtime
-
-Cómo abrir una sesión con un modelo en tiempo real. Solo está presente en los modelos en tiempo real y no aparece en ningún modelo que se ejecute mediante `POST /v2/models/{provider}/{model}`: un modelo en tiempo real no se ejecuta mediante esa ruta, que rechaza su id con `model_not_found`. Lee los detalles de conexión desde aquí en lugar de construirlos a partir de una tabla de proveedores de servicio o formatos de intercambio en el cliente.
+Cómo abrir una sesión con un modelo en tiempo real. Solo está presente en modelos en tiempo real y falta en todos los modelos que se ejecutan mediante `POST /v2/models/{provider}/{model}`: un modelo en tiempo real no se ejecuta mediante esa ruta, que rechaza su id con `model_not_found`. Lee los detalles de conexión desde aquí en lugar de construirlos a partir de una tabla de proveedores de servicio o formatos de transferencia en el cliente.
 
 **Campos**
 
 <ResponseField name="connect_url" type="string" required>
-  La ruta, en el mismo host que sirvió este catálogo, que abre una sesión con este modelo. Es una ruta, no una URL completa: toma el esquema y el host de la URL base usada para leer `GET /v2/models`, usando `wss` (o `ws`) para una actualización de WebSocket de `GET` y conservando `https` para un `POST`. Úsala tal cual; ya nombra la ruta de servicio que Comfy eligió para el modelo y no se le pide al cliente que elija una.
+  La ruta, en el mismo host que sirvió este catálogo, que abre una sesión con este modelo. Es una ruta, no una URL completa: toma el esquema y el host de la URL base que usaste para leer `GET /v2/models`, usando `wss` (o `ws`) para una actualización de WebSocket `GET` y conservando `https` para un `POST`. Úsala tal como se indica; ya indica la ruta de servicio que Comfy eligió para el modelo, y no se pide al cliente que elija una.
 </ResponseField>
 
 <ResponseField name="method" type="string" required>
-  El método HTTP con el que se llama a `connect_url`: `GET` para una actualización de WebSocket, `POST` para una ruta que crea una sesión o transporta la señalización de WebRTC por HTTP.
+  El método HTTP con el que se llama a `connect_url`: `GET` para una actualización de WebSocket, `POST` para una ruta que crea una sesión o transporta señalización WebRTC por HTTP.
 </ResponseField>
 
 <ResponseField name="transport" type="string" required>
-  Cómo se ejecuta la sesión. `websocket`: un WebSocket que transporta los mensajes de la sesión. `websocket_media_frames`: un WebSocket cuyos mensajes también transportan fotogramas de imagen o video. `webrtc`: el contenido multimedia fluye sobre WebRTC, negociado ya sea a través del WebSocket en `connect_url` (`GET`) o mediante llamadas de señalización HTTP a este (`POST`). `session_post`: un `POST` que crea una sesión y responde con los detalles para unirse a ella.
+  Cómo se ejecuta la sesión. `websocket`: un WebSocket que transporta los mensajes de la sesión. `websocket_media_frames`: un WebSocket cuyos mensajes también transportan fotogramas de imagen o video. `webrtc`: los medios fluyen por WebRTC, negociados ya sea por el WebSocket en `connect_url` (`GET`) o mediante llamadas de señalización HTTP a este (`POST`). `session_post`: un `POST` que crea una sesión y responde con los detalles para unirse a ella.
 </ResponseField>
 
 <ResponseField name="wire_format" type="string" required>
@@ -2394,32 +2330,26 @@ Cómo abrir una sesión con un modelo en tiempo real. Solo está presente en los
 </ResponseField>
 
 <ResponseField name="auth" type="array of string" required>
-  Las formas en que `connect_url` acepta las credenciales de quien llama. `x-api-key`: una clave API de Comfy en el encabezado `X-API-Key`. `comfy-realtime.v1`: el valor de `Sec-WebSocket-Protocol` que ofrece el cliente, que selecciona la actualización. `comfy-bearer`: un token de ID de Firebase ofrecido como la entrada `Sec-WebSocket-Protocol` `comfy-bearer.<token>` junto a `comfy-realtime.v1`, para un navegador que no puede establecer encabezados en un WebSocket. Un método que la ruta no acepta no se incluye en la lista.
+  Las formas en que `connect_url` acepta las credenciales de quien llama. `x-api-key`: una clave API de Comfy en el encabezado `X-API-Key`. `comfy-realtime.v1`: el valor de `Sec-WebSocket-Protocol` que ofrece el cliente, que la actualización selecciona. `comfy-bearer`: un token de ID de Firebase ofrecido como la entrada `comfy-bearer.<token>` de `Sec-WebSocket-Protocol` junto a `comfy-realtime.v1`, para un navegador que no puede establecer encabezados en un WebSocket. Un método que la ruta no acepta no aparece en la lista.
 </ResponseField>
 
 <ResponseField name="billing_unit" type="string" required>
-  En qué se factura una sesión. `per_second`: segundos de reloj de una sesión abierta.
+  La unidad en la que se mide una sesión. `per_second`: segundos de reloj de una sesión abierta.
 </ResponseField>
 
 <ResponseField name="max_session_seconds" type="integer" required>
   La duración máxima de una sesión, en segundos. Una sesión también termina antes cuando se agota el saldo de quien llama.
 
   Al menos 1
-</ResponseField>
-
-### RouterModelSegment
+</ResponseField>### RouterModelSegment
 
 La parte del modelo de un ID de modelo `{provider}/{model}`.
 
-Tipo: `string` -- Slug alfanumérico, p. ej. `claude-opus-4-6`, hasta 128 caracteres
+Tipo: `string`; slug alfanumérico, p. ej. `claude-opus-4-6`, hasta 128 caracteres### RouterNativeErrorResponse
 
-### RouterNativeErrorResponse
+El cuerpo de error del pass-through nativo: `RouterErrorResponse` cuando el pass-through generó el rechazo (`X-Comfy-Error-Type` está definido), `RouterNativeKlingErrorResponse` cuando se devuelve el error propio de Kling, y en caso contrario `RouterNativeGatewayErrorResponse`.### RouterNativeGatewayError
 
-El cuerpo de error del pass-through nativo: `RouterErrorResponse` cuando el pass-through generó el rechazo (se establece `X-Comfy-Error-Type`), `RouterNativeKlingErrorResponse` cuando se devuelve el error propio de Kling, de lo contrario `RouterNativeGatewayErrorResponse`.
-
-### RouterNativeGatewayError
-
-El rechazo, cuando la comprobación del gateway lo reporta como un objeto.
+El rechazo, cuando la comprobación del gateway lo informa como un objeto.
 
 **Campos**
 
@@ -2437,11 +2367,9 @@ El rechazo, cuando la comprobación del gateway lo reporta como un objeto.
 
 <ResponseField name="provider" type="string">
   El proveedor al que se refiere el rechazo, cuando la comprobación lo nombra.
-</ResponseField>
+</ResponseField>### RouterNativeGatewayErrorResponse
 
-### RouterNativeGatewayErrorResponse
-
-El cuerpo de error genérico con el que responde una comprobación del gateway compartido en el paso directo nativo, antes de que la solicitud llegue a él, y el cuerpo del `404` de una consulta de una tarea que el llamador no envió. Contiene un `message` de nivel superior o un objeto `error`; no tiene `error_type` y no se envía `X-Comfy-Error-Type`.
+El cuerpo de error genérico con el que responde una comprobación compartida del gateway en el pass-through nativo, antes de que la solicitud llegue a él, y el cuerpo del `404` de una consulta de estado de una tarea que quien llama no envió. Incluye un `message` de nivel superior o un objeto `error`; no tiene `error_type` y no se envía `X-Comfy-Error-Type`.
 
 **Campos**
 
@@ -2450,14 +2378,12 @@ El cuerpo de error genérico con el que responde una comprobación del gateway c
 </ResponseField>
 
 <ResponseField name="error" type="RouterNativeGatewayError">
-  El rechazo, cuando la comprobación del gateway lo reporta como objeto.
+  El rechazo, cuando la comprobación del gateway lo reporta como un objeto.
 
   Tipo: [`RouterNativeGatewayError`](#routernativegatewayerror)
-</ResponseField>
+</ResponseField>### RouterNativeKlingErrorResponse
 
-### RouterNativeKlingErrorResponse
-
-El cuerpo de error propio de Kling, devuelto tal como Kling lo envió una vez que una llamada nativa ha llegado a Kling. `X-Comfy-Error-Type` no se envía.
+El cuerpo de error propio de Kling, devuelto tal como Kling lo envió una vez que una llamada nativa ha llegado a Kling. No se envía `X-Comfy-Error-Type`.
 
 **Campos**
 
@@ -2466,26 +2392,35 @@ El cuerpo de error propio de Kling, devuelto tal como Kling lo envió una vez qu
 </ResponseField>
 
 <ResponseField name="message" type="string">
-  El mensaje de error de Kling legible para humanos.
+  El mensaje de error legible por humanos de Kling.
 </ResponseField>
 
 <ResponseField name="request_id" type="string">
   El ID de solicitud de Kling para la llamada fallida.
-</ResponseField>
-
-### RouterPageCursor
+</ResponseField>### RouterPageCursor
 
 Un cursor de catálogo opaco. Pásalo de vuelta sin cambios como `cursor`.
 
-Tipo: `string`. Cursor opaco devuelto como `next_cursor`, de 1 a 512 caracteres
+Tipo: `string`. Cursor opaco devuelto como `next_cursor`, de 1 a 512 caracteres.### RouterProviderSegment
 
-### RouterProviderSegment
+La parte del proveedor de un ID de modelo `{provider}/{model}`.
 
-La parte del proveedor en un ID de modelo `{provider}/{model}`.
+Tipo: `string`. Slug alfanumérico, p. ej. `anthropic`, hasta 64 caracteres### RouterQueueCancelInFlightResponse
 
-Tipo: `string` -- Slug alfanumérico, p. ej. `anthropic`, hasta 64 caracteres
+**Campos**
 
-### RouterQueueCancelResponse
+<ResponseField name="request_id" type="RouterQueueRequestId" required>
+  Identificador de una solicitud de Router en cola: el identificador con el que quien llama sondea, cancela y obtiene un resultado.
+
+  Tipo: [`RouterQueueRequestId`](#routerqueuerequestid) -- `pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`, uuid, Hasta 36 caracteres
+</ResponseField>
+
+<ResponseField name="status" type="string" required>
+</ResponseField>
+
+<ResponseField name="detail" type="string">
+  Por qué se rechazó la cancelación.
+</ResponseField>### RouterQueueCancelResponse
 
 La respuesta a una solicitud de cancelación en los dos estados que describen una solicitud que esta ruta resolvió: el `202` y el `409`. Una sola forma de cuerpo para ambos en lugar de un sobre de éxito más un sobre de error, porque ambos son la misma declaración (lo que encontró la cancelación) y un cliente que tiene que analizar un tipo distinto por código de estado no gana nada con la separación.
 
@@ -2498,30 +2433,22 @@ La respuesta a una solicitud de cancelación en los dos estados que describen un
 </ResponseField>
 
 <ResponseField name="status" type="RouterQueueCancelStatus" required>
-  Lo que encontró una solicitud de cancelación, para los dos resultados que describen una solicitud que esta ruta resolvió realmente. El estado HTTP refleja ambos, así que un cliente puede ramificar por cualquiera de los dos.
+  El estado que reporta una respuesta de cancelación. `CANCELLATION_REQUESTED` acusa recibo de la solicitud de cancelación. `ALREADY_COMPLETED` reporta una solicitud en estado terminal.
 
   Tipo: [`RouterQueueCancelStatus`](#routerqueuecancelstatus)
-</ResponseField>
+</ResponseField>### RouterQueueCancelStatus
 
-### RouterQueueCancelStatus
+El estado que reporta una respuesta de cancelación. `CANCELLATION_REQUESTED` confirma la solicitud de cancelación. `ALREADY_COMPLETED` indica una solicitud en estado terminal.
 
-Lo que encontró una solicitud de cancelación, para los dos resultados que describen una solicitud que esta ruta efectivamente resolvió. Ambos quedan reflejados en el estado HTTP, así que un cliente puede ramificar según cualquiera de los dos.
-
-Tipo: `string`
-
-### RouterQueuePosition
+Tipo: `string`### RouterQueuePosition
 
 Cuántas solicitudes hay por delante de esta en la cola, en el instante en que se compuso la respuesta. Cero significa que esta solicitud está al frente.
 
-Tipo: `integer` -- Al menos 0
-
-### RouterQueueRequestId
+Tipo: `integer` -- Al menos 0### RouterQueueRequestId
 
 Identificador de una solicitud de Router en cola: la referencia que usa quien llama para consultar, cancelar y obtener un resultado.
 
-Tipo: `string`. `pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`, uuid, hasta 36 caracteres
-
-### RouterQueueRequestList
+Tipo: `string`. `pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`, uuid, hasta 36 caracteres### RouterQueueRequestList
 
 Una página de las solicitudes en cola del llamador con guardado habilitado, las más recientes primero. `next_cursor` está presente exactamente cuando existe otra página, y es la única condición de parada de un recorrido.
 
@@ -2537,19 +2464,15 @@ Una página de las solicitudes en cola del llamador con guardado habilitado, las
   Un cursor opaco hacia una lista de Router. Lo produce el servidor y solo se reenvía de ida y vuelta: no es un desplazamiento, no es un ID de modelo, no está ordenado y no es estable entre reconstrucciones del catálogo, así que analizarlo, incrementarlo o persistirlo más allá del recorrido del que salió queda fuera del contrato. Cursor en lugar de desplazamiento porque el catálogo es una lista en movimiento: un recorrido por desplazamiento omite o repite entradas en silencio cuando se añaden o eliminan entradas a mitad del recorrido, y el llamador no puede detectarlo.
 
   Tipo: [`RouterPageCursor`](#routerpagecursor) -- cursor opaco devuelto como `next_cursor`, de 1 a 512 caracteres
-</ResponseField>
+</ResponseField>### RouterQueueRequestSummary
 
-### RouterQueueRequestSummary
-
-Una entrada del historial de solicitudes: la identidad y el estado de una solicitud en cola, las tres URL que la direccionan y el estado del guardado de sus salidas.
+Una entrada del historial de solicitudes: la identidad y el estado de una solicitud en cola, las tres URL que apuntan a ella y en qué punto se encuentra el guardado de sus salidas.
 
 Compone [`RouterQueueUrls`](#routerqueueurls), [`RouterQueueRequestSummaryFields`](#routerqueuerequestsummaryfields).
 
-Tipo: `object`
+Tipo: `object`### RouterQueueRequestSummaryFields
 
-### RouterQueueRequestSummaryFields
-
-La mitad de `RouterQueueRequestSummary` que no es el bloque de URL. No lleva `queue_position` —lee la URL de estado de la solicitud para eso— y nunca la entrada de la solicitud ni su salida generada.
+La mitad de `RouterQueueRequestSummary` que no es el bloque de URL. No lleva `queue_position` (lee la URL de estado de la solicitud para eso) y nunca la entrada de la solicitud ni su salida generada.
 
 **Campos**
 
@@ -2572,7 +2495,7 @@ La mitad de `RouterQueueRequestSummary` que no es el bloque de URL. No lleva `qu
 </ResponseField>
 
 <ResponseField name="model" type="RouterModelSegment" required>
-  Segmento `model` en minúsculas del ID canónico de modelo `{provider}/{model}`: el modelo a ejecutar dentro de ese proveedor. Lo comparten el parámetro de ruta `model` de la ruta de invocación y el campo `model` de una entrada del catálogo, por la misma razón de no desviación que `RouterProviderSegment`.
+  Segmento `model` en minúsculas del ID canónico de modelo `{provider}/{model}`: el modelo a ejecutar dentro de ese proveedor. Lo comparten el parámetro de ruta `model` de la ruta de invocación y el campo `model` de una entrada del catálogo, por la misma razón de evitar desviaciones que en `RouterProviderSegment`.
 
   Tipo: [`RouterModelSegment`](#routermodelsegment) -- slug alfanumérico, p. ej. `claude-opus-4-6`, hasta 128 caracteres
 </ResponseField>
@@ -2614,18 +2537,14 @@ La mitad de `RouterQueueRequestSummary` que no es el bloque de URL. No lleva `qu
 </ResponseField>
 
 <ResponseField name="assets" type="array of RouterAsset">
-  Los id de los assets que guardó esta solicitud, con el mismo significado que en la lectura de estado.
+  Los ID de los recursos que guardó esta solicitud, con el mismo significado que en la lectura de estado.
 
   Tipo: array de [`RouterAsset`](#routerasset)
-</ResponseField>
-
-### RouterQueueStatus
+</ResponseField>### RouterQueueStatus
 
 El estado de una solicitud Router en cola. Tiene exactamente tres valores y, a diferencia de `RouterErrorType`, este es un `enum` cerrado, porque los dos esquemas están cerrados en direcciones opuestas a propósito. `RouterErrorType` clasifica los fallos y se espera que su conjunto crezca, por lo que un cliente generado que rechazara categóricamente una categoría no reconocida fallaría con mayor gravedad exactamente cuando algo ya hubiera salido mal. Este es un ciclo de vida, y un ciclo de vida al que más tarde se le añade un cuarto estado es un cambio incompatible para todos los bucles de sondeo escritos para él, sin importar si se declara como enum o no; por eso se declara como uno y la restricción se indica donde un cliente pueda verla.
 
-Tipo: `string`
-
-### RouterQueueStatusFields
+Tipo: `string`### RouterQueueStatusFields
 
 La mitad de `RouterQueueStatusResponse` que no es el bloque de URL: la identidad de una solicitud en cola, su estado actual y, cuando ese estado es terminal y la ejecución no tuvo éxito, la categoría general que indica por qué y, para un fallo `invalid_input` o `content_policy_violation`, el motivo sanitizado cuando lo hay.
 
@@ -2660,7 +2579,7 @@ La mitad de `RouterQueueStatusResponse` que no es el bloque de URL: la identidad
 </ResponseField>
 
 <ResponseField name="asset_save_status" type="RouterAssetSaveStatus">
-  Presente solo en una solicitud admitida con `persist_outputs: true`; ausente, no null, en todas las demás solicitudes, que no pidieron guardar y no tienen nada que reportar aquí. Este y `asset_outputs`/`assets` siguen siendo legibles para una solicitud cuyo resultado almacenado haya caducado desde entonces, incluida una a la que la ruta de recogida ahora responde `410 result_expired`, por lo que esta lectura de estado es donde el resultado de un guardado sigue visible después de que la salida generada ya no está en Comfy. Un guardado que es `failed` o `partial` nunca cambia el `status` o `error_type` de esta solicitud, el cargo, ni el resultado almacenado.
+  Presente solo en una solicitud admitida con `persist_outputs: true`; ausente, no null, en todas las demás solicitudes, que no pidieron guardar y no tienen nada que reportar aquí. Este campo y `asset_outputs`/`assets` siguen siendo legibles para una solicitud cuyo resultado almacenado haya caducado desde entonces, incluida una a la que la ruta de recogida ahora responde `410 result_expired`, así que el resultado de un guardado sigue visible aquí después de que la salida generada ya no está en Comfy. Un cliente que ya no tiene el `request_id` lo vuelve a encontrar en la lista de historial, `GET /v2/models/requests`, que enumera cada solicitud enviada con `persist_outputs: true` con estos mismos tres campos. Un guardado que es `failed` o `partial` nunca cambia el `status` o `error_type` de esta solicitud, el cargo, ni el resultado almacenado.
 
   Tipo: [`RouterAssetSaveStatus`](#routerassetsavestatus)
 </ResponseField>
@@ -2675,17 +2594,13 @@ La mitad de `RouterQueueStatusResponse` que no es el bloque de URL: la identidad
   Presente solo junto a `asset_save_status`. Una entrada por cada salida que `asset_outputs` reporta como `saved`, en el mismo orden, e indica solo el id del recurso: una conveniencia para un cliente que no necesita más que los ids de lo que se guardó. Un cliente que también necesita saber sobre una salida que no se guardó lee `asset_outputs` en su lugar.
 
   Tipo: array de [`RouterAsset`](#routerasset)
-</ResponseField>
-
-### RouterQueueStatusResponse
+</ResponseField>### RouterQueueStatusResponse
 
 El estado actual de una solicitud en cola, compuesto con las mismas tres URL que devolvió el envío.
 
 Compone [`RouterQueueUrls`](#routerqueueurls) y [`RouterQueueStatusFields`](#routerqueuestatusfields).
 
-Tipo: `object`
-
-### RouterQueueSubmitFields
+Tipo: `object`### RouterQueueSubmitFields
 
 La mitad de `RouterQueueSubmitResponse` que no es el bloque de URL: la identidad de la nueva solicitud y su estado en el instante en que fue admitida.
 
@@ -2713,19 +2628,15 @@ La mitad de `RouterQueueSubmitResponse` que no es el bloque de URL: la identidad
   La estimación de costo previa al envío para esta solicitud, presente en una admisión nueva cuando la estimación de costo está habilitada para quien llama. Cotiza el tramo del proveedor al que se fijó esta solicitud (la cola no tiene bucle de respaldo, así que `fallback_provider` nunca cambia el tramo que se ejecuta). Cuando no se puede dar una cifra, sigue presente, con `source: unknown`; el envío nunca falla por la estimación. Se omite en una repetición idempotente (`Idempotent-Replayed: true`), porque la cotización original no se almacena. Es una estimación, no el cargo final, y tampoco un bloqueo de precio: la ejecución se cobra a las tarifas vigentes cuando se tarifica, y el cargo liquidado en los registros de uso y facturación de tu espacio de trabajo es definitivo.
 
   Tipo: [`RouterCostEstimate`](#routercostestimate)
-</ResponseField>
+</ResponseField>### RouterQueueSubmitResponse
 
-### RouterQueueSubmitResponse
-
-El identificador que se devuelve cuando una ejecución se admite en la cola: la identidad y el estado de la solicitud, combinados con las tres URL que abordan el resto de su ciclo de vida.
+El identificador (handle) que se devuelve cuando una ejecución entra en la cola: la identidad y el estado de la solicitud, combinados con las tres URL que direccionan el resto de su ciclo de vida.
 
 Combina [`RouterQueueUrls`](#routerqueueurls) y [`RouterQueueSubmitFields`](#routerqueuesubmitfields).
 
-Tipo: `object`
+Tipo: `object`### RouterQueueUrls
 
-### RouterQueueUrls
-
-Las tres URL que abarcan el resto del ciclo de vida de una solicitud en cola, devueltas en cada respuesta que incluye un identificador activo, para que el cliente nunca tenga que componer una URL de cola por su cuenta.
+Las tres URL que dan acceso al resto del ciclo de vida de una solicitud en cola, devueltas en cada respuesta que incluye un identificador activo, para que el cliente nunca tenga que componer una URL de cola por su cuenta.
 
 **Campos**
 
@@ -2745,9 +2656,7 @@ Las tres URL que abarcan el resto del ciclo de vida de una solicitud en cola, de
   URL absoluta en la que se solicita una cancelación.
 
   URI
-</ResponseField>
-
-### RouterSpendBudgetDetail
+</ResponseField>### RouterSpendBudgetDetail
 
 El presupuesto agotado. Los identificadores, el modo y los importes son visibles para los Owners del espacio de trabajo.
 
@@ -2786,15 +2695,11 @@ El presupuesto agotado. Los identificadores, el modo y los importes son visibles
 
 <ResponseField name="spent_credits" type="integer">
   int64
-</ResponseField>
-
-### RouterValidationErrorContext
+</ResponseField>### RouterValidationErrorContext
 
 Detalles proporcionados por el proveedor acerca de la regla de validación que falló.
 
-Tipo: `object`
-
-### RouterValidationErrorDetail
+Tipo: `object`### RouterValidationErrorDetail
 
 Un fallo de validación a nivel de campo.
 
@@ -2822,13 +2727,9 @@ Un fallo de validación a nivel de campo.
   El valor de entrada problemático, devuelto literalmente para que el llamador pueda ver qué se rechazó sin volver a derivarlo desde `loc`. Cualquier tipo JSON (cadena, número, booleano, arreglo, objeto o null), por lo que este esquema se deja deliberadamente sin tipo en lugar de restringirlo a un objeto. Ausente cuando el proveedor no devuelve la entrada.
 
   Tipo: [`RouterValidationErrorInput`](#routervalidationerrorinput)
-</ResponseField>
+</ResponseField>### RouterValidationErrorInput
 
-### RouterValidationErrorInput
-
-El valor de entrada rechazado, cuando el proveedor lo incluye.
-
-### RouterValidationErrorResponse
+El valor de entrada rechazado, cuando el proveedor lo incluye.### RouterValidationErrorResponse
 
 El cuerpo del error de validación `422`. Consulta `X-Comfy-Error-Type` para conocer su categoría.
 
