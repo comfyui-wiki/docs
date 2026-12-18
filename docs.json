@@ -23684,6 +23684,7 @@
                     "group": "Cloud-exklusiv",
                     "icon": "cloud",
                     "pages": [
+                      "de/cloud/open-on-cloud",
                       "de/cloud/workspace",
                       "de/cloud/projects",
                       "de/cloud/api-keys-and-secrets",
@@ -28111,6 +28112,7 @@
                     "group": "Только в облаке",
                     "icon": "cloud",
                     "pages": [
+                      "ru/cloud/open-on-cloud",
                       "ru/cloud/workspace",
                       "ru/cloud/projects",
                       "ru/cloud/api-keys-and-secrets",
