@@ -2,10 +2,10 @@
 title: "延迟求值：ComfyUI 自定义节点输入求值控制"
 description: "在自定义节点中推迟输入求值：在 INPUT_TYPES 中标记 lazy，并通过 check_lazy_status 只返回当前真正需要的输入。"
 sidebarTitle: "延迟求值"
-translationSourceHash: aa087cac
+translationSourceHash: 7295486b
 translationFrom: custom-nodes/backend/lazy_evaluation.mdx
 translationBlockHashes:
-  "Lazy Evaluation": 9e22a6ee
+  "Lazy Evaluation": 31ec63ad
   "Execution Blocking": 7ef9a880
 ---
 
@@ -106,9 +106,8 @@ class LazyMixImages:
         elif mask_min == 1.0 and mask_max == 1.0:
             return (image2,)
 
-        mask = mask.unsqueeze(-1)
-        result = image1 * (1. - mask) + image2 * mask
-        return (result,)
+        result = image1 * (1. - mask) + image2 * mask,
+        return (result[0],)
 ```
 
 ## 执行阻塞

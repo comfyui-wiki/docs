@@ -1,6 +1,6 @@
 ---
 title: "Comfy Router で Meshy Latest を使用する"
-description: "Comfy Router 経由で meshy/meshy-latest を呼び出す方法: エンドポイント、リクエスト形状、Router が返すレスポンスについて説明します。"
+description: "Comfy Router 経由で meshy/meshy-latest を呼び出します。エンドポイント、リクエストの形状、Router が返すレスポンスについて説明します。"
 sidebarTitle: "Meshy Latest"
 translationSourceHash: 8d624a0d
 translationFrom: development/comfy-router/models/meshy/meshy-latest/code.mdx
@@ -10,18 +10,17 @@ translationBlockHashes:
   "Schema": bba9f1ef
   "Examples": a660caf0
 ---
-
-{/* 生成済みファイル。`pnpm code-pages:gen` によって router-schemas/meshy/meshy-latest.json から生成されました。 */}
+{/* GENERATED FILE. router-schemas/meshy/meshy-latest.json から `pnpm code-pages:gen` により生成されたファイルです。 */}
 
 import RouterCodeFooter from "/snippets/ja/comfy-router/model-code-footer.mdx";
 
-`meshy/meshy-latest` の API リファレンス。Comfy Router が Meshy から提供しています。
+`meshy/meshy-latest` の API リファレンスです。Comfy Router が Meshy から提供しています。
 
 **入力:** テキスト · **出力:** 3D
 
 ## クイックスタート
 
-[Comfy ワークスペース](https://platform.comfy.org/profile/api-keys?onboarding=router)でキーを作成し、`COMFY_API_KEY` としてエクスポートします。Python と TypeScript のスニペットは Comfy SDK（`pip install comfy-sdk` と `npm install @comfyorg/sdk`）を使用します。cURL スニペットは同じ呼び出しを生の HTTP で行います。
+[Comfy ワークスペース](https://platform.comfy.org/profile/api-keys?onboarding=router)でキーを作成し、`COMFY_API_KEY` としてエクスポートします。Python と TypeScript のスニペットは Comfy SDK（`pip install comfy-sdk` と `npm install @comfyorg/sdk`）を使用しています。cURL のスニペットは、同じ呼び出しを生の HTTP で行うものです。
 
 **モデル ID:** `meshy/meshy-latest`
 
@@ -33,8 +32,8 @@ import RouterCodeFooter from "/snippets/ja/comfy-router/model-code-footer.mdx";
 ```python Python
 from comfy_sdk import Comfy
 
-# 環境から COMFY_API_KEY を読み取ります。
-# SDK は冪等性キーを自動的に生成し、自動リトライのために再利用します。
+# 環境変数から COMFY_API_KEY を読み取ります。
+# SDK は冪等性キーを自動的に作成し、自動リトライのために再利用します。
 with Comfy() as client:
     result = client.models.run(
         "meshy/meshy-latest",
@@ -50,8 +49,8 @@ print(result)
 ```typescript TypeScript
 import { comfy } from "@comfyorg/sdk";
 
-// 環境から COMFY_API_KEY を読み取ります。
-// SDK は冪等性キーを自動的に生成し、自動リトライのために再利用します。
+// 環境変数から COMFY_API_KEY を読み取ります。
+// SDK は冪等性キーを自動的に作成し、自動リトライのために再利用します。
 const { data } = await comfy.models.run("meshy/meshy-latest", {
   prompt: "a red cube",
   should_texture: false,
@@ -69,16 +68,16 @@ curl https://api.comfy.org/v2/models/meshy/meshy-latest \
 ```
 </CodeGroup>
   </Tab>
-  <Tab title="キューに送信して後で収集する">
-同じボディを `POST https://api.comfy.org/v2/models/meshy/meshy-latest/requests` に送信します。Router は実行が受け入れられるとすぐに `201` と `request_id` を返し、結果は準備ができたら、このプロセスまたは別のプロセスから取得されます。[キュー配信](/ja/development/comfy-router/queue)では、ステータス、キャンセル、結果の収集について説明しています。
+  <Tab title="キューに送信して後で収集">
+同じボディを `POST https://api.comfy.org/v2/models/meshy/meshy-latest/requests` に送信します。Router は実行が受け付けられるとすぐに `request_id` とともに `201` を返し、結果は準備ができ次第、このプロセスまたは別のプロセスから収集されます。[キュー配信](/ja/development/comfy-router/queue)では、ステータス、キャンセル、収集の流れを順に説明します。
 
 <CodeGroup>
 ```python Python
 import asyncio
 from comfy_sdk import AsyncComfy
 
-# 環境から COMFY_API_KEY を読み取ります。
-# 各 submit() 呼び出しは独自の Idempotency-Key を生成し、自動リトライのために再利用します。
+# 環境変数から COMFY_API_KEY を読み取ります。
+# 各 submit() 呼び出しは独自の Idempotency-Key を発行し、自動リトライのために再利用します。
 async def main():
     async with AsyncComfy() as client:
         handle = await client.models.submit(
@@ -88,14 +87,14 @@ async def main():
                 "should_texture": False,
             },
         )
-        print("request_id:", handle.request_id)  # モデル ID とともに、別のプロセスが必要とするものすべて
+        print("request_id:", handle.request_id)  # モデル ID と合わせて、別のプロセスが必要とするすべて
 
-        # リクエストが完了するまでポーリングし、サーバーが指定する Retry-After の分だけ待機します。
+        # リクエストが完了するまでポーリングし、サーバーが指定する Retry-After だけ待機します。
         async for update in handle.iter_events():
             print(update.status, update.queue_position)
 
         # プロバイダー自身のペイロードで、models.run() が返すのと同じ値です。
-        # 失敗またはキャンセルされたリクエストは、ここで型付きの Router エラーを発生させます。
+        # 失敗またはキャンセル済みのリクエストは、ここで型付きの Router エラーを発生させます。
         result = await handle.get()
 
     print(result)
@@ -106,20 +105,20 @@ asyncio.run(main())
 ```typescript TypeScript
 import { comfy } from "@comfyorg/sdk";
 
-// 環境から COMFY_API_KEY を読み取ります。
-// 各 submit() 呼び出しは独自の Idempotency-Key を生成し、自動リトライのために再利用します。
+// 環境変数から COMFY_API_KEY を読み取ります。
+// 各 submit() 呼び出しは独自の Idempotency-Key を発行し、自動リトライのために再利用します。
 const handle = await comfy.models.submit("meshy/meshy-latest", {
   prompt: "a red cube",
   should_texture: false,
 });
-console.log("requestId:", handle.requestId); // モデル ID とともに、別のプロセスが必要とするものすべて
+console.log("requestId:", handle.requestId); // モデル ID と合わせて、別のプロセスが必要とするすべて
 
-// リクエストが完了するまでポーリングし、サーバーが指定する Retry-After の分だけ待機します。
+// リクエストが完了するまでポーリングし、サーバーが指定する Retry-After だけ待機します。
 for await (const update of handle.events()) {
   console.log(update.status, update.queuePosition);
 }
 
-// models.run() が返すのと同じ結果です。失敗またはキャンセルされたリクエストはここで拒否されます。
+// models.run() が返すのと同じ結果です。失敗またはキャンセル済みのリクエストはここで拒否されます。
 const result = await handle.get();
 
 console.log(result.data);
@@ -138,7 +137,7 @@ REQUEST_ID="<request_id from the 201 body>"
 curl -i https://api.comfy.org/v2/models/meshy/meshy-latest/requests/$REQUEST_ID/status \
   -H "X-API-Key: $COMFY_API_KEY"
 
-# 3. 収集。モデルのネイティブ出力とともに 200、まだ実行中はステータスボディとともに 202。
+# 3. 収集。200 はモデルのネイティブ出力、202 はまだ実行中の場合のステータスボディです。
 curl https://api.comfy.org/v2/models/meshy/meshy-latest/requests/$REQUEST_ID \
   -H "X-API-Key: $COMFY_API_KEY"
 ```
@@ -152,118 +151,118 @@ curl https://api.comfy.org/v2/models/meshy/meshy-latest/requests/$REQUEST_ID \
 
 _このスキーマは名前付きプロパティを宣言していません。_
 
-Router が `GET /v2/models/meshy/meshy-latest/openapi.json` で提供するスキーマから生成されています。これは、リクエストがプロバイダーに到達する前に Router が呼び出しを検証する際に使用するのと同じドキュメントです。
+Router が `GET /v2/models/meshy/meshy-latest/openapi.json` で提供するスキーマから生成されています。これは、リクエストがプロバイダーに到達する前に Router が呼び出しを検証する対象となるドキュメントと同じものです。
 
 ### 出力
 
 <ResponseField name="consumed_credits" type="integer">
-  タスクが使用した Meshy クレジット。失敗したタスクの場合は 0。Meshy がまだ課金を読み取れなかった場合は Null。
+  タスクが使用したMeshyクレジット。失敗したタスクの場合は0。Meshyがまだ課金額を読み取れなかった場合はNull。
 </ResponseField>
 
 <ResponseField name="created_at" type="integer">
-  タスクが作成された時点のタイムスタンプ（ミリ秒単位）。
+  タスクが作成されたタイムスタンプ（ミリ秒）。
 
-  フォーマット: `int64`
+  Format: `int64`
 </ResponseField>
 
 <ResponseField name="expires_at" type="integer">
-  タスク結果の有効期限が切れるタイムスタンプ（ミリ秒単位）。完了していない場合は null。
+  タスク結果の有効期限が切れるタイムスタンプ（ミリ秒）。未完了の場合はNull。
 
-  フォーマット: `int64`
+  Format: `int64`
 </ResponseField>
 
 <ResponseField name="finished_at" type="integer">
-  タスクが完了した時点のタイムスタンプ（ミリ秒単位）。完了していない場合は null。
+  タスクが完了したタイムスタンプ（ミリ秒）。未完了の場合はNull。
 
-  フォーマット: `int64`
+  Format: `int64`
 </ResponseField>
 
 <ResponseField name="id" type="string" required>
-  タスクの一意な識別子。
+  タスクの一意の識別子。
 </ResponseField>
 
 <ResponseField name="input" type="object">
-  Meshy がそのまま返すタスクの入力。
+  タスクの入力。Meshyがそのまま返した内容。
 </ResponseField>
 
 <ResponseField name="output" type="object">
-  タスクの結果です。タスクが成功するまでは null です。どのフィールドが設定されるかはタスクの種類によって異なります。タスクが生成しなかったフィールドは null です。
+  タスクの結果。タスクが成功するまではNull。どのフィールドが設定されるかはタスクの種類によって異なる。タスクが生成しなかったフィールドはNull。
 </ResponseField>
 
 <ResponseField name="output.alpha_thumbnail_url" type="string">
-  透明な背景の画像プレビューをダウンロードするためのURLです。Text to 3D のみで使用できます。
+  背景が透明なプレビュー画像のダウンロードURL。Text to 3Dのみ。
 </ResponseField>
 
 <ResponseField name="output.animation_fbx_url" type="string">
-  FBX形式のアニメーションへのダウンロード可能なURL。アニメーションのみ。
+  FBX形式のアニメーションのダウンロードURL。Animationのみ。
 </ResponseField>
 
 <ResponseField name="output.animation_glb_url" type="string">
-  GLB形式のアニメーションへのダウンロード可能なURL。アニメーションのみです。
+  GLB形式のアニメーションのダウンロードURL。Animationのみ。
 </ResponseField>
 
 <ResponseField name="output.basic_animations" type="object">
-  Meshy がリグ付きキャラクターに追加するウォーキングとランニングのアニメーション。
+  Meshyがリグ付きキャラクターに追加する歩行アニメーションと走行アニメーション。
 </ResponseField>
 
 <ResponseField name="output.basic_animations.running_armature_glb_url" type="string">
-  GLB形式の実行中アーマチュアを指すダウンロード可能なURL。
+  GLB形式の走行用アーマチュアのダウンロードURL。
 </ResponseField>
 
 <ResponseField name="output.basic_animations.running_fbx_url" type="string">
-  FBX形式のランニングアニメーションへのダウンロード可能なURL。
+  FBX形式の走行アニメーションのダウンロードURL。
 </ResponseField>
 
 <ResponseField name="output.basic_animations.running_glb_url" type="string">
-  GLB形式の実行中のアニメーションへのダウンロード可能なURL。
+  GLB形式の走行アニメーションのダウンロードURL。
 </ResponseField>
 
 <ResponseField name="output.basic_animations.walking_armature_glb_url" type="string">
-  GLB形式のウォーキングアーマチュアへのダウンロード可能なURL。
+  GLB形式の歩行用アーマチュアのダウンロードURL。
 </ResponseField>
 
 <ResponseField name="output.basic_animations.walking_fbx_url" type="string">
-  FBX形式のウォーキングアニメーションへのダウンロード可能なURL。
+  FBX形式の歩行アニメーションのダウンロードURL。
 </ResponseField>
 
 <ResponseField name="output.basic_animations.walking_glb_url" type="string">
-  GLB形式のウォーキングアニメーションをダウンロードできるURLです。
+  GLB形式の歩行アニメーションのダウンロードURL。
 </ResponseField>
 
 <ResponseField name="output.depth_map_url" type="string">
-  深度マップ画像のダウンロード可能なURL。レリーフのみ。
+  深度マップ画像のダウンロードURL。Reliefのみ。
 </ResponseField>
 
 <ResponseField name="output.duration_ms" type="integer">
-  Meshy がタスク作成時に計測した、入力ビデオの長さ (ミリ秒単位)。Video to Motion のみ。
+  入力ビデオの長さ（ミリ秒）。タスク作成時にMeshyが計測した値。Video to Motionのみ。
 </ResponseField>
 
 <ResponseField name="output.low_poly" type="object">
-  リクエストで `add_low_poly` を `true` に設定したときにタスクが返す、ベイク済みのローポリモデルです。その `id` を `input_task_id` として Retexture に送信すると、色を追加できます。
+  リクエストで add_low_poly が true に設定されたときにタスクが返す、ベイク済みのローポリモデル。色を付けるには、その id を input_task_id として Retexture に送信します。
 </ResponseField>
 
 <ResponseField name="output.low_poly.id" type="string">
-  ローポリモデルのタスク ID。ステータスが FAILED の場合は Null。
+  ローポリモデルのタスクID。statusがFAILEDの場合はNull。
 </ResponseField>
 
 <ResponseField name="output.low_poly.model_urls" type="object">
-  低ポリモデルのファイルをダウンロードするための URL。glb は常に含まれ、fbx と usdz は low_poly_target_formats で要求した場合に含まれます。
+  ローポリモデルのファイルのダウンロードURL。glbは常に存在し、fbxとusdzはlow_poly_target_formatsで要求した場合に含まれる。
 </ResponseField>
 
 <ResponseField name="output.low_poly.model_urls.fbx" type="string">
-  FBXファイルへのダウンロード可能なURL。
+  FBXファイルのダウンロードURL。
 </ResponseField>
 
 <ResponseField name="output.low_poly.model_urls.glb" type="string">
-  GLBファイルをダウンロードできるURL。
+  GLBファイルのダウンロードURL。
 </ResponseField>
 
 <ResponseField name="output.low_poly.model_urls.usdz" type="string">
-  USDZ ファイルへのダウンロード可能な URL。
+  USDZファイルのダウンロードURL。
 </ResponseField>
 
 <ResponseField name="output.low_poly.status" type="string">
-  SUCCEEDED または FAILED。FAILED の場合、親タスクは成功のままで、Meshy が low-poly のクレジットを返金します。
+  SUCCEEDEDまたはFAILED。FAILEDの場合でも親タスクは成功し、Meshyがローポリのクレジットを返金する。
 </ResponseField>
 
 <ResponseField name="output.low_poly.task_error" type="object">
@@ -275,75 +274,75 @@ Router が `GET /v2/models/meshy/meshy-latest/openapi.json` で提供するス�
 </ResponseField>
 
 <ResponseField name="output.low_poly.thumbnail_url" type="string">
-  ローポリモデルのテクスチャ未適用の画像プレビューをダウンロードできるURL。
+  ローポリモデルのテクスチャなしプレビュー画像のダウンロードURL。
 </ResponseField>
 
 <ResponseField name="output.model_urls" type="object">
-  タスクが生成したフォーマットごとに1つずつ、モデルファイルをダウンロードできるURLです。Model Edit はテクスチャなしの GLB を1つ返します。Relief は深度マップのみを生成した場合、空のオブジェクトを返すことがあります。
+  モデルファイルのダウンロードURL。タスクが生成した形式ごとに1つ。Model EditはテクスチャなしのGLBを1つ返す。Reliefは深度マップのみを生成した場合、空のオブジェクトを返すことがある。
 </ResponseField>
 
 <ResponseField name="output.model_urls.3mf" type="string">
-  3MFファイルへのダウンロード用URL。
+  3MFファイルのダウンロードURL。
 </ResponseField>
 
 <ResponseField name="output.model_urls.blend" type="string">
-  Blenderファイルへのダウンロード可能なURL。Remesh専用。
+  BlenderファイルのダウンロードURL。Remeshのみ。
 </ResponseField>
 
 <ResponseField name="output.model_urls.fbx" type="string">
-  FBXファイルへのダウンロード可能なURL。
+  FBXファイルのダウンロードURL。
 </ResponseField>
 
 <ResponseField name="output.model_urls.glb" type="string">
-  GLBファイルをダウンロードできるURL。
+  GLBファイルのダウンロードURL。
 </ResponseField>
 
 <ResponseField name="output.model_urls.mtl" type="string">
-  テクスチャ付きOBJのMTLマテリアルファイルをダウンロードできるURL。
+  テクスチャ付きOBJのMTLマテリアルファイルのダウンロードURL。
 </ResponseField>
 
 <ResponseField name="output.model_urls.obj" type="string">
-  OBJファイルをダウンロードできるURL。
+  OBJファイルのダウンロードURL。
 </ResponseField>
 
 <ResponseField name="output.model_urls.pre_remeshed_glb" type="string">
-  save_pre_remeshed_model が true だった場合の、リメッシュ手順前の GLB ファイルへのダウンロード可能な URL。
+  save_pre_remeshed_model が true の場合の、リメッシュ工程前のGLBファイルのダウンロードURL。
 </ResponseField>
 
 <ResponseField name="output.model_urls.stl" type="string">
-  STLファイルをダウンロードできるURL。
+  STLファイルのダウンロードURL。
 </ResponseField>
 
 <ResponseField name="output.model_urls.usdz" type="string">
-  USDZ ファイルへのダウンロード可能な URL。
+  USDZファイルのダウンロードURL。
 </ResponseField>
 
 <ResponseField name="output.motion_format" type="string">
-  モーションクリップのフォーマットは常に glb です。Video to Motion のみ。
+  モーションクリップの形式。常にglb。Video to Motionのみ。
 </ResponseField>
 
 <ResponseField name="output.motion_url" type="string">
-  GLBモーションクリップへのダウンロード可能なURL（30フレーム/秒）。Video to Motion 専用です。
+  30フレーム毎秒のGLBモーションクリップへのダウンロード可能なURL。Video to Motion のみ。
 </ResponseField>
 
 <ResponseField name="output.processed_animation_fps_fbx_url" type="string">
-  FBX ファイルのダウンロード可能な URL。change_fps ポストプロセス用。アニメーションのみ。
+  change_fps ポストプロセスのFBXファイルへのダウンロード可能なURL。Animation のみ。
 </ResponseField>
 
 <ResponseField name="output.processed_armature_fbx_url" type="string">
-  extract_armature ポストプロセスのアーマチュア FBX ファイルへのダウンロード可能な URL。アニメーションのみ。
+  extract_armature ポストプロセスのアーマチュアFBXファイルへのダウンロード可能なURL。Animation のみ。
 </ResponseField>
 
 <ResponseField name="output.processed_usdz_url" type="string">
-  fbx2usdz ポストプロセスの USDZ ファイルへのダウンロード可能な URL。アニメーションのみ。
+  fbx2usdz ポストプロセスのUSDZファイルへのダウンロード可能なURL。Animation のみ。
 </ResponseField>
 
 <ResponseField name="output.rigged_character_fbx_url" type="string">
-  FBX形式のリグ付きキャラクターへのダウンロード可能なURL。リギングのみ。
+  FBX形式のリグ付きキャラクターへのダウンロード可能なURL。Rigging のみ。
 </ResponseField>
 
 <ResponseField name="output.rigged_character_glb_url" type="string">
-  GLB形式のリグ付きキャラクターへのダウンロードURL。リギングのみ。
+  GLB形式のリグ付きキャラクターへのダウンロード可能なURL。Rigging のみ。
 </ResponseField>
 
 <ResponseField name="output.target_polycount" type="integer">
@@ -351,23 +350,23 @@ Router が `GET /v2/models/meshy/meshy-latest/openapi.json` で提供するス�
 </ResponseField>
 
 <ResponseField name="output.texture_urls" type="object[]">
-  モデルのテクスチャマップ。タスクがテクスチャを作成しなかった場合は空です。
+  モデルのテクスチャマップ。タスクでテクスチャが生成されなかった場合は空です。
 </ResponseField>
 
 <ResponseField name="output.texture_urls[].base_color" type="string">
-  ベース色マップへのダウンロード可能なURL。
+  ベースカラーマップへのダウンロード可能なURL。
 </ResponseField>
 
 <ResponseField name="output.texture_urls[].emission" type="string">
-  エミッションマップをダウンロードできるURL。
+  エミッションマップへのダウンロード可能なURL。
 </ResponseField>
 
 <ResponseField name="output.texture_urls[].metallic" type="string">
-  メタリックマップのダウンロード用URL。
+  メタリックマップへのダウンロード可能なURL。
 </ResponseField>
 
 <ResponseField name="output.texture_urls[].metallic_roughness" type="string">
-  メタリックマップとラフネスマップを統合したマップへのダウンロード可能なURL。
+  メタリックとラフネスを統合したマップへのダウンロード可能なURL。
 </ResponseField>
 
 <ResponseField name="output.texture_urls[].normal" type="string">
@@ -375,31 +374,31 @@ Router が `GET /v2/models/meshy/meshy-latest/openapi.json` で提供するス�
 </ResponseField>
 
 <ResponseField name="output.texture_urls[].roughness" type="string">
-  ラフネスマップのダウンロード用URL。
+  ラフネスマップへのダウンロード可能なURL。
 </ResponseField>
 
 <ResponseField name="output.thumbnail_url" type="string">
-  画像プレビューをダウンロードするためのURL。
+  画像プレビューへのダウンロード可能なURL。
 </ResponseField>
 
 <ResponseField name="output.thumbnail_urls" type="object">
-  `multi_view_thumbnails` が true のとき、4 方向からのプレビュー画像。
+  multi_view_thumbnails が true の場合の、4方向からの画像プレビュー。
 </ResponseField>
 
 <ResponseField name="output.thumbnail_urls.back" type="string">
-  裏面の画像プレビューをダウンロードできるURL。
+  背面の画像プレビューへのダウンロード可能なURL。
 </ResponseField>
 
 <ResponseField name="output.thumbnail_urls.front" type="string">
-  フロントの画像プレビューへのダウンロード可能な URL。
+  正面の画像プレビューへのダウンロード可能なURL。
 </ResponseField>
 
 <ResponseField name="output.thumbnail_urls.left" type="string">
-  ダウンロード可能な左側の画像プレビューのURL。
+  左側面の画像プレビューへのダウンロード可能なURL。
 </ResponseField>
 
 <ResponseField name="output.thumbnail_urls.right" type="string">
-  右側の画像プレビューをダウンロードするための URL。
+  右側面の画像プレビューへのダウンロード可能なURL。
 </ResponseField>
 
 <ResponseField name="preceding_tasks" type="integer">
@@ -411,17 +410,17 @@ Router が `GET /v2/models/meshy/meshy-latest/openapi.json` で提供するス�
 </ResponseField>
 
 <ResponseField name="started_at" type="integer">
-  タスクが開始された時点のタイムスタンプ（ミリ秒単位）。開始されていない場合は Null。
+  タスクが開始された時刻のタイムスタンプ（ミリ秒）。未開始の場合は null。
 
-  フォーマット: `int64`
+  形式: `int64`
 </ResponseField>
 
 <ResponseField name="status" type="string" required>
-  可能な値: `SUCCEEDED`
+  指定可能な値: `SUCCEEDED`
 </ResponseField>
 
 <ResponseField name="task_error" type="object">
-  タスクが失敗した理由。`status` が FAILED でない場合は null です。
+  タスクが失敗した理由。status が FAILED の場合を除き null。
 </ResponseField>
 
 <ResponseField name="task_error.code" type="string">
@@ -429,7 +428,7 @@ Router が `GET /v2/models/meshy/meshy-latest/openapi.json` で提供するス�
 </ResponseField>
 
 <ResponseField name="task_error.doc_url" type="string">
-  エラーのドキュメントへのリンクです。
+  エラーのドキュメントへのリンク先。
 </ResponseField>
 
 <ResponseField name="task_error.message" type="string">
@@ -437,11 +436,11 @@ Router が `GET /v2/models/meshy/meshy-latest/openapi.json` で提供するス�
 </ResponseField>
 
 <ResponseField name="task_error.type" type="string">
-  エラーの型。
+  エラーの種類。
 </ResponseField>
 
 <ResponseField name="type" type="string">
-  タスクの種類（例: model-edit）。
+  タスクの種類（model-edit など）。
 </ResponseField>
 
 ## 例

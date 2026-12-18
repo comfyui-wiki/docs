@@ -1,6 +1,6 @@
 ---
 title: "Seed 2.0 Pro 260328 mit Comfy Router verwenden"
-description: "Rufen Sie byteplus/seed-2-0-pro-260328 über Comfy Router auf: Endpunkt, Anfrageform und die Antwort, die Router zurückgibt."
+description: "byteplus/seed-2-0-pro-260328 über Comfy Router aufrufen: Endpunkt, Anfrageform und die Antwort, die Router zurückgibt."
 sidebarTitle: "Seed 2.0 Pro 260328"
 translationSourceHash: f4a1dfc9
 translationFrom: development/comfy-router/models/byteplus/seed-2-0-pro-260328/code.mdx
@@ -10,18 +10,17 @@ translationBlockHashes:
   "Schema": 93899ca4
   "Examples": e3b39a19
 ---
-
 {/* GENERIERTE DATEI. Generiert aus router-schemas/byteplus/seed-2-0-pro-260328.json durch `pnpm code-pages:gen`. */}
 
 import RouterCodeFooter from "/snippets/de/comfy-router/model-code-footer.mdx";
 
-API-Referenz für `byteplus/seed-2-0-pro-260328`, bereitgestellt über Comfy Router von BytePlus.
+API-Referenz für `byteplus/seed-2-0-pro-260328`, bereitgestellt von Comfy Router von BytePlus.
 
 **Eingabe:** Text, Bild · **Ausgabe:** Text
 
 ## Schnellstart
 
-Erstellen Sie einen Schlüssel in [Ihrem Comfy-Workspace](https://platform.comfy.org/profile/api-keys?onboarding=router) und exportieren Sie ihn als `COMFY_API_KEY`. Die Python- und TypeScript-Snippets verwenden die Comfy SDKs (`pip install comfy-sdk` und `npm install @comfyorg/sdk`); das cURL-Snippet ist derselbe Aufruf über reines HTTP.
+Erstellen Sie einen Schlüssel in [Ihrem Comfy Workspace](https://platform.comfy.org/profile/api-keys?onboarding=router) und exportieren Sie ihn als `COMFY_API_KEY`. Die Python- und TypeScript-Snippets verwenden die Comfy SDKs (`pip install comfy-sdk` und `npm install @comfyorg/sdk`); das cURL-Snippet ist derselbe Aufruf über reines HTTP.
 
 **Modell-ID:** `byteplus/seed-2-0-pro-260328`
 
@@ -34,7 +33,7 @@ Erstellen Sie einen Schlüssel in [Ihrem Comfy-Workspace](https://platform.comfy
 from comfy_sdk import Comfy
 
 # Liest COMFY_API_KEY aus der Umgebung.
-# Das SDK erstellt automatisch einen Idempotenzschlüssel und verwendet ihn bei automatischen Wiederholungen erneut.
+# Das SDK erstellt automatisch einen Idempotency-Key und verwendet ihn bei automatischen Wiederholungsversuchen erneut.
 with Comfy() as client:
     result = client.models.run(
         "byteplus/seed-2-0-pro-260328",
@@ -50,7 +49,7 @@ print(result)
 import { comfy } from "@comfyorg/sdk";
 
 // Liest COMFY_API_KEY aus der Umgebung.
-// Das SDK erstellt automatisch einen Idempotenzschlüssel und verwendet ihn bei automatischen Wiederholungen erneut.
+// Das SDK erstellt automatisch einen Idempotency-Key und verwendet ihn bei automatischen Wiederholungsversuchen erneut.
 const { data } = await comfy.models.run("byteplus/seed-2-0-pro-260328", {
   input: "Reply with the single word: ok",
 });
@@ -68,7 +67,7 @@ curl https://api.comfy.org/v2/models/byteplus/seed-2-0-pro-260328 \
 </CodeGroup>
   </Tab>
   <Tab title="In die Warteschlange stellen und später abholen">
-Derselbe Body, gesendet an `POST https://api.comfy.org/v2/models/byteplus/seed-2-0-pro-260328/requests`. Router antwortet mit `201` und einer `request_id`, sobald die Ausführung angenommen wurde, und das Ergebnis wird, sobald es bereit ist, von diesem oder einem anderen Prozess abgeholt. [Lieferung über die Warteschlange](/de/development/comfy-router/queue) erläutert Status, Abbruch und Abruf.
+Derselbe Body, gesendet an `POST https://api.comfy.org/v2/models/byteplus/seed-2-0-pro-260328/requests`. Router antwortet mit `201` und einer `request_id`, sobald der Lauf angenommen ist, und das Ergebnis wird abgeholt, sobald es bereit ist, aus diesem Prozess oder aus einem anderen. Die [Zustellung über die Warteschlange](/de/development/comfy-router/queue) beschreibt Status, Abbruch und Abholung.
 
 <CodeGroup>
 ```python Python
@@ -76,7 +75,7 @@ import asyncio
 from comfy_sdk import AsyncComfy
 
 # Liest COMFY_API_KEY aus der Umgebung.
-# Jeder submit()-Aufruf erzeugt seinen eigenen Idempotency-Key und verwendet ihn bei automatischen Wiederholungen erneut.
+# Jeder submit()-Aufruf erzeugt seinen eigenen Idempotency-Key und verwendet ihn bei automatischen Wiederholungsversuchen erneut.
 async def main():
     async with AsyncComfy() as client:
         handle = await client.models.submit(
@@ -87,12 +86,12 @@ async def main():
         )
         print("request_id:", handle.request_id)  # zusammen mit der Modell-ID alles, was ein anderer Prozess benötigt
 
-        # Wiederholt abfragen, bis die Anfrage abgeschlossen ist; dabei die vom Server angegebene Retry-After-Zeit abwarten.
+        # Abfragen, bis die Anfrage abgeschlossen ist, und dabei das vom Server angegebene Retry-After abwarten.
         async for update in handle.iter_events():
             print(update.status, update.queue_position)
 
-        # Die eigene Payload des Anbieters, derselbe Wert, den models.run() zurückgibt.
-        # Eine fehlgeschlagene oder abgebrochene Anfrage löst hier den typisierten Router-Fehler aus.
+        # Die Payload des Anbieters selbst, derselbe Wert, den models.run() zurückgibt.
+        # Eine Anfrage, die fehlgeschlagen oder abgebrochen wurde, wirft hier den typisierten Router-Fehler.
         result = await handle.get()
 
     print(result)
@@ -104,37 +103,37 @@ asyncio.run(main())
 import { comfy } from "@comfyorg/sdk";
 
 // Liest COMFY_API_KEY aus der Umgebung.
-// Jeder submit()-Aufruf erzeugt seinen eigenen Idempotency-Key und verwendet ihn bei automatischen Wiederholungen erneut.
+// Jeder submit()-Aufruf erzeugt seinen eigenen Idempotency-Key und verwendet ihn bei automatischen Wiederholungsversuchen erneut.
 const handle = await comfy.models.submit("byteplus/seed-2-0-pro-260328", {
   input: "Reply with the single word: ok",
 });
 console.log("requestId:", handle.requestId); // zusammen mit der Modell-ID alles, was ein anderer Prozess benötigt
 
-// Wiederholt abfragen, bis die Anfrage abgeschlossen ist; dabei die vom Server angegebene Retry-After-Zeit abwarten.
+// Abfragen, bis die Anfrage abgeschlossen ist, und dabei das vom Server angegebene Retry-After abwarten.
 for await (const update of handle.events()) {
   console.log(update.status, update.queuePosition);
 }
 
-// Dasselbe Ergebnis, das models.run() zurückgibt. Eine fehlgeschlagene oder abgebrochene Anfrage wird hier zurückgewiesen.
+// Dasselbe Ergebnis, das models.run() zurückgibt. Eine Anfrage, die fehlgeschlagen oder abgebrochen wurde, wird hier zurückgewiesen.
 const result = await handle.get();
 
 console.log(result.data);
 ```
 
 ```bash cURL
-# 1. Absenden. Der Router antwortet mit 201 sowie request_id, status_url, response_url und cancel_url.
+# 1. Absenden. Router antwortet mit 201 und request_id, status_url, response_url und cancel_url.
 curl https://api.comfy.org/v2/models/byteplus/seed-2-0-pro-260328/requests \
   -H "X-API-Key: $COMFY_API_KEY" \
   -H "Idempotency-Key: $(uuidgen)" \
   -H "Content-Type: application/json" \
   -d "{\"input\": \"Reply with the single word: ok\"}"
 
-# 2. Abfragen, bis der Status COMPLETED lautet; dabei jeweils die in der Antwort angegebenen Retry-After-Sekunden abwarten.
+# 2. Abfragen, bis der Status COMPLETED ist, und dabei die Retry-After-Sekunden jeder Antwort abwarten.
 REQUEST_ID="<request_id from the 201 body>"
 curl -i https://api.comfy.org/v2/models/byteplus/seed-2-0-pro-260328/requests/$REQUEST_ID/status \
   -H "X-API-Key: $COMFY_API_KEY"
 
-# 3. Abrufen. 200 mit der nativen Ausgabe des Modells, 202 mit dem Status-Body, solange die Ausführung noch läuft.
+# 3. Abholen. 200 mit der nativen Ausgabe des Modells, 202 mit dem Status-Body, solange es noch läuft.
 curl https://api.comfy.org/v2/models/byteplus/seed-2-0-pro-260328/requests/$REQUEST_ID \
   -H "X-API-Key: $COMFY_API_KEY"
 ```
@@ -147,11 +146,11 @@ curl https://api.comfy.org/v2/models/byteplus/seed-2-0-pro-260328/requests/$REQU
 ### Eingaben
 
 <ParamField body="caching" type="object">
-  Konfiguration des Context-Cache.
+  Konfiguration des Kontext-Caches.
 </ParamField>
 
 <ParamField body="caching.prefix" type="boolean" default="false">
-  Wenn wahr, wird nur der öffentliche Prefix-Cache erstellt; das Modell antwortet nicht.
+  Wenn true, wird nur der öffentliche Präfix-Cache erstellt; das Modell antwortet nicht.
 </ParamField>
 
 <ParamField body="caching.type" type="string">
@@ -159,7 +158,7 @@ curl https://api.comfy.org/v2/models/byteplus/seed-2-0-pro-260328/requests/$REQU
 </ParamField>
 
 <ParamField body="context_management" type="object">
-  Kontextverwaltungsstrategien (`clear_thinking`, `clear_tool_uses`), angewendet, um das Kontextfenster handhabbar zu halten.
+  Strategien zur Kontextverwaltung (`clear_thinking`, `clear_tool_uses`), die angewendet werden, um das Kontextfenster handhabbar zu halten.
 </ParamField>
 
 <ParamField body="context_management.edits" type="object[]">
@@ -167,11 +166,11 @@ curl https://api.comfy.org/v2/models/byteplus/seed-2-0-pro-260328/requests/$REQU
 </ParamField>
 
 <ParamField body="expire_at" type="integer">
-  Unix-Zeitstempel (Sekunden, UTC), zu dem die gespeicherte Antwort und der Cache ablaufen. Bereich: (creation_time, creation_time + 604800]. Standard: creation_time + 259200 (3 Tage).
+  Unix-Zeitstempel (Sekunden, UTC), zu dem die gespeicherte Antwort und der Cache ablaufen. Bereich (creation_time, creation_time + 604800]. Standard: creation_time + 259200 (3 Tage).
 </ParamField>
 
 <ParamField body="include" type="string[]">
-  Zusätzliche Ausgabefelder, die einbezogen werden sollen. Derzeit unterstützt: `reasoning.encrypted_content` (verschlüsseltes und komprimiertes Reasoning zur manuellen Wiederverwendung über mehrere Turns hinweg).
+  Zusätzliche Ausgabefelder, die eingeschlossen werden sollen. Derzeit unterstützt: `reasoning.encrypted_content` (verschlüsseltes und komprimiertes Reasoning für die manuelle Wiederverwendung über mehrere Turns).
 </ParamField>
 
 <ParamField body="input" type="string | object[]" required>
@@ -179,11 +178,11 @@ curl https://api.comfy.org/v2/models/byteplus/seed-2-0-pro-260328/requests/$REQU
 </ParamField>
 
 <ParamField body="instructions" type="string">
-  System-/Entwicklernachricht, die als erste Anweisung vorangestellt wird. Nicht mit `caching` kompatibel: Wenn `caching.type` auf `enabled` gesetzt ist, gibt das Setzen von `instructions` einen Fehler zurück.
+  System-/Entwicklernachricht, die als erste Anweisung vorangestellt wird. Nicht kompatibel mit `caching`: Wenn `caching.type` auf `enabled` gesetzt ist, führt das Setzen von `instructions` zu einem Fehler.
 </ParamField>
 
 <ParamField body="max_output_tokens" type="integer">
-  Maximale Anzahl an Output-Tokens (Antwort + Chain-of-Thought).
+  Maximale Ausgabetokens (Antwort + Gedankengang).
 </ParamField>
 
 <ParamField body="max_tool_calls" type="integer">
@@ -191,26 +190,26 @@ curl https://api.comfy.org/v2/models/byteplus/seed-2-0-pro-260328/requests/$REQU
 </ParamField>
 
 <ParamField body="model" type="string">
-  Modell-ID oder Endpunkt-ID. Die Modellliste finden Sie unter [https://docs.byteplus.com/en/docs/ModelArk/1330310](https://docs.byteplus.com/en/docs/ModelArk/1330310) und Endpunkt-IDs unter [https://docs.byteplus.com/en/docs/ModelArk/1099522](https://docs.byteplus.com/en/docs/ModelArk/1099522). Ein direkter v1-Aufruf an POST /proxy/byteplus/api/v3/responses MUSS sie angeben: Der Proxy lehnt jeden Wert außerhalb seiner eigenen Allowlist sowie einen fehlenden Wert mit einem 400 ab. Sie steht NICHT in den `required`-Listen der Eingabeschemata des Comfy Routers, weil der Router sie aus dem `{model}`-Pfadsegment von /v2/models/byteplus/\{model} befüllt, daher lässt ein Router-Aufrufer sie weg.
+  Modell-ID oder Endpunkt-ID. Die Modellliste finden Sie unter https://docs.byteplus.com/en/docs/ModelArk/1330310 und Endpunkt-IDs unter https://docs.byteplus.com/en/docs/ModelArk/1099522. Ein direkter v1-Aufruf an POST /proxy/byteplus/api/v3/responses MUSS ihn angeben: Der Proxy lehnt jeden Wert außerhalb seiner eigenen Allowlist mit einem 400 ab, ebenso einen ausgelassenen Wert. Er steht NICHT in den `required`-Listen der Eingabeschemata des Comfy Router, weil der Router ihn aus dem `{model}`-Pfadsegment von /v2/models/byteplus/\{model} befüllt; daher lässt ein Router-Aufrufer ihn weg.
 </ParamField>
 
 <ParamField body="previous_response_id" type="string">
-  ID der vorherigen Antwort, wird verwendet, um eine Konversation mit mehreren Runden fortzufahren. Fügen Sie ~100ms zwischen Anfragen ein, um Fehler zu vermeiden.
+  ID der vorherigen Antwort, mit der eine Unterhaltung über mehrere Turns fortgesetzt wird. Fügen Sie ~100ms zwischen Anfragen ein, um Fehler zu vermeiden.
 </ParamField>
 
 <ParamField body="reasoning" type="object">
-  Begrenzt den Umfang des tiefen Nachdenkens.
+  Begrenzt den Aufwand für tiefes Denken.
 </ParamField>
 
 <ParamField body="reasoning.effort" type="string">
-  `minimal` deaktiviert das Denken vollständig. Bei `thinking.type =
-disabled` ist ausschließlich `minimal` zulässig.
+  `minimal` deaktiviert das Denken vollständig. Mit `thinking.type =
+disabled` ist nur `minimal` zulässig.
 
   Mögliche Werte: `minimal`, `low`, `medium`, `high`
 </ParamField>
 
 <ParamField body="store" type="boolean" default="true">
-  Wenn wahr, wird die Antwort gespeichert und ist für eine Nutzung über mehrere Turns hinweg per ID abrufbar.
+  Wenn true, wird die Antwort gespeichert und kann für die Verwendung über mehrere Turns anhand ihrer ID abgerufen werden.
 </ParamField>
 
 <ParamField body="temperature" type="number" default="1">
@@ -224,23 +223,23 @@ disabled` ist ausschließlich `minimal` zulässig.
 </ParamField>
 
 <ParamField body="text.format" type="object">
-  Durch `type` unterschiedenes Textausgabeformat. `text` gibt natürliche Sprache zurück, `json_object` gibt ein freies JSON-Objekt zurück, `json_schema` beschränkt die Ausgabe auf ein vom Aufrufer bereitgestelltes JSON Schema.
+  Textausgabeformat, unterschieden anhand von `type`. `text` gibt natürliche Sprache zurück, `json_object` gibt ein frei formuliertes JSON-Objekt zurück, `json_schema` beschränkt die Ausgabe auf ein vom Aufrufer bereitgestelltes JSON-Schema.
 </ParamField>
 
 <ParamField body="thinking" type="object">
-  Steuert den Deep-Thinking-Modus.
+  Steuert den Modus für tiefes Denken.
 </ParamField>
 
 <ParamField body="thinking.type" type="string">
   `enabled`: immer vor der Antwort nachdenken.
 `disabled`: ohne zusätzliches Nachdenken antworten.
-`auto`: das Modell entscheidet pro Anfrage.
+`auto`: Das Modell entscheidet pro Anfrage.
 
   Mögliche Werte: `enabled`, `disabled`, `auto`
 </ParamField>
 
 <ParamField body="tool_choice" type="`none`, `auto`, `required` | object">
-  Werkzeugauswahlmodus. Nur `seed-1-6`-Modelle unterstützen dieses Feld.
+  Modus für die Werkzeugauswahl. Nur seed-1-6-Modelle unterstützen dieses Feld.
 </ParamField>
 
 <ParamField body="tools" type="object[]">
@@ -248,11 +247,11 @@ disabled` ist ausschließlich `minimal` zulässig.
 </ParamField>
 
 <ParamField body="tools[].description" type="string">
-
+   
 </ParamField>
 
 <ParamField body="tools[].name" type="string" required>
-
+   
 </ParamField>
 
 <ParamField body="tools[].parameters" type="object" required>
@@ -269,16 +268,16 @@ disabled` ist ausschließlich `minimal` zulässig.
   Format: `float`
 </ParamField>
 
-Generiert aus dem Schema, das Router unter `GET /v2/models/byteplus/seed-2-0-pro-260328/openapi.json` bereitstellt, demselben Dokument, gegen das Router einen Aufruf validiert, bevor die Anfrage den Anbieter erreicht.
+Generiert aus dem Schema, das der Router unter `GET /v2/models/byteplus/seed-2-0-pro-260328/openapi.json` bereitstellt, demselben Dokument, gegen das er einen Aufruf validiert, bevor die Anfrage den Anbieter erreicht.
 
 ### Ausgaben
 
 <ResponseField name="caching" type="object">
-
+   
 </ResponseField>
 
 <ResponseField name="caching.prefix" type="boolean">
-
+   
 </ResponseField>
 
 <ResponseField name="caching.type" type="string">
@@ -286,15 +285,15 @@ Generiert aus dem Schema, das Router unter `GET /v2/models/byteplus/seed-2-0-pro
 </ResponseField>
 
 <ResponseField name="context_management" type="object">
-  Kontextverwaltungsstrategien, die während dieser Antwort tatsächlich angewendet wurden. Anders als das anfrageseitige `BytePlusResponseContextManagement` (das Strategien konfiguriert) gibt dies die vom Server aufgerufenen Strategien wieder, einschließlich der Anzahl der gelöschten Elemente.
+  Kontextverwaltungsstrategien, die während dieser Antwort tatsächlich angewendet wurden. Anders als `BytePlusResponseContextManagement` auf der Anfrageseite (das Strategien konfiguriert) gibt dies die vom Server aufgerufenen Strategien mit Anzahlen dessen wieder, was entfernt wurde.
 </ResponseField>
 
 <ResponseField name="context_management.applied_edits" type="object[]">
-  Ein angewendeter Kontext-Edit, unterschieden durch `type`.
+  Eine angewendete Kontextbearbeitung, unterschieden nach `type`.
 </ResponseField>
 
 <ResponseField name="created_at" type="integer" required>
-  Unix-Zeitstempel (Sekunden) für den Zeitpunkt, zu dem die Antwort erstellt wurde.
+  Unix-Zeitstempel (Sekunden), zu dem die Antwort erstellt wurde.
 </ResponseField>
 
 <ResponseField name="error" type="object">
@@ -302,19 +301,19 @@ Generiert aus dem Schema, das Router unter `GET /v2/models/byteplus/seed-2-0-pro
 </ResponseField>
 
 <ResponseField name="error.code" type="string" required>
-
+   
 </ResponseField>
 
 <ResponseField name="error.message" type="string" required>
-
+   
 </ResponseField>
 
 <ResponseField name="expire_at" type="integer">
-  Unix-Zeitstempel (in Sekunden), zu dem die gespeicherte Antwort abläuft.
+  Unix-Zeitstempel (Sekunden), zu dem die gespeicherte Antwort abläuft.
 </ResponseField>
 
 <ResponseField name="id" type="string" required>
-  Eindeutige ID der Antwort. Verwenden Sie sie als `previous_response_id`, um die Konversation fortzusetzen.
+  Eindeutige ID der Antwort. Verwenden Sie sie als `previous_response_id`, um die Unterhaltung fortzusetzen.
 </ResponseField>
 
 <ResponseField name="incomplete_details" type="object">
@@ -326,23 +325,23 @@ Generiert aus dem Schema, das Router unter `GET /v2/models/byteplus/seed-2-0-pro
 </ResponseField>
 
 <ResponseField name="instructions" type="string">
-  Echo des Feldes `instructions` der Anfrage.
+  Wiedergabe des Felds `instructions` der Anfrage.
 </ResponseField>
 
 <ResponseField name="max_output_tokens" type="integer">
-
+   
 </ResponseField>
 
 <ResponseField name="max_tool_calls" type="integer">
-
+   
 </ResponseField>
 
 <ResponseField name="metadata" type="object">
-
+   
 </ResponseField>
 
 <ResponseField name="model" type="string" required>
-  Modell-ID, mit der die Antwort generiert wurde.
+  Modell-ID, die die Antwort generiert hat.
 </ResponseField>
 
 <ResponseField name="object" type="string" required default="&quot;response&quot;">
@@ -350,15 +349,15 @@ Generiert aus dem Schema, das Router unter `GET /v2/models/byteplus/seed-2-0-pro
 </ResponseField>
 
 <ResponseField name="output" type="object[]" required>
-  Vom Modell erzeugte, geordnete Ausgabeelemente.
+  Geordnete Ausgabeelemente, die vom Modell erzeugt wurden.
 </ResponseField>
 
 <ResponseField name="previous_response_id" type="string">
-
+   
 </ResponseField>
 
 <ResponseField name="reasoning" type="object">
-
+   
 </ResponseField>
 
 <ResponseField name="reasoning.effort" type="string">
@@ -376,11 +375,11 @@ Generiert aus dem Schema, das Router unter `GET /v2/models/byteplus/seed-2-0-pro
 </ResponseField>
 
 <ResponseField name="store" type="boolean">
-
+   
 </ResponseField>
 
 <ResponseField name="stream" type="boolean">
-
+   
 </ResponseField>
 
 <ResponseField name="temperature" type="number">
@@ -388,15 +387,15 @@ Generiert aus dem Schema, das Router unter `GET /v2/models/byteplus/seed-2-0-pro
 </ResponseField>
 
 <ResponseField name="text" type="object">
-  Echo des `text`-Feldes der Anfrage.
+  Wiedergabe des Felds `text` der Anfrage.
 </ResponseField>
 
 <ResponseField name="text.format" type="object">
-  Durch `type` unterschiedenes Textausgabeformat. `text` gibt natürliche Sprache zurück, `json_object` gibt ein freies JSON-Objekt zurück, `json_schema` beschränkt die Ausgabe auf ein vom Aufrufer bereitgestelltes JSON Schema.
+  Textausgabeformat, unterschieden nach `type`. `text` liefert natürliche Sprache, `json_object` liefert ein frei formuliertes JSON-Objekt, `json_schema` beschränkt die Ausgabe auf ein vom Aufrufer bereitgestelltes JSON-Schema.
 </ResponseField>
 
 <ResponseField name="thinking" type="object">
-
+   
 </ResponseField>
 
 <ResponseField name="thinking.type" type="string">
@@ -404,7 +403,7 @@ Generiert aus dem Schema, das Router unter `GET /v2/models/byteplus/seed-2-0-pro
 </ResponseField>
 
 <ResponseField name="tool_choice" type="`none`, `auto`, `required` | object">
-
+   
 </ResponseField>
 
 <ResponseField name="tools" type="object[]">
@@ -412,11 +411,11 @@ Generiert aus dem Schema, das Router unter `GET /v2/models/byteplus/seed-2-0-pro
 </ResponseField>
 
 <ResponseField name="tools[].description" type="string">
-
+   
 </ResponseField>
 
 <ResponseField name="tools[].name" type="string" required>
-
+   
 </ResponseField>
 
 <ResponseField name="tools[].parameters" type="object" required>
@@ -436,35 +435,35 @@ Generiert aus dem Schema, das Router unter `GET /v2/models/byteplus/seed-2-0-pro
 </ResponseField>
 
 <ResponseField name="usage.input_tokens" type="integer" required>
-  Gesamtzahl der Tokens in der Anfrage.
+  Gesamtzahl der Token in der Anfrage.
 </ResponseField>
 
 <ResponseField name="usage.input_tokens_details" type="object">
-  Aufschlüsselung der Eingabe-Tokens (Cache-Treffer usw.).
+  Aufschlüsselung der Eingabe-Token (Cache-Treffer usw.).
 </ResponseField>
 
 <ResponseField name="usage.input_tokens_details.cached_tokens" type="integer">
-  Tokens, die aus dem Kontext-Cache bedient werden.
+  Token, die aus dem Kontext-Cache bereitgestellt wurden.
 </ResponseField>
 
 <ResponseField name="usage.output_tokens" type="integer" required>
-  Gesamtzahl der vom Modell generierten Tokens.
+  Gesamtzahl der vom Modell generierten Token.
 </ResponseField>
 
 <ResponseField name="usage.output_tokens_details" type="object">
-  Aufschlüsselung der Ausgabe-Tokens (Reasoning usw.).
+  Aufschlüsselung der Ausgabe-Token (Reasoning usw.).
 </ResponseField>
 
 <ResponseField name="usage.output_tokens_details.reasoning_tokens" type="integer">
-  Tokens, die durch Chain-of-Thought verbraucht werden.
+  Token, die durch Chain-of-Thought verbraucht wurden.
 </ResponseField>
 
 <ResponseField name="usage.tool_usage" type="object">
-  Aufrufzahlen pro Werkzeug.
+  Anzahl der Aufrufe pro Werkzeug.
 </ResponseField>
 
 <ResponseField name="usage.tool_usage.image_process" type="integer">
-  Anzahl der Aufrufe von Werkzeugen zur Bildverarbeitung.
+  Anzahl der Aufrufe des Bildverarbeitungswerkzeugs.
 </ResponseField>
 
 <ResponseField name="usage.tool_usage.mcp" type="integer">
@@ -539,6 +538,5 @@ Generiert aus dem Schema, das Router unter `GET /v2/models/byteplus/seed-2-0-pro
   }
 }
 ```
-
 
 <RouterCodeFooter />

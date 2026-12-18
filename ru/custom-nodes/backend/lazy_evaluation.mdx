@@ -2,13 +2,12 @@
 title: "Ленивые вычисления в ComfyUI для пользовательских узлов"
 description: "Отложите вычисление входов в пользовательских узлах: помечайте входы ленивыми в INPUT_TYPES и возвращайте нужные входы из check_lazy_status."
 sidebarTitle: "Ленивые вычисления"
-translationSourceHash: aa087cac
+translationSourceHash: 7295486b
 translationFrom: custom-nodes/backend/lazy_evaluation.mdx
 translationBlockHashes:
-  "Lazy Evaluation": 9e22a6ee
+  "Lazy Evaluation": 31ec63ad
   "Execution Blocking": 7ef9a880
 ---
-
 ## Ленивые вычисления
 
 По умолчанию все `required` и `optional` входы вычисляются до того, как узел может быть запущен. Однако иногда
@@ -108,9 +107,8 @@ class LazyMixImages:
         elif mask_min == 1.0 and mask_max == 1.0:
             return (image2,)
 
-        mask = mask.unsqueeze(-1)
-        result = image1 * (1. - mask) + image2 * mask
-        return (result,)
+        result = image1 * (1. - mask) + image2 * mask,
+        return (result[0],)
 ```
 
 ## Блокировка выполнения

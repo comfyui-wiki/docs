@@ -2,10 +2,10 @@
 title: "Lazy Evaluation in ComfyUI für Custom Nodes"
 description: "Eingaben in Custom Nodes verzögert auswerten: Eingänge in INPUT_TYPES als lazy markieren und die benötigten Eingaben aus check_lazy_status zurückgeben."
 sidebarTitle: "Lazy Evaluation"
-translationSourceHash: aa087cac
+translationSourceHash: 7295486b
 translationFrom: custom-nodes/backend/lazy_evaluation.mdx
 translationBlockHashes:
-  "Lazy Evaluation": 9e22a6ee
+  "Lazy Evaluation": 31ec63ad
   "Execution Blocking": 7ef9a880
 ---
 
@@ -109,9 +109,8 @@ class LazyMixImages:
         elif mask_min == 1.0 and mask_max == 1.0:
             return (image2,)
 
-        mask = mask.unsqueeze(-1)
-        result = image1 * (1. - mask) + image2 * mask
-        return (result,)
+        result = image1 * (1. - mask) + image2 * mask,
+        return (result[0],)
 ```
 
 ## Ausführung blockieren

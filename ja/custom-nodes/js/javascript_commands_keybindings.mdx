@@ -2,14 +2,14 @@
 title: "コマンドとキーバインディング: ComfyUI 拡張 API"
 sidebarTitle: "コマンドとキーバインディング"
 description: "ComfyUI 拡張からカスタムコマンドとキーボードショートカットを登録します。キーバインド記法、特殊キー、コマンド例、既知の制限を扱います。"
-translationSourceHash: 9c5d730b
+translationSourceHash: c8261f93
 translationFrom: custom-nodes/js/javascript_commands_keybindings.mdx
 translationBlockHashes:
   "_intro": f96d3780
   "Basic Usage": 82556c7c
   "Command Configuration": ad9a0317
   "Keybinding Configuration": 58a94034
-  "Command Examples": 360136fe
+  "Command Examples": 4d410f38
   "Keybinding Examples": 54afc260
   "Notes and Limitations": f68952c6
 ---
@@ -25,9 +25,9 @@ app.registerExtension({
   commands: [
     {
       id: "myCommand",
-      label: "My Command",
+      label: "マイコマンド",
       function: () => {
-        console.log("Command executed!");
+        console.log("コマンドが実行されました！");
       }
     }
   ],
@@ -85,25 +85,25 @@ app.registerExtension({
   commands: [
     {
       id: "runWorkflow",
-      label: "Run Workflow",
+      label: "ワークフローを実行",
       function: () => {
         app.queuePrompt();
       }
     },
     {
       id: "clearWorkflow",
-      label: "Clear Workflow",
+      label: "ワークフローをクリア",
       function: () => {
-        if (confirm("Clear the workflow?")) {
+        if (confirm("ワークフローをクリアしますか？")) {
           app.graph.clear();
         }
       }
     },
     {
       id: "saveWorkflow",
-      label: "Save Workflow",
+      label: "ワークフローを保存",
       function: () => {
-        app.graphToPrompt().then(({ workflow }) => {
+        app.graphToPrompt().then(workflow => {
           const blob = new Blob([JSON.stringify(workflow)], {type: "application/json"});
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
