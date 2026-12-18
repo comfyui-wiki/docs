@@ -2,20 +2,22 @@
 title: "Миграция обратных вызовов подключений для расширений фронтенда"
 sidebarTitle: "Обратные вызовы подключений"
 description: "Порядок обратных вызовов onConnectionsChange и удаления узлов, SubgraphIO на границах подграфов и graph.events в расширениях ComfyUI."
-translationSourceHash: 06a9ae24
+translationSourceHash: ea69b119
 translationFrom: custom-nodes/js/connection-callbacks-migration.mdx
 translationBlockHashes:
   "_intro": cd84d91b
   "Check for SubgraphIO at subgraph boundaries": c049a9fe
   "Subscribe to node lifecycle events with graph.events": 1100692e
   "Node removal fires callbacks in this order (partially tested)": 720324f8
-  "Workflow load resolves peer nodes before onConnectionsChange runs": 2b775215
+  "Workflow load resolves peer nodes before onConnectionsChange runs": 87ff3f70
+  "Unresolvable subgraph links are pruned on load": 00000000
   "API prompt import does not reconnect resolved inputs": 619d6b69
   "Reject connections before they are made": b9b94a8e
   "Removing a link inside the output callback skips the input callback": 3317def4
   "Replace removed slot events": 5c3ec663
   "Read connection state from callback arguments or node methods": 9da17ab0
 ---
+
 Сигнатуры колбэков не изменились. `onConnectionsChange`, `onConnectInput`, `onConnectOutput` и `onBeforeConnectInput` сохраняют прежние аргументы и момент вызова. Об изменениях в регистрации связей и API `LinkNetwork` см. в разделе [Миграция регистрации связей](/ru/custom-nodes/js/link-registration-migration).
 
 ## Проверка SubgraphIO на границах подграфа
@@ -81,7 +83,34 @@ graph.events.addEventListener('node:added', (e) => {
 
 ## Загрузка рабочего процесса создаёт соседние узлы до вызова onConnectionsChange
 
-`graph.configure()` создаёт все узлы рабочего процесса до того, как запустится собственный `configure()` любого узла, и вызывает `onConnectionsChange` для восстановленных соединений. Поэтому, когда ваш колбэк `onConnectionsChange` срабатывает во время загрузки, каждый соседний узел уже существует, а его соединение уже зарегистрировано, так что `graph.getNodeById()` и поиск соединений изнутри этого колбэка работают корректно.
+`graph.configure()` создаёт все узлы рабочего процесса до того, как запустится собственный `configure()` любого узла, и вызывает `onConnectionsChange` для восстановленных соединений. Поэтому, когда ваш колбэк `onConnectionsChange` срабатывает во время загрузки для восстановленного соединения, каждый соседний узел уже существует, а его соединение уже зарегистрировано, так что `graph.getNodeById()` и поиск соединений изнутри этого колбэка работают корректно. Исключением являются соединения, удалённые из определения подграфа, как описано в следующем разделе.
+
+## Unresolvable subgraph links are pruned on load
+
+When a subgraph definition loads, links inside it that can never resolve are
+deleted. A link can never resolve when its origin or target node is missing,
+when a subgraph boundary slot is out of range, or when a node dropped the
+serialized input the link targeted. Each deleted link fires
+`onConnectionsChange(type, index, false, link, slotOrIO)` on every endpoint node that
+still exists. A new `false` notification during load means the link was pruned,
+not that a user disconnected it.
+
+- **Timing.** Pruning runs when the subgraph definition is configured, after its
+  nodes and their `configure()` calls, and before any `onGraphConfigured` or
+  `onAfterGraphConfigured` hook runs. Nodes that define either hook are not
+  judged as having dropped an input, because they may add inputs from those
+  hooks. Nested subgraph nodes are the exception.
+- **State inside the callback.** Every pruned link is already removed from the
+  subgraph, and stale IDs are cleared from the subgraph's boundary input and
+  output slots, before the first callback fires. Links that still resolve are
+  untouched.
+- **Failure isolation.** Each endpoint callback runs in its own `try`. A throw is
+  reported as a warning and does not skip the other endpoint, the remaining
+  pruned links, or the rest of the load.
+
+Handlers that treat a load-time disconnect as a user action, such as removing a
+dynamic input, should check `app.configuringGraph`, which is `true` while a
+workflow loads.
 
 ## Импорт промпта API не переподключает разрешённые входы
 
