@@ -2,20 +2,22 @@
 title: "Migration der Connection-Callbacks für Frontend-Erweiterungen"
 sidebarTitle: "Connection-Callbacks"
 description: "Reihenfolge der Callbacks bei onConnectionsChange und beim Entfernen von Nodes, SubgraphIO an Subgraph-Grenzen sowie graph.events in ComfyUI-Erweiterungen."
-translationSourceHash: 06a9ae24
+translationSourceHash: ea69b119
 translationFrom: custom-nodes/js/connection-callbacks-migration.mdx
 translationBlockHashes:
   "_intro": cd84d91b
   "Check for SubgraphIO at subgraph boundaries": c049a9fe
   "Subscribe to node lifecycle events with graph.events": 1100692e
   "Node removal fires callbacks in this order (partially tested)": 720324f8
-  "Workflow load resolves peer nodes before onConnectionsChange runs": 2b775215
+  "Workflow load resolves peer nodes before onConnectionsChange runs": 87ff3f70
+  "Unresolvable subgraph links are pruned on load": 00000000
   "API prompt import does not reconnect resolved inputs": 619d6b69
   "Reject connections before they are made": b9b94a8e
   "Removing a link inside the output callback skips the input callback": 3317def4
   "Replace removed slot events": 5c3ec663
   "Read connection state from callback arguments or node methods": 9da17ab0
 ---
+
 
 Callback-Signaturen haben sich nicht geändert. `onConnectionsChange`, `onConnectInput`, `onConnectOutput` und `onBeforeConnectInput` behalten ihre bestehenden Argumente und ihr Timing bei. Zu Änderungen an der Verbindungsregistrierung und an der `LinkNetwork`-API siehe [Migration der Verbindungsregistrierung](/de/custom-nodes/js/link-registration-migration).
 
@@ -39,7 +41,6 @@ nodeType.prototype.onConnectionsChange = function (
   // slotOrIO ist INodeInputSlot | INodeOutputSlot
 }
 ```
-
 
 ## Node-Lebenszyklusereignisse mit graph.events abonnieren
 
@@ -77,7 +78,34 @@ aufzulösen, tun Sie dies in Schritt 2 über `graph.getNodeById()`. Bei
 
 ## Beim Laden eines Workflows werden Peer-Nodes aufgelöst, bevor onConnectionsChange ausgeführt wird
 
-`graph.configure()` erzeugt jeden Node im Workflow, bevor die eigene `configure()`-Methode eines Nodes ausgeführt wird, und löst `onConnectionsChange` für seine wiederhergestellten Verbindungen aus. Wenn Ihr `onConnectionsChange`-Callback also während des Ladens ausgelöst wird, existiert jeder Peer-Node bereits und seine Verbindung ist bereits registriert, sodass `graph.getNodeById()` und Verbindungssuchen aus diesem Callback heraus korrekt aufgelöst werden.
+`graph.configure()` erzeugt jeden Node im Workflow, bevor die eigene `configure()`-Methode eines Nodes ausgeführt wird, und löst `onConnectionsChange` für seine wiederhergestellten Verbindungen aus. Wenn Ihr `onConnectionsChange`-Callback also während des Ladens für eine wiederhergestellte Verbindung ausgelöst wird, existiert jeder Peer-Node bereits und seine Verbindung ist bereits registriert, sodass `graph.getNodeById()` und Verbindungssuchen aus diesem Callback heraus korrekt aufgelöst werden. Verbindungen, die aus einer Subgraph-Definition entfernt wurden, sind die Ausnahme, wie der nächste Abschnitt beschreibt.
+
+## Unresolvable subgraph links are pruned on load
+
+When a subgraph definition loads, links inside it that can never resolve are
+deleted. A link can never resolve when its origin or target node is missing,
+when a subgraph boundary slot is out of range, or when a node dropped the
+serialized input the link targeted. Each deleted link fires
+`onConnectionsChange(type, index, false, link, slotOrIO)` on every endpoint node that
+still exists. A new `false` notification during load means the link was pruned,
+not that a user disconnected it.
+
+- **Timing.** Pruning runs when the subgraph definition is configured, after its
+  nodes and their `configure()` calls, and before any `onGraphConfigured` or
+  `onAfterGraphConfigured` hook runs. Nodes that define either hook are not
+  judged as having dropped an input, because they may add inputs from those
+  hooks. Nested subgraph nodes are the exception.
+- **State inside the callback.** Every pruned link is already removed from the
+  subgraph, and stale IDs are cleared from the subgraph's boundary input and
+  output slots, before the first callback fires. Links that still resolve are
+  untouched.
+- **Failure isolation.** Each endpoint callback runs in its own `try`. A throw is
+  reported as a warning and does not skip the other endpoint, the remaining
+  pruned links, or the rest of the load.
+
+Handlers that treat a load-time disconnect as a user action, such as removing a
+dynamic input, should check `app.configuringGraph`, which is `true` while a
+workflow loads.
 
 ## Beim Importieren von API-Prompts werden aufgelöste Eingaben nicht neu verbunden
 
