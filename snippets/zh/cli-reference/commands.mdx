@@ -65,6 +65,7 @@ $ comfy [OPTIONS] COMMAND [ARGS]...
 * `jobs`: 列出、检查并实时监视 ComfyUI 提示。
 * `build`: 将本地 ComfyUI 环境打包为无服务器构建。
 * `deploy`: 创建并管理无服务器部署。
+* `storage`: Comfy 存储守护进程：签发、列出和撤销其凭据。
 * `project`: 项目约定：初始化与状态。
 * `assets`: 将项目资产推送到运行目标（本地或云端），并在锁文件中跟踪它们。
 * `agent`: 本地 comfy agent：它可以访问什么，以及如何让它访问更多。
@@ -908,6 +909,42 @@ $ comfy deploy [OPTIONS] COMMAND [ARGS]...
 * `history`: 列出部署运行过的发布，最新的在前，并说明是什么操作带来了变更。
 * `refs`: 检查部署参考目录。
 * `models`: 直接将模型文件添加到部署、列出它们，或移除它们。
+
+### `storage` {#cli-storage}
+Comfy 存储守护进程：签发、列出和撤销其凭据。仅限 Comfy 管理员。
+
+**用法**：
+
+```console
+$ comfy storage [OPTIONS] COMMAND [ARGS]...
+```
+
+**选项**：
+
+* `--help`: 显示此消息并退出。
+
+**命令**：
+
+* `daemon-credential`: 签发、列出和撤销 Comfy 存储守护进程轮询 Asset Manager 所用的凭据。
+
+### `storage daemon-credential` {#cli-storage-daemon-credential}
+签发、列出和撤销 Comfy 存储守护进程轮询 Asset Manager 所用的凭据。每 90 天轮换一次：签发新凭据，让守护进程改用新凭据，然后等 `ls` 显示旧凭据的上次轮询已超过一分钟时撤销它。使用你的 `comfy cloud login` 登录状态或 `COMFY_CLOUD_AUTH_TOKEN` 调用 `COMFY_ASSET_MANAGER_URL`，否则调用生产平台 API。
+
+**用法**：
+
+```console
+$ comfy storage daemon-credential [OPTIONS] COMMAND [ARGS]...
+```
+
+**选项**：
+
+* `--help`: 显示此消息并退出。
+
+**命令**：
+
+* `issue`: 为 Comfy 存储守护进程签发凭据。密钥只显示一次：配合 `--secret-file <path>` 时写入只有你可读的新文件，从不打印。已存在的文件会被拒绝。
+* `ls`: 列出 Comfy 存储守护进程的凭据，最新的在前，包含已撤销的。
+* `revoke`: 撤销一个存储守护进程凭据。参数为 `credential_id`（`ls` 显示的值）。持有该凭据的守护进程会停止：不再接受命令，下次轮询也会被拒绝。`--yes` / `-y` 跳过确认提示。
 
 ### `project` {#cli-project}
 项目约定：初始化与状态。

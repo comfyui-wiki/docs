@@ -65,6 +65,7 @@ $ comfy [OPTIONS] COMMAND [ARGS]...
 * `jobs`: ComfyUI 프롬프트를 나열하고 검사하며 실시간으로 지켜봅니다.
 * `build`: 로컬 ComfyUI 환경을 서버리스 빌드로 패키징합니다.
 * `deploy`: 서버리스 배포를 생성하고 관리합니다.
+* `storage`: Comfy 스토리지 데몬: 자격 증명을 발급, 나열, 해지합니다.
 * `project`: 프로젝트 규약: 초기화 및 상태.
 * `assets`: 프로젝트 에셋을 실행 대상(로컬 또는 클라우드)으로 푸시하고 잠금 파일에서 추적합니다.
 * `agent`: 로컬 comfy 에이전트: 접근할 수 있는 대상과 더 많은 대상에 접근하도록 허용하는 방법.
@@ -908,6 +909,42 @@ $ comfy deploy [OPTIONS] COMMAND [ARGS]...
 * `history`: 배포가 실행한 릴리스를 최신순으로 나열하며, 각 릴리스를 이동시킨 항목도 함께 표시합니다.
 * `refs`: 배포 참조 카탈로그를 검사합니다.
 * `models`: 모델 파일을 배포에 바로 추가하고, 나열하고, 제거합니다.
+
+### `storage` {#cli-storage}
+Comfy 스토리지 데몬: 자격 증명을 발급, 나열, 해지합니다. Comfy 관리자 전용입니다.
+
+**사용법**:
+
+```console
+$ comfy storage [OPTIONS] COMMAND [ARGS]...
+```
+
+**옵션**:
+
+* `--help`: 이 메시지를 표시하고 종료합니다.
+
+**명령**:
+
+* `daemon-credential`: Comfy 스토리지 데몬이 Asset Manager를 폴링하는 데 쓰는 자격 증명을 발급, 나열, 해지합니다.
+
+### `storage daemon-credential` {#cli-storage-daemon-credential}
+Comfy 스토리지 데몬이 Asset Manager를 폴링하는 데 쓰는 자격 증명을 발급, 나열, 해지합니다. 90일마다 교체하세요: 새 자격 증명을 발급하고 데몬을 새것으로 옮긴 뒤, `ls`에 이전 자격 증명의 마지막 폴링이 1분 이상 지난 것으로 표시되면 해지합니다. `comfy cloud login` 로그인 또는 `COMFY_CLOUD_AUTH_TOKEN`으로 `COMFY_ASSET_MANAGER_URL`을 호출하며, 설정하지 않으면 프로덕션 플랫폼 API를 호출합니다.
+
+**사용법**:
+
+```console
+$ comfy storage daemon-credential [OPTIONS] COMMAND [ARGS]...
+```
+
+**옵션**:
+
+* `--help`: 이 메시지를 표시하고 종료합니다.
+
+**명령**:
+
+* `issue`: Comfy 스토리지 데몬용 자격 증명을 발급합니다. 시크릿은 한 번만 표시됩니다: `--secret-file <path>`를 지정하면 사용자만 읽을 수 있는 새 파일에 쓰고 출력하지 않습니다. 이미 있는 파일은 거부됩니다.
+* `ls`: Comfy 스토리지 데몬 자격 증명을 최신순으로 나열하며 해지된 것도 포함합니다.
+* `revoke`: 스토리지 데몬 자격 증명을 해지합니다. 인수는 `credential_id`(`ls`에 표시되는 값)입니다. 해당 자격 증명을 가진 데몬은 중지됩니다: 더 이상 명령을 받지 않고 다음 폴링도 거부됩니다. `--yes` / `-y`는 확인 프롬프트를 건너뜁니다.
 
 ### `project` {#cli-project}
 프로젝트 규약: init 및 status.
