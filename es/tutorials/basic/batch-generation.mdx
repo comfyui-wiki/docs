@@ -224,7 +224,9 @@ Más allá de dos o tres configuraciones, o para combinar prompts, seeds y model
 
 1. Crea y prueba el flujo de trabajo para una ejecución en ComfyUI.
 2. Abre el menú del flujo de trabajo y elige **Export (API)**. Esto guarda el gráfico en [formato API](/es/development/api-development/workflow-api-format), donde la clave de cada nodo es su ID.
-3. Abre el JSON y anota el ID de cada nodo que quieras cambiar. En el flujo de trabajo predeterminado de texto a imagen, el `KSampler` es `"3"` y el `CLIP Text Encode` positivo es `"6"`.### 2. Poner en cola una tarea por combinación
+3. Abre el JSON y anota el ID de cada nodo que quieras cambiar. En el flujo de trabajo predeterminado de texto a imagen, el `KSampler` es `"3"` y el `CLIP Text Encode` positivo es `"6"`.
+
+### 2. Poner en cola una tarea por combinación
 
 [Comfy API v2](/es/api-reference/v2/overview) acepta el gráfico en formato API en `POST /api/v2/jobs` y devuelve una tarea que puedes consultar en `GET /api/v2/jobs/{id}`. La misma API funciona en Comfy Cloud y, mediante [comfy-api-proxy](https://github.com/Comfy-Org/comfy-api-proxy), en tu propio ComfyUI, así que el script de abajo funciona en ambos cambiando `BASE_URL`.
 
@@ -338,7 +340,9 @@ Algunas entradas comunes de `AXES`:
 
 <Tip>
 Los [SDK de Comfy](/es/development/api-development/sdks) para Python y TypeScript encapsulan estos endpoints, incluidas las subidas, la espera de tareas y el reintento cuando la cola está llena.
-</Tip>### 3. Organizar los resultados
+</Tip>
+
+### 3. Organizar los resultados
 
 Para convertir un lote generado con script en una cuadrícula, reúne los archivos guardados con unas pocas líneas de [Pillow](https://pillow.readthedocs.io/) (`pip install pillow`). Este ejemplo coloca una configuración en las columnas y otra en las filas, deja el resto fijo y escribe los valores a lo largo de los bordes:
 

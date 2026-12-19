@@ -224,7 +224,9 @@ Bei mehr als zwei oder drei Einstellungen oder wenn Sie Prompts, Seeds und Model
 
 1. Erstellen und testen Sie den Workflow für einen Lauf in ComfyUI.
 2. Öffnen Sie das Workflow-Menü und wählen Sie **Export (API)**. Dadurch wird der Graph im [API-Format](/de/development/api-development/workflow-api-format) gespeichert, in dem jeder Node über seine ID adressiert wird.
-3. Öffnen Sie die JSON-Datei und notieren Sie die ID jedes Nodes, den Sie ändern möchten. Im Standard-Workflow für Text zu Bild ist der `KSampler` `"3"` und der positive `CLIP Text Encode` ist `"6"`.### 2. Einen Auftrag pro Kombination einreihen
+3. Öffnen Sie die JSON-Datei und notieren Sie die ID jedes Nodes, den Sie ändern möchten. Im Standard-Workflow für Text zu Bild ist der `KSampler` `"3"` und der positive `CLIP Text Encode` ist `"6"`.
+
+### 2. Einen Auftrag pro Kombination einreihen
 
 Die [Comfy API v2](/de/api-reference/v2/overview) akzeptiert den Graphen im API-Format unter `POST /api/v2/jobs` und gibt einen Auftrag zurück, den Sie unter `GET /api/v2/jobs/{id}` abfragen können. Dieselbe API läuft auf Comfy Cloud und über [comfy-api-proxy](https://github.com/Comfy-Org/comfy-api-proxy) auch auf Ihrem eigenen ComfyUI, sodass das folgende Skript auf beiden funktioniert, wenn Sie `BASE_URL` ändern.
 
@@ -338,7 +340,9 @@ Einige gängige `AXES`-Einträge:
 
 <Tip>
 Die [Comfy SDKs](/de/development/api-development/sdks) für Python und TypeScript umfassen diese Endpunkte, einschließlich Uploads, Warten auf Aufträge und erneutes Versuchen, wenn die Warteschlange voll ist.
-</Tip>### 3. Ergebnisse anordnen
+</Tip>
+
+### 3. Ergebnisse anordnen
 
 Um einen skriptgesteuerten Batch in ein Raster zu verwandeln, setzen Sie die gespeicherten Dateien mit ein paar Zeilen [Pillow](https://pillow.readthedocs.io/) (`pip install pillow`) zusammen. Dieses Beispiel ordnet eine Einstellung den Spalten und eine andere den Zeilen zu, hält die verbleibenden Einstellungen fest und schreibt die Werte entlang der Kanten:
 

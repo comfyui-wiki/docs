@@ -224,7 +224,9 @@ Start Loop と End Loop は最新のコアノードです。見つからない�
 
 1. ComfyUI で1回分のワークフローを構築してテストします。
 2. ワークフローメニューを開き、**Export (API)** を選択します。これによりグラフが [API 形式](/ja/development/api-development/workflow-api-format) で保存され、各ノードはその ID をキーとして扱われます。
-3. JSON を開き、変更したい各ノードの ID を確認します。デフォルトのテキストから画像へのワークフローでは、`KSampler` は `"3"`、ポジティブの `CLIP Text Encode` は `"6"` です。### 2. 組み合わせごとに 1 つのジョブをキューに追加
+3. JSON を開き、変更したい各ノードの ID を確認します。デフォルトのテキストから画像へのワークフローでは、`KSampler` は `"3"`、ポジティブの `CLIP Text Encode` は `"6"` です。
+
+### 2. 組み合わせごとに 1 つのジョブをキューに追加
 
 [Comfy API v2](/ja/api-reference/v2/overview) は `POST /api/v2/jobs` で API 形式のグラフを受け取り、`GET /api/v2/jobs/{id}` でポーリングできるジョブを返します。同じ API は Comfy Cloud 上でも、[comfy-api-proxy](https://github.com/Comfy-Org/comfy-api-proxy) を介して自分の ComfyUI 上でも動作するため、以下のスクリプトは `BASE_URL` を変更するだけでどちらでも動作します。
 
@@ -338,7 +340,9 @@ if __name__ == "__main__":
 
 <Tip>
 Python および TypeScript 用の [Comfy SDK](/ja/development/api-development/sdks) は、アップロード、ジョブの待機、キューが満杯のときの再試行など、これらのエンドポイントをラップします。
-</Tip>### 3. 結果をレイアウトする
+</Tip>
+
+### 3. 結果をレイアウトする
 
 スクリプト化したバッチをグリッドに変換するには、[Pillow](https://pillow.readthedocs.io/)（`pip install pillow`）の数行のコードで保存されたファイルを組み立てます。この例では、1つの設定を列に、別の設定を行に割り当て、残りを固定して、値を端に沿って書き込みます：
 

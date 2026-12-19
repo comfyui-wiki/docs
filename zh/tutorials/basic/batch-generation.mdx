@@ -224,7 +224,9 @@ Start Loop 和 End Loop 是最近新增的核心节点。如果找不到它们�
 
 1. 在 ComfyUI 中构建并测试单次运行所需的工作流。
 2. 打开工作流菜单，选择 **导出（API）**。这会以 [API 格式](/zh/development/api-development/workflow-api-format) 保存图，其中每个节点都以节点 ID 作为键。
-3. 打开 JSON，记下每个要修改的节点 ID。在默认的文生图工作流中，`KSampler` 的 ID 是 `"3"`，正向 `CLIP Text Encode` 的 ID 是 `"6"`。### 2. 为每个组合提交一个任务
+3. 打开 JSON，记下每个要修改的节点 ID。在默认的文生图工作流中，`KSampler` 的 ID 是 `"3"`，正向 `CLIP Text Encode` 的 ID 是 `"6"`。
+
+### 2. 为每个组合提交一个任务
 
 [Comfy API v2](/zh/api-reference/v2/overview) 在 `POST /api/v2/jobs` 接收 API 格式的工作流图，并返回一个可在 `GET /api/v2/jobs/{id}` 轮询的任务。同一套 API 既运行在 Comfy Cloud 上，也可通过 [comfy-api-proxy](https://github.com/Comfy-Org/comfy-api-proxy) 运行在你自己的 ComfyUI 上，因此只需修改 `BASE_URL`，下面的脚本在两者上都能工作。
 
@@ -338,7 +340,9 @@ if __name__ == "__main__":
 
 <Tip>
 面向 Python 和 TypeScript 的 [Comfy SDK](/zh/development/api-development/sdks) 封装了这些接口，包括上传文件、等待任务完成以及队列已满时重试。
-</Tip>### 3. 排列结果
+</Tip>
+
+### 3. 排列结果
 
 要把脚本化批处理的结果拼成网格，可以用几行 [Pillow](https://pillow.readthedocs.io/)（`pip install pillow`）代码将保存的文件组合起来。下面这个示例把一项设置放在各列、另一项设置放在各行，其余设置保持固定，并把取值写在网格边缘：
 
