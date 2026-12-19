@@ -1,48 +1,73 @@
 ---
-title: "Quiver SVG: ComfyUI Text-to-SVG 및 Image-to-SVG"
-description: "ComfyUI에서 편집 가능한 SVG 벡터 그래픽을 만듭니다. 아이콘이나 로고, 일러스트를 설명으로 생성하거나 PNG 또는 JPG를 확장 가능한 경로로 추적합니다."
+title: "ComfyUI의 Quiver Arrow 2.5: Text-to-SVG, Image-to-SVG 및 아이콘 세트"
+description: "Quiver Arrow 2.5로 ComfyUI에서 편집 가능한 SVG 벡터를 생성하세요. 텍스트로 생성하거나, 이미지를 추적하거나, 하나의 스타일 브리프로 일관된 아이콘 세트를 구성할 수 있습니다."
 sidebarTitle: "Quiver SVG"
-translationSourceHash: 971a4d1d
+translationSourceHash: 048dd580
 translationFrom: tutorials/partner-nodes/quiver/quiver-svg.mdx
+translationBlockHashes:
+  "_intro": 775069b6
+  "Models": ea249562
+  "Text to SVG": 549fb3b1
+  "Image to SVG": 6a61d692
+  "Icon Set": 88a88b24
 ---
-
 import ReqHint from "/snippets/ko/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/ko/tutorials/update-reminder.mdx";
 
-Quiver SVG는 **Text-to-SVG** 및 **Image-to-SVG** 모드를 통해 ComfyUI에서 바로 해상도에 독립적인 벡터 그래픽을 생성합니다. Arrow 1.1, Arrow 1.1 Max, Arrow Preview를 포함한 모델로 빠른 아이콘 생성부터 복잡한 일러스트 벡터화까지 처리합니다.
+Quiver 노드는 해상도에 독립적인 SVG 그래픽을 반환하며, 어떤 벡터 편집기에서든 계속 편집할 수 있습니다. 프롬프트, 래스터 이미지, 또는 여러 아이콘 세트를 모두 아우를 하나의 스타일 중 무엇에서 시작하는지에 따라 워크플로를 선택하세요.
 
 <ReqHint/>
 <UpdateReminder/>
 
-## 주요 기능
+## 모델
 
-- **Text-to-SVG**: 자연어 설명으로부터 완전히 편집 가능한 SVG 벡터 그래픽을 생성합니다. 아이콘, 로고, 일러스트, UI 요소에 적합합니다.
-- **Image-to-SVG**: 래스터 이미지(PNG, JPG)의 형태, 색상, 그라디언트를 추적하여 깔끔하고 확장 가능한 SVG 벡터 그래픽으로 변환합니다.
+Text to SVG와 Image to SVG는 Arrow 2.5, Arrow 2.5 Telos 및 이전 모델인 Arrow 2를 제공합니다. Icon Set은 Arrow 2.5와 Arrow 2.5 Telos를 제공하며, 이 모델들은 구조를 더 많이 추론하고 복잡한 아이콘에서 디테일을 더 잘 유지합니다.
 
-## 사용 가능한 워크플로
+## 텍스트를 SVG로
 
-### Text-to-SVG
-
-원하는 벡터 그래픽을 자연어로 설명하면 Quiver가 깔끔하고 편집 가능한 SVG를 생성합니다. 아이콘, 로고, 다이어그램, 일러스트, UI 구성 요소를 만드는 데 사용하세요.
+프롬프트에 그래픽을 설명하면 Quiver가 편집 가능한 SVG를 반환합니다. 더 촘촘한 디테일을 원하면 `reasoning_effort`를 높게 설정하세요. `width`와 `height`는 viewBox를 설정하며, 0으로 두면 모델이 정사각형 캔버스를 선택합니다.
 
 <CardGroup cols={2}>
-  <Card title="클라우드에서 사용해 보기" icon="cloud" href="https://cloud.comfy.org/?template=api_quiver_text_to_svg&utm_source=docs">
-    Comfy Cloud에서 Text-to-SVG 워크플로를 즉시 실행할 수 있습니다.
+  <Card title="Comfy Cloud에서 실행" icon="cloud" href="https://cloud.comfy.org/?template=api_quiver_arrow25_text_to_svg&utm_source=docs&utm_medium=referral&utm_campaign=quiver">
+    Comfy Cloud에서 열기
   </Card>
-  <Card title="워크플로 다운로드" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_quiver_text_to_svg.json">
-    로컬에서 사용할 워크플로 JSON 파일을 다운로드하세요.
+  <Card title="워크플로 다운로드" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_quiver_arrow25_text_to_svg.json">
+    JSON을 다운로드하거나 템플릿 라이브러리에서 "Arrow 2.5: Text to SVG"를 검색하세요
   </Card>
 </CardGroup>
 
-### Image-to-SVG
+## 이미지에서 SVG로
 
-기존 래스터 이미지를 깔끔하고 확장 가능한 SVG 벡터 그래픽으로 변환합니다. 소스의 형태, 색상, 그라디언트가 추적되어 벡터 경로로 재구성됩니다.
+래스터 이미지를 불러오면 Quiver가 평면 형태를 네이티브 벡터 경로로 다시 그립니다. 사진과 부드러운 그라데이션은 임베디드 비트맵으로 유지됩니다. `width`와 `height`는 SVG viewBox를 설정하고(0은 소스 가로세로 비율 유지), `auto_crop`은 주요 피사체에 맞춰 트림합니다.
 
 <CardGroup cols={2}>
-  <Card title="클라우드에서 사용해 보기" icon="cloud" href="https://cloud.comfy.org/?template=api_quiver_image_to_svg&utm_source=docs">
-    Comfy Cloud에서 Image-to-SVG 워크플로를 즉시 실행할 수 있습니다.
+  <Card title="Comfy Cloud에서 실행" icon="cloud" href="https://cloud.comfy.org/?template=api_quiver_arrow25_image_to_svg&utm_source=docs&utm_medium=referral&utm_campaign=quiver">
+    Comfy Cloud에서 열기
   </Card>
-  <Card title="워크플로 다운로드" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_quiver_image_to_svg.json">
-    로컬에서 사용할 워크플로 JSON 파일을 다운로드하세요.
+  <Card title="워크플로 다운로드" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_quiver_arrow25_image_to_svg.json">
+    JSON 다운로드 또는 템플릿 라이브러리에서 "Arrow 2.5: Image to SVG" 검색
+  </Card>
+</CardGroup>
+
+<details className="prose" style={{marginBottom:"1rem"}}>
+<summary>입력 자료</summary>
+
+<CardGroup cols={1}>
+  <Card title="red_panda_flat_illustration.png" icon="image" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/red_panda_flat_illustration.png">
+    벡터화할 샘플 평면 일러스트레이션입니다.
+  </Card>
+</CardGroup>
+</details>
+
+## 아이콘 세트
+
+`subjects`에 한 줄에 하나의 대상을 나열하고(최대 9개), 공통 스타일은 `style_prompt`에 한 번 설명합니다. Quiver는 나열된 순서대로 각 대상에 대해 하나의 SVG를 반환합니다. 기존 아이콘과 일치시키려면 최대 14개의 아이콘을 스타일 참조로 연결하거나 `save_style`을 켜서 이후 실행에 입력할 수 있는 `style_ref`를 받으세요.
+
+<CardGroup cols={2}>
+  <Card title="Comfy Cloud에서 실행" icon="cloud" href="https://cloud.comfy.org/?template=api_quiver_icon_set&utm_source=docs&utm_medium=referral&utm_campaign=quiver">
+    Comfy Cloud에서 열기
+  </Card>
+  <Card title="워크플로 다운로드" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_quiver_icon_set.json">
+    JSON 다운로드 또는 템플릿 라이브러리에서 "Arrow 2.5: Icon Set" 검색
   </Card>
 </CardGroup>

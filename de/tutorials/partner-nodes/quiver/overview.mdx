@@ -1,31 +1,29 @@
 ---
-title: "Quiver AI in ComfyUI: Text und Bild zu SVG-Vektoren"
-description: "Erstellen Sie in ComfyUI mit Quiver Arrow 1.1 und Arrow 1.1 Max bearbeitbare SVG-Vektorgrafiken aus Text-Prompts oder Rasterbildern."
+title: "Quiver AI in ComfyUI: SVG aus Text, Bild und Symbol-Sets mit Arrow 2.5"
+description: "Erstellen Sie in ComfyUI mit Quiver Arrow 2.5 bearbeitbare SVG-Vektorgrafiken: Text zu SVG, Bild zu SVG und passende Symbol-Sets aus einem Style-Briefing."
 sidebarTitle: "Quiver AI"
-translationSourceHash: 83dfe7a5
+translationSourceHash: cdd315cc
 translationFrom: tutorials/partner-nodes/quiver/overview.mdx
 ---
 
 import ReqHint from "/snippets/de/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/de/tutorials/update-reminder.mdx";
 
-Quiver ist eine KI-gestützte Plattform für Vektorgrafiken, die aus Textbeschreibungen und Rasterbildern hochwertige SVGs generiert und jetzt als Partner-Nodes in ComfyUI verfügbar ist. Mit den Modellen von **Arrow 1.1** (schnell) bis **Arrow 1.1 Max** (hohe Detailtreue) sowie **Arrow Preview** (experimentell) erzeugt sie auflösungsunabhängige Vektorgrafiken ohne manuelle Bearbeitung.
+Quiver generiert bearbeitbare SVG-Vektorgrafiken in ComfyUI über Partner-Nodes. Arrow 2.5 wandelt einen Text-Prompt in ein SVG um, zeichnet ein Rasterbild in skalierbare Vektorpfade nach und erstellt aus einem einzigen Style-Briefing ein passendes Symbol-Set.
 
 <ReqHint/>
 <UpdateReminder/>
 
-## Zentrale Funktionen
-
-- **Text-to-SVG**: Generieren Sie aus natürlichsprachlichen Beschreibungen vollständig bearbeitbare SVG-Vektorgrafiken; ideal für Symbole, Logos, Illustrationen und UI-Elemente.
-- **Image-to-SVG**: Wandeln Sie Rasterbilder (PNG, JPG) in saubere, skalierbare SVG-Vektorgrafiken um, indem Formen, Farben und Verläufe nachgezeichnet werden.
-- **Arrow 1.1**: Standardmodell für schnelle und effiziente SVG-Generierung, geeignet für die meisten Anwendungsfälle.
-- **Arrow 1.1 Max**: Hochwertige Variante für detaillierte und präzise Vektorausgaben bei komplexen Illustrationen.
-- **Arrow Preview**: Früher Zugang zu experimentellen Funktionen und kommenden Modellverbesserungen.
-
 ## Modelle
 
-<CardGroup cols={2}>
+- **Arrow 2.5**: aktuelles Modell für Text zu SVG, Bild zu SVG und Symbol-Sets
+- **Arrow 2.5 Telos**: schlussfolgert stärker über die Struktur und erhält Details bei komplexen Designs besser
+- **Arrow 2**: das vorherige Modell, weiterhin verfügbar für bestehende Workflows
+
+## Workflows
+
+<CardGroup cols={1}>
   <Card title="Quiver SVG" icon="vector" href="./quiver-svg">
-    Generieren Sie aus Textbeschreibungen bearbeitbare SVG-Vektorgrafiken oder wandeln Sie Rasterbilder in skalierbare Vektorgrafiken um.
+    Text zu SVG, Bild zu SVG und Symbol-Sets, mit Workflow-Vorlagen und Modell-Downloads.
   </Card>
 </CardGroup>

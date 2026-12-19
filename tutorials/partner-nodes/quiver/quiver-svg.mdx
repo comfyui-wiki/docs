@@ -1,46 +1,66 @@
 ---
-title: "Quiver SVG in ComfyUI: Text-to-SVG and Image-to-SVG"
-description: "Create editable SVG vector graphics in ComfyUI: describe an icon, logo, or illustration to generate it, or trace a PNG or JPG into scalable paths."
+title: "Quiver Arrow 2.5 in ComfyUI: Text-to-SVG, Image-to-SVG and Icon Sets"
+description: "Create editable SVG vectors in ComfyUI with Quiver Arrow 2.5: generate from text, trace an image, or build a matching icon set from one style brief."
 sidebarTitle: "Quiver SVG"
 ---
 
 import ReqHint from "/snippets/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/tutorials/update-reminder.mdx";
 
-Quiver SVG generates resolution-independent vector graphics directly in ComfyUI through **Text-to-SVG** and **Image-to-SVG** modes. With models including Arrow 1.1, Arrow 1.1 Max, and Arrow Preview, it handles everything from quick icon generation to complex illustration vectorization.
+Quiver nodes return resolution-independent SVG graphics that stay editable in any vector editor. Pick the workflow by what you start from: a prompt, a raster image, or one style that has to cover a set of icons.
 
 <ReqHint/>
 <UpdateReminder/>
 
-## Key capabilities
+## Models
 
-- **Text-to-SVG** — Generate fully editable SVG vector graphics from natural language descriptions; perfect for icons, logos, illustrations, and UI elements.
-- **Image-to-SVG** — Convert raster images (PNG, JPG) into clean, scalable SVG vector graphics by tracing shapes, colors, and gradients.
+Text to SVG and Image to SVG offer Arrow 2.5, Arrow 2.5 Telos and the older Arrow 2. Icon Set offers Arrow 2.5 and Arrow 2.5 Telos, which reasons more about structure and holds detail better on complex icons.
 
-## Available workflows
+## Text to SVG
 
-### Text-to-SVG
-
-Describe the vector graphic you want in natural language, and Quiver generates a clean, editable SVG. Use it for creating icons, logos, diagrams, illustrations, and UI components.
+Describe the graphic in the prompt and Quiver returns an editable SVG. Set `reasoning_effort` higher for denser detail; `width` and `height` set the viewBox, and leaving them at 0 lets the model choose a square canvas.
 
 <CardGroup cols={2}>
-  <Card title="Try on Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_quiver_text_to_svg&utm_source=docs">
-    Run the text-to-SVG workflow instantly on Comfy Cloud.
+  <Card title="Run on Comfy Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_quiver_arrow25_text_to_svg&utm_source=docs&utm_medium=referral&utm_campaign=quiver">
+    Open in Comfy Cloud
   </Card>
-  <Card title="Download Workflow" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_quiver_text_to_svg.json">
-    Download the workflow JSON file for local use.
+  <Card title="Download Workflow" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_quiver_arrow25_text_to_svg.json">
+    Download JSON or search "Arrow 2.5: Text to SVG" in Template Library
   </Card>
 </CardGroup>
 
-### Image-to-SVG
+## Image to SVG
 
-Convert an existing raster image into a clean, scalable SVG vector graphic. Shapes, colors, and gradients from the source are traced and reconstructed as vector paths.
+Load a raster image and Quiver redraws flat shapes as native vector paths. Photos and soft gradients stay as embedded bitmaps. `width` and `height` set the SVG viewBox (0 keeps the source aspect ratio), and `auto_crop` trims to the main subject.
 
 <CardGroup cols={2}>
-  <Card title="Try on Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_quiver_image_to_svg&utm_source=docs">
-    Run the image-to-SVG workflow instantly on Comfy Cloud.
+  <Card title="Run on Comfy Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_quiver_arrow25_image_to_svg&utm_source=docs&utm_medium=referral&utm_campaign=quiver">
+    Open in Comfy Cloud
   </Card>
-  <Card title="Download Workflow" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_quiver_image_to_svg.json">
-    Download the workflow JSON file for local use.
+  <Card title="Download Workflow" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_quiver_arrow25_image_to_svg.json">
+    Download JSON or search "Arrow 2.5: Image to SVG" in Template Library
+  </Card>
+</CardGroup>
+
+<details className="prose" style={{marginBottom:"1rem"}}>
+<summary>Input materials</summary>
+
+<CardGroup cols={1}>
+  <Card title="red_panda_flat_illustration.png" icon="image" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/red_panda_flat_illustration.png">
+    Sample flat illustration to vectorize.
+  </Card>
+</CardGroup>
+</details>
+
+## Icon Set
+
+List one subject per line in `subjects` (up to 9) and describe the shared look once in `style_prompt`. Quiver returns one SVG per subject, in the order listed. To match existing icons, connect up to 14 of them as style references or turn on `save_style` to get a `style_ref` you can feed into later runs.
+
+<CardGroup cols={2}>
+  <Card title="Run on Comfy Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_quiver_icon_set&utm_source=docs&utm_medium=referral&utm_campaign=quiver">
+    Open in Comfy Cloud
+  </Card>
+  <Card title="Download Workflow" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_quiver_icon_set.json">
+    Download JSON or search "Arrow 2.5: Icon Set" in Template Library
   </Card>
 </CardGroup>

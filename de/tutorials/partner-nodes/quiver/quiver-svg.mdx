@@ -1,48 +1,73 @@
 ---
-title: "Quiver SVG in ComfyUI: Text-to-SVG und Image-to-SVG"
-description: "Bearbeitbare SVG-Vektorgrafiken in ComfyUI erstellen: Symbole, Logos oder Illustrationen generieren oder PNG/JPG in skalierbare Pfade umwandeln."
+title: "Quiver Arrow 2.5 in ComfyUI: Text-to-SVG, Image-to-SVG und Symbol-Sets"
+description: "Mit Quiver Arrow 2.5 in ComfyUI bearbeitbare SVG-Vektoren erstellen: aus Text generieren, Bilder nachzeichnen oder Symbol-Sets aus einer Stilvorgabe ableiten."
 sidebarTitle: "Quiver SVG"
-translationSourceHash: 971a4d1d
+translationSourceHash: 048dd580
 translationFrom: tutorials/partner-nodes/quiver/quiver-svg.mdx
+translationBlockHashes:
+  "_intro": 775069b6
+  "Models": ea249562
+  "Text to SVG": 549fb3b1
+  "Image to SVG": 6a61d692
+  "Icon Set": 88a88b24
 ---
-
 import ReqHint from "/snippets/de/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/de/tutorials/update-reminder.mdx";
 
-Quiver SVG erzeugt auflösungsunabhängige Vektorgrafiken direkt in ComfyUI über die Modi **Text-to-SVG** und **Image-to-SVG**. Mit Modellen wie Arrow 1.1, Arrow 1.1 Max und Arrow Preview deckt es alles ab, von der schnellen Symbolerzeugung bis zur Vektorisierung komplexer Illustrationen.
+Quiver Nodes liefern auflösungsunabhängige SVG-Grafiken, die in jedem Vektoreditor bearbeitbar bleiben. Wählen Sie den Workflow danach aus, wovon Sie ausgehen: ein Prompt, ein Rasterbild oder ein Stil, der eine Reihe von Icons abdecken muss.
 
 <ReqHint/>
 <UpdateReminder/>
 
-## Kernfunktionen
+## Modelle
 
-- **Text-to-SVG**: Vollständig bearbeitbare SVG-Vektorgrafiken aus natürlichsprachlichen Beschreibungen generieren; ideal für Symbole, Logos, Illustrationen und UI-Elemente.
-- **Image-to-SVG**: Rasterbilder (PNG, JPG) in saubere, skalierbare SVG-Vektorgrafiken umwandeln, indem Formen, Farben und Verläufe nachgezeichnet werden.
+Text to SVG und Image to SVG bieten Arrow 2.5, Arrow 2.5 Telos sowie das ältere Arrow 2. Icon Set bietet Arrow 2.5 und Arrow 2.5 Telos; letzteres denkt stärker über die Struktur nach und bewahrt Details bei komplexen Symbolen besser.
 
-## Verfügbare Workflows
+## Text in SVG umwandeln
 
-### Text-to-SVG
-
-Beschreiben Sie die gewünschte Vektorgrafik in natürlicher Sprache, und Quiver generiert ein sauberes, bearbeitbares SVG. Verwenden Sie es zum Erstellen von Symbolen, Logos, Diagrammen, Illustrationen und UI-Komponenten.
+Beschreiben Sie die Grafik im Prompt, und Quiver gibt ein bearbeitbares SVG zurück. Setzen Sie `reasoning_effort` für mehr Detailtiefe höher; `width` und `height` legen die viewBox fest, und wenn Sie sie auf 0 belassen, wählt das Modell ein quadratisches Canvas.
 
 <CardGroup cols={2}>
-  <Card title="In der Cloud testen" icon="cloud" href="https://cloud.comfy.org/?template=api_quiver_text_to_svg&utm_source=docs">
-    Führen Sie den Text-to-SVG-Workflow sofort in Comfy Cloud aus.
+  <Card title="Auf Comfy Cloud ausführen" icon="cloud" href="https://cloud.comfy.org/?template=api_quiver_arrow25_text_to_svg&utm_source=docs&utm_medium=referral&utm_campaign=quiver">
+    In Comfy Cloud öffnen
   </Card>
-  <Card title="Workflow herunterladen" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_quiver_text_to_svg.json">
-    Laden Sie die Workflow-JSON-Datei für die lokale Verwendung herunter.
+  <Card title="Workflow herunterladen" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_quiver_arrow25_text_to_svg.json">
+    JSON herunterladen oder in der Vorlagenbibliothek nach „Arrow 2.5: Text to SVG“ suchen
   </Card>
 </CardGroup>
 
-### Image-to-SVG
+## Bild zu SVG
 
-Wandeln Sie ein vorhandenes Rasterbild in eine saubere, skalierbare SVG-Vektorgrafik um. Formen, Farben und Verläufe aus der Quelle werden als Vektorpfade nachgezeichnet und rekonstruiert.
+Laden Sie ein Rasterbild und Quiver zeichnet flache Formen als native Vektorpfade neu. Fotos und weiche Farbverläufe bleiben als eingebettete Bitmaps erhalten. `width` und `height` legen die SVG-viewBox fest (0 behält das Seitenverhältnis der Quelle bei), und `auto_crop` schneidet auf das Hauptmotiv zu.
 
 <CardGroup cols={2}>
-  <Card title="In der Cloud testen" icon="cloud" href="https://cloud.comfy.org/?template=api_quiver_image_to_svg&utm_source=docs">
-    Führen Sie den Image-to-SVG-Workflow sofort in Comfy Cloud aus.
+  <Card title="Auf Comfy Cloud ausführen" icon="cloud" href="https://cloud.comfy.org/?template=api_quiver_arrow25_image_to_svg&utm_source=docs&utm_medium=referral&utm_campaign=quiver">
+    In Comfy Cloud öffnen
   </Card>
-  <Card title="Workflow herunterladen" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_quiver_image_to_svg.json">
-    Laden Sie die Workflow-JSON-Datei für die lokale Verwendung herunter.
+  <Card title="Workflow herunterladen" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_quiver_arrow25_image_to_svg.json">
+    JSON herunterladen oder in der Vorlagenbibliothek nach „Arrow 2.5: Image to SVG“ suchen
+  </Card>
+</CardGroup>
+
+<details className="prose" style={{marginBottom:"1rem"}}>
+<summary>Eingabematerialien</summary>
+
+<CardGroup cols={1}>
+  <Card title="red_panda_flat_illustration.png" icon="image" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/red_panda_flat_illustration.png">
+    Flache Beispielillustration zum Vektorisieren.
+  </Card>
+</CardGroup>
+</details>
+
+## Symbolsatz
+
+Listen Sie pro Zeile ein Motiv in `subjects` auf (bis zu 9) und beschreiben Sie das gemeinsame Erscheinungsbild einmal in `style_prompt`. Quiver gibt für jedes Motiv ein SVG in der aufgeführten Reihenfolge zurück. Um vorhandene Symbole zu treffen, verbinden Sie bis zu 14 davon als Stilreferenzen oder aktivieren Sie `save_style`, um eine `style_ref` zu erhalten, die Sie in spätere Durchläufe einspeisen können.
+
+<CardGroup cols={2}>
+  <Card title="Auf Comfy Cloud ausführen" icon="cloud" href="https://cloud.comfy.org/?template=api_quiver_icon_set&utm_source=docs&utm_medium=referral&utm_campaign=quiver">
+    In Comfy Cloud öffnen
+  </Card>
+  <Card title="Workflow herunterladen" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_quiver_icon_set.json">
+    JSON herunterladen oder in der Vorlagenbibliothek nach „Arrow 2.5: Icon Set“ suchen
   </Card>
 </CardGroup>

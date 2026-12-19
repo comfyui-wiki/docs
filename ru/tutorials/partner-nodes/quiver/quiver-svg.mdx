@@ -1,48 +1,73 @@
 ---
-title: "Quiver SVG в ComfyUI: Text-to-SVG и Image-to-SVG"
-description: "Создавайте редактируемую SVG-графику в ComfyUI: опишите иконку, логотип или иллюстрацию либо обведите PNG или JPG в масштабируемые контуры."
+title: "Quiver Arrow 2.5 в ComfyUI: Text-to-SVG, Image-to-SVG и наборы иконок"
+description: "Создавайте редактируемые SVG в ComfyUI с Quiver Arrow 2.5: генерация из текста, трассировка изображения или набор иконок по одному описанию стиля."
 sidebarTitle: "Quiver SVG"
-translationSourceHash: 971a4d1d
+translationSourceHash: 048dd580
 translationFrom: tutorials/partner-nodes/quiver/quiver-svg.mdx
+translationBlockHashes:
+  "_intro": 775069b6
+  "Models": ea249562
+  "Text to SVG": 549fb3b1
+  "Image to SVG": 6a61d692
+  "Icon Set": 88a88b24
 ---
-
 import ReqHint from "/snippets/ru/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/ru/tutorials/update-reminder.mdx";
 
-Quiver SVG создаёт векторную графику, независимую от разрешения, прямо в ComfyUI с помощью режимов **Text-to-SVG** и **Image-to-SVG**. Благодаря моделям Arrow 1.1, Arrow 1.1 Max и Arrow Preview он справляется со всем: от быстрой генерации иконок до сложной векторизации иллюстраций.
+Узлы Quiver возвращают независимую от разрешения SVG-графику, которая остаётся редактируемой в любом векторном редакторе. Выберите рабочий процесс в зависимости от того, с чего вы начинаете: с промпта, растрового изображения или единого стиля, который должен охватить набор иконок.
 
 <ReqHint/>
 <UpdateReminder/>
 
-## Ключевые возможности
+## Модели
 
-- **Text-to-SVG**: генерируйте полностью редактируемую SVG-векторную графику по описанию на естественном языке; идеально подходит для иконок, логотипов, иллюстраций и элементов интерфейса.
-- **Image-to-SVG**: преобразуйте растровые изображения (PNG, JPG) в чистую масштабируемую SVG-векторную графику, обводя формы, цвета и градиенты.
+Text to SVG и Image to SVG предлагают Arrow 2.5, Arrow 2.5 Telos и более старую Arrow 2. Icon Set предлагает Arrow 2.5 и Arrow 2.5 Telos: последняя лучше анализирует структуру и точнее сохраняет детали на сложных иконках.
 
-## Доступные рабочие процессы
+## Текст в SVG
 
-### Текст в SVG
-
-Опишите нужную векторную графику на естественном языке, и Quiver сгенерирует чистый редактируемый SVG. Используйте его для создания иконок, логотипов, диаграмм, иллюстраций и компонентов интерфейса.
+Опишите графику в промпте, и Quiver вернёт редактируемый SVG. Установите `reasoning_effort` выше для большей детализации; `width` и `height` задают viewBox, а если оставить их равными 0, модель выберет квадратный холст.
 
 <CardGroup cols={2}>
-  <Card title="Попробовать в Comfy Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_quiver_text_to_svg&utm_source=docs">
-    Запустите рабочий процесс text-to-SVG мгновенно в Comfy Cloud.
+  <Card title="Запустить в Comfy Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_quiver_arrow25_text_to_svg&utm_source=docs&utm_medium=referral&utm_campaign=quiver">
+    Открыть в Comfy Cloud
   </Card>
-  <Card title="Скачать рабочий процесс" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_quiver_text_to_svg.json">
-    Скачайте JSON-файл рабочего процесса для локального использования.
+  <Card title="Скачать рабочий процесс" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_quiver_arrow25_text_to_svg.json">
+    Скачать JSON или найти «Arrow 2.5: Text to SVG» в Библиотеке шаблонов
   </Card>
 </CardGroup>
 
-### Изображение в SVG
+## Изображение в SVG
 
-Преобразуйте существующее растровое изображение в чистую масштабируемую SVG-векторную графику. Формы, цвета и градиенты из источника обводятся и восстанавливаются в виде векторных контуров.
+Загрузите растровое изображение, и Quiver перерисует плоские формы как нативные векторные контуры. Фотографии и мягкие градиенты остаются встроенными растровыми изображениями. `width` и `height` задают viewBox SVG (значение 0 сохраняет исходное соотношение сторон), а `auto_crop` обрезает изображение до основного объекта.
 
 <CardGroup cols={2}>
-  <Card title="Попробовать в Comfy Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_quiver_image_to_svg&utm_source=docs">
-    Запустите рабочий процесс image-to-SVG мгновенно в Comfy Cloud.
+  <Card title="Запустить в Comfy Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_quiver_arrow25_image_to_svg&utm_source=docs&utm_medium=referral&utm_campaign=quiver">
+    Открыть в Comfy Cloud
   </Card>
-  <Card title="Скачать рабочий процесс" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_quiver_image_to_svg.json">
-    Скачайте JSON-файл рабочего процесса для локального использования.
+  <Card title="Скачать рабочий процесс" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_quiver_arrow25_image_to_svg.json">
+    Скачать JSON или найти «Arrow 2.5: Image to SVG» в библиотеке шаблонов
+  </Card>
+</CardGroup>
+
+<details className="prose" style={{marginBottom:"1rem"}}>
+<summary>Входные материалы</summary>
+
+<CardGroup cols={1}>
+  <Card title="red_panda_flat_illustration.png" icon="image" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/red_panda_flat_illustration.png">
+    Пример плоской иллюстрации для векторизации.
+  </Card>
+</CardGroup>
+</details>
+
+## Набор иконок
+
+Укажите по одному объекту на строку в `subjects` (до 9) и один раз опишите общий стиль в `style_prompt`. Quiver возвращает один SVG для каждого объекта в порядке их перечисления. Чтобы соответствовать существующим иконкам, подключите до 14 из них в качестве референсов стиля или включите `save_style`, чтобы получить `style_ref`, который можно передать в последующие запуски.
+
+<CardGroup cols={2}>
+  <Card title="Запустить в Comfy Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_quiver_icon_set&utm_source=docs&utm_medium=referral&utm_campaign=quiver">
+    Открыть в Comfy Cloud
+  </Card>
+  <Card title="Скачать рабочий процесс" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_quiver_icon_set.json">
+    Скачать JSON или найти «Arrow 2.5: Icon Set» в Библиотеке шаблонов
   </Card>
 </CardGroup>
