@@ -2,7 +2,7 @@
 title: "批处理生成：ComfyUI 工作流与设置网格"
 sidebarTitle: "批处理生成"
 description: "多次运行同一个工作流，同时更改种子、提示词或任意设置，并在设置网格中并排比较结果。"
-translationSourceHash: ed64c635
+translationSourceHash: 3aeabd29
 translationFrom: tutorials/basic/batch-generation.mdx
 translationBlockHashes:
   "_intro": e6a63b95
@@ -11,9 +11,10 @@ translationBlockHashes:
   "Batch Any Setting": 6dcb15cb
   "Loops": 165e6f50
   "Settings Grids": 044593e9
-  "Scripting with the Comfy API": 16919a83
+  "Scripting with the Comfy API": 6b9e166a
   "Try It Yourself": 715af502
 ---
+
 
 
 **批处理生成**是指多次运行同一个工作流，并在每次运行之间改变某些内容：种子、提示词、CFG、采样器、模型，或同时改变其中几项。**设置网格**是它的一种用法：使用相同的提示词和种子，每个单元格更改一到两项设置，以便看出每项设置的作用。
@@ -217,15 +218,13 @@ Start Loop 和 End Loop 是最近新增的核心节点。如果找不到它们�
 
 ## 使用 Comfy API 编写脚本 {#scripting-with-the-comfy-api}
 
-一旦超过两三个设置，或者需要交叉遍历提示词、种子和模型，脚本就比图更简单。脚本会构建出所有组合，把每个组合作为独立任务提交，并保存结果以及每次运行改动的记录。
+一旦超过两三个设置，或者需要交叉遍历提示词、种子和模型，用脚本就比用节点图更简单。脚本会构建出所有组合，把每个组合作为独立任务提交，并保存结果以及每次运行改动的记录。
 
 ### 1. 以 API 格式导出工作流
 
 1. 在 ComfyUI 中构建并测试单次运行所需的工作流。
 2. 打开工作流菜单，选择 **导出（API）**。这会以 [API 格式](/zh/development/api-development/workflow-api-format) 保存图，其中每个节点都以节点 ID 作为键。
-3. 打开 JSON，记下每个要修改的节点 ID。在默认的文生图工作流中，`KSampler` 的 ID 是 `"3"`，正向 `CLIP Text Encode` 的 ID 是 `"6"`。
-
-### 2. 为每个组合提交一个任务
+3. 打开 JSON，记下每个要修改的节点 ID。在默认的文生图工作流中，`KSampler` 的 ID 是 `"3"`，正向 `CLIP Text Encode` 的 ID 是 `"6"`。### 2. 为每个组合提交一个任务
 
 [Comfy API v2](/zh/api-reference/v2/overview) 在 `POST /api/v2/jobs` 接收 API 格式的工作流图，并返回一个可在 `GET /api/v2/jobs/{id}` 轮询的任务。同一套 API 既运行在 Comfy Cloud 上，也可通过 [comfy-api-proxy](https://github.com/Comfy-Org/comfy-api-proxy) 运行在你自己的 ComfyUI 上，因此只需修改 `BASE_URL`，下面的脚本在两者上都能工作。
 
@@ -233,12 +232,13 @@ Comfy Cloud 按套餐同时运行固定数量的任务，其余任务则留在�
 
 | 套餐 | 同时运行的任务数 |
 |------|------------------|
+| 免费 | 1 |
 | Standard | 1 |
 | Creator | 3 |
 | Pro | 5 |
 | Team | 25，在整个工作区内共享 |
 
-最多可以有 100 个任务排队。要同时运行多个任务，需要使用 API 和付费套餐。详情请见[云端并发限制](/zh/development/deploy/cloud-usage#concurrency-limits)。
+最多可以有 100 个任务排队。要同时运行多个任务，需要 Creator 套餐或更高版本；你在 Comfy Cloud 应用中排队的任务与本脚本提交的任务计入同一上限。详情请见[云端并发限制](/zh/development/deploy/cloud-usage#concurrency-limits)。
 
 在 `AXES` 中，每个键都是 `<node ID>.<input name>`，每个值是要尝试的取值列表。脚本会运行所有组合。它同一时间最多只提交 `MAX_IN_FLIGHT` 个任务，因此大批量任务永远不会占满队列；当服务器返回 `429` 时，它会退避等待。它需要 Python 3.9 或更高版本，以及 `pip install requests`。请先把 `COMFY_API_KEY` 设置为你的 [API 密钥](/zh/development/api-development/getting-an-api-key)。
 
@@ -338,9 +338,7 @@ if __name__ == "__main__":
 
 <Tip>
 面向 Python 和 TypeScript 的 [Comfy SDK](/zh/development/api-development/sdks) 封装了这些接口，包括上传文件、等待任务完成以及队列已满时重试。
-</Tip>
-
-### 3. 排列结果
+</Tip>### 3. 排列结果
 
 要把脚本化批处理的结果拼成网格，可以用几行 [Pillow](https://pillow.readthedocs.io/)（`pip install pillow`）代码将保存的文件组合起来。下面这个示例把一项设置放在各列、另一项设置放在各行，其余设置保持固定，并把取值写在网格边缘：
 
@@ -375,7 +373,7 @@ for y, row in enumerate(ROWS[1]):
 sheet.save("grid.png")
 ```
 
-请为剩余设置的每一种组合各制作一张拼接图，例如为每个提示词分别生成一张 CFG × 采样器拼接图。
+请为剩余设置的每一种组合各生成一张网格图，例如为每个提示词分别生成一张 CFG × 采样器网格图。
 
 ## 动手试一试
 

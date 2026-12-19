@@ -2,7 +2,7 @@
 title: "Generación por lotes en ComfyUI"
 sidebarTitle: "Generación por lotes"
 description: "Ejecuta un flujo de trabajo muchas veces cambiando la semilla, el prompt o cualquier ajuste, y compara los resultados en una cuadrícula."
-translationSourceHash: ed64c635
+translationSourceHash: 3aeabd29
 translationFrom: tutorials/basic/batch-generation.mdx
 translationBlockHashes:
   "_intro": e6a63b95
@@ -11,9 +11,10 @@ translationBlockHashes:
   "Batch Any Setting": 6dcb15cb
   "Loops": 165e6f50
   "Settings Grids": 044593e9
-  "Scripting with the Comfy API": 16919a83
+  "Scripting with the Comfy API": 6b9e166a
   "Try It Yourself": 715af502
 ---
+
 
 
 La **generación por lotes** significa ejecutar un flujo de trabajo muchas veces y cambiar algo entre una ejecución y otra: la semilla, el prompt, el CFG, el sampler, el modelo o varios de estos a la vez. Una **cuadrícula de configuraciones** es uno de sus usos: el mismo prompt y la misma semilla, con una o dos configuraciones cambiadas por celda, para que puedas ver qué hace cada configuración.
@@ -223,9 +224,7 @@ Más allá de dos o tres configuraciones, o para combinar prompts, seeds y model
 
 1. Crea y prueba el flujo de trabajo para una ejecución en ComfyUI.
 2. Abre el menú del flujo de trabajo y elige **Export (API)**. Esto guarda el gráfico en [formato API](/es/development/api-development/workflow-api-format), donde la clave de cada nodo es su ID.
-3. Abre el JSON y anota el ID de cada nodo que quieras cambiar. En el flujo de trabajo predeterminado de texto a imagen, el `KSampler` es `"3"` y el `CLIP Text Encode` positivo es `"6"`.
-
-### 2. Poner en cola una tarea por combinación
+3. Abre el JSON y anota el ID de cada nodo que quieras cambiar. En el flujo de trabajo predeterminado de texto a imagen, el `KSampler` es `"3"` y el `CLIP Text Encode` positivo es `"6"`.### 2. Poner en cola una tarea por combinación
 
 [Comfy API v2](/es/api-reference/v2/overview) acepta el gráfico en formato API en `POST /api/v2/jobs` y devuelve una tarea que puedes consultar en `GET /api/v2/jobs/{id}`. La misma API funciona en Comfy Cloud y, mediante [comfy-api-proxy](https://github.com/Comfy-Org/comfy-api-proxy), en tu propio ComfyUI, así que el script de abajo funciona en ambos cambiando `BASE_URL`.
 
@@ -233,12 +232,13 @@ Comfy Cloud ejecuta un número fijo de tareas a la vez según el plan y mantiene
 
 | Plan | Tareas en ejecución a la vez |
 |------|------------------------------|
+| Gratis | 1 |
 | Estándar | 1 |
 | Creador | 3 |
 | Pro | 5 |
 | Team | 25, compartidas en todo el espacio de trabajo |
 
-Puedes tener hasta 100 tareas en cola. Ejecutar más de una tarea a la vez requiere la API y un plan de pago. Consulta [Límites de concurrencia de Cloud](/es/development/deploy/cloud-usage#límites-de-concurrencia) para más detalles.
+Puedes tener hasta 100 tareas en cola. Ejecutar más de una tarea a la vez requiere un plan Creador o superior, y las tareas que pongas en cola desde la aplicación de Comfy Cloud cuentan para el mismo límite que las tareas de este script. Consulta [Límites de concurrencia de Cloud](/es/development/deploy/cloud-usage#límites-de-concurrencia) para más detalles.
 
 En `AXES`, cada clave es `<node ID>.<input name>` y cada valor es la lista de valores que quieres probar. El script ejecuta todas las combinaciones. Mantiene como máximo `MAX_IN_FLIGHT` tareas enviadas a la vez, así que un lote grande nunca llena la cola, y espera antes de reintentar cuando el servidor responde `429`. Necesita Python 3.9 o superior y `pip install requests`. Primero, asigna tu [clave API](/es/development/api-development/getting-an-api-key) a `COMFY_API_KEY`.
 
@@ -338,11 +338,9 @@ Algunas entradas comunes de `AXES`:
 
 <Tip>
 Los [SDK de Comfy](/es/development/api-development/sdks) para Python y TypeScript encapsulan estos endpoints, incluidas las subidas, la espera de tareas y el reintento cuando la cola está llena.
-</Tip>
+</Tip>### 3. Organizar los resultados
 
-### 3. Organizar los resultados
-
-Para convertir un lote con script en una cuadrícula, reúne los archivos guardados con unas pocas líneas de [Pillow](https://pillow.readthedocs.io/) (`pip install pillow`). Este ejemplo coloca una configuración en las columnas y otra en las filas, mantiene el resto fijo y escribe los valores a lo largo de los bordes:
+Para convertir un lote generado con script en una cuadrícula, reúne los archivos guardados con unas pocas líneas de [Pillow](https://pillow.readthedocs.io/) (`pip install pillow`). Este ejemplo coloca una configuración en las columnas y otra en las filas, deja el resto fijo y escribe los valores a lo largo de los bordes:
 
 ```python make_grid.py
 import json
