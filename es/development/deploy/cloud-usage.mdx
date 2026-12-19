@@ -31,6 +31,7 @@ Puedes enviar varios flujos de trabajo sin esperar a que se completen las tareas
 
 | Plan     | Flujos de trabajo simultáneos             |
 | :------- | :---------------------------------------- |
+| Gratis   | 1                                         |
 | Estándar | 1                                         |
 | Creador  | 3                                         |
 | Pro      | 5                                         |
@@ -110,7 +111,7 @@ Algunos hábitos te ayudan a que tus créditos rindan más:
 - **Prueba primero a pequeña escala.** Comprueba un flujo de trabajo nuevo con una resolución más baja o menos pasos y luego ejecuta la versión completa.
 - **Pon las ejecuciones en cola en lugar de esperar.** Envía varios flujos de trabajo a la vez, desde el editor o a través de la API. Se ejecutan en paralelo hasta tu [límite de concurrencia](#límites-de-concurrencia) y el resto espera en la cola.
 
-Para [despliegues personalizados de Build](/es/development/serverless/overview), la facturación funciona de forma diferente. Los workers facturan el tiempo de GPU mientras están activos, incluso cuando están inactivos:
+Para [despliegues personalizados de Build](/es/development/serverless/overview), la facturación funciona de forma diferente. Los workers facturan el tiempo de GPU mientras están en funcionamiento, incluso cuando están inactivos:
 
 - **Mantén los workers always-warm en 0** a menos que tu aplicación necesite que cada tarea empiece de inmediato.
 - **Reduce Keep worker up after a job.** El valor predeterminado es de 3 minutos. Bájalo a unos 30 segundos para ahorrar tiempo de GPU inactivo, pero déjalo en un valor más alto cuando las tareas lleguen con solo unos minutos de diferencia, porque la siguiente tarea espera mientras se inicia una GPU.

@@ -261,6 +261,17 @@ Ein Prompt für eine statische Kamera verhindert nicht immer, dass die Kamera wa
 
 `strength` legt fest, wie stark dieser Guide wirkt: `1.0` wendet ihn mit voller Stärke an, und niedrigere Werte lassen das geführte Frame teilweise frei, sodass sich das Motiv weiter bewegen kann. Die Guides fixieren nur die beiden Enden, deshalb kann die Kamera dazwischen noch wandern. Das verringert das Wandern, statt die Aufnahme festzulegen. In dieser Vorlage sind beide Guides auf `0.7` gesetzt.
 
+## Generierung mit Sparse Attention beschleunigen
+
+**Model Sparse Attention** (experimentell) mit der Methode `spark-attn` läuft auf LTX-2.5 ohne zusätzliche Gewichte. Wenn es bei hochauflösenden oder langen Clips greift, halbiert sich die Sampling-Zeit etwa, mit kaum sichtbaren Änderungen. Öffnen Sie den Subgraph des Workflows und fügen Sie den Node auf der Modelllinie direkt nach `UNETLoader` ein.
+
+- `spark-attn` braucht ComfyUI **0.48.0+**, CUDA und einen kompilierten `sol_attn`-Kernel aus `comfy-kitchen`. Ohne den Kernel bleiben alle Ebenen dicht
+- Aufrufe mit Sequenzen unter `min_tokens` (Standard **12288**) bleiben dicht. Bei den Standard-0.9 MP liegt der erste Pass in halber Auflösung darunter, der hochskalierte Pass überschreitet die Schwelle. `min_tokens` senken oder die Leinwand vergrößern, um früher zu aktivieren
+- Die FLF2V-Vorlage gewinnt nichts: Ihre Guide-Attention-Maske hält alle Aufrufe dicht
+- Die Standardwerte passen: `start_percent` **0.0**, `end_percent` **1.0**, `keep_percent` **20**. Schalten Sie `verbose` (Erweitert) ein, um pro Attention-Form zu protokollieren, welche Aufrufe spärlich liefen
+
+Alle Parameter stehen bei [Model Sparse Attention](/de/built-in-nodes/BlockSparseAttention), das Einbinden und die Methodenhinweise für H3 im [Sparse-Attention-Abschnitt von H3](/de/tutorials/video/minimax/minimax-h3#generierung-mit-sparse-attention-beschleunigen).
+
 ---
 
 ## LTX-2.5 DFR: Bild zu Video
