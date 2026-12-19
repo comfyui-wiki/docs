@@ -3,7 +3,7 @@ title: "Partner Node 定价"
 description: "各提供商（包括 Anthropic、OpenAI、Kling 和 Luma）的 Partner Node 积分定价，按模型、Token 类型和生成类型细分。"
 sidebarTitle: "定价"
 mode: "wide"
-translationSourceHash: 4da34c99
+translationSourceHash: 0e1be25f
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -12,7 +12,7 @@ translationBlockHashes:
   "BFL": e16ba33d
   "Bria": fdc972a8
   "Breeze": f55a4832
-  "ByteDance": 8f5ba09c
+  "ByteDance": 20f4a275
   "Clarity AI": 3d568b52
   "Creatify": be26edaf
   "ElevenLabs": ec04b00a
@@ -31,7 +31,7 @@ translationBlockHashes:
   "Magnific": 4000e7e1
   "Meshy": 438a6665
   "Meta": a253fe9a
-  "Mirelo": 2055c18a
+  "Mirelo": 2d5811ca
   "Minimax": 730b6d8b
   "OpenAI": d1b4410c
   "OpenRouter": 3de75ece
@@ -56,7 +56,7 @@ translationBlockHashes:
   "VEED": ddf83ffd
   "Vidu": be19d9ca
   "Viggle": cfdc2e05
-  "Wan": 28ffdb27
+  "Wan": 52da8506
   "WaveSpeed": 349a7c9d
   "xAI": 256bf501
   "Cloud GPU": e228bb68
@@ -318,12 +318,18 @@ Seedream 5.0 Pro 使用基于分辨率的计费方式：**1K**（≤2.61 百�
 | :---------------------- | :-------------- |
 | seedream-3-0-t2i-250415 | 6.33            |
 
-### 视频：Seedance 2.5
+### 视频：Seedance 2.5 和 2.6
 
 基于 Token 计费。ComfyUI 线上价格徽章估算 Token 的方式是 **floor（（输出宽度 × 输出高度 ÷ 1024）×（24 × 计费时长 + 1））**，再乘以下表的「积分 / 1K Token」费率（其中的 `+ 1` 表示多计 1 帧）。计费时长为输出时长；若连接了参考视频，再加上输入视频时长。仅输入文本、图片或音频时，输入视频时长为 0。实际用量以 API 返回为准。
 
 | 模型               | 分辨率     | 视频输入 | 积分 / 1K Token |
 | :----------------- | :--------- | :------- | --------------: |
+| Seedance 2.6       | 720p       | 否       |           3.410 |
+| Seedance 2.6       | 720p       | 是       |           2.052 |
+| Seedance 2.6       | 1080p      | 否       |           3.741 |
+| Seedance 2.6       | 1080p      | 是       |           2.233 |
+| Seedance 2.6       | 4k         | 否       |           1.509 |
+| Seedance 2.6       | 4k         | 是       |           0.935 |
 | Seedance 2.5       | 480p, 720p | 否       |           3.229 |
 | Seedance 2.5       | 480p, 720p | 是       |           1.931 |
 | Seedance 2.5       | 1080p      | 否       |           3.530 |
@@ -1369,8 +1375,8 @@ Ultra 模式（适用于 Meshy 7.5、Meshy 7.1、Meshy 7 和 `latest` 模型）�
 
 | 节点                | 积分 / 秒 |
 | :------------------ | :-------- |
-| Mirelo Video to SFX | 2.796     |
-| Mirelo Text to SFX  | 2.796     |
+| Mirelo Video to SFX | 4.195     |
+| Mirelo Text to SFX  | 4.195     |
 
 总积分 = **（积分 / 秒）× 计费秒数**。**Mirelo Video to SFX** 按输入视频的时长计费（1 到 600 秒）。**Mirelo Text to SFX** 按 `duration` 的取值计费（0.1 到 600 秒）。
 
@@ -2385,6 +2391,8 @@ Viggle Remake 在 `normal` 和 `planner` 模式下接受 5 到 16 秒的驱动�
 | happywan-prime | 480P   | 20.52 / 秒 | 12.31 / 秒        |
 | happywan-prime | 720P   | 42.24 / 秒 | 25.35 / 秒        |
 | happywan-prime | 1080P  | 84.48 / 秒 | 50.69 / 秒        |
+| happywan-prime | 4K     | 153.88 / 秒 | 93.54 / 秒        |
+| happywan-prime | 4K HDR | 178.02 / 秒 | 93.54 / 秒        |
 
 ## WaveSpeed
 

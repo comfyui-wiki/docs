@@ -260,12 +260,18 @@ Seedream 5.0 Pro uses resolution-based billing: **1K** (≤2.61 MP, **9.50 cre
 | :---------------------- | :-------------- |
 | seedream-3-0-t2i-250415 | 6.33            |
 
-### Video: Seedance 2.5
+### Video: Seedance 2.5 and 2.6
 
 Token-based billing. The live ComfyUI price badge estimates tokens as **floor((output width × output height ÷ 1024) × (24 × billed duration + 1))**, then multiplies by the Credits / 1K tokens rate below (the `+ 1` is one extra frame). Billed duration is the output duration, plus the input video duration when a reference video is connected. When input is text, image, or audio only, input video duration = 0. Actual usage from the API is authoritative.
 
 | Model              | Resolution | Video input | Credits / 1K tokens |
 | :----------------- | :--------- | :---------- | ------------------: |
+| Seedance 2.6       | 720p       | no          |               3.410 |
+| Seedance 2.6       | 720p       | yes         |               2.052 |
+| Seedance 2.6       | 1080p      | no          |               3.741 |
+| Seedance 2.6       | 1080p      | yes         |               2.233 |
+| Seedance 2.6       | 4k         | no          |               1.509 |
+| Seedance 2.6       | 4k         | yes         |               0.935 |
 | Seedance 2.5       | 480p, 720p | no          |               3.229 |
 | Seedance 2.5       | 480p, 720p | yes         |               1.931 |
 | Seedance 2.5       | 1080p      | no          |               3.530 |
@@ -1311,8 +1317,8 @@ Ultra Mode (available on Meshy 7.5, Meshy 7.1, Meshy 7, and `latest` models) add
 
 | Node                | Credits / sec |
 | :------------------ | :------------ |
-| Mirelo Video to SFX | 2.796         |
-| Mirelo Text to SFX  | 2.796         |
+| Mirelo Video to SFX | 4.195         |
+| Mirelo Text to SFX  | 4.195         |
 
 Total credits = **(credits / sec) × seconds billed**. **Mirelo Video to SFX** bills the length of the input video (1 to 600 seconds). **Mirelo Text to SFX** bills the `duration` value (0.1 to 600 seconds).
 
@@ -2326,6 +2332,8 @@ These nodes bill at the table rate.
 | happywan-prime | 480P       | 20.52 / sec   | 12.31 / sec        |
 | happywan-prime | 720P       | 42.24 / sec   | 25.35 / sec        |
 | happywan-prime | 1080P      | 84.48 / sec   | 50.69 / sec        |
+| happywan-prime | 4K         | 153.88 / sec  | 93.54 / sec        |
+| happywan-prime | 4K HDR     | 178.02 / sec  | 93.54 / sec        |
 
 ## WaveSpeed
 

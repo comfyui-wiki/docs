@@ -3,7 +3,7 @@ title: "Partner Node 価格"
 description: "Anthropic、OpenAI、Kling、Luma など全プロバイダーの Partner Node クレジット価格。モデル、トークン種別、生成種別ごとに分類。"
 sidebarTitle: "料金"
 mode: "wide"
-translationSourceHash: 4da34c99
+translationSourceHash: 0e1be25f
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -12,7 +12,7 @@ translationBlockHashes:
   "BFL": e16ba33d
   "Bria": fdc972a8
   "Breeze": f55a4832
-  "ByteDance": 8f5ba09c
+  "ByteDance": 20f4a275
   "Clarity AI": 3d568b52
   "Creatify": be26edaf
   "ElevenLabs": ec04b00a
@@ -31,7 +31,7 @@ translationBlockHashes:
   "Magnific": 4000e7e1
   "Meshy": 438a6665
   "Meta": a253fe9a
-  "Mirelo": 2055c18a
+  "Mirelo": 2d5811ca
   "Minimax": 730b6d8b
   "OpenAI": d1b4410c
   "OpenRouter": 3de75ece
@@ -56,7 +56,7 @@ translationBlockHashes:
   "VEED": ddf83ffd
   "Vidu": be19d9ca
   "Viggle": cfdc2e05
-  "Wan": 28ffdb27
+  "Wan": 52da8506
   "WaveSpeed": 349a7c9d
   "xAI": 256bf501
   "Cloud GPU": e228bb68
@@ -318,12 +318,18 @@ Seedream 5.0 Proは解像度ベースの課金方式を採用しています：*
 | :---------------------- | :-------------- |
 | seedream-3-0-t2i-250415 | 6.33            |
 
-### 動画: Seedance 2.5
+### 動画: Seedance 2.5 と 2.6
 
 トークン基準の課金。ComfyUI のライブ価格バッジはトークンを **floor（（出力幅 × 出力高さ ÷ 1024）×（24 × 課金時間 + 1））** で見積もり、下表の「クレジット / 1Kトークン」料金を掛けます（`+ 1` は 1 フレーム分の加算です）。課金時間は出力時間であり、参照動画が接続されている場合は入力動画時間を足します。テキスト、画像、音声のみの入力の場合、入力動画時間は 0 です。実際の使用量は API を基準とします。
 
 | モデル             | 解像度     | 動画入力 | クレジット / 1Kトークン |
 | :----------------- | :--------- | :------- | ----------------------: |
+| Seedance 2.6       | 720p       | なし     |                   3.410 |
+| Seedance 2.6       | 720p       | あり     |                   2.052 |
+| Seedance 2.6       | 1080p      | なし     |                   3.741 |
+| Seedance 2.6       | 1080p      | あり     |                   2.233 |
+| Seedance 2.6       | 4k         | なし     |                   1.509 |
+| Seedance 2.6       | 4k         | あり     |                   0.935 |
 | Seedance 2.5       | 480p, 720p | なし     |                   3.229 |
 | Seedance 2.5       | 480p, 720p | あり     |                   1.931 |
 | Seedance 2.5       | 1080p      | なし     |                   3.530 |
@@ -1369,8 +1375,8 @@ Ultra モード（Meshy 7.5、Meshy 7.1、Meshy 7、`latest` モデルで利用�
 
 | ノード              | クレジット / 秒 |
 | :------------------ | :-------------- |
-| Mirelo Video to SFX | 2.796           |
-| Mirelo Text to SFX  | 2.796           |
+| Mirelo Video to SFX | 4.195           |
+| Mirelo Text to SFX  | 4.195           |
 
 合計クレジット = **(クレジット / 秒) × 課金される秒数**。**Mirelo Video to SFX** は入力動画の長さ（1〜600 秒）で課金されます。**Mirelo Text to SFX** は `duration` の値（0.1〜600 秒）で課金されます。
 
@@ -2386,6 +2392,8 @@ Viggle Remake は `normal` と `planner` で 5〜16 秒の駆動動画を受け�
 | happywan-prime | 480P   | 20.52 / 秒      | 12.31 / 秒                |
 | happywan-prime | 720P   | 42.24 / 秒      | 25.35 / 秒                |
 | happywan-prime | 1080P  | 84.48 / 秒      | 50.69 / 秒                |
+| happywan-prime | 4K     | 153.88 / 秒     | 93.54 / 秒                |
+| happywan-prime | 4K HDR | 178.02 / 秒     | 93.54 / 秒                |
 
 ## WaveSpeed
 

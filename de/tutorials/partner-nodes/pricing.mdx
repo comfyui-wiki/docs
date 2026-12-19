@@ -3,7 +3,7 @@ title: "Preise für Partner-Nodes"
 description: "Preise für Partner-Nodes in Credits: alle Anbieter wie Anthropic, OpenAI, Kling und Luma, aufgeschlüsselt nach Modell, Token-Typ und Generierungstyp."
 sidebarTitle: "Preise"
 mode: "wide"
-translationSourceHash: 4da34c99
+translationSourceHash: 0e1be25f
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -12,7 +12,7 @@ translationBlockHashes:
   "BFL": e16ba33d
   "Bria": fdc972a8
   "Breeze": f55a4832
-  "ByteDance": 8f5ba09c
+  "ByteDance": 20f4a275
   "Clarity AI": 3d568b52
   "Creatify": be26edaf
   "ElevenLabs": ec04b00a
@@ -31,7 +31,7 @@ translationBlockHashes:
   "Magnific": 4000e7e1
   "Meshy": 438a6665
   "Meta": a253fe9a
-  "Mirelo": 2055c18a
+  "Mirelo": 2d5811ca
   "Minimax": 730b6d8b
   "OpenAI": d1b4410c
   "OpenRouter": 3de75ece
@@ -56,7 +56,7 @@ translationBlockHashes:
   "VEED": ddf83ffd
   "Vidu": be19d9ca
   "Viggle": cfdc2e05
-  "Wan": 28ffdb27
+  "Wan": 52da8506
   "WaveSpeed": 349a7c9d
   "xAI": 256bf501
   "Cloud GPU": e228bb68
@@ -317,12 +317,18 @@ Seedream 5.0 Pro verwendet eine auflösungsbasierte Abrechnung: **1K** (≤2.61 
 | :---------------------- | :------------- |
 | seedream-3-0-t2i-250415 | 6.33           |
 
-### Video: Seedance 2.5
+### Video: Seedance 2.5 und 2.6
 
 Tokenbasierte Abrechnung. Das Live-Preis-Badge von ComfyUI schätzt die Tokens als **floor((Ausgabebreite × Ausgabehöhe ÷ 1024) × (24 × abgerechnete Dauer + 1))** und multipliziert dann mit dem unten angegebenen Satz Credits / 1K tokens (das `+ 1` steht für ein zusätzliches Frame). Die abgerechnete Dauer ist die Ausgabedauer plus die Dauer des Eingabevideos, wenn ein Referenzvideo verbunden ist. Wenn die Eingabe nur aus Text, Bild oder Audio besteht, ist die Dauer des Eingabevideos = 0. Die tatsächliche API-Nutzung ist maßgeblich.
 
 | Modell             | Auflösung  | Videoeingabe | Credits / 1K tokens |
 | :----------------- | :--------- | :----------- | ------------------: |
+| Seedance 2.6       | 720p       | Nein         |               3.410 |
+| Seedance 2.6       | 720p       | Ja           |               2.052 |
+| Seedance 2.6       | 1080p      | Nein         |               3.741 |
+| Seedance 2.6       | 1080p      | Ja           |               2.233 |
+| Seedance 2.6       | 4k         | Nein         |               1.509 |
+| Seedance 2.6       | 4k         | Ja           |               0.935 |
 | Seedance 2.5       | 480p, 720p | Nein         |               3.229 |
 | Seedance 2.5       | 480p, 720p | Ja           |               1.931 |
 | Seedance 2.5       | 1080p      | Nein         |               3.530 |
@@ -1368,8 +1374,8 @@ Ultra Mode (verfügbar für Meshy 7.5, Meshy 7.1, Meshy 7 und `latest`-Modelle) 
 
 | Node                | Credits / Sek. |
 | :------------------ | :------------- |
-| Mirelo Video zu SFX | 2.796          |
-| Mirelo Text zu SFX  | 2.796          |
+| Mirelo Video zu SFX | 4.195          |
+| Mirelo Text zu SFX  | 4.195          |
 
 Credits insgesamt = **(Credits / Sek.) × abgerechnete Sekunden**. **Mirelo Video zu SFX** berechnet die Länge des Eingabevideos (1 bis 600 Sekunden). **Mirelo Text zu SFX** berechnet den Wert von `duration` (0.1 bis 600 Sekunden).
 
@@ -2384,6 +2390,8 @@ Diese Nodes werden zum Satz der Tabelle abgerechnet.
 | happywan-prime | 480P      | 20.52 / Sek.   | 12.31 / Sek.            |
 | happywan-prime | 720P      | 42.24 / Sek.   | 25.35 / Sek.            |
 | happywan-prime | 1080P     | 84.48 / Sek.   | 50.69 / Sek.            |
+| happywan-prime | 4K        | 153.88 / Sek.  | 93.54 / Sek.            |
+| happywan-prime | 4K HDR    | 178.02 / Sek.  | 93.54 / Sek.            |
 
 ## WaveSpeed
 

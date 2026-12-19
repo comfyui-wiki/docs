@@ -3,7 +3,7 @@ title: "Precios de los Nodos asociados"
 description: "Precios en créditos de los Nodos asociados de cada proveedor (Anthropic, OpenAI, Kling, Luma), por modelo, tipo de token y tipo de generación."
 sidebarTitle: "Precios"
 mode: "wide"
-translationSourceHash: 4da34c99
+translationSourceHash: 0e1be25f
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -12,7 +12,7 @@ translationBlockHashes:
   "BFL": e16ba33d
   "Bria": fdc972a8
   "Breeze": f55a4832
-  "ByteDance": 8f5ba09c
+  "ByteDance": 20f4a275
   "Clarity AI": 3d568b52
   "Creatify": be26edaf
   "ElevenLabs": ec04b00a
@@ -31,7 +31,7 @@ translationBlockHashes:
   "Magnific": 4000e7e1
   "Meshy": 438a6665
   "Meta": a253fe9a
-  "Mirelo": 2055c18a
+  "Mirelo": 2d5811ca
   "Minimax": 730b6d8b
   "OpenAI": d1b4410c
   "OpenRouter": 3de75ece
@@ -56,7 +56,7 @@ translationBlockHashes:
   "VEED": ddf83ffd
   "Vidu": be19d9ca
   "Viggle": cfdc2e05
-  "Wan": 28ffdb27
+  "Wan": 52da8506
   "WaveSpeed": 349a7c9d
   "xAI": 256bf501
   "Cloud GPU": e228bb68
@@ -318,12 +318,18 @@ Seedream 5.0 Pro usa facturación según la resolución: **1K** (≤2.61 MP, **9
 | :---------------------- | :---------------- |
 | seedream-3-0-t2i-250415 | 6.33              |
 
-### Video: Seedance 2.5
+### Video: Seedance 2.5 y 2.6
 
 Facturación basada en tokens. La insignia de precio en vivo de ComfyUI estima los tokens como **floor((ancho de salida × alto de salida ÷ 1024) × (24 × duración facturada + 1))** y luego multiplica por la tarifa de Créditos / 1K tokens de la tabla siguiente (el `+ 1` es un fotograma extra). La duración facturada es la de salida, más la del video de entrada cuando hay un video de referencia conectado. Cuando la entrada es solo texto, imagen o audio, la duración del video de entrada = 0. El uso real que reporta la API es el valor que prevalece.
 
 | Modelo             | Resolución | Entrada de video | Créditos / 1K tokens |
 | :----------------- | :--------- | :--------------- | -------------------: |
+| Seedance 2.6       | 720p       | no               |                3.410 |
+| Seedance 2.6       | 720p       | sí               |                2.052 |
+| Seedance 2.6       | 1080p      | no               |                3.741 |
+| Seedance 2.6       | 1080p      | sí               |                2.233 |
+| Seedance 2.6       | 4k         | no               |                1.509 |
+| Seedance 2.6       | 4k         | sí               |                0.935 |
 | Seedance 2.5       | 480p, 720p | no               |                3.229 |
 | Seedance 2.5       | 480p, 720p | sí               |                1.931 |
 | Seedance 2.5       | 1080p      | no               |                3.530 |
@@ -1369,8 +1375,8 @@ Los nodos **Smart Topology** generan una malla lista para juegos con un número 
 
 | Nodo                | Créditos / seg |
 | :------------------ | :------------- |
-| Mirelo Video to SFX | 2.796          |
-| Mirelo Text to SFX  | 2.796          |
+| Mirelo Video to SFX | 4.195          |
+| Mirelo Text to SFX  | 4.195          |
 
 Créditos totales = **(créditos / seg) × segundos facturados**. **Mirelo Video to SFX** factura la duración del video de entrada (de 1 a 600 segundos). **Mirelo Text to SFX** factura el valor de `duration` (de 0.1 a 600 segundos).
 
@@ -2384,6 +2390,8 @@ Estos nodos se cobran a la tarifa de la tabla.
 | happywan-prime | 480P       | 20.52 / seg    | 12.31 / seg                 |
 | happywan-prime | 720P       | 42.24 / seg    | 25.35 / seg                 |
 | happywan-prime | 1080P      | 84.48 / seg    | 50.69 / seg                 |
+| happywan-prime | 4K         | 153.88 / seg   | 93.54 / seg                 |
+| happywan-prime | 4K HDR     | 178.02 / seg   | 93.54 / seg                 |
 
 ## WaveSpeed
 

@@ -3,7 +3,7 @@ title: "Цены на партнёрские узлы"
 description: "Цены партнёрских узлов в кредитах для всех провайдеров, включая Anthropic, OpenAI, Kling и Luma, с разбивкой по моделям, типам токенов и генерации."
 sidebarTitle: "Цены"
 mode: "wide"
-translationSourceHash: 4da34c99
+translationSourceHash: 0e1be25f
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -12,7 +12,7 @@ translationBlockHashes:
   "BFL": e16ba33d
   "Bria": fdc972a8
   "Breeze": f55a4832
-  "ByteDance": 8f5ba09c
+  "ByteDance": 20f4a275
   "Clarity AI": 3d568b52
   "Creatify": be26edaf
   "ElevenLabs": ec04b00a
@@ -31,7 +31,7 @@ translationBlockHashes:
   "Magnific": 4000e7e1
   "Meshy": 438a6665
   "Meta": a253fe9a
-  "Mirelo": 2055c18a
+  "Mirelo": 2d5811ca
   "Minimax": 730b6d8b
   "OpenAI": d1b4410c
   "OpenRouter": 3de75ece
@@ -56,7 +56,7 @@ translationBlockHashes:
   "VEED": ddf83ffd
   "Vidu": be19d9ca
   "Viggle": cfdc2e05
-  "Wan": 28ffdb27
+  "Wan": 52da8506
   "WaveSpeed": 349a7c9d
   "xAI": 256bf501
   "Cloud GPU": e228bb68
@@ -320,12 +320,18 @@ Bria Remove Image Background тарифицируется по одинаков�
 | :---------------------- | :-------------------- |
 | seedream-3-0-t2i-250415 | 6.33                  |
 
-### Видео: Seedance 2.5
+### Видео: Seedance 2.5 и 2.6
 
 Оплата по токенам. Индикатор цены ComfyUI в реальном времени оценивает токены как **floor((ширина вывода × высота вывода ÷ 1024) × (24 × оплачиваемая длительность + 1))**, а затем умножает результат на ставку «кредиты / 1K токенов» из таблицы ниже (`+ 1` это один дополнительный кадр). Оплачиваемая длительность это длительность вывода плюс длительность входного видео, если подключено референсное видео. Если на входе только текст, изображение или аудио, длительность входного видео = 0. Решающим является фактическое использование из API.
 
 | Модель             | Разрешение | Видео на входе | Кредитов / 1K токенов |
 | :----------------- | :--------- | :------------- | --------------------: |
+| Seedance 2.6       | 720p       | no             |                 3.410 |
+| Seedance 2.6       | 720p       | yes            |                 2.052 |
+| Seedance 2.6       | 1080p      | no             |                 3.741 |
+| Seedance 2.6       | 1080p      | yes            |                 2.233 |
+| Seedance 2.6       | 4k         | no             |                 1.509 |
+| Seedance 2.6       | 4k         | yes            |                 0.935 |
 | Seedance 2.5       | 480p, 720p | no             |                 3.229 |
 | Seedance 2.5       | 480p, 720p | yes            |                 1.931 |
 | Seedance 2.5       | 1080p      | no             |                 3.530 |
@@ -1371,8 +1377,8 @@ Ultra Mode (доступен в моделях Meshy 7.5, Meshy 7.1, Meshy 7 и 
 
 | Узел                  | Кредиты / сек |
 | :-------------------- | :------------ |
-| Mirelo Video to SFX   | 2.796         |
-| Mirelo Text to SFX   | 2.796         |
+| Mirelo Video to SFX   | 4.195         |
+| Mirelo Text to SFX   | 4.195         |
 
 Всего кредитов = **(кредиты / сек) × оплачиваемые секунды**. **Mirelo: видео в SFX** тарифицирует длительность входного видео (от 1 до 600 секунд). **Mirelo: текст в SFX** тарифицирует значение `duration` (от 0.1 до 600 секунд).
 
@@ -2387,6 +2393,8 @@ Viggle Remake принимает управляющее видео длиной 
 | happywan-prime | 480P       | 20.52 / сек   | 12.31 / сек           |
 | happywan-prime | 720P       | 42.24 / сек   | 25.35 / сек           |
 | happywan-prime | 1080P      | 84.48 / сек   | 50.69 / сек           |
+| happywan-prime | 4K         | 153.88 / сек  | 93.54 / сек           |
+| happywan-prime | 4K HDR     | 178.02 / сек  | 93.54 / сек           |
 
 ## WaveSpeed
 
