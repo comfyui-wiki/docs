@@ -3,7 +3,7 @@ title: "ComfyUI-Startup-Flags: Befehlszeilenreferenz"
 sidebarTitle: "Startup-Flags"
 description: "Referenz zu allen ComfyUI-Startup-Flags aus comfy/cli_args.py und zum Hinzufügen von Flags in Windows-Portable-.bat-Startern."
 icon: "terminal"
-translationSourceHash: ad50bbfc
+translationSourceHash: 9e8fc934
 translationFrom: development/comfyui-server/startup-flags.mdx
 translationBlockHashes:
   "_intro": 10812161
@@ -15,7 +15,7 @@ translationBlockHashes:
   "Preview": 92d0c26e
   "Cache": e01d013d
   "Execution": f2a20338
-  "Attention": 83fff51d
+  "Attention": 67b14c28
   "VRAM & Memory": 91497bb3
   "Performance & Debugging": ca216ce9
   "ComfyUI Manager": 303864ba
@@ -212,7 +212,7 @@ Die Erklärung der einzelnen FP8-Format-Suffixe finden Sie im Abschnitt [UNET-Pr
 | `--use-pytorch-cross-attention` | PyTorch 2.0 Cross-Attention verwenden. |
 | `--use-sage-attention` | Sage-Attention verwenden. |
 | `--use-flash-attention` | FlashAttention verwenden. |
-| `--use-ck-attention` | Comfy-Kitchen-Attention verwenden. Erfordert Hardware-Support für die INT8-Kernel. |
+| `--use-ck-attention` | Comfy-Kitchen-Attention verwenden. Erfordert Hardware-Support für die INT8-Kernel. Gilt für jedes Modell; um sie nur für ein Modell zu aktivieren, verwenden Sie den Node **Model Attention Backend** mit dem Backend `comfy kitchen attention`. |
 | `--disable-xformers` | xformers deaktivieren. |
 | `--force-upcast-attention` | Attention-Upcasting erzwingen. Melden Sie, wenn dies schwarze Bilder behebt. Schließt sich mit `--dont-upcast-attention` gegenseitig aus. |
 | `--dont-upcast-attention` | Das gesamte Attention-Upcasting deaktivieren. Nur zum Debuggen. |

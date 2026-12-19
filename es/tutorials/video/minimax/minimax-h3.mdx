@@ -2,7 +2,7 @@
 title: "Guía de generación de video con MiniMax H3 en ComfyUI"
 description: "Usa MiniMax H3 de pesos abiertos en ComfyUI: flujos de texto a video, imagen a video y referencia a video con audio estéreo nativo y Sage Attention."
 sidebarTitle: "Descripción general"
-translationSourceHash: a131b1e8
+translationSourceHash: 39ca2080
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
@@ -14,7 +14,7 @@ translationBlockHashes:
   "Clip length": 2d495d82
   "Step count": d2a8a6f8
   "Sampler and scheduler": 0e6c2466
-  "Speeding up generation with Sage Attention": c453dc8a
+  "Speeding up generation with Sage Attention": ebfc1e2e
   "Speeding up generation with sparse attention": 2abdd1b5
   "Commercial licensing": 201e2de5
 ---
@@ -201,7 +201,9 @@ La deformación al final del clip o el texto distorsionado en pantalla con Sage 
 - Las plantillas usan checkpoints **`int8_convrot`**. **Comfy Kitchen no les da soporte** ([problema #15529](https://github.com/Comfy-Org/ComfyUI/issues/15529)). Usa la atención predeterminada o cambia `UNETLoader` a **`pruned_bf16`** y luego cambia el backend.
 - En checkpoints **bf16**, la **atención de Comfy Kitchen** (rotación de canales antes de cuantizar) elimina los artefactos a una velocidad similar.
 
-Añade **Backend de atención del modelo** (`comfy kitchen attention`) en la ruta del modelo hacia `BasicGuider` (después de LoRA/turbo), o usa `--use-ck-attention` (0.32.0+). Requiere los kernels INT8 de `comfy-kitchen` en tu hardware.
+Añade **Model Attention Backend** (`comfy kitchen attention`) en la ruta del modelo hacia `BasicGuider` (después de LoRA/turbo). Requiere los kernels INT8 de `comfy-kitchen` en tu hardware.
+
+Prefiere el nodo al argumento de inicio `--use-ck-attention` (0.32.0+): el argumento cambia la atención predeterminada de todos los modelos, mientras que el nodo solo se aplica al modelo al que está conectado. La ganancia sigue al coste de atención: los lienzos grandes y los trabajos con imágenes de referencia se benefician, mientras que los clips cortos de baja resolución sin referencias apenas notan diferencia.
 
 La atención de Comfy Kitchen también es INT8: cuantiza las entradas de atención en tiempo de ejecución. La rotación de canales es lo que elimina esos artefactos; la cuantización sigue costando detalle fino, así que es una opción de velocidad, no una vía sin pérdida. Si un render sale más suave de lo esperado, compáralo con `pytorch attention` usando la misma semilla antes de cambiar pasos, resolución o fuerza del LoRA.
 

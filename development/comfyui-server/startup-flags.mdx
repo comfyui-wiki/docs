@@ -192,7 +192,7 @@ See the [UNET precision](#unet-precision) section for the explanation of each FP
 | `--use-pytorch-cross-attention` | Use PyTorch 2.0 cross attention. |
 | `--use-sage-attention` | Use Sage attention. |
 | `--use-flash-attention` | Use FlashAttention. |
-| `--use-ck-attention` | Use Comfy Kitchen attention. Requires hardware support for its INT8 kernels. |
+| `--use-ck-attention` | Use Comfy Kitchen attention. Requires hardware support for its INT8 kernels. Applies to every model; to enable it on one model only, use the **Model Attention Backend** node with the `comfy kitchen attention` backend. |
 | `--disable-xformers` | Disable xformers. |
 | `--force-upcast-attention` | Force attention upcasting. Report if this fixes black images. Mutually exclusive with `--dont-upcast-attention`. |
 | `--dont-upcast-attention` | Disable all attention upcasting. For debugging only. |

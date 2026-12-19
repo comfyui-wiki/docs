@@ -3,7 +3,7 @@ title: "Flags de inicio de ComfyUI: referencia de línea de comandos"
 sidebarTitle: "Flags de inicio"
 description: "Referencia de flags de inicio de ComfyUI: argumentos de main.py en comfy/cli_args.py y cómo añadirlos a los .bat de Windows Portable."
 icon: "terminal"
-translationSourceHash: ad50bbfc
+translationSourceHash: 9e8fc934
 translationFrom: development/comfyui-server/startup-flags.mdx
 translationBlockHashes:
   "_intro": 10812161
@@ -15,7 +15,7 @@ translationBlockHashes:
   "Preview": 92d0c26e
   "Cache": e01d013d
   "Execution": f2a20338
-  "Attention": 83fff51d
+  "Attention": 67b14c28
   "VRAM & Memory": 91497bb3
   "Performance & Debugging": ca216ce9
   "ComfyUI Manager": 303864ba
@@ -210,7 +210,7 @@ Consulta la sección [Precisión de UNET](#precisión-de-unet) para ver la expli
 | `--use-pytorch-cross-attention` | Usa la atención cruzada de PyTorch 2.0. |
 | `--use-sage-attention` | Usa Sage attention. |
 | `--use-flash-attention` | Usa FlashAttention. |
-| `--use-ck-attention` | Usa la atención de Comfy Kitchen. Requiere soporte de hardware para sus kernels INT8. |
+| `--use-ck-attention` | Usa la atención de Comfy Kitchen. Requiere soporte de hardware para sus kernels INT8. Se aplica a todos los modelos; para activarla en un solo modelo, usa el nodo **Model Attention Backend** con el backend `comfy kitchen attention`. |
 | `--disable-xformers` | Desactiva xformers. |
 | `--force-upcast-attention` | Fuerza el upcasting de atención. Reporta si esto corrige las imágenes negras. Mutuamente excluyente con `--dont-upcast-attention`. |
 | `--dont-upcast-attention` | Desactiva todo el upcasting de atención. Solo para depuración. |

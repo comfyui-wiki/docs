@@ -3,7 +3,7 @@ title: "ComfyUI 启动参数：命令行参考"
 sidebarTitle: "启动参数"
 description: "ComfyUI 启动参数参考：comfy/cli_args.py 中的全部 main.py 命令行参数，以及如何在 Windows 便携版 .bat 启动器中添加参数。"
 icon: "terminal"
-translationSourceHash: ad50bbfc
+translationSourceHash: 9e8fc934
 translationFrom: development/comfyui-server/startup-flags.mdx
 translationBlockHashes:
   "_intro": 10812161
@@ -15,7 +15,7 @@ translationBlockHashes:
   "Preview": 92d0c26e
   "Cache": e01d013d
   "Execution": f2a20338
-  "Attention": 83fff51d
+  "Attention": 67b14c28
   "VRAM & Memory": 91497bb3
   "Performance & Debugging": ca216ce9
   "ComfyUI Manager": 303864ba
@@ -212,7 +212,7 @@ python main.py --disable-auto-launch
 | `--use-pytorch-cross-attention` | 使用 PyTorch 2.0 交叉注意力。 |
 | `--use-sage-attention` | 使用 Sage 注意力。 |
 | `--use-flash-attention` | 使用 FlashAttention。 |
-| `--use-ck-attention` | 使用 Comfy Kitchen 注意力。需要硬件支持其 INT8 内核。 |
+| `--use-ck-attention` | 使用 Comfy Kitchen 注意力。需要硬件支持其 INT8 内核。作用于所有模型；只对单个模型启用时，请使用 **Model Attention Backend** 节点并把后端设为 `comfy kitchen attention`。 |
 | `--disable-xformers` | 禁用 xformers。 |
 | `--force-upcast-attention` | 强制注意力上转换。若可修复黑图请反馈。与 `--dont-upcast-attention` 互斥。 |
 | `--dont-upcast-attention` | 禁用所有注意力上转换。仅用于调试。 |

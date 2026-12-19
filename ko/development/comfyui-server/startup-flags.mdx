@@ -3,7 +3,7 @@ title: "ComfyUI 시작 플래그: 명령줄 레퍼런스"
 sidebarTitle: "시작 플래그"
 description: "ComfyUI 시작 플래그 레퍼런스: comfy/cli_args.py의 모든 main.py 명령줄 인수와 Windows 휴대용 .bat 런처에 플래그를 추가하는 방법."
 icon: "terminal"
-translationSourceHash: ad50bbfc
+translationSourceHash: 9e8fc934
 translationFrom: development/comfyui-server/startup-flags.mdx
 translationBlockHashes:
   "_intro": 10812161
@@ -15,7 +15,7 @@ translationBlockHashes:
   "Preview": 92d0c26e
   "Cache": e01d013d
   "Execution": f2a20338
-  "Attention": 83fff51d
+  "Attention": 67b14c28
   "VRAM & Memory": 91497bb3
   "Performance & Debugging": ca216ce9
   "ComfyUI Manager": 303864ba
@@ -211,7 +211,7 @@ python main.py --disable-auto-launch
 | `--use-pytorch-cross-attention` | PyTorch 2.0 크로스 어텐션을 사용합니다. |
 | `--use-sage-attention` | Sage 어텐션을 사용합니다. |
 | `--use-flash-attention` | FlashAttention을 사용합니다. |
-| `--use-ck-attention` | Comfy Kitchen 어텐션을 사용합니다. INT8 커널을 지원하는 하드웨어가 필요합니다. |
+| `--use-ck-attention` | Comfy Kitchen 어텐션을 사용합니다. INT8 커널을 지원하는 하드웨어가 필요합니다. 모든 모델에 적용됩니다. 한 모델에만 적용하려면 **Model Attention Backend** 노드를 추가하고 백엔드를 `comfy kitchen attention`으로 선택하세요. |
 | `--disable-xformers` | xformers를 비활성화합니다. |
 | `--force-upcast-attention` | 어텐션 업캐스팅을 강제합니다. 검정색 이미지가 수정되는 경우 신고하세요. `--dont-upcast-attention`과 상호 배타적입니다. |
 | `--dont-upcast-attention` | 모든 어텐션 업캐스팅을 비활성화합니다. 디버깅 전용입니다. |

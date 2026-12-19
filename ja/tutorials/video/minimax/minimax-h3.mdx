@@ -2,7 +2,7 @@
 title: "ComfyUI MiniMax H3 動画生成ガイド"
 description: "ComfyUI でオープンウェイトの MiniMax H3 を使う方法: テキストから動画、画像から動画、参照から動画のワークフローとネイティブステレオオーディオ、プロンプト作成のコツ、Sage Attention による高速化。"
 sidebarTitle: "概要"
-translationSourceHash: a131b1e8
+translationSourceHash: 39ca2080
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
@@ -14,7 +14,7 @@ translationBlockHashes:
   "Clip length": 2d495d82
   "Step count": d2a8a6f8
   "Sampler and scheduler": 0e6c2466
-  "Speeding up generation with Sage Attention": c453dc8a
+  "Speeding up generation with Sage Attention": ebfc1e2e
   "Speeding up generation with sparse attention": 2abdd1b5
   "Commercial licensing": 201e2de5
 ---
@@ -202,7 +202,9 @@ Turbo は schedule を短くするだけで 1 ステップは速くなりませ�
 - テンプレートは **`int8_convrot`**。**Comfy Kitchen は非対応**（[issue #15529](https://github.com/Comfy-Org/ComfyUI/issues/15529)）。既定 attention か **`pruned_bf16`** に替えてからバックエンド変更。
 - **bf16** では **Comfy Kitchen attention**（量子化前チャンネル回転）が同程度速度でアーティファクト解消。
 
-`BasicGuider` へのモデル経路に **Model Attention Backend**（`comfy kitchen attention`）、または `--use-ck-attention`（0.32.0+）。ハードウェアで `comfy-kitchen` INT8 カーネルが必要。
+`BasicGuider` へのモデル経路に **Model Attention Backend**（`comfy kitchen attention`）を追加します。ハードウェアで `comfy-kitchen` INT8 カーネルが必要です。
+
+0.32.0+ の起動引数 `--use-ck-attention` よりもノードを推奨します。引数は全モデルの既定アテンションを切り替えるのに対し、ノードを挿し込んだモデルにだけ適用されます。効果はアテンションの計算量に左右され、大きなキャンバスや参照画像を使うジョブでは効きますが、参照画像なしの短く低解像度なクリップではほとんど変わりません。
 
 Comfy Kitchen attention も INT8 です。実行時に attention の入力を量子化します。チャンネル回転がアーティファクトを消す仕組みで、量子化自体は細部を落とすため、速度重視の選択肢でありロスレスではありません。出力が想定よりソフトだと感じたら、まず同じ seed で `pytorch attention` と比較し、その後でステップ数、解像度、LoRA 強度を変えてください。
 

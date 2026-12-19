@@ -2,7 +2,7 @@
 title: "ComfyUI MiniMax H3 视频生成指南"
 description: "如何在 ComfyUI 中使用开放权重的 MiniMax H3：文生视频、图生视频、参考生视频工作流，支持原生立体声音频，附提示词编写技巧与 Sage Attention 加速方法。"
 sidebarTitle: "概述"
-translationSourceHash: a131b1e8
+translationSourceHash: 39ca2080
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
@@ -14,7 +14,7 @@ translationBlockHashes:
   "Clip length": 2d495d82
   "Step count": d2a8a6f8
   "Sampler and scheduler": 0e6c2466
-  "Speeding up generation with Sage Attention": c453dc8a
+  "Speeding up generation with Sage Attention": ebfc1e2e
   "Speeding up generation with sparse attention": 2abdd1b5
   "Commercial licensing": 201e2de5
 ---
@@ -202,7 +202,9 @@ Turbo 缩短的是 schedule，不是单步耗时（加载时合并）。4 步 Lo
 - 模板为 **`int8_convrot`**。**Comfy Kitchen 不支持**（[issue #15529](https://github.com/Comfy-Org/ComfyUI/issues/15529)）。用默认 attention，或换 **`pruned_bf16`** 后再改后端。
 - **bf16** 上 **Comfy Kitchen attention**（量化前通道旋转）可消除伪影，速度相近。
 
-在通向 `BasicGuider` 的模型链添加 **Model Attention Backend**（`comfy kitchen attention`），或 `--use-ck-attention`（0.32.0+）。需硬件支持 `comfy-kitchen` INT8 内核。
+在通向 `BasicGuider` 的模型链添加 **Model Attention Backend**（`comfy kitchen attention`）。需硬件支持 `comfy-kitchen` INT8 内核。
+
+优先用节点而不是 0.32.0+ 的启动参数 `--use-ck-attention`：该参数会切换所有模型的默认注意力，节点只作用于它所在的模型。增益取决于注意力开销：大画布和带参考图像的任务收益明显，时长较短、分辨率较低且不带参考图像的片段收益很小。
 
 Comfy Kitchen attention 同样是 INT8：它在运行时量化 attention 输入。通道旋转消除了这类伪影，但量化仍会损失细节，所以它是提速选项，而不是无损选项。渲染结果比预期更软时，先用同一个 seed 与 `pytorch attention` 对比，再改步数、分辨率或 LoRA 强度。
 

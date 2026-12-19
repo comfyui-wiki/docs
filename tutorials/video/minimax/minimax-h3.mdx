@@ -187,7 +187,9 @@ End-of-clip morphing or garbled on-screen text with Sage often comes from INT8 a
 - Templates use **`int8_convrot`** checkpoints. **Comfy Kitchen does not support them** ([issue #15529](https://github.com/Comfy-Org/ComfyUI/issues/15529)). Use default attention, or switch `UNETLoader` to **`pruned_bf16`** then change backend.
 - On **bf16** checkpoints, **Comfy Kitchen attention** (channel rotation before quantize) clears artifacts at similar speed.
 
-Add **Model Attention Backend** (`comfy kitchen attention`) on the model path to `BasicGuider` (after LoRA/turbo), or use `--use-ck-attention` (0.32.0+). Requires `comfy-kitchen` INT8 kernels on your hardware.
+Add **Model Attention Backend** (`comfy kitchen attention`) on the model path to `BasicGuider` (after LoRA/turbo). Requires `comfy-kitchen` INT8 kernels on your hardware.
+
+Prefer the node over the 0.32.0+ launch flag `--use-ck-attention`: the flag switches the default attention for every model, while the node patches only the model it sits on. The gain follows attention cost, so large canvases and jobs with reference images benefit, while short, low-resolution clips without reference images see little gain.
 
 Comfy Kitchen attention is INT8 too: it quantizes the attention inputs at runtime. The channel rotation is what clears the artifacts; the quantization still costs fine detail, so the backend is a speed option, not a lossless one. When a render looks softer than expected, compare it with `pytorch attention` at the same seed before changing steps, resolution, or LoRA strength.
 

@@ -3,7 +3,7 @@ title: "Флаги запуска ComfyUI: справочник по коман�
 sidebarTitle: "Флаги запуска"
 description: "Справочник по флагам запуска ComfyUI: все аргументы командной строки main.py из comfy/cli_args.py и добавление флагов в .bat-лаунчеры Windows Portable."
 icon: "terminal"
-translationSourceHash: ad50bbfc
+translationSourceHash: 9e8fc934
 translationFrom: development/comfyui-server/startup-flags.mdx
 translationBlockHashes:
   "_intro": 10812161
@@ -15,7 +15,7 @@ translationBlockHashes:
   "Preview": 92d0c26e
   "Cache": e01d013d
   "Execution": f2a20338
-  "Attention": 83fff51d
+  "Attention": 67b14c28
   "VRAM & Memory": 91497bb3
   "Performance & Debugging": ca216ce9
   "ComfyUI Manager": 303864ba
@@ -211,7 +211,7 @@ python main.py --disable-auto-launch
 | `--use-pytorch-cross-attention` | Использовать cross attention из PyTorch 2.0. |
 | `--use-sage-attention` | Использовать Sage attention. |
 | `--use-flash-attention` | Использовать FlashAttention. |
-| `--use-ck-attention` | Использовать Comfy Kitchen attention. Требуется аппаратная поддержка его ядер INT8. |
+| `--use-ck-attention` | Использовать Comfy Kitchen attention. Требуется аппаратная поддержка его ядер INT8. Применяется ко всем моделям; чтобы включить его только для одной модели, используйте узел **Model Attention Backend** с бэкендом `comfy kitchen attention`. |
 | `--disable-xformers` | Отключить xformers. |
 | `--force-upcast-attention` | Принудительно включить upcasting для attention. Сообщите, если это исправляет чёрные изображения. Взаимоисключающий с `--dont-upcast-attention`. |
 | `--dont-upcast-attention` | Отключить весь upcasting для attention. Только для отладки. |
