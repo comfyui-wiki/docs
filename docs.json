@@ -174,6 +174,7 @@
                   {
                     "group": "Feature components",
                     "pages": [
+                      "interface/start-screen",
                       "interface/features/template",
                       "interface/app-mode",
                       "interface/features/subgraph",
@@ -623,13 +624,6 @@
                 ]
               },
               {
-                "group": "Comfy Cloud Nodes",
-                "icon": "cloud",
-                "pages": [
-                  "cloud-nodes/overview"
-                ]
-              },
-              {
                 "group": "Partner Nodes",
                 "icon": "handshake",
                 "pages": [
@@ -835,6 +829,7 @@
                             "group": "ByteDance",
                             "pages": [
                               "tutorials/partner-nodes/bytedance/omnihuman-2-0",
+                              "tutorials/partner-nodes/bytedance/seedance-2-6",
                               "tutorials/partner-nodes/bytedance/seedance-2-5",
                               "tutorials/partner-nodes/bytedance/seedance-2-5-draft",
                               "tutorials/partner-nodes/bytedance/seedance-2-0",
@@ -1312,6 +1307,7 @@
                           "development/comfy-router/models/byteplus/dreamina-seedance-2-0-mini/code",
                           "development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code",
                           "development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code",
+                          "development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code",
                           "development/comfy-router/models/byteplus/seed-2-0-lite-260228/code",
                           "development/comfy-router/models/byteplus/seed-2-0-mini-260215/code",
                           "development/comfy-router/models/byteplus/seed-2-0-pro-260328/code",
@@ -1414,6 +1410,7 @@
                           "development/comfy-router/models/google/gemini-4-carbon/code",
                           "development/comfy-router/models/google/gemini-4-hydrogen/code",
                           "development/comfy-router/models/google/gemini-4-neon/code",
+                          "development/comfy-router/models/google/gemini-helium/code",
                           "development/comfy-router/models/google/gemini-nano-banana-2-1/code",
                           "development/comfy-router/models/google/gemini-nano-banana-pro-3/code",
                           "development/comfy-router/models/google/gemini/code",
@@ -1539,11 +1536,25 @@
                         ]
                       },
                       {
+                        "group": "Meta",
+                        "pages": [
+                          "development/comfy-router/models/meta/muse-image-2-0/code",
+                          "development/comfy-router/models/meta/muse-video-2-0/code"
+                        ]
+                      },
+                      {
                         "group": "MiniMax",
                         "pages": [
                           "development/comfy-router/models/minimax/minimax-h3-image-highspeed/code",
                           "development/comfy-router/models/minimax/minimax-h3-image/code",
                           "development/comfy-router/models/minimax/minimax-h3/code"
+                        ]
+                      },
+                      {
+                        "group": "Moss",
+                        "pages": [
+                          "development/comfy-router/models/moss/moss-image-base-1-0/code",
+                          "development/comfy-router/models/moss/moss-image-sft-1-0/code"
                         ]
                       },
                       {
@@ -5158,6 +5169,7 @@
                   {
                     "group": "功能组件",
                     "pages": [
+                      "zh/interface/start-screen",
                       "zh/interface/features/template",
                       "zh/interface/app-mode",
                       "zh/interface/features/subgraph",
@@ -5607,13 +5619,6 @@
                 ]
               },
               {
-                "group": "Comfy Cloud 节点",
-                "icon": "cloud",
-                "pages": [
-                  "zh/cloud-nodes/overview"
-                ]
-              },
-              {
                 "group": "合作伙伴节点",
                 "icon": "handshake",
                 "pages": [
@@ -5819,6 +5824,7 @@
                             "group": "ByteDance",
                             "pages": [
                               "zh/tutorials/partner-nodes/bytedance/omnihuman-2-0",
+                              "zh/tutorials/partner-nodes/bytedance/seedance-2-6",
                               "zh/tutorials/partner-nodes/bytedance/seedance-2-5",
                               "zh/tutorials/partner-nodes/bytedance/seedance-2-5-draft",
                               "zh/tutorials/partner-nodes/bytedance/seedance-2-0",
@@ -6296,12 +6302,14 @@
                           "zh/development/comfy-router/models/byteplus/dreamina-seedance-2-0-mini/code",
                           "zh/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code",
                           "zh/development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code",
+                          "zh/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code",
                           "zh/development/comfy-router/models/byteplus/seed-2-0-lite-260228/code",
                           "zh/development/comfy-router/models/byteplus/seed-2-0-mini-260215/code",
                           "zh/development/comfy-router/models/byteplus/seed-2-0-pro-260328/code",
                           "zh/development/comfy-router/models/byteplus/seed-audio-1-0-multilingual/code",
                           "zh/development/comfy-router/models/byteplus/seed-audio-1-0/code",
                           "zh/development/comfy-router/models/byteplus/seed-audio-1-5-261128/code",
+                          "zh/development/comfy-router/models/byteplus/seed3d-3-0/code",
                           "zh/development/comfy-router/models/byteplus/seedance-1-0-pro-250528/code",
                           "zh/development/comfy-router/models/byteplus/seedance-1-0-pro-fast-251015/code",
                           "zh/development/comfy-router/models/byteplus/seedream-4-0-250828/code",
@@ -6309,7 +6317,8 @@
                           "zh/development/comfy-router/models/byteplus/seedream-5-0-260128/code",
                           "zh/development/comfy-router/models/byteplus/seedream-5-0-flash-260915/code",
                           "zh/development/comfy-router/models/byteplus/seedream-5-0-pro-260628/code",
-                          "zh/development/comfy-router/models/byteplus/seedream-5-5-261028/code"
+                          "zh/development/comfy-router/models/byteplus/seedream-5-5-261028/code",
+                          "zh/development/comfy-router/models/byteplus/waffle-cone-3d/code"
                         ]
                       },
                       {
@@ -6369,6 +6378,12 @@
                         ]
                       },
                       {
+                        "group": "Gemini Decisions",
+                        "pages": [
+                          "zh/development/comfy-router/models/gemini-decisions/gemini-decision-2/code"
+                        ]
+                      },
+                      {
                         "group": "Gemini Interactions",
                         "pages": [
                           "zh/development/comfy-router/models/gemini-interactions/gemini-omni-1-1-flash/code",
@@ -6390,6 +6405,7 @@
                           "zh/development/comfy-router/models/google/gemini-4-carbon/code",
                           "zh/development/comfy-router/models/google/gemini-4-hydrogen/code",
                           "zh/development/comfy-router/models/google/gemini-4-neon/code",
+                          "zh/development/comfy-router/models/google/gemini-helium/code",
                           "zh/development/comfy-router/models/google/gemini-nano-banana-2-1/code",
                           "zh/development/comfy-router/models/google/gemini-nano-banana-pro-3/code",
                           "zh/development/comfy-router/models/google/gemini/code",
@@ -6515,11 +6531,25 @@
                         ]
                       },
                       {
+                        "group": "Meta",
+                        "pages": [
+                          "zh/development/comfy-router/models/meta/muse-image-2-0/code",
+                          "zh/development/comfy-router/models/meta/muse-video-2-0/code"
+                        ]
+                      },
+                      {
                         "group": "MiniMax",
                         "pages": [
                           "zh/development/comfy-router/models/minimax/minimax-h3-image-highspeed/code",
                           "zh/development/comfy-router/models/minimax/minimax-h3-image/code",
                           "zh/development/comfy-router/models/minimax/minimax-h3/code"
+                        ]
+                      },
+                      {
+                        "group": "Moss",
+                        "pages": [
+                          "zh/development/comfy-router/models/moss/moss-image-base-1-0/code",
+                          "zh/development/comfy-router/models/moss/moss-image-sft-1-0/code"
                         ]
                       },
                       {
@@ -6589,6 +6619,16 @@
                       {
                         "group": "Quiver",
                         "pages": [
+                          "zh/development/comfy-router/models/quiver/arrow-2-5-edit-svg/code",
+                          "zh/development/comfy-router/models/quiver/arrow-2-5-icon-edit/code",
+                          "zh/development/comfy-router/models/quiver/arrow-2-5-icon-set/code",
+                          "zh/development/comfy-router/models/quiver/arrow-2-5-image-to-svg/code",
+                          "zh/development/comfy-router/models/quiver/arrow-2-5-telos-edit-svg/code",
+                          "zh/development/comfy-router/models/quiver/arrow-2-5-telos-icon-edit/code",
+                          "zh/development/comfy-router/models/quiver/arrow-2-5-telos-icon-set/code",
+                          "zh/development/comfy-router/models/quiver/arrow-2-5-telos-image-to-svg/code",
+                          "zh/development/comfy-router/models/quiver/arrow-2-5-telos/code",
+                          "zh/development/comfy-router/models/quiver/arrow-2-5/code",
                           "zh/development/comfy-router/models/quiver/arrow-2-telos/code",
                           "zh/development/comfy-router/models/quiver/arrow-2/code"
                         ]
@@ -6700,7 +6740,10 @@
                           "zh/development/comfy-router/models/tripo/v3-0-20250812-text-to-model/code",
                           "zh/development/comfy-router/models/tripo/v3-1-20260211-image-to-model/code",
                           "zh/development/comfy-router/models/tripo/v3-1-20260211-multiview-to-model/code",
-                          "zh/development/comfy-router/models/tripo/v3-1-20260211-text-to-model/code"
+                          "zh/development/comfy-router/models/tripo/v3-1-20260211-text-to-model/code",
+                          "zh/development/comfy-router/models/tripo/v3-5-20261108-image-to-model/code",
+                          "zh/development/comfy-router/models/tripo/v3-5-20261108-multiview-to-model/code",
+                          "zh/development/comfy-router/models/tripo/v3-5-20261108-text-to-model/code"
                         ]
                       },
                       {
@@ -9861,6 +9904,7 @@
                     "group": "機能コンポーネント",
                     "icon": "layer-group",
                     "pages": [
+                      "ja/interface/start-screen",
                       "ja/interface/features/template",
                       "ja/interface/app-mode",
                       "ja/interface/features/subgraph",
@@ -10308,13 +10352,6 @@
                 ]
               },
               {
-                "group": "Comfy Cloud ノード",
-                "icon": "cloud",
-                "pages": [
-                  "ja/cloud-nodes/overview"
-                ]
-              },
-              {
                 "group": "パートナーノード",
                 "icon": "handshake",
                 "pages": [
@@ -10520,6 +10557,7 @@
                             "group": "ByteDance",
                             "pages": [
                               "ja/tutorials/partner-nodes/bytedance/omnihuman-2-0",
+                              "ja/tutorials/partner-nodes/bytedance/seedance-2-6",
                               "ja/tutorials/partner-nodes/bytedance/seedance-2-5",
                               "ja/tutorials/partner-nodes/bytedance/seedance-2-5-draft",
                               "ja/tutorials/partner-nodes/bytedance/seedance-2-0",
@@ -10997,12 +11035,14 @@
                           "ja/development/comfy-router/models/byteplus/dreamina-seedance-2-0-mini/code",
                           "ja/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code",
                           "ja/development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code",
+                          "ja/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code",
                           "ja/development/comfy-router/models/byteplus/seed-2-0-lite-260228/code",
                           "ja/development/comfy-router/models/byteplus/seed-2-0-mini-260215/code",
                           "ja/development/comfy-router/models/byteplus/seed-2-0-pro-260328/code",
                           "ja/development/comfy-router/models/byteplus/seed-audio-1-0-multilingual/code",
                           "ja/development/comfy-router/models/byteplus/seed-audio-1-0/code",
                           "ja/development/comfy-router/models/byteplus/seed-audio-1-5-261128/code",
+                          "ja/development/comfy-router/models/byteplus/seed3d-3-0/code",
                           "ja/development/comfy-router/models/byteplus/seedance-1-0-pro-250528/code",
                           "ja/development/comfy-router/models/byteplus/seedance-1-0-pro-fast-251015/code",
                           "ja/development/comfy-router/models/byteplus/seedream-4-0-250828/code",
@@ -11010,7 +11050,8 @@
                           "ja/development/comfy-router/models/byteplus/seedream-5-0-260128/code",
                           "ja/development/comfy-router/models/byteplus/seedream-5-0-flash-260915/code",
                           "ja/development/comfy-router/models/byteplus/seedream-5-0-pro-260628/code",
-                          "ja/development/comfy-router/models/byteplus/seedream-5-5-261028/code"
+                          "ja/development/comfy-router/models/byteplus/seedream-5-5-261028/code",
+                          "ja/development/comfy-router/models/byteplus/waffle-cone-3d/code"
                         ]
                       },
                       {
@@ -11070,6 +11111,12 @@
                         ]
                       },
                       {
+                        "group": "Gemini Decisions",
+                        "pages": [
+                          "ja/development/comfy-router/models/gemini-decisions/gemini-decision-2/code"
+                        ]
+                      },
+                      {
                         "group": "Gemini Interactions",
                         "pages": [
                           "ja/development/comfy-router/models/gemini-interactions/gemini-omni-1-1-flash/code",
@@ -11091,6 +11138,7 @@
                           "ja/development/comfy-router/models/google/gemini-4-carbon/code",
                           "ja/development/comfy-router/models/google/gemini-4-hydrogen/code",
                           "ja/development/comfy-router/models/google/gemini-4-neon/code",
+                          "ja/development/comfy-router/models/google/gemini-helium/code",
                           "ja/development/comfy-router/models/google/gemini-nano-banana-2-1/code",
                           "ja/development/comfy-router/models/google/gemini-nano-banana-pro-3/code",
                           "ja/development/comfy-router/models/google/gemini/code",
@@ -11216,11 +11264,25 @@
                         ]
                       },
                       {
+                        "group": "Meta",
+                        "pages": [
+                          "ja/development/comfy-router/models/meta/muse-image-2-0/code",
+                          "ja/development/comfy-router/models/meta/muse-video-2-0/code"
+                        ]
+                      },
+                      {
                         "group": "MiniMax",
                         "pages": [
                           "ja/development/comfy-router/models/minimax/minimax-h3-image-highspeed/code",
                           "ja/development/comfy-router/models/minimax/minimax-h3-image/code",
                           "ja/development/comfy-router/models/minimax/minimax-h3/code"
+                        ]
+                      },
+                      {
+                        "group": "Moss",
+                        "pages": [
+                          "ja/development/comfy-router/models/moss/moss-image-base-1-0/code",
+                          "ja/development/comfy-router/models/moss/moss-image-sft-1-0/code"
                         ]
                       },
                       {
@@ -11290,6 +11352,16 @@
                       {
                         "group": "Quiver",
                         "pages": [
+                          "ja/development/comfy-router/models/quiver/arrow-2-5-edit-svg/code",
+                          "ja/development/comfy-router/models/quiver/arrow-2-5-icon-edit/code",
+                          "ja/development/comfy-router/models/quiver/arrow-2-5-icon-set/code",
+                          "ja/development/comfy-router/models/quiver/arrow-2-5-image-to-svg/code",
+                          "ja/development/comfy-router/models/quiver/arrow-2-5-telos-edit-svg/code",
+                          "ja/development/comfy-router/models/quiver/arrow-2-5-telos-icon-edit/code",
+                          "ja/development/comfy-router/models/quiver/arrow-2-5-telos-icon-set/code",
+                          "ja/development/comfy-router/models/quiver/arrow-2-5-telos-image-to-svg/code",
+                          "ja/development/comfy-router/models/quiver/arrow-2-5-telos/code",
+                          "ja/development/comfy-router/models/quiver/arrow-2-5/code",
                           "ja/development/comfy-router/models/quiver/arrow-2-telos/code",
                           "ja/development/comfy-router/models/quiver/arrow-2/code"
                         ]
@@ -11401,7 +11473,10 @@
                           "ja/development/comfy-router/models/tripo/v3-0-20250812-text-to-model/code",
                           "ja/development/comfy-router/models/tripo/v3-1-20260211-image-to-model/code",
                           "ja/development/comfy-router/models/tripo/v3-1-20260211-multiview-to-model/code",
-                          "ja/development/comfy-router/models/tripo/v3-1-20260211-text-to-model/code"
+                          "ja/development/comfy-router/models/tripo/v3-1-20260211-text-to-model/code",
+                          "ja/development/comfy-router/models/tripo/v3-5-20261108-image-to-model/code",
+                          "ja/development/comfy-router/models/tripo/v3-5-20261108-multiview-to-model/code",
+                          "ja/development/comfy-router/models/tripo/v3-5-20261108-text-to-model/code"
                         ]
                       },
                       {
@@ -14579,6 +14654,7 @@
                     "group": "기능 구성 요소",
                     "icon": "layer-group",
                     "pages": [
+                      "ko/interface/start-screen",
                       "ko/interface/features/template",
                       "ko/interface/app-mode",
                       "ko/interface/features/subgraph",
@@ -15026,13 +15102,6 @@
                 ]
               },
               {
-                "group": "Comfy Cloud 노드",
-                "icon": "cloud",
-                "pages": [
-                  "ko/cloud-nodes/overview"
-                ]
-              },
-              {
                 "group": "파트너 노드",
                 "icon": "handshake",
                 "pages": [
@@ -15238,6 +15307,7 @@
                             "group": "ByteDance",
                             "pages": [
                               "ko/tutorials/partner-nodes/bytedance/omnihuman-2-0",
+                              "ko/tutorials/partner-nodes/bytedance/seedance-2-6",
                               "ko/tutorials/partner-nodes/bytedance/seedance-2-5",
                               "ko/tutorials/partner-nodes/bytedance/seedance-2-5-draft",
                               "ko/tutorials/partner-nodes/bytedance/seedance-2-0",
@@ -15715,12 +15785,14 @@
                           "ko/development/comfy-router/models/byteplus/dreamina-seedance-2-0-mini/code",
                           "ko/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code",
                           "ko/development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code",
+                          "ko/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code",
                           "ko/development/comfy-router/models/byteplus/seed-2-0-lite-260228/code",
                           "ko/development/comfy-router/models/byteplus/seed-2-0-mini-260215/code",
                           "ko/development/comfy-router/models/byteplus/seed-2-0-pro-260328/code",
                           "ko/development/comfy-router/models/byteplus/seed-audio-1-0-multilingual/code",
                           "ko/development/comfy-router/models/byteplus/seed-audio-1-0/code",
                           "ko/development/comfy-router/models/byteplus/seed-audio-1-5-261128/code",
+                          "ko/development/comfy-router/models/byteplus/seed3d-3-0/code",
                           "ko/development/comfy-router/models/byteplus/seedance-1-0-pro-250528/code",
                           "ko/development/comfy-router/models/byteplus/seedance-1-0-pro-fast-251015/code",
                           "ko/development/comfy-router/models/byteplus/seedream-4-0-250828/code",
@@ -15728,7 +15800,8 @@
                           "ko/development/comfy-router/models/byteplus/seedream-5-0-260128/code",
                           "ko/development/comfy-router/models/byteplus/seedream-5-0-flash-260915/code",
                           "ko/development/comfy-router/models/byteplus/seedream-5-0-pro-260628/code",
-                          "ko/development/comfy-router/models/byteplus/seedream-5-5-261028/code"
+                          "ko/development/comfy-router/models/byteplus/seedream-5-5-261028/code",
+                          "ko/development/comfy-router/models/byteplus/waffle-cone-3d/code"
                         ]
                       },
                       {
@@ -15788,6 +15861,12 @@
                         ]
                       },
                       {
+                        "group": "Gemini Decisions",
+                        "pages": [
+                          "ko/development/comfy-router/models/gemini-decisions/gemini-decision-2/code"
+                        ]
+                      },
+                      {
                         "group": "Gemini Interactions",
                         "pages": [
                           "ko/development/comfy-router/models/gemini-interactions/gemini-omni-1-1-flash/code",
@@ -15809,6 +15888,7 @@
                           "ko/development/comfy-router/models/google/gemini-4-carbon/code",
                           "ko/development/comfy-router/models/google/gemini-4-hydrogen/code",
                           "ko/development/comfy-router/models/google/gemini-4-neon/code",
+                          "ko/development/comfy-router/models/google/gemini-helium/code",
                           "ko/development/comfy-router/models/google/gemini-nano-banana-2-1/code",
                           "ko/development/comfy-router/models/google/gemini-nano-banana-pro-3/code",
                           "ko/development/comfy-router/models/google/gemini/code",
@@ -15934,11 +16014,25 @@
                         ]
                       },
                       {
+                        "group": "Meta",
+                        "pages": [
+                          "ko/development/comfy-router/models/meta/muse-image-2-0/code",
+                          "ko/development/comfy-router/models/meta/muse-video-2-0/code"
+                        ]
+                      },
+                      {
                         "group": "MiniMax",
                         "pages": [
                           "ko/development/comfy-router/models/minimax/minimax-h3-image-highspeed/code",
                           "ko/development/comfy-router/models/minimax/minimax-h3-image/code",
                           "ko/development/comfy-router/models/minimax/minimax-h3/code"
+                        ]
+                      },
+                      {
+                        "group": "Moss",
+                        "pages": [
+                          "ko/development/comfy-router/models/moss/moss-image-base-1-0/code",
+                          "ko/development/comfy-router/models/moss/moss-image-sft-1-0/code"
                         ]
                       },
                       {
@@ -16008,6 +16102,16 @@
                       {
                         "group": "Quiver",
                         "pages": [
+                          "ko/development/comfy-router/models/quiver/arrow-2-5-edit-svg/code",
+                          "ko/development/comfy-router/models/quiver/arrow-2-5-icon-edit/code",
+                          "ko/development/comfy-router/models/quiver/arrow-2-5-icon-set/code",
+                          "ko/development/comfy-router/models/quiver/arrow-2-5-image-to-svg/code",
+                          "ko/development/comfy-router/models/quiver/arrow-2-5-telos-edit-svg/code",
+                          "ko/development/comfy-router/models/quiver/arrow-2-5-telos-icon-edit/code",
+                          "ko/development/comfy-router/models/quiver/arrow-2-5-telos-icon-set/code",
+                          "ko/development/comfy-router/models/quiver/arrow-2-5-telos-image-to-svg/code",
+                          "ko/development/comfy-router/models/quiver/arrow-2-5-telos/code",
+                          "ko/development/comfy-router/models/quiver/arrow-2-5/code",
                           "ko/development/comfy-router/models/quiver/arrow-2-telos/code",
                           "ko/development/comfy-router/models/quiver/arrow-2/code"
                         ]
@@ -16119,7 +16223,10 @@
                           "ko/development/comfy-router/models/tripo/v3-0-20250812-text-to-model/code",
                           "ko/development/comfy-router/models/tripo/v3-1-20260211-image-to-model/code",
                           "ko/development/comfy-router/models/tripo/v3-1-20260211-multiview-to-model/code",
-                          "ko/development/comfy-router/models/tripo/v3-1-20260211-text-to-model/code"
+                          "ko/development/comfy-router/models/tripo/v3-1-20260211-text-to-model/code",
+                          "ko/development/comfy-router/models/tripo/v3-5-20261108-image-to-model/code",
+                          "ko/development/comfy-router/models/tripo/v3-5-20261108-multiview-to-model/code",
+                          "ko/development/comfy-router/models/tripo/v3-5-20261108-text-to-model/code"
                         ]
                       },
                       {
@@ -19210,6 +19317,7 @@
                     "group": "Componentes de funciones",
                     "icon": "layer-group",
                     "pages": [
+                      "es/interface/start-screen",
                       "es/interface/features/template",
                       "es/interface/app-mode",
                       "es/interface/features/subgraph",
@@ -19657,13 +19765,6 @@
                 ]
               },
               {
-                "group": "Nodos de Comfy Cloud",
-                "icon": "cloud",
-                "pages": [
-                  "es/cloud-nodes/overview"
-                ]
-              },
-              {
                 "group": "Nodos asociados",
                 "icon": "handshake",
                 "pages": [
@@ -19869,6 +19970,7 @@
                             "group": "ByteDance",
                             "pages": [
                               "es/tutorials/partner-nodes/bytedance/omnihuman-2-0",
+                              "es/tutorials/partner-nodes/bytedance/seedance-2-6",
                               "es/tutorials/partner-nodes/bytedance/seedance-2-5",
                               "es/tutorials/partner-nodes/bytedance/seedance-2-5-draft",
                               "es/tutorials/partner-nodes/bytedance/seedance-2-0",
@@ -20346,12 +20448,14 @@
                           "es/development/comfy-router/models/byteplus/dreamina-seedance-2-0-mini/code",
                           "es/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code",
                           "es/development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code",
+                          "es/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code",
                           "es/development/comfy-router/models/byteplus/seed-2-0-lite-260228/code",
                           "es/development/comfy-router/models/byteplus/seed-2-0-mini-260215/code",
                           "es/development/comfy-router/models/byteplus/seed-2-0-pro-260328/code",
                           "es/development/comfy-router/models/byteplus/seed-audio-1-0-multilingual/code",
                           "es/development/comfy-router/models/byteplus/seed-audio-1-0/code",
                           "es/development/comfy-router/models/byteplus/seed-audio-1-5-261128/code",
+                          "es/development/comfy-router/models/byteplus/seed3d-3-0/code",
                           "es/development/comfy-router/models/byteplus/seedance-1-0-pro-250528/code",
                           "es/development/comfy-router/models/byteplus/seedance-1-0-pro-fast-251015/code",
                           "es/development/comfy-router/models/byteplus/seedream-4-0-250828/code",
@@ -20359,7 +20463,8 @@
                           "es/development/comfy-router/models/byteplus/seedream-5-0-260128/code",
                           "es/development/comfy-router/models/byteplus/seedream-5-0-flash-260915/code",
                           "es/development/comfy-router/models/byteplus/seedream-5-0-pro-260628/code",
-                          "es/development/comfy-router/models/byteplus/seedream-5-5-261028/code"
+                          "es/development/comfy-router/models/byteplus/seedream-5-5-261028/code",
+                          "es/development/comfy-router/models/byteplus/waffle-cone-3d/code"
                         ]
                       },
                       {
@@ -20419,6 +20524,12 @@
                         ]
                       },
                       {
+                        "group": "Gemini Decisions",
+                        "pages": [
+                          "es/development/comfy-router/models/gemini-decisions/gemini-decision-2/code"
+                        ]
+                      },
+                      {
                         "group": "Gemini Interactions",
                         "pages": [
                           "es/development/comfy-router/models/gemini-interactions/gemini-omni-1-1-flash/code",
@@ -20440,6 +20551,7 @@
                           "es/development/comfy-router/models/google/gemini-4-carbon/code",
                           "es/development/comfy-router/models/google/gemini-4-hydrogen/code",
                           "es/development/comfy-router/models/google/gemini-4-neon/code",
+                          "es/development/comfy-router/models/google/gemini-helium/code",
                           "es/development/comfy-router/models/google/gemini-nano-banana-2-1/code",
                           "es/development/comfy-router/models/google/gemini-nano-banana-pro-3/code",
                           "es/development/comfy-router/models/google/gemini/code",
@@ -20565,11 +20677,25 @@
                         ]
                       },
                       {
+                        "group": "Meta",
+                        "pages": [
+                          "es/development/comfy-router/models/meta/muse-image-2-0/code",
+                          "es/development/comfy-router/models/meta/muse-video-2-0/code"
+                        ]
+                      },
+                      {
                         "group": "MiniMax",
                         "pages": [
                           "es/development/comfy-router/models/minimax/minimax-h3-image-highspeed/code",
                           "es/development/comfy-router/models/minimax/minimax-h3-image/code",
                           "es/development/comfy-router/models/minimax/minimax-h3/code"
+                        ]
+                      },
+                      {
+                        "group": "Moss",
+                        "pages": [
+                          "es/development/comfy-router/models/moss/moss-image-base-1-0/code",
+                          "es/development/comfy-router/models/moss/moss-image-sft-1-0/code"
                         ]
                       },
                       {
@@ -20639,6 +20765,16 @@
                       {
                         "group": "Quiver",
                         "pages": [
+                          "es/development/comfy-router/models/quiver/arrow-2-5-edit-svg/code",
+                          "es/development/comfy-router/models/quiver/arrow-2-5-icon-edit/code",
+                          "es/development/comfy-router/models/quiver/arrow-2-5-icon-set/code",
+                          "es/development/comfy-router/models/quiver/arrow-2-5-image-to-svg/code",
+                          "es/development/comfy-router/models/quiver/arrow-2-5-telos-edit-svg/code",
+                          "es/development/comfy-router/models/quiver/arrow-2-5-telos-icon-edit/code",
+                          "es/development/comfy-router/models/quiver/arrow-2-5-telos-icon-set/code",
+                          "es/development/comfy-router/models/quiver/arrow-2-5-telos-image-to-svg/code",
+                          "es/development/comfy-router/models/quiver/arrow-2-5-telos/code",
+                          "es/development/comfy-router/models/quiver/arrow-2-5/code",
                           "es/development/comfy-router/models/quiver/arrow-2-telos/code",
                           "es/development/comfy-router/models/quiver/arrow-2/code"
                         ]
@@ -20750,7 +20886,10 @@
                           "es/development/comfy-router/models/tripo/v3-0-20250812-text-to-model/code",
                           "es/development/comfy-router/models/tripo/v3-1-20260211-image-to-model/code",
                           "es/development/comfy-router/models/tripo/v3-1-20260211-multiview-to-model/code",
-                          "es/development/comfy-router/models/tripo/v3-1-20260211-text-to-model/code"
+                          "es/development/comfy-router/models/tripo/v3-1-20260211-text-to-model/code",
+                          "es/development/comfy-router/models/tripo/v3-5-20261108-image-to-model/code",
+                          "es/development/comfy-router/models/tripo/v3-5-20261108-multiview-to-model/code",
+                          "es/development/comfy-router/models/tripo/v3-5-20261108-text-to-model/code"
                         ]
                       },
                       {
@@ -23636,6 +23775,7 @@
                   {
                     "group": "Funktionskomponenten",
                     "pages": [
+                      "de/interface/start-screen",
                       "de/interface/features/template",
                       "de/interface/app-mode",
                       "de/interface/features/subgraph",
@@ -24085,13 +24225,6 @@
                 ]
               },
               {
-                "group": "Comfy-Cloud-Nodes",
-                "icon": "cloud",
-                "pages": [
-                  "de/cloud-nodes/overview"
-                ]
-              },
-              {
                 "group": "Partner-Nodes",
                 "icon": "handshake",
                 "pages": [
@@ -24297,6 +24430,7 @@
                             "group": "ByteDance",
                             "pages": [
                               "de/tutorials/partner-nodes/bytedance/omnihuman-2-0",
+                              "de/tutorials/partner-nodes/bytedance/seedance-2-6",
                               "de/tutorials/partner-nodes/bytedance/seedance-2-5",
                               "de/tutorials/partner-nodes/bytedance/seedance-2-5-draft",
                               "de/tutorials/partner-nodes/bytedance/seedance-2-0",
@@ -24774,12 +24908,14 @@
                           "de/development/comfy-router/models/byteplus/dreamina-seedance-2-0-mini/code",
                           "de/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code",
                           "de/development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code",
+                          "de/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code",
                           "de/development/comfy-router/models/byteplus/seed-2-0-lite-260228/code",
                           "de/development/comfy-router/models/byteplus/seed-2-0-mini-260215/code",
                           "de/development/comfy-router/models/byteplus/seed-2-0-pro-260328/code",
                           "de/development/comfy-router/models/byteplus/seed-audio-1-0-multilingual/code",
                           "de/development/comfy-router/models/byteplus/seed-audio-1-0/code",
                           "de/development/comfy-router/models/byteplus/seed-audio-1-5-261128/code",
+                          "de/development/comfy-router/models/byteplus/seed3d-3-0/code",
                           "de/development/comfy-router/models/byteplus/seedance-1-0-pro-250528/code",
                           "de/development/comfy-router/models/byteplus/seedance-1-0-pro-fast-251015/code",
                           "de/development/comfy-router/models/byteplus/seedream-4-0-250828/code",
@@ -24787,7 +24923,8 @@
                           "de/development/comfy-router/models/byteplus/seedream-5-0-260128/code",
                           "de/development/comfy-router/models/byteplus/seedream-5-0-flash-260915/code",
                           "de/development/comfy-router/models/byteplus/seedream-5-0-pro-260628/code",
-                          "de/development/comfy-router/models/byteplus/seedream-5-5-261028/code"
+                          "de/development/comfy-router/models/byteplus/seedream-5-5-261028/code",
+                          "de/development/comfy-router/models/byteplus/waffle-cone-3d/code"
                         ]
                       },
                       {
@@ -24847,6 +24984,12 @@
                         ]
                       },
                       {
+                        "group": "Gemini Decisions",
+                        "pages": [
+                          "de/development/comfy-router/models/gemini-decisions/gemini-decision-2/code"
+                        ]
+                      },
+                      {
                         "group": "Gemini Interactions",
                         "pages": [
                           "de/development/comfy-router/models/gemini-interactions/gemini-omni-1-1-flash/code",
@@ -24868,6 +25011,7 @@
                           "de/development/comfy-router/models/google/gemini-4-carbon/code",
                           "de/development/comfy-router/models/google/gemini-4-hydrogen/code",
                           "de/development/comfy-router/models/google/gemini-4-neon/code",
+                          "de/development/comfy-router/models/google/gemini-helium/code",
                           "de/development/comfy-router/models/google/gemini-nano-banana-2-1/code",
                           "de/development/comfy-router/models/google/gemini-nano-banana-pro-3/code",
                           "de/development/comfy-router/models/google/gemini/code",
@@ -24993,11 +25137,25 @@
                         ]
                       },
                       {
+                        "group": "Meta",
+                        "pages": [
+                          "de/development/comfy-router/models/meta/muse-image-2-0/code",
+                          "de/development/comfy-router/models/meta/muse-video-2-0/code"
+                        ]
+                      },
+                      {
                         "group": "MiniMax",
                         "pages": [
                           "de/development/comfy-router/models/minimax/minimax-h3-image-highspeed/code",
                           "de/development/comfy-router/models/minimax/minimax-h3-image/code",
                           "de/development/comfy-router/models/minimax/minimax-h3/code"
+                        ]
+                      },
+                      {
+                        "group": "Moss",
+                        "pages": [
+                          "de/development/comfy-router/models/moss/moss-image-base-1-0/code",
+                          "de/development/comfy-router/models/moss/moss-image-sft-1-0/code"
                         ]
                       },
                       {
@@ -25067,6 +25225,16 @@
                       {
                         "group": "Quiver",
                         "pages": [
+                          "de/development/comfy-router/models/quiver/arrow-2-5-edit-svg/code",
+                          "de/development/comfy-router/models/quiver/arrow-2-5-icon-edit/code",
+                          "de/development/comfy-router/models/quiver/arrow-2-5-icon-set/code",
+                          "de/development/comfy-router/models/quiver/arrow-2-5-image-to-svg/code",
+                          "de/development/comfy-router/models/quiver/arrow-2-5-telos-edit-svg/code",
+                          "de/development/comfy-router/models/quiver/arrow-2-5-telos-icon-edit/code",
+                          "de/development/comfy-router/models/quiver/arrow-2-5-telos-icon-set/code",
+                          "de/development/comfy-router/models/quiver/arrow-2-5-telos-image-to-svg/code",
+                          "de/development/comfy-router/models/quiver/arrow-2-5-telos/code",
+                          "de/development/comfy-router/models/quiver/arrow-2-5/code",
                           "de/development/comfy-router/models/quiver/arrow-2-telos/code",
                           "de/development/comfy-router/models/quiver/arrow-2/code"
                         ]
@@ -25178,7 +25346,10 @@
                           "de/development/comfy-router/models/tripo/v3-0-20250812-text-to-model/code",
                           "de/development/comfy-router/models/tripo/v3-1-20260211-image-to-model/code",
                           "de/development/comfy-router/models/tripo/v3-1-20260211-multiview-to-model/code",
-                          "de/development/comfy-router/models/tripo/v3-1-20260211-text-to-model/code"
+                          "de/development/comfy-router/models/tripo/v3-1-20260211-text-to-model/code",
+                          "de/development/comfy-router/models/tripo/v3-5-20261108-image-to-model/code",
+                          "de/development/comfy-router/models/tripo/v3-5-20261108-multiview-to-model/code",
+                          "de/development/comfy-router/models/tripo/v3-5-20261108-text-to-model/code"
                         ]
                       },
                       {
@@ -28065,6 +28236,7 @@
                     "group": "Компоненты функций",
                     "icon": "layer-group",
                     "pages": [
+                      "ru/interface/start-screen",
                       "ru/interface/features/template",
                       "ru/interface/app-mode",
                       "ru/interface/features/subgraph",
@@ -28512,13 +28684,6 @@
                 ]
               },
               {
-                "group": "Узлы Comfy Cloud",
-                "icon": "cloud",
-                "pages": [
-                  "ru/cloud-nodes/overview"
-                ]
-              },
-              {
                 "group": "Партнёрские узлы",
                 "icon": "handshake",
                 "pages": [
@@ -28724,6 +28889,7 @@
                             "group": "ByteDance",
                             "pages": [
                               "ru/tutorials/partner-nodes/bytedance/omnihuman-2-0",
+                              "ru/tutorials/partner-nodes/bytedance/seedance-2-6",
                               "ru/tutorials/partner-nodes/bytedance/seedance-2-5",
                               "ru/tutorials/partner-nodes/bytedance/seedance-2-5-draft",
                               "ru/tutorials/partner-nodes/bytedance/seedance-2-0",
@@ -29201,12 +29367,14 @@
                           "ru/development/comfy-router/models/byteplus/dreamina-seedance-2-0-mini/code",
                           "ru/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code",
                           "ru/development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code",
+                          "ru/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code",
                           "ru/development/comfy-router/models/byteplus/seed-2-0-lite-260228/code",
                           "ru/development/comfy-router/models/byteplus/seed-2-0-mini-260215/code",
                           "ru/development/comfy-router/models/byteplus/seed-2-0-pro-260328/code",
                           "ru/development/comfy-router/models/byteplus/seed-audio-1-0-multilingual/code",
                           "ru/development/comfy-router/models/byteplus/seed-audio-1-0/code",
                           "ru/development/comfy-router/models/byteplus/seed-audio-1-5-261128/code",
+                          "ru/development/comfy-router/models/byteplus/seed3d-3-0/code",
                           "ru/development/comfy-router/models/byteplus/seedance-1-0-pro-250528/code",
                           "ru/development/comfy-router/models/byteplus/seedance-1-0-pro-fast-251015/code",
                           "ru/development/comfy-router/models/byteplus/seedream-4-0-250828/code",
@@ -29214,7 +29382,8 @@
                           "ru/development/comfy-router/models/byteplus/seedream-5-0-260128/code",
                           "ru/development/comfy-router/models/byteplus/seedream-5-0-flash-260915/code",
                           "ru/development/comfy-router/models/byteplus/seedream-5-0-pro-260628/code",
-                          "ru/development/comfy-router/models/byteplus/seedream-5-5-261028/code"
+                          "ru/development/comfy-router/models/byteplus/seedream-5-5-261028/code",
+                          "ru/development/comfy-router/models/byteplus/waffle-cone-3d/code"
                         ]
                       },
                       {
@@ -29274,6 +29443,12 @@
                         ]
                       },
                       {
+                        "group": "Gemini Decisions",
+                        "pages": [
+                          "ru/development/comfy-router/models/gemini-decisions/gemini-decision-2/code"
+                        ]
+                      },
+                      {
                         "group": "Gemini Interactions",
                         "pages": [
                           "ru/development/comfy-router/models/gemini-interactions/gemini-omni-1-1-flash/code",
@@ -29295,6 +29470,7 @@
                           "ru/development/comfy-router/models/google/gemini-4-carbon/code",
                           "ru/development/comfy-router/models/google/gemini-4-hydrogen/code",
                           "ru/development/comfy-router/models/google/gemini-4-neon/code",
+                          "ru/development/comfy-router/models/google/gemini-helium/code",
                           "ru/development/comfy-router/models/google/gemini-nano-banana-2-1/code",
                           "ru/development/comfy-router/models/google/gemini-nano-banana-pro-3/code",
                           "ru/development/comfy-router/models/google/gemini/code",
@@ -29420,11 +29596,25 @@
                         ]
                       },
                       {
+                        "group": "Meta",
+                        "pages": [
+                          "ru/development/comfy-router/models/meta/muse-image-2-0/code",
+                          "ru/development/comfy-router/models/meta/muse-video-2-0/code"
+                        ]
+                      },
+                      {
                         "group": "MiniMax",
                         "pages": [
                           "ru/development/comfy-router/models/minimax/minimax-h3-image-highspeed/code",
                           "ru/development/comfy-router/models/minimax/minimax-h3-image/code",
                           "ru/development/comfy-router/models/minimax/minimax-h3/code"
+                        ]
+                      },
+                      {
+                        "group": "Moss",
+                        "pages": [
+                          "ru/development/comfy-router/models/moss/moss-image-base-1-0/code",
+                          "ru/development/comfy-router/models/moss/moss-image-sft-1-0/code"
                         ]
                       },
                       {
@@ -29494,6 +29684,16 @@
                       {
                         "group": "Quiver",
                         "pages": [
+                          "ru/development/comfy-router/models/quiver/arrow-2-5-edit-svg/code",
+                          "ru/development/comfy-router/models/quiver/arrow-2-5-icon-edit/code",
+                          "ru/development/comfy-router/models/quiver/arrow-2-5-icon-set/code",
+                          "ru/development/comfy-router/models/quiver/arrow-2-5-image-to-svg/code",
+                          "ru/development/comfy-router/models/quiver/arrow-2-5-telos-edit-svg/code",
+                          "ru/development/comfy-router/models/quiver/arrow-2-5-telos-icon-edit/code",
+                          "ru/development/comfy-router/models/quiver/arrow-2-5-telos-icon-set/code",
+                          "ru/development/comfy-router/models/quiver/arrow-2-5-telos-image-to-svg/code",
+                          "ru/development/comfy-router/models/quiver/arrow-2-5-telos/code",
+                          "ru/development/comfy-router/models/quiver/arrow-2-5/code",
                           "ru/development/comfy-router/models/quiver/arrow-2-telos/code",
                           "ru/development/comfy-router/models/quiver/arrow-2/code"
                         ]
@@ -29605,7 +29805,10 @@
                           "ru/development/comfy-router/models/tripo/v3-0-20250812-text-to-model/code",
                           "ru/development/comfy-router/models/tripo/v3-1-20260211-image-to-model/code",
                           "ru/development/comfy-router/models/tripo/v3-1-20260211-multiview-to-model/code",
-                          "ru/development/comfy-router/models/tripo/v3-1-20260211-text-to-model/code"
+                          "ru/development/comfy-router/models/tripo/v3-1-20260211-text-to-model/code",
+                          "ru/development/comfy-router/models/tripo/v3-5-20261108-image-to-model/code",
+                          "ru/development/comfy-router/models/tripo/v3-5-20261108-multiview-to-model/code",
+                          "ru/development/comfy-router/models/tripo/v3-5-20261108-text-to-model/code"
                         ]
                       },
                       {
@@ -32934,6 +33137,10 @@
       "destination": "/zh/tutorials/partner-nodes/:slug*"
     },
     {
+      "source": "/zh/tutorials/api-nodes/:slug*",
+      "destination": "/zh/tutorials/partner-nodes/:slug*"
+    },
+    {
       "source": "/built-in-nodes/api-nodes/:slug*",
       "destination": "/built-in-nodes/partner-node/:slug*"
     },
@@ -33130,6 +33337,38 @@
       "destination": "/basic-concepts/dependencies"
     },
     {
+      "source": "/development/core-concepts/workflow",
+      "destination": "/basic-concepts/workflow"
+    },
+    {
+      "source": "/essentials/core-concepts/nodes",
+      "destination": "/basic-concepts/nodes"
+    },
+    {
+      "source": "/essentials/core-concepts/links",
+      "destination": "/basic-concepts/links"
+    },
+    {
+      "source": "/essentials/core-concepts/models",
+      "destination": "/basic-concepts/models"
+    },
+    {
+      "source": "/essentials/core-concepts/workflow",
+      "destination": "/basic-concepts/workflow"
+    },
+    {
+      "source": "/essentials/comms_routes",
+      "destination": "/development/comfyui-server/comms_routes"
+    },
+    {
+      "source": "/essentials/comfyui-server/comms_messages",
+      "destination": "/development/comfyui-server/comms_messages"
+    },
+    {
+      "source": "/essentials/custom_node_walkthrough",
+      "destination": "/custom-nodes/walkthrough"
+    },
+    {
       "source": "/zh/development/core-concepts/nodes",
       "destination": "/zh/basic-concepts/nodes"
     },
@@ -33152,6 +33391,10 @@
     {
       "source": "/zh/development/core-concepts/dependencies",
       "destination": "/zh/basic-concepts/dependencies"
+    },
+    {
+      "source": "/zh/development/core-concepts/workflow",
+      "destination": "/zh/basic-concepts/workflow"
     },
     {
       "source": "/ja/development/core-concepts/nodes",
@@ -33178,6 +33421,10 @@
       "destination": "/ja/basic-concepts/dependencies"
     },
     {
+      "source": "/ja/development/core-concepts/workflow",
+      "destination": "/ja/basic-concepts/workflow"
+    },
+    {
       "source": "/ko/development/core-concepts/nodes",
       "destination": "/ko/basic-concepts/nodes"
     },
@@ -33200,6 +33447,10 @@
     {
       "source": "/ko/development/core-concepts/dependencies",
       "destination": "/ko/basic-concepts/dependencies"
+    },
+    {
+      "source": "/ko/development/core-concepts/workflow",
+      "destination": "/ko/basic-concepts/workflow"
     },
     {
       "source": "/tutorials/partner-nodes/topaz/image-enhance",
@@ -34608,6 +34859,58 @@
     {
       "source": "/de/development/comfy-router/higgsfield-byok",
       "destination": "/de/development/comfy-router/billing"
+    },
+    {
+      "source": "/de/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code",
+      "destination": "/de/development/comfy-router/models"
+    },
+    {
+      "source": "/es/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code",
+      "destination": "/es/development/comfy-router/models"
+    },
+    {
+      "source": "/ja/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code",
+      "destination": "/ja/development/comfy-router/models"
+    },
+    {
+      "source": "/ko/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code",
+      "destination": "/ko/development/comfy-router/models"
+    },
+    {
+      "source": "/ru/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code",
+      "destination": "/ru/development/comfy-router/models"
+    },
+    {
+      "source": "/zh/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code",
+      "destination": "/zh/development/comfy-router/models"
+    },
+    {
+      "source": "/cloud-nodes/overview",
+      "destination": "/tutorials/partner-nodes/overview"
+    },
+    {
+      "source": "/zh/cloud-nodes/overview",
+      "destination": "/zh/tutorials/partner-nodes/overview"
+    },
+    {
+      "source": "/ja/cloud-nodes/overview",
+      "destination": "/ja/tutorials/partner-nodes/overview"
+    },
+    {
+      "source": "/ko/cloud-nodes/overview",
+      "destination": "/ko/tutorials/partner-nodes/overview"
+    },
+    {
+      "source": "/es/cloud-nodes/overview",
+      "destination": "/es/tutorials/partner-nodes/overview"
+    },
+    {
+      "source": "/de/cloud-nodes/overview",
+      "destination": "/de/tutorials/partner-nodes/overview"
+    },
+    {
+      "source": "/ru/cloud-nodes/overview",
+      "destination": "/ru/tutorials/partner-nodes/overview"
     }
   ],
   "search": {
