@@ -2,19 +2,20 @@
 title: "HappyWan: 45-Sekunden-Videogenerierung mit nativem Audio"
 description: "HappyWan in ComfyUI: Video aus Text, Bild und Referenz, Bearbeitung und Verlängerung, bis 45 Sekunden pro Render und bis zu 70 Referenzen, mit nativem Audio."
 sidebarTitle: "HappyWan"
-translationSourceHash: 7d5dbca2
+translationSourceHash: 0c0d42d9
 translationFrom: tutorials/partner-nodes/wan/happywan.mdx
 translationBlockHashes:
   "_intro": 478d82f8
-  "What HappyWan is good at": aa3e5fbe
+  "What HappyWan is good at": f36733ad
   "HappyWan text to video workflow": e712202f
   "HappyWan image to video workflow": fd550b37
-  "HappyWan reference to video workflow": 3f119e8e
-  "HappyWan video edit workflow": f7b0cbbd
-  "HappyWan video extension workflow": ffbbfb81
+  "HappyWan reference to video workflow": 0b1665ae
+  "HappyWan video edit workflow": 331dfa93
+  "HappyWan video extension workflow": c81172cb
   "Get started": e688116e
-  "FAQs": 1216bb17
+  "FAQs": 4944c18d
 ---
+
 
 import ReqHint from "/snippets/de/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/de/tutorials/update-reminder.mdx";
@@ -33,9 +34,9 @@ Zwei Zahlen entscheiden über das meiste, was Sie damit tun können. Länge: Ein
 - **Das Design bleibt über Schnitte hinweg erhalten**: Eine Figur, ein Kostüm oder ein Produkt, das als Referenz angehängt wird, behält sein Aussehen von Einstellung zu Einstellung
 - **Der Look wird von den Referenzen bestimmt**: Realfilm, Animation oder eine stilisierte Aufbereitung, je nachdem, was das angehängte Material und der Prompt verlangen
 - **Erstes Bild, letztes Bild oder beides**: Image to Video erzeugt die Bewegung zwischen den Bildern, die Sie vorgeben
-- **480P bis 1080P**: Sieben Seitenverhältnisse oder `adaptive`, um der Referenz oder dem ersten Bild zu folgen
+- **480P bis 1080P, dazu 4K und 4K HDR bei Prime**: Sieben Seitenverhältnisse oder `adaptive`, um der Referenz oder dem ersten Bild zu folgen
 - **Einen vorhandenen Clip bearbeiten oder fortsetzen**: Schreiben Sie einen abgeschlossenen Clip per Text neu, oder generieren Sie den Teil davor oder danach
-- **Standard und Prime**: `happywan` für finale Renderings, `happywan-prime`, wenn Sie noch iterieren
+- **Standard und Prime**: `happywan` für finale Renderings, `happywan-prime`, wenn Sie iterieren oder wenn der Clip 4K oder 4K HDR benötigt
 
 <ReqHint/>
 <UpdateReminder/>
@@ -141,7 +142,7 @@ Laden Sie diese Beispiel-Eingabebilder herunter, um den Workflow auszuprobieren:
 1. **Jede Referenz benennen**: Verweisen Sie auf die Eingaben als `@Image1`, `@Video1`, `@Audio1`, pro Typ in Eingabereihenfolge nummeriert. Der Beispiel-Prompt ordnet die Szene, den Kreaturenbogen, den Charakterbogen und das Storyboard `@Image1` bis `@Image4` zu
 2. **Größenverhältnisse angeben**: Sagen Sie, wie groß jedes Motiv ist und wie weit es entfernt ist, zum Beispiel „klein im nahen Vordergrund“ gegenüber „klein in dieser Entfernung“. Solche Hinweise zur Inszenierung bleiben auch über harte Schnitte hinweg erhalten
 3. **Was als Referenz dienen kann**: Charakter- und Kreaturenbögen, untexturierte 3D-Modelle, Raster mit mehreren Panels, Umgebungsbilder, Produktaufnahmen und Audio für Stimm- oder Musikregie
-4. **Grenzen**: Bis zu 50 Bilder, 10 Videos und 10 Audioclips. Jedes Bild muss mindestens 240 × 240 Pixel groß sein, mit einem Bild pro Eingabe. Jedes Video ist 2 bis 45 Sekunden lang, höchstens 4096 Pixel auf der langen Kante und 100 MB, bei 24 bis 60 fps, wobei alle Referenzvideos zusammen 45 Sekunden oder weniger ergeben. Jeder Audioclip ist 2 bis 45 Sekunden lang, insgesamt 45 Sekunden oder weniger
+4. **Grenzen**: Bis zu 50 Bilder, 10 Videos und 10 Audioclips. Jedes Bild muss mindestens 240 × 240 Pixel groß sein, mit einem Bild pro Eingabe. Videos müssen SDR sein: HDR-Eingaben werden abgelehnt. Jedes Video ist 2 bis 45 Sekunden lang, höchstens 4096 Pixel auf der langen Kante und 200 MB, bei 24 bis 60 fps, wobei alle Referenzvideos zusammen 45 Sekunden oder weniger ergeben. Jeder Audioclip ist 2 bis 45 Sekunden lang, insgesamt 45 Sekunden oder weniger
 5. **Seitenverhältnis**: Unter `adaptive` folgt die Form der Ausgabe den Referenzmedien und fällt ohne Referenzen auf 16:9 zurück
 6. **Prompt oder Referenz**: Geben Sie einen Prompt oder mindestens eine Referenz an, sonst gibt der Node einen Fehler zurück. Prompts können bis zu 25000 Zeichen lang sein
 
@@ -170,7 +171,7 @@ Laden Sie diesen Beispiel-Clip und dieses Produktbild herunter, um den Workflow 
     Der Clip, der bearbeitet wird.
   </Card>
   <Card title="Produktreferenz: product_mint_carton.png" icon="image" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/product_mint_carton.png">
-    Das Produkt, das im Bild platziert wird.
+    Das Produkt, das im Bildausschnitt platziert wird.
   </Card>
 </CardGroup>
 </details>
@@ -179,10 +180,10 @@ Laden Sie diesen Beispiel-Clip und dieses Produktbild herunter, um den Workflow 
 
 1. **Clip taggen**: Der Clip, den Sie laden, ist `@Video1`. Andere verbundene Medien sind `@Image1`, `@Video2` und `@Audio1`
 2. **Keine Steuerung von Dauer oder Seitenverhältnis**: Die Ausgabe behält Länge und Form des Quellclips, und einige Frames können verloren gehen. Schneiden Sie lange Clips mit den Video-Nodes zurecht, bevor Sie sie bearbeiten
-3. **Eine Änderung pro Durchgang**: Das Modell kann mehrere Änderungen in einer Anfrage umsetzen, aber eine einzelne saubere Änderung pro Durchgang erhält die Detailtreue besser. Beginnen Sie mit dem Edit und danach die Sperrliste, zum Beispiel „gleiche Kamera, gleiche Bewegung, gleicher Bildausschnitt, gleiches Licht“. Alles, was nicht angegeben wird, neigt zum Abdriften
+3. **Eine Änderung pro Durchgang**: Das Modell kann mehrere Änderungen in einer Anfrage umsetzen, aber eine einzelne saubere Änderung pro Durchgang erhält die Detailtreue besser. Beginnen Sie mit dem Edit, gefolgt von der Sperrliste, zum Beispiel „gleiche Kamera, gleiche Bewegung, gleicher Bildausschnitt, gleiches Licht“. Alles, was nicht angegeben wird, neigt zum Abdriften
 4. **Silhouette beibehalten**: Ein Ersatzobjekt, dessen Form nah am Original liegt, sorgt dafür, dass Hände und Kontaktpunkte weiterhin zusammenpassen
-5. **Kosten eines Edits**: Edits rendern etwa 1.5- bis 2-mal langsamer als eine frische Generierung derselben Länge, und das Audio wird zusammen mit dem Bild neu generiert
-6. **Grenzen des Quellclips**: 2 bis 45 Sekunden, maximal 4096 Pixel an der langen Kante und 100 MB, bei 24 bis 60 fps
+5. **Kosten eines Edits**: Edits rendern etwa 1,5- bis 2-mal langsamer als eine frische Generierung derselben Länge, und das Audio wird zusammen mit dem Bild neu generiert
+6. **Grenzen des Quellclips**: Nur SDR, 2 bis 45 Sekunden, maximal 4096 Pixel an der langen Kante und 200 MB, bei 24 bis 60 fps
 
 ## HappyWan-Workflow zur Videoerweiterung
 
@@ -218,7 +219,7 @@ Laden Sie diesen Beispielclip herunter, um den Workflow auszuprobieren:
 3. **Eine Bewegung, eine Geschwindigkeit**: Ein einzelnes langsames Herauszoomen oder ein Kranaufstieg wirkt deutlich besser als mehrere Kamerabewegungen im selben Durchlauf
 4. **Sagen Sie, was nicht passieren darf**: Kein Schnitt, kein Snap-Zoom, kein neues Motiv, kein Szenenwechsel. Erweiterungen driften, wenn die Bewegung vage bleibt
 5. **Rückwärts erweitern**: Beginnen Sie den Prompt mit „Before this clip, ...“, um den Teil zu generieren, der vor der Quelle kommt
-6. **Audio und Grenzwerte**: Der Ton wird pro Durchlauf generiert, blenden Sie daher etwa 0.2 Sekunden über, wo zwei Teile aneinandergefügt werden. Der Quellclip ist 2 bis 45 Sekunden lang, höchstens 4096 Pixel an der langen Kante und 100 MB groß, bei 24 bis 60 fps
+6. **Audio und Grenzwerte**: Der Ton wird pro Durchlauf generiert, blenden Sie daher etwa 0.2 Sekunden über, wo zwei Teile aneinandergefügt werden. Der Quellclip unterstützt nur SDR, ist 2 bis 45 Sekunden lang, höchstens 4096 Pixel an der langen Kante und 200 MB groß, bei 24 bis 60 fps
 
 ## Loslegen
 
@@ -241,7 +242,7 @@ Laden Sie diesen Beispielclip herunter, um den Workflow auszuprobieren:
     Ja. Dialoge, Soundeffekte und Musik werden zusammen mit dem Bild generiert, und Audio kann auch als Referenz zugeführt werden. Schalten Sie die Option `audio` aus, um stummes Video zu erhalten.
   </Accordion>
   <Accordion title="Was ist der Unterschied zwischen happywan und happywan-prime?">
-    Beide werden über die Option `model` jedes HappyWan-Node ausgewählt. `happywan-prime` ist die schnellere Version mit denselben Fähigkeiten und wird zu einem höheren Preis pro Sekunde abgerechnet. Nutzen Sie sie für Entwürfe und Iterationen und das Standardmodell `happywan` für finale Renderings.
+    Beide werden über die Option `model` jedes HappyWan-Node ausgewählt. `happywan-prime` ist die schnellere Version, ergänzt 4K und 4K HDR bei den Auflösungsoptionen und wird zu einem höheren Preis pro Sekunde abgerechnet. Nutzen Sie sie für Entwürfe und Iterationen oder wenn der Clip 4K benötigt, und das Standardmodell `happywan` für finale Renderings.
   </Accordion>
   <Accordion title="Kann HappyWan ein vorhandenes Video bearbeiten oder erweitern?">
     Ja. Video Edit rendert einen Clip anhand einer Textanweisung neu und behält dessen Länge und Framing bei. Video Extension generiert den Teil vor oder nach einem Clip und gibt nur den neuen Teil zurück, den Sie selbst mit der Quelle verbinden.

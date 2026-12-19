@@ -20,9 +20,9 @@ Two numbers decide most of what you can do with it. Length: a single request ret
 - **Design holds across cuts**: A character, costume or product attached as a reference keeps its look from shot to shot
 - **Look set by the references**: Live action, animation or a stylized treatment, whichever the attached material and the prompt ask for
 - **First frame, last frame, or both**: Image to Video builds the motion between the frames you give it
-- **480P to 1080P**: Seven aspect ratios, or `adaptive` to follow the reference or the first frame
+- **480P to 1080P, plus 4K and 4K HDR on Prime**: Seven aspect ratios, or `adaptive` to follow the reference or the first frame
 - **Edit or continue an existing clip**: Rewrite a finished clip from text, or generate the part before or after it
-- **Standard and Prime**: `happywan` for final renders, `happywan-prime` when you are still iterating
+- **Standard and Prime**: `happywan` for final renders, `happywan-prime` when iterating or when the clip needs 4K or 4K HDR
 
 <ReqHint/>
 <UpdateReminder/>
@@ -128,7 +128,7 @@ Download these sample input images to try the workflow:
 1. **Name every reference**: Refer to the inputs as `@Image1`, `@Video1`, `@Audio1`, numbered per type in input order. The sample prompt assigns the scene, the creature sheet, the character sheet and the storyboard to `@Image1` to `@Image4`
 2. **State the scale relationship**: Say how big each subject is and how far away, for example "small in the near foreground" against "small at that distance". Staging notes like that hold across hard cuts
 3. **What can be a reference**: Character and creature sheets, untextured 3D models, multi-panel grids, environment plates, product shots, and audio for voice or music direction
-4. **Limits**: Up to 50 images, 10 videos and 10 audio clips. Each image must be at least 240 by 240 pixels, with one image per input. Each video is 2 to 45 seconds, at most 4096 pixels on the long edge and 100 MB, at 24 to 60 fps, with all reference videos together at 45 seconds or less. Each audio clip is 2 to 45 seconds, 45 seconds or less in total
+4. **Limits**: Up to 50 images, 10 videos and 10 audio clips. Each image must be at least 240 by 240 pixels, with one image per input. Videos must be SDR: HDR input is rejected. Each video is 2 to 45 seconds, at most 4096 pixels on the long edge and 200 MB, at 24 to 60 fps, with all reference videos together at 45 seconds or less. Each audio clip is 2 to 45 seconds, 45 seconds or less in total
 5. **Ratio**: Under `adaptive` the output shape follows the reference media, and falls back to 16:9 with no references
 6. **Prompt or reference**: Provide a prompt or at least one reference, or the node returns an error. Prompts can run to 25000 characters
 
@@ -169,7 +169,7 @@ Download this sample clip and product image to try the workflow:
 3. **One change per pass**: The model can carry several changes in one request, but a single clean change per pass holds fidelity better. Open with the edit, then the lock list, for example "same camera, same motion, same framing, same light". Anything left unspecified tends to drift
 4. **Keep the silhouette**: A replacement object close in shape to the original keeps hands and contact points lining up
 5. **Cost of an edit**: Edits render roughly 1.5 to 2 times slower than a fresh generation of the same length, and audio is regenerated with the picture
-6. **Source clip limits**: 2 to 45 seconds, at most 4096 pixels on the long edge and 100 MB, at 24 to 60 fps
+6. **Source clip limits**: SDR only, 2 to 45 seconds, at most 4096 pixels on the long edge and 200 MB, at 24 to 60 fps
 
 ## HappyWan video extension workflow
 
@@ -205,7 +205,7 @@ Download this sample clip to try the workflow:
 3. **One move, one speed**: A single slow pull-out or crane-up reads far better than several camera moves in the same pass
 4. **Say what must not happen**: No cut, no snap zoom, no new subject, no scene change. Extensions drift when the move is vague
 5. **Extend backward**: Start the prompt with "Before this clip, ..." to generate the part that comes before the source
-6. **Audio and limits**: Sound is generated per pass, so crossfade about 0.2 seconds where two parts are joined. The source clip is 2 to 45 seconds, at most 4096 pixels on the long edge and 100 MB, at 24 to 60 fps
+6. **Audio and limits**: Sound is generated per pass, so crossfade about 0.2 seconds where two parts are joined. The source clip is SDR only, 2 to 45 seconds, at most 4096 pixels on the long edge and 200 MB, at 24 to 60 fps
 
 ## Get started
 
@@ -228,7 +228,7 @@ Download this sample clip to try the workflow:
     Yes. Dialogue, sound effects and music are generated together with the picture, and audio can also be fed in as a reference. Turn the `audio` option off for silent video.
   </Accordion>
   <Accordion title="What is the difference between happywan and happywan-prime?">
-    Both are selected on the `model` option of every HappyWan node. `happywan-prime` is the faster version with the same capabilities, and it is billed at a higher per-second rate. Use it for drafts and iteration, and the standard `happywan` for final renders.
+    Both are selected on the `model` option of every HappyWan node. `happywan-prime` is the faster version and adds 4K and 4K HDR to the resolution options, and it is billed at a higher per-second rate. Use it for drafts and iteration, or when the clip needs 4K, and the standard `happywan` for final renders.
   </Accordion>
   <Accordion title="Can HappyWan edit or extend an existing video?">
     Yes. Video Edit re-renders a clip from a text instruction and keeps its length and framing. Video Extension generates the part before or after a clip and returns only the new part, which you join to the source yourself.
