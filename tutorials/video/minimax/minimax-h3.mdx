@@ -83,7 +83,7 @@ Six template workflows ship today (examples, not an exhaustive list). The librar
   </Card>
 </CardGroup>
 
-**MiniMax H3 Image to Video** covers T2V and first/last-frame I2V (`t2va` / `fl2va`). **MiniMax H3 Reference to Video** covers R2V (`ref2va`).
+**MiniMax H3 Image to Video** covers T2V and first/last-frame I2V (`t2va` / `fl2va`). **MiniMax H3 Reference to Video** covers R2V (`ref2va`). `ref2va` follows references but renders less clean output than `fl2va`, so use the T2V/I2V templates when no reference has to hold.
 
 <Note>
 Reference conditioning only applies when it reaches the sampler. T2V/I2V templates sample inside a subgraph wired to **Image to Video** only. A **Reference to Video** node on the canvas is ignored without error. Use the R2V template (or a workflow built from it) for reference-driven output.
@@ -154,6 +154,8 @@ Guidance by content:
 - Soft frames at native resolution are usually a resolution issue, not steps
 
 Audio converges later than video in the joint denoise. Speech and timbre need **12+** steps; at **8** steps audio is often the weak link.
+
+Drafts settle the prompt and seed, not the final look: on T2V/I2V, a turbo pass is cheap enough to iterate on, then rerun the chosen prompt and seed at the final resolution and **20–25** steps with turbo off (more for high-frequency detail). A resolution change alters the noise shape, so the seed only carries over at the same size. Turbo smooths fine detail and softens audio, so judge those on the final pass.
 
 ## Sampler and scheduler
 

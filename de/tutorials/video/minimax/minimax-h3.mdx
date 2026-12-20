@@ -2,17 +2,17 @@
 title: "MiniMax H3 in ComfyUI: Videogenerierung mit offenen Gewichten"
 description: "Open-Weights-MiniMax H3 in ComfyUI: Workflows für Text zu Video, Bild zu Video und Referenz zu Video mit nativem Stereo-Audio und Sage Attention."
 sidebarTitle: "Übersicht"
-translationSourceHash: 67ba7337
+translationSourceHash: a4330f9e
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
   "Key features": 8ca92280
   "Getting started": ced94a98
   "Choosing the checkpoint precision": 4a53fdf9
-  "Workflow index": bdc3b9f8
+  "Workflow index": 93a55173
   "Setting the output resolution": 1fda252d
   "Clip length": 2d495d82
-  "Step count": d2a8a6f8
+  "Step count": c7dbe161
   "Sampler and scheduler": 0e6c2466
   "Speeding up generation with Sage Attention": 24cc9a70
   "Speeding up generation with sparse attention": 801c9acf
@@ -98,7 +98,7 @@ Heute sind sechs Workflow-Vorlagen verfügbar (Beispiele, keine vollständige Li
   </Card>
 </CardGroup>
 
-**MiniMax H3 Bild zu Video** deckt T2V und I2V mit erstem und letztem Frame ab (`t2va` / `fl2va`). **MiniMax H3 Referenz zu Video** deckt R2V ab (`ref2va`).
+**MiniMax H3 Bild zu Video** deckt T2V und I2V mit erstem und letztem Frame ab (`t2va` / `fl2va`). **MiniMax H3 Referenz zu Video** deckt R2V ab (`ref2va`). `ref2va` hält Referenzen, rendert aber weniger saubere Ausgabe als `fl2va`; verwenden Sie die T2V/I2V-Vorlagen, wenn keine Referenz gehalten werden muss.
 
 <Note>
 Referenzkonditionierung wird nur wirksam, wenn sie den Sampler erreicht. T2V/I2V-Vorlagen samplen in einem Subgraph, der ausschließlich mit **Image to Video** verbunden ist. Ein **Reference to Video**-Node auf dem Canvas wird ohne Fehler ignoriert. Verwenden Sie die R2V-Vorlage (oder einen daraus erstellten Workflow) für referenzgesteuerte Ausgabe.
@@ -169,6 +169,8 @@ Guidance je nach Inhalt:
 - Weiche Frames in nativer Auflösung sind meist ein Auflösungsproblem, nicht eine Frage der Schritte
 
 Beim gemeinsamen Denoise konvergiert Audio später als Video. Sprache und Timbre benötigen **12+** Schritte; bei **8** Schritten ist Audio oft das schwächste Glied.
+
+Entwürfe dienen dazu, Prompt und Seed festzulegen, nicht das endgültige Aussehen: Bei T2V/I2V ist ein Turbo-Durchlauf günstig zum Iterieren; rendern Sie danach den gewählten Prompt und Seed mit ausgeschaltetem Turbo in der finalen Auflösung und bei **20–25** Schritten erneut (mehr Schritte für hochfrequente Details). Eine andere Auflösung ändert die Rauschform, daher überträgt sich der Seed nur bei gleicher Größe. Turbo glättet feine Details und schwächt Audio ab; beurteilen Sie diese im finalen Durchlauf.
 
 ## Sampler und Scheduler
 

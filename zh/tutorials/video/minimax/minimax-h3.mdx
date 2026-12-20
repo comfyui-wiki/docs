@@ -2,17 +2,17 @@
 title: "MiniMax H3：ComfyUI 开放权重视频生成"
 description: "在 ComfyUI 中使用开放权重的 MiniMax H3：文生视频、图生视频与参考生视频工作流，支持原生立体声音频与 Sage Attention 加速。"
 sidebarTitle: "概述"
-translationSourceHash: 67ba7337
+translationSourceHash: a4330f9e
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
   "Key features": 8ca92280
   "Getting started": ced94a98
   "Choosing the checkpoint precision": 4a53fdf9
-  "Workflow index": bdc3b9f8
+  "Workflow index": 93a55173
   "Setting the output resolution": 1fda252d
   "Clip length": 2d495d82
-  "Step count": d2a8a6f8
+  "Step count": c7dbe161
   "Sampler and scheduler": 0e6c2466
   "Speeding up generation with Sage Attention": 24cc9a70
   "Speeding up generation with sparse attention": 801c9acf
@@ -98,7 +98,7 @@ H3 的开放权重可在本地运行。对本地生成的输出进行商业使�
   </Card>
 </CardGroup>
 
-**MiniMax H3 Image to Video** 覆盖 T2V 与首尾帧 I2V（`t2va`/`fl2va`）。**MiniMax H3 Reference to Video** 覆盖 R2V（`ref2va`）。
+**MiniMax H3 Image to Video** 覆盖 T2V 与首尾帧 I2V（`t2va`/`fl2va`）。**MiniMax H3 Reference to Video** 覆盖 R2V（`ref2va`）。`ref2va` 能贴合参考，但输出不如 `fl2va` 干净；不需要贴合参考时请用 T2V/I2V 模板。
 
 <Note>
 参考条件仅在与采样器连通时生效。T2V/I2V 模板在子图内采样，仅接 **Image to Video**。画布上的 **Reference to Video** 会被静默忽略。请用 R2V 模板或基于它的工作流。
@@ -169,6 +169,8 @@ Turbo 缩短的是 schedule，不是单步耗时（加载时合并）。4 步 Lo
 - 原生分辨率下画面发软多为分辨率问题，而非步数
 
 音频在联合去噪中比画面收敛慢。语音与音色建议 **12+** 步；**8** 步时音频常为弱项。
+
+草稿用于确定提示词和种子，而不是最终画面：在 T2V/I2V 上，用 turbo 渲染低成本迭代，选定后关闭 turbo，在最终分辨率下以 **20–25** 步重新渲染同一提示词和种子（高频细节可再加步数）。分辨率改变会改变噪声形状，种子只在相同尺寸下才能复现。Turbo 会平滑细微细节并弱化音频，请在最终渲染中判断这些表现。
 
 ## 采样器与调度器
 

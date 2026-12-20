@@ -2,17 +2,17 @@
 title: "MiniMax H3: ComfyUI 오픈 가중치 비디오 생성"
 description: "ComfyUI에서 오픈 가중치 MiniMax H3 사용: 텍스트 기반, 이미지 기반, 레퍼런스 기반 비디오 워크플로와 네이티브 스테레오 오디오, Sage Attention 가속."
 sidebarTitle: "개요"
-translationSourceHash: 67ba7337
+translationSourceHash: a4330f9e
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
   "Key features": 8ca92280
   "Getting started": ced94a98
   "Choosing the checkpoint precision": 4a53fdf9
-  "Workflow index": bdc3b9f8
+  "Workflow index": 93a55173
   "Setting the output resolution": 1fda252d
   "Clip length": 2d495d82
-  "Step count": d2a8a6f8
+  "Step count": c7dbe161
   "Sampler and scheduler": 0e6c2466
   "Speeding up generation with Sage Attention": 24cc9a70
   "Speeding up generation with sparse attention": 801c9acf
@@ -98,7 +98,7 @@ VRAM 부족 시 한 단계 축소. CPU offload는 정밀도보다 느림. RTX 30
   </Card>
 </CardGroup>
 
-**MiniMax H3 Image to Video**는 T2V·첫/끝 프레임 I2V(`t2va`/`fl2va`), **MiniMax H3 Reference to Video**는 R2V(`ref2va`).
+**MiniMax H3 Image to Video**는 T2V·첫/끝 프레임 I2V(`t2va`/`fl2va`), **MiniMax H3 Reference to Video**는 R2V(`ref2va`). `ref2va`는 참조를 따르지만 출력이 `fl2va`보다 덜 깔끔합니다. 참조를 유지할 필요가 없으면 T2V/I2V 템플릿을 사용하세요.
 
 <Note>
 참조 조건은 샘플러에 도달할 때만 적용. T2V/I2V 템플릿은 서브그래프에서 **Image to Video**만 샘플. 캔버스 **Reference to Video**는 오류 없이 무시. R2V 템플릿 또는 이를 기반한 워크플로 사용.
@@ -169,6 +169,8 @@ Turbo는 schedule만 단축, 스텝당 시간 동일(로드 시 병합). 4스텝
 - 네이티브 해상도 soft는 대개 해상도 문제
 
 오디오는 공동 디노이즈에서 영상보다 늦게 수렴. 음성·음색 **12+**; **8**에서 오디오 약함.
+
+초안은 최종적인 모습이 아니라 프롬프트와 시드를 정하기 위한 것입니다. T2V/I2V에서 turbo 패스로 저렴하게 반복하고, 선택한 프롬프트와 시드를 최종 해상도에서 turbo를 끄고 **20–25** 스텝으로 다시 렌더링하세요(고주파 디테일은 스텝을 더 늘리세요). 해상도를 바꾸면 노이즈 형태가 달라져 시드는 같은 크기에서만 이어집니다. Turbo는 미세한 디테일을 매끄럽게 하고 오디오를 약화시키므로 최종 패스에서 판단하세요.
 
 ## 샘플러와 스케줄러
 

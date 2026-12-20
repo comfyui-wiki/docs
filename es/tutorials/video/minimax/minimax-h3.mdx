@@ -2,17 +2,17 @@
 title: "MiniMax H3 en ComfyUI: generación de video de pesos abiertos"
 description: "MiniMax H3 de pesos abiertos en ComfyUI: flujos de texto a video, imagen a video y referencia a video, con audio estéreo nativo y aceleración Sage Attention."
 sidebarTitle: "Descripción general"
-translationSourceHash: 67ba7337
+translationSourceHash: a4330f9e
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
   "Key features": 8ca92280
   "Getting started": ced94a98
   "Choosing the checkpoint precision": 4a53fdf9
-  "Workflow index": bdc3b9f8
+  "Workflow index": 93a55173
   "Setting the output resolution": 1fda252d
   "Clip length": 2d495d82
-  "Step count": d2a8a6f8
+  "Step count": c7dbe161
   "Sampler and scheduler": 0e6c2466
   "Speeding up generation with Sage Attention": 24cc9a70
   "Speeding up generation with sparse attention": 801c9acf
@@ -97,7 +97,7 @@ Hoy se incluyen seis flujos de trabajo de plantilla (son ejemplos, no una lista 
   </Card>
 </CardGroup>
 
-**MiniMax H3 Imagen a Video** cubre T2V y la I2V de primer y último fotograma (`t2va` / `fl2va`). **MiniMax H3 Referencia a Video** cubre R2V (`ref2va`).
+**MiniMax H3 Imagen a Video** cubre T2V y la I2V de primer y último fotograma (`t2va` / `fl2va`). **MiniMax H3 Referencia a Video** cubre R2V (`ref2va`). `ref2va` sigue las referencias, pero su salida es menos limpia que la de `fl2va`, así que usa las plantillas T2V/I2V cuando no haga falta retener una referencia.
 
 <Note>
 El acondicionamiento de referencia solo se aplica cuando llega al sampler. Las plantillas T2V/I2V muestrean dentro de un subgrafo conectado únicamente a **Image to Video**. Un nodo **Reference to Video** en el lienzo se ignora sin generar ningún error. Usa la plantilla R2V (o un flujo de trabajo creado a partir de ella) para obtener resultados guiados por referencias.
@@ -168,6 +168,8 @@ Orientación según el contenido:
 - Los fotogramas suaves en resolución nativa suelen ser un problema de resolución, no de pasos
 
 El audio converge más tarde que el video en el denoise conjunto. El habla y el timbre necesitan **12+** pasos; con **8** pasos el audio suele ser el eslabón débil.
+
+Los borradores sirven para fijar el prompt y la semilla, no el aspecto final: en T2V/I2V, un pase turbo permite iterar barato; después vuelve a ejecutar el prompt y la semilla elegidos en la resolución final y a **20–25** pasos con el turbo desactivado (más pasos para detalle de alta frecuencia). Cambiar la resolución altera la forma del ruido, así que la semilla solo se traslada al mismo tamaño. El turbo suaviza el detalle fino y debilita el audio, así que júzgalos en el pase final.
 
 ## Sampler y scheduler
 

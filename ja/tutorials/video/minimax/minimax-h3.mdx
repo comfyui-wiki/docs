@@ -2,17 +2,17 @@
 title: "MiniMax H3: ComfyUI オープンウェイトの動画生成"
 description: "ComfyUI でオープンウェイトの MiniMax H3 を使用: テキストから動画、画像から動画、参照から動画のワークフロー、ネイティブステレオオーディオ、Sage Attention による高速化。"
 sidebarTitle: "概要"
-translationSourceHash: 67ba7337
+translationSourceHash: a4330f9e
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
   "Key features": 8ca92280
   "Getting started": ced94a98
   "Choosing the checkpoint precision": 4a53fdf9
-  "Workflow index": bdc3b9f8
+  "Workflow index": 93a55173
   "Setting the output resolution": 1fda252d
   "Clip length": 2d495d82
-  "Step count": d2a8a6f8
+  "Step count": c7dbe161
   "Sampler and scheduler": 0e6c2466
   "Speeding up generation with Sage Attention": 24cc9a70
   "Speeding up generation with sparse attention": 801c9acf
@@ -98,7 +98,7 @@ VRAM が足りない場合は 1 段下げます。CPU offload は精度より遅
   </Card>
 </CardGroup>
 
-**MiniMax H3 Image to Video** が T2V と先頭/末尾フレーム I2V（`t2va` / `fl2va`）を、**MiniMax H3 Reference to Video** が R2V（`ref2va`）を担当します。
+**MiniMax H3 Image to Video** が T2V と先頭/末尾フレーム I2V（`t2va` / `fl2va`）を、**MiniMax H3 Reference to Video** が R2V（`ref2va`）を担当します。`ref2va` は参照に追従しますが、出力は `fl2va` よりクリーンさに劣ります。参照を保持する必要がない場合は T2V/I2V テンプレートを使ってください。
 
 <Note>
 参照条件はサンプラーに届いたときだけ効きます。T2V/I2V テンプレートはサブグラフ内で **Image to Video** のみにサンプルします。キャンバスの **Reference to Video** はエラーなく無視されます。参照駆動には R2V テンプレート（またはそれを基にしたワークフロー）を使ってください。
@@ -169,6 +169,8 @@ Turbo は schedule を短くするだけで 1 ステップは速くなりませ�
 - ネイティブ解像度のソフトさは多くが解像度問題
 
 音声は共同デノイズで映像より収束が遅い。音声・音色は **12+** ステップ; **8** では音声が弱いことが多い。
+
+下書きは最終的な見た目ではなく、プロンプトとシードを決めるためのものです。T2V/I2V では turbo パスで安価に反復し、決まったら turbo をオフにし、最終解像度で同じプロンプトとシードを **20–25** ステップで再レンダリングします（高周波詳細はさらにステップを増やします）。解像度を変えるとノイズの形状が変わるため、シードが引き継がれるのは同じサイズのときだけです。Turbo は細部を滑らかにし、音声を弱めるので、これらは最終パスで判断してください。
 
 ## サンプラーとスケジューラ
 
