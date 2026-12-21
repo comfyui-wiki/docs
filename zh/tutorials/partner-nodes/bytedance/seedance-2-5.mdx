@@ -2,13 +2,13 @@
 title: "Seedance 2.5：带音频的 AI 视频生成"
 description: "使用 ComfyUI 中的 Seedance 2.5 生成 30 秒视频，支持同步音频、多模态参考控制与精确编辑"
 sidebarTitle: "Seedance 2.5"
-translationSourceHash: a609aa9c
+translationSourceHash: 04e2a7ed
 translationFrom: tutorials/partner-nodes/bytedance/seedance-2-5.mdx
 translationBlockHashes:
   "_intro": b6589680
   "What Seedance 2.5 is good at": 0ea4fcd9
   "Example outputs": 23304d99
-  "Available workflows": e54ec124
+  "Available workflows": b999a68a
   "Get started": 30f9b70a
 ---
 
@@ -203,8 +203,6 @@ Seedance 2.5 是字节跳动的新一代视频创作模型，于 2026 年 7 月 
 
 通过自然语言描述更改来编辑现有视频片段。替换对象、更换背景、更改场景或迁移风格，同时保留原始构图和运动。
 
-您还可以向前或向后扩展现有片段。将片段连接为参考视频，把 **task_type** 选项设置为 **extend**，并在提示词中描述续写内容，例如 "extend forward"、"extend backward" 或 "continue"。输出仅包含按您设定时长新生成的片段，其宽高比沿用源片段。
-
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_seedance2_5_video_editing-1.webp" alt="Seedance 2.5 视频编辑工作流预览" />
 
 <CardGroup cols={2}>
@@ -227,6 +225,36 @@ Seedance 2.5 是字节跳动的新一代视频创作模型，于 2026 年 7 月 
   </Card>
 </CardGroup>
 </details>
+
+### 视频扩展
+
+使用 **Video Extend: Seedance 2.5** 模板可将现有片段向前或向后扩展。将片段作为参考视频连接，把 **task_type** 选项设置为 **extend**，并在提示词中描述续写内容，例如 "extend forward"、"extend backward" 或 "continue"。输出仅包含按您设定时长新生成的片段，其宽高比沿用源片段。
+
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_seedance2_5_video_extend-1.webp" alt="Seedance 2.5 视频扩展工作流预览" />
+
+<CardGroup cols={2}>
+  <Card title="在云端运行视频扩展" icon="cloud" href="https://cloud.comfy.org/?template=api_seedance2_5_video_extend&utm_source=comfy_docs&utm_medium=product&utm_campaign=seedance-2-5">
+    立即在 Comfy Cloud 上试用视频扩展工作流。
+  </Card>
+  <Card title="下载视频扩展工作流" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_seedance2_5_video_extend.json">
+    下载工作流 JSON。
+  </Card>
+</CardGroup>
+
+<details className="prose" style={{marginBottom:"1rem"}}>
+<summary>输入素材</summary>
+
+下载以下示例输入视频以试用工作流：
+
+<CardGroup cols={1}>
+  <Card title="输入视频" icon="video" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/sloth_bullfight.mp4">
+    下载示例输入视频
+  </Card>
+</CardGroup>
+</details>
+
+- **向前扩展**：模板中的 Trim Video 节点从 -5 秒开始，让模型看到源片段的结尾。一个 **Save Video** 节点只保存新生成的片段，另一个把它拼接到完整源片段之后。
+- **向后扩展**：将 Trim Video 的起始位置设为 0，让模型向后扩展，并把新片段放在画面与音频拼接的最前面。
 
 ### Flash：速度更快的 480p 和 720p {#flash}
 

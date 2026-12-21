@@ -195,8 +195,6 @@ Download the sample blockout and a reference image to try the workflow:
 
 Edit existing video clips by describing changes in natural language. Replace objects, swap backgrounds, change scenes, or transfer styles while preserving the original composition and motion.
 
-You can also extend an existing clip forward or backward. Connect the clip as the reference video, set the **task_type** option to **extend**, and describe the continuation in the prompt, for example "extend forward", "extend backward", or "continue". The output contains only the newly generated segment at the duration you set, and its aspect ratio follows the source clip.
-
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_seedance2_5_video_editing-1.webp" alt="Seedance 2.5 Video Editing workflow preview" />
 
 <CardGroup cols={2}>
@@ -219,6 +217,36 @@ Download this sample input video to try the workflow:
   </Card>
 </CardGroup>
 </details>
+
+### Video extension
+
+Extend an existing clip forward or backward with the **Video Extend: Seedance 2.5** template. Connect the clip as the reference video, set the **task_type** option to **extend**, and describe the continuation in the prompt, for example "extend forward", "extend backward", or "continue". The output contains only the newly generated segment at the duration you set, and its aspect ratio follows the source clip.
+
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_seedance2_5_video_extend-1.webp" alt="Seedance 2.5 Video Extend workflow preview" />
+
+<CardGroup cols={2}>
+  <Card title="Run Video Extend on Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_seedance2_5_video_extend&utm_source=comfy_docs&utm_medium=product&utm_campaign=seedance-2-5">
+    Try the Video Extend workflow instantly on Comfy Cloud.
+  </Card>
+  <Card title="Download Video Extend workflow" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_seedance2_5_video_extend.json">
+    Download the workflow JSON.
+  </Card>
+</CardGroup>
+
+<details className="prose" style={{marginBottom:"1rem"}}>
+<summary>Input materials</summary>
+
+Download this sample input video to try the workflow:
+
+<CardGroup cols={1}>
+  <Card title="Input video" icon="video" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/sloth_bullfight.mp4">
+    Download sample input video
+  </Card>
+</CardGroup>
+</details>
+
+- **Forward extension**: the template's Trim Video node starts at -5 seconds so the model sees the end of the source clip. One **Save Video** node writes the new segment; the other appends it to the full source.
+- **Backward extension**: set the Trim Video start to 0, ask the model to extend backward, and put the new segment first in both the picture and audio joins.
 
 ### Flash: faster 480p and 720p {#flash}
 

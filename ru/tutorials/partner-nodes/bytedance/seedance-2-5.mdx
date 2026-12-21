@@ -2,13 +2,13 @@
 title: "Seedance 2.5 - генерация видео с аудио с помощью ИИ"
 description: "Создавайте 30-секундные видео с синхронным аудио, мультимодальным контролем по референсам и точным редактированием в ComfyUI с Seedance 2.5"
 sidebarTitle: "Seedance 2 5"
-translationSourceHash: a609aa9c
+translationSourceHash: 04e2a7ed
 translationFrom: tutorials/partner-nodes/bytedance/seedance-2-5.mdx
 translationBlockHashes:
   "_intro": b6589680
   "What Seedance 2.5 is good at": 0ea4fcd9
   "Example outputs": 23304d99
-  "Available workflows": e54ec124
+  "Available workflows": b999a68a
   "Get started": 30f9b70a
 ---
 import ReqHint from "/snippets/ru/tutorials/partner-nodes/req-hint.mdx";
@@ -202,8 +202,6 @@ Seedance 2.5 представляет собой модель создания �
 
 Редактируйте существующие видеоклипы, описывая изменения на естественном языке. Заменяйте объекты, меняйте фон, изменяйте сцены или переносите стиль, сохраняя исходную композицию и движение.
 
-Вы также можете продлить существующий клип вперёд или назад. Подключите клип как reference video, установите для параметра **task_type** значение **extend** и опишите продолжение в промпте, например "extend forward", "extend backward" или "continue". В выходных данных будет только вновь сгенерированный фрагмент заданной вами длительности, а его соотношение сторон соответствует исходному клипу.
-
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_seedance2_5_video_editing-1.webp" alt="Предпросмотр рабочего процесса редактирования видео Seedance 2.5" />
 
 <CardGroup cols={2}>
@@ -226,6 +224,36 @@ Seedance 2.5 представляет собой модель создания �
   </Card>
 </CardGroup>
 </details>
+
+### Расширение видео
+
+Расширьте существующий клип вперёд или назад с помощью шаблона **Video Extend: Seedance 2.5**. Подключите клип как reference video, установите для параметра **task_type** значение **extend** и опишите продолжение в промпте, например "extend forward", "extend backward" или "continue". В выходных данных будет только вновь сгенерированный фрагмент заданной вами длительности, а его соотношение сторон соответствует исходному клипу.
+
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_seedance2_5_video_extend-1.webp" alt="Предпросмотр рабочего процесса расширения видео Seedance 2.5" />
+
+<CardGroup cols={2}>
+  <Card title="Запустить расширение видео в Comfy Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_seedance2_5_video_extend&utm_source=comfy_docs&utm_medium=product&utm_campaign=seedance-2-5">
+    Попробуйте рабочий процесс расширения видео прямо сейчас в Comfy Cloud.
+  </Card>
+  <Card title="Скачать рабочий процесс расширения видео" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_seedance2_5_video_extend.json">
+    Скачайте JSON рабочего процесса.
+  </Card>
+</CardGroup>
+
+<details className="prose" style={{marginBottom:"1rem"}}>
+<summary>Входные материалы</summary>
+
+Скачайте это примерное входное видео, чтобы попробовать рабочий процесс:
+
+<CardGroup cols={1}>
+  <Card title="Входное видео" icon="video" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/sloth_bullfight.mp4">
+    Скачать пример входного видео
+  </Card>
+</CardGroup>
+</details>
+
+- **Расширение вперёд**: узел Trim Video в шаблоне начинается с -5 секунд, чтобы модель видела конец исходного клипа. Один узел **Save Video** сохраняет только новый фрагмент, другой добавляет его после полного исходного клипа.
+- **Расширение назад**: установите начало Trim Video на 0, попросите модель расширить видео назад и поставьте новый фрагмент первым в соединениях изображения и звука.
 
 ### Flash: быстрее 480p и 720p {#flash}
 

@@ -2,13 +2,13 @@
 title: "Seedance 2.5 - オーディオ付きAIビデオ生成"
 description: "ComfyUIでSeedance 2.5を使用して、同期オーディオ、マルチモーダル参照制御、精密な編集に対応した30秒のビデオを生成します"
 sidebarTitle: "Seedance 2.5"
-translationSourceHash: a609aa9c
+translationSourceHash: 04e2a7ed
 translationFrom: tutorials/partner-nodes/bytedance/seedance-2-5.mdx
 translationBlockHashes:
   "_intro": b6589680
   "What Seedance 2.5 is good at": 0ea4fcd9
   "Example outputs": 23304d99
-  "Available workflows": e54ec124
+  "Available workflows": b999a68a
   "Get started": 30f9b70a
 ---
 
@@ -204,8 +204,6 @@ Seedance 2.5 は、2026年7月31日にリリースされた ByteDance の新世�
 
 自然言語で変更内容を記述して、既存のビデオクリップを編集します。元の構図とモーションを維持したまま、オブジェクトの置き換え、背景の交換、シーンの変更、スタイルの転送を行うことができます。
 
-既存のクリップを前後に延長することもできます。クリップを参照ビデオとして接続し、**task_type** オプションを **extend** に設定して、プロンプトで続きを説明します（例: "extend forward"、"extend backward"、"continue"）。出力には、設定した再生時間の新しく生成されたセグメントのみが含まれ、アスペクト比はソースクリップに従います。
-
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_seedance2_5_video_editing-1.webp" alt="Seedance 2.5 ビデオ編集ワークフローのプレビュー" />
 
 <CardGroup cols={2}>
@@ -228,6 +226,36 @@ Seedance 2.5 は、2026年7月31日にリリースされた ByteDance の新世�
   </Card>
 </CardGroup>
 </details>
+
+### ビデオの拡張
+
+**Video Extend: Seedance 2.5** テンプレートを使って、既存のクリップを前方または後方に拡張します。クリップを参照ビデオとして接続し、**task_type** オプションを **extend** に設定して、プロンプトで続きを説明します（例: "extend forward"、"extend backward"、"continue"）。出力には、設定した再生時間の新しく生成されたセグメントのみが含まれ、アスペクト比はソースクリップに従います。
+
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_seedance2_5_video_extend-1.webp" alt="Seedance 2.5 ビデオ拡張ワークフローのプレビュー" />
+
+<CardGroup cols={2}>
+  <Card title="クラウドでビデオ拡張を実行" icon="cloud" href="https://cloud.comfy.org/?template=api_seedance2_5_video_extend&utm_source=comfy_docs&utm_medium=product&utm_campaign=seedance-2-5">
+    ビデオ拡張ワークフローを Comfy Cloud ですぐに試せます。
+  </Card>
+  <Card title="ビデオ拡張ワークフローをダウンロード" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_seedance2_5_video_extend.json">
+    ワークフローJSONをダウンロードします。
+  </Card>
+</CardGroup>
+
+<details className="prose" style={{marginBottom:"1rem"}}>
+<summary>入力素材</summary>
+
+ワークフローを試すには、このサンプル入力ビデオをダウンロードします：
+
+<CardGroup cols={1}>
+  <Card title="入力ビデオ" icon="video" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/sloth_bullfight.mp4">
+    サンプルの入力ビデオをダウンロード
+  </Card>
+</CardGroup>
+</details>
+
+- **前方への拡張**: テンプレートの Trim Video ノードは -5 秒から開始し、ソースクリップの末尾をモデルに見せます。一方の **Save Video** ノードは新しいセグメントだけを保存し、もう一方はソース全体に続けて保存します。
+- **後方への拡張**: Trim Video の開始を 0 に設定し、モデルに後方へ拡張するよう指示して、新しいセグメントを映像と音声の両方の結合で先頭に置きます。
 
 ### Flash: より高速な 480p / 720p {#flash}
 
