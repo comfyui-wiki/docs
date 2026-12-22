@@ -3,11 +3,11 @@ title: "Partner Node 定价"
 description: "各提供商（包括 Anthropic、OpenAI、Kling 和 Luma）的 Partner Node 积分定价，按模型、Token 类型和生成类型细分。"
 sidebarTitle: "定价"
 mode: "wide"
-translationSourceHash: c83045f0
+translationSourceHash: 3ea72098
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
-  "Anthropic": 76466de9
+  "Anthropic": a6d78113
   "Beeble": d1b19f61
   "BFL": e16ba33d
   "Bria": fdc972a8
@@ -33,6 +33,7 @@ translationBlockHashes:
   "Meta": 51fcac51
   "Mirelo": 2d5811ca
   "Minimax": 730b6d8b
+  "MOSS": 2c2ae7d4
   "OpenAI": d1b4410c
   "OpenRouter": 3de75ece
   "Patina": d489c37e
@@ -50,7 +51,7 @@ translationBlockHashes:
   "Sonilo": 66cc2806
   "sync.so": 590402a9
   "Tencent": 1b8145ac
-  "Topaz": 304ef71a
+  "Topaz": a50e8db3
   "Tripo": 0f44565f
   "TypeSafe": 414b3128
   "VEED": ddf83ffd
@@ -87,11 +88,11 @@ translationBlockHashes:
 
 | 模型        | 输入积分 / 1K | 5分钟缓存写入积分 / 1K | 1小时缓存写入积分 / 1K | 缓存命中积分 / 1K | 输出积分 / 1K |
 | :--------- | -----------------: | --------------------------: | --------------------------: | ---------------------: | :------------------ |
-| Opus 5.5         |              1.207 |                     1.509 |                       2.414 |                 0.121 | 6.035               |
+| Opus 5.6、Opus 5.5 |              1.207 |                     1.509 |                       2.414 |                 0.121 | 6.035               |
 | Opus 5、Opus 4.8 |              1.509 |                     1.886 |                       3.017 |                 0.151 | 7.543               |
 | Fable 5.2        |              2.414 |                     3.017 |                       4.828 |                 0.241 | 12.069              |
 | Fable 5.1、Fable 5 |              3.017 |                     3.772 |                       6.035 |                 0.302 | 15.087              |
-| Sonnet 5.5、Sonnet 5 |              0.603 |                     0.754 |                       1.207 |                 0.060 | 3.017               |
+| Sonnet 5.6、Sonnet 5.5、Sonnet 5 |              0.603 |                     0.754 |                       1.207 |                 0.060 | 3.017               |
 | Opus 4.7、Opus 4.6   |              1.055 |                     1.319 |                       2.110 |                 0.106 | 5.275               |
 | Sonnet 4.6          |              0.633 |                     0.791 |                       1.266 |                 0.063 | 3.165               |
 | Haiku 4.5           |              0.211 |                     0.264 |                       0.422 |                 0.021 | 1.055               |
@@ -1483,6 +1484,17 @@ Ultra 模式（适用于 Meshy 7.5、Meshy 7.1、Meshy 7 和 `latest` 模型）�
 
 上表是纯文本且开启 `enhance_prompt` 时的结果。完整公式为：输出积分 = `max(像素数, 4,194,304) / 1,024 × 0.00114657`（Highspeed 用 `0.00229315`），即 2K（4 MP）为 **4.70 积分**，4K 约 **18.79 积分**，Highspeed 为 **9.39** / **37.57**。提示词 Token 按每个 **0.000694 积分** 计费：无参考图且关闭增强为 **0–300**，无参考图且开启增强为 **900–5,000**，有 `n` 张参考图时为 **2,000 + 300 × (n − 1)** 到 **6,500 + 800 × (n − 1)**。每张参考图另外加上 **2,050–8,194** 个图像 Token，每个 **0.000453 积分**（Highspeed 为 **0.000905**），约 **0.93 到 3.71 积分**（Highspeed 为 **1.86 到 7.42 积分**）。关闭增强时，2K 每张约 **4.70 积分**。自定义尺寸按自身面积计费，最低按 4 百万像素计算。
 
+## MOSS
+
+| 节点       | 分辨率 | prompt_enhance | 积分 / 图像 |
+| :----------- | :------- | :--------------- | ------------: |
+| MOSS Image | 1K     | 关             |       10.86 |
+| MOSS Image | 1K     | 开             |       13.88 |
+| MOSS Image | 2K     | 关             |       16.29 |
+| MOSS Image | 2K     | 开             |       19.31 |
+
+**MOSS Image** 每张生成图像按单一费率计费。`MOSS-Image-SFT-1.0` 与 `MOSS-Image-Base-1.0` 费率相同。开启 `prompt_enhance` 时按较高费率计费；连接边界框后该增强不生效，按较低费率计费。
+
 ## OpenAI
 
 DALL·E 和 Sora 使用固定的每张图片或每秒费率。**OpenAI GPT Image 2** 和 **OpenAI ChatGPT** 按 API Token 用量计费。
@@ -2112,18 +2124,18 @@ Gen4 Turbo：**5s** 或 **10s**。总积分 = **(积分/秒) × `duration`**。
 
 ### 视频
 
-节点中显示的近似费率为 **每源帧**（非每秒）。总积分 ≈ **(积分/源帧) × 输入帧数**。启用 **apo-8** 插值后，每源帧在放大费率基础上增加 **~0.14**（1080p）或 **~0.28**（4K）。
+节点中显示的近似费率为 **每源帧**（非每秒）。总积分 ≈ **(积分/源帧) × 输入帧数**。启用 **apo-8** 插值后，每源帧在放大费率基础上增加 **~0.05**（1080p）或 **~0.19**（4K）。
 
 | 放大模型                     | 放大分辨率      | 积分 / 源帧 |
 | :------------------------- | :------------------ | :------------------ |
-| Starlight (Astra) Fast     | FullHD (1080p)      | ~0.43               |
-|                            | 4K (2160p)          | ~0.85               |
-| Starlight Precise 2.5      | FullHD (1080p)      | ~0.70               |
-|                            | 4K (2160p)          | ~1.54               |
-| Astra 2                    | FullHD (1080p)      | ~1.72               |
-|                            | 4K (2160p)          | ~2.85               |
-| Starlight (Astra) Creative | FullHD (1080p)      | ~2.25               |
-|                            | 4K (2160p)          | ~3.99               |
+| Starlight (Astra) Fast     | FullHD (1080p)      | ~0.46               |
+|                            | 4K (2160p)          | ~1.01               |
+| Starlight Precise 2.5      | FullHD (1080p)      | ~0.93               |
+|                            | 4K (2160p)          | ~2.03               |
+| Astra 2                    | FullHD (1080p)      | ~2.41               |
+|                            | 4K (2160p)          | ~4.02               |
+| Starlight (Astra) Creative | FullHD (1080p)      | ~3.14               |
+|                            | 4K (2160p)          | ~5.61               |
 | Starlight 2.7              | FullHD (1080p)      | ~0.93               |
 |                            | 4K (2160p)          | ~2.03               |
 | Starlight Fast 3           | FullHD (1080p)      | ~0.93               |
