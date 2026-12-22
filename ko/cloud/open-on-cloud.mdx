@@ -3,13 +3,13 @@ title: "로컬 워크플로를 Comfy Cloud에서 열기"
 sidebarTitle: "Comfy Cloud에서 열기"
 description: "로컬 ComfyUI에서 열려 있는 워크플로를 Cloud 버튼으로 Comfy Cloud에 전송한 다음, 새 탭에서 실행합니다."
 icon: "cloud"
-translationSourceHash: ea0e1e1a
+translationSourceHash: bb377021
 translationFrom: cloud/open-on-cloud.mdx
 translationBlockHashes:
   "Overview": 4ed39633
   "Open the workflow on Comfy Cloud": 1d779f59
   "When Cloud is missing model files": 50b4b75a
-  "When the workflow needs custom nodes or unusual models": 1eb8ba62
+  "When the workflow needs custom nodes or unusual models": 0e8e0190
   "In the Desktop app": 01ba49e1
 ---
 
@@ -46,7 +46,7 @@ Cloud에 노드는 있지만 일부 모델 파일이 없다면, 대화상자에 
 
 ## 워크플로에 커스텀 노드나 특이한 모델이 필요한 경우
 
-워크플로에서 Cloud에 없는 커스텀 노드 팩을 사용하거나 Cloud가 단일 파일로 특정할 수 없는 모델을 사용하면, 대화상자에서 대신 설정을 배포하도록 제안합니다. **Platform에 배포**는 커스텀 노드와 모델을 Developer Platform의 Build로 패키징합니다. **에이전트로 배포**는 동일한 설정을 Claude desktop 또는 Codex에 넘기거나 프롬프트를 복사하며, 먼저 워크플로를 저장하라고 요청합니다. [커스텀 빌드](/ko/development/deploy/cloud-custom-builds)를 참조하세요.
+워크플로에서 Cloud에 없는 커스텀 노드 팩을 사용하거나 Cloud가 단일 파일로 특정할 수 없는 모델을 사용하면, 대화상자에서 대신 설정을 배포하도록 제안합니다. **Platform에 배포**는 워크플로를 불러온 상태로 Developer Platform의 빌드 마법사를 엽니다. **에이전트로 배포**는 동일한 설정을 Claude desktop 또는 Codex에 넘기거나 프롬프트를 복사하며, 먼저 워크플로를 저장하라고 요청합니다. [커스텀 빌드](/ko/development/deploy/cloud-custom-builds)를 참조하세요.
 
 ![에이전트로 배포 메뉴가 열린 Comfy Cloud에서 워크플로 실행 대화상자](/images/cloud/open-on-cloud/deploy-setup-dialog.png)
 

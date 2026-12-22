@@ -3,13 +3,13 @@ title: "ローカルのワークフローをComfy Cloudで開く"
 sidebarTitle: "Comfy Cloudで開く"
 description: "ローカルのComfyUIで開いているワークフローをクラウドボタンでComfy Cloudに送信し、新しいタブで実行します。"
 icon: "cloud"
-translationSourceHash: ea0e1e1a
+translationSourceHash: bb377021
 translationFrom: cloud/open-on-cloud.mdx
 translationBlockHashes:
   "Overview": 4ed39633
   "Open the workflow on Comfy Cloud": 1d779f59
   "When Cloud is missing model files": 50b4b75a
-  "When the workflow needs custom nodes or unusual models": 1eb8ba62
+  "When the workflow needs custom nodes or unusual models": 0e8e0190
   "In the Desktop app": 01ba49e1
 ---
 
@@ -46,7 +46,7 @@ Cloudにノードは揃っているが一部のモデルファイルが足りな
 
 ## ワークフローにカスタムノードや特殊なモデルが必要な場合
 
-ワークフローがCloudにないカスタムノードパックを使用している場合、またはCloudが単一のファイルに解決できないモデルを使用している場合、ダイアログでは代わりにセットアップのデプロイが提案されます。**Platform にデプロイ** は、カスタムノードとモデルをDeveloper Platform上のBuildにまとめます。**エージェントでデプロイ** は、同じセットアップをClaude desktopまたはCodexに渡すか、プロンプトをコピーします。この操作では、先にワークフローを保存するよう求められます。[カスタムビルド](/ja/development/deploy/cloud-custom-builds)を参照してください。
+ワークフローがCloudにないカスタムノードパックを使用している場合、またはCloudが単一のファイルに解決できないモデルを使用している場合、ダイアログでは代わりにセットアップのデプロイが提案されます。**Platform にデプロイ** は、ワークフローを読み込んだ状態でDeveloper Platformのビルドウィザードを開きます。**エージェントでデプロイ** は、同じセットアップをClaude desktopまたはCodexに渡すか、プロンプトをコピーします。この操作では、先にワークフローを保存するよう求められます。[カスタムビルド](/ja/development/deploy/cloud-custom-builds)を参照してください。
 
 ![「Comfy Cloud でワークフローを実行」ダイアログ。エージェントでデプロイメニューが開いている状態](/images/cloud/open-on-cloud/deploy-setup-dialog.png)
 
