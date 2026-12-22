@@ -218,7 +218,7 @@ Start Loop 和 End Loop 是最近新增的核心节点。如果找不到它们�
 
 ## 使用 Comfy API 编写脚本 {#scripting-with-the-comfy-api}
 
-一旦超过两三个设置，或者需要交叉遍历提示词、种子和模型，用脚本就比用节点图更简单。脚本会构建出所有组合，把每个组合作为独立任务提交，并保存结果以及每次运行改动的记录。
+一旦设置超过两三个，或者需要交叉遍历提示词、种子和模型，脚本就比图更简单。脚本会构建出所有组合，把每个组合作为独立任务提交，并保存结果以及每次运行改动的记录。
 
 ### 1. 以 API 格式导出工作流
 
@@ -234,13 +234,13 @@ Comfy Cloud 按套餐同时运行固定数量的任务，其余任务则留在�
 
 | 套餐 | 同时运行的任务数 |
 |------|------------------|
-| 免费 | 1 |
+| Free | 1 |
 | Standard | 1 |
 | Creator | 3 |
 | Pro | 5 |
 | Team | 25，在整个工作区内共享 |
 
-最多可以有 100 个任务排队。要同时运行多个任务，需要 Creator 套餐或更高版本；你在 Comfy Cloud 应用中排队的任务与本脚本提交的任务计入同一上限。详情请见[云端并发限制](/zh/development/deploy/cloud-usage#concurrency-limits)。
+最多可以有 100 个任务排队。要同时运行多个任务，需要 Creator 或更高的套餐；你在 Comfy Cloud 应用中排队的任务与这个脚本提交的任务计入同一上限。详情请见[云端并发限制](/zh/development/deploy/cloud-usage#concurrency-limits)。
 
 在 `AXES` 中，每个键都是 `<node ID>.<input name>`，每个值是要尝试的取值列表。脚本会运行所有组合。它同一时间最多只提交 `MAX_IN_FLIGHT` 个任务，因此大批量任务永远不会占满队列；当服务器返回 `429` 时，它会退避等待。它需要 Python 3.9 或更高版本，以及 `pip install requests`。请先把 `COMFY_API_KEY` 设置为你的 [API 密钥](/zh/development/api-development/getting-an-api-key)。
 
@@ -344,7 +344,7 @@ if __name__ == "__main__":
 
 ### 3. 排列结果
 
-要把脚本化批处理的结果拼成网格，可以用几行 [Pillow](https://pillow.readthedocs.io/)（`pip install pillow`）代码将保存的文件组合起来。下面这个示例把一项设置放在各列、另一项设置放在各行，其余设置保持固定，并把取值写在网格边缘：
+要将脚本化批处理的结果拼成网格，可以用几行 [Pillow](https://pillow.readthedocs.io/)（`pip install pillow`）代码将保存的文件组合起来。下面这个示例把一项设置放在各列、另一项设置放在各行，其余设置保持固定，并把取值写在网格边缘：
 
 ```python make_grid.py
 import json
@@ -377,7 +377,7 @@ for y, row in enumerate(ROWS[1]):
 sheet.save("grid.png")
 ```
 
-请为剩余设置的每一种组合各生成一张网格图，例如为每个提示词分别生成一张 CFG × 采样器网格图。
+请为剩余设置的每一种组合各制作一张拼接图，例如为每个提示词分别生成一张 CFG × 采样器拼接图。
 
 ## 动手试一试
 
