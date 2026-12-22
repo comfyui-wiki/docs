@@ -2,7 +2,7 @@
 title: "LTX-2: ComfyUI での音声・映像同時生成ワークフロー"
 sidebarTitle: "LTX-2.0"
 description: "ComfyUI で LTX-2 を使い、テキスト・画像・動画から音声と映像を同時に生成するワークフローを解説します。キーフレーム補間と 2 倍アップスケーラーにも対応。"
-translationSourceHash: afee4d8b
+translationSourceHash: 47d47f7b
 translationFrom: tutorials/video/ltx/ltx-2.mdx
 translationBlockHashes:
   "_intro": 200008b9
@@ -10,6 +10,7 @@ translationBlockHashes:
   "Model checkpoints": 5ebb1371
   "Getting started": f4d654f6
   "Workflows": 39f6cbc1
+  "Temporal upscaling": f527c644
   "Prompting tips": fd6195b0
   "Resources": a5eb906f
 ---
@@ -198,6 +199,16 @@ IC-LoRAを使用して、構造制御された動画を生成します。
     デフォルトの入力ビデオをダウンロードするか、独自のビデオを使用してください。
   </Card>
 </CardGroup>
+
+## 時間アップスケーリング
+
+LTX-2 テンプレートは最後に出力解像度を 2 倍にする空間アップスケールのパスを持ちます。時間アップスケーラーを使った時間パスにすると、代わりにフレームレートが 2 倍になり、速く動く被写体に出るスミアが軽減されます。
+
+[ltx-2-temporal-upscaler-x2-1.0.safetensors](https://huggingface.co/Lightricks/LTX-2/blob/main/ltx-2-temporal-upscaler-x2-1.0.safetensors) を `ComfyUI/models/latent_upscale_models/` にダウンロードします。テンプレートの空間アップスケールのパスを複製し、その `LatentUpscaleModelLoader` を時間アップスケーラーのファイルに向け、ビデオ latent を `LTXVLatentUpsampler` に接続します。
+
+時間パスはクリップのフレームレートの 2 倍で実行します。24 fps のクリップなら 48 fps にした `LTXVConditioning` ノードを時間パスのポジティブとネガティブのコンディショニングに追加し、ビデオ出力も 48 fps に設定します。これで 2 倍になったフレームが同じ長さをカバーし、最初のパスで生成したオーディオの長さも変わりません。
+
+このパスは生成後の完成したクリップに対して実行します。2 倍のフレーム数を直接サンプリングするよりはるかに速いです。1 フレームおきに間引くと元のフレームレートに戻せます。4 倍にするにはパス全体を繰り返します。1 つのステージ内で時間アップスケーラーを 2 つ連結すると、別々のパスに分けるより結果が悪くなります。
 
 ## プロンプトのヒント
 

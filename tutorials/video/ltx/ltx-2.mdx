@@ -189,6 +189,16 @@ Generate videos with structural control using IC-LoRAs.
   </Card>
 </CardGroup>
 
+## Temporal upscaling
+
+The LTX-2 templates finish with a spatial upscale pass that doubles the output resolution. A temporal pass with the temporal upscaler doubles the frame rate instead and reduces the smear seen on fast-moving subjects.
+
+Download [ltx-2-temporal-upscaler-x2-1.0.safetensors](https://huggingface.co/Lightricks/LTX-2/blob/main/ltx-2-temporal-upscaler-x2-1.0.safetensors) into `ComfyUI/models/latent_upscale_models/`. Duplicate the template's spatial upscale pass, point its `LatentUpscaleModelLoader` at the temporal upscaler file, and connect the video latent to `LTXVLatentUpsampler`.
+
+The temporal pass runs at twice the clip's frame rate. Add an `LTXVConditioning` node at 48 fps for a 24 fps clip on the positive and negative conditioning of the temporal pass, and set the video output to 48 fps. The doubled frames then cover the same duration, and the audio from the first pass keeps its length.
+
+Run the pass on the finished clip, after generation: sampling twice the frames directly takes much longer. Drop every other frame to return to the original frame rate. For 4x, repeat the whole pass; two temporal upsamplers chained in one stage give worse results than separate passes.
+
 ## Prompting tips
 
 When writing prompts for LTX-2, focus on detailed, chronological descriptions of actions and scenes. Include specific movements, appearances, camera angles, and environmental details in a single flowing paragraph. Start directly with the action and keep descriptions literal and precise.

@@ -2,7 +2,7 @@
 title: "Qwen-Image-2.1: ComfyUI 텍스트-이미지 생성, 이미지 편집 및 2K 출력"
 description: "Qwen-Image-2.1은 하나의 체크포인트로 텍스트-이미지 생성과 지시 기반 편집을 처리하며, ComfyUI에서 네이티브 2K 출력, 알파 채널, 최대 16장의 참조 이미지를 지원합니다."
 sidebarTitle: "Qwen-Image-2.1"
-translationSourceHash: 00beffa8
+translationSourceHash: d44ed701
 translationFrom: tutorials/image/qwen/qwen-image-2-1.mdx
 translationBlockHashes:
   "_intro": 1aac4055
@@ -12,6 +12,7 @@ translationBlockHashes:
   "VAE decoding artifacts": 8c94f042
   "Faster sampling with the Turbo LoRA": 7c22e331
   "Faster sampling with the Lightning LoRA": fa73c3a1
+  "Faster sampling with the DMD2 LoRAs": 3d024304
   "Alpha channel output": d52c962c
 ---
 
@@ -293,6 +294,22 @@ Qwen-Image-2.1 기본 VAE는 디테일이 많은 사실적인 출력에 미세�
 이 LoRA는 `cfg` 1, 4스텝 스케줄로 동작합니다. 모델 카드에 적힌 `1.0, 0.75, 0.5, 0.25` 그리드는 스케줄에 적용되는 지수 시프트(exponential shift)를 거치기 전 값이며, 샘플러가 실제로 사용하는 값이 아닙니다. ComfyUI의 Qwen-Image-2.1 샘플링 설정에는 같은 시프트가 1024x1024 기준으로 들어 있어, `steps`를 4로 두고 템플릿의 `euler`와 `simple`을 그대로 쓰면 증류 시의 스케줄(약 `1.0, 0.857, 0.667, 0.4`)이 재현됩니다. Qwen Image 2.1 서브그래프 노드에서 `steps`를 4로 설정하고 스케줄러는 템플릿 그대로 두세요.
 
 `ManualSigmas` 노드는 실험적이며 입력한 숫자를 그대로 전달하므로, 손으로 만든 스케줄에는 시프트 후 값을 처음부터 넣어야 합니다. ComfyUI의 시프트는 1024x1024 기준으로 맞춰져 있어 출력 크기가 멀어질수록 일치도가 떨어집니다.
+
+## DMD2 LoRA로 더 빠르게 샘플링하기
+
+[linoyts/Qwen-Image-2.1-DMD2-2steps](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-2steps)는 기본 체크포인트용 비공식 2스텝 DMD2 증류 LoRA이고, [linoyts/Qwen-Image-2.1-DMD2-1step](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-1step)는 어댑터 두 개가 들어 있는 1스텝 프리뷰입니다. 두 리포지토리 모두 비상업용 Qwen Research License로 공개되어 있습니다.
+
+| 어댑터 | 파일 | 스케줄 |
+| --- | --- | --- |
+| 2스텝, V1.5 | [pytorch_lora_weights_v1_5.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-2steps/blob/main/pytorch_lora_weights_v1_5.safetensors) | 2스텝, sigmas `1.0, 0.5, 0` |
+| 2스텝, 초기 버전 | [pytorch_lora_weights.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-2steps/blob/main/pytorch_lora_weights.safetensors) | 2스텝, sigmas `1.0, 0.5, 0` |
+| 1스텝 프리뷰 | [qwen21_1step_dual_critic.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-1step/blob/main/qwen21_1step_dual_critic.safetensors), [qwen21_1step_dual_critic_warmstart.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-1step/blob/main/qwen21_1step_dual_critic_warmstart.safetensors) | 1스텝, sigmas `1.0, 0` |
+
+파일을 `ComfyUI/models/loras/`에 받아 샘플러로 이어지는 모델 라인에 `LoraLoaderModelOnly` 노드로 로드하세요.
+
+두 어댑터 모두 `cfg` 1, `euler` 샘플러로 동작합니다. 모델 카드는 고정 sigmas로 학습하며 해상도 시프트를 쓰지 않으므로, 기본 템플릿의 `simple` 스케줄러로는 이 스케줄을 재현할 수 없습니다. Turbo 템플릿의 커스텀 샘플링 경로를 사용하세요. `ManualSigmas`에는 2스텝이면 `1.0, 0.5, 0`, 1스텝이면 `1.0, 0`을 넣고, `KSamplerSelect`는 `euler`, `CFGGuider`는 `cfg` 1로 설정합니다.
+
+V1.5는 초기 버전보다 프롬프트 추종과 편집 충실도가 개선된 새로운 2스텝 버전입니다. 2스텝 어댑터는 작은 편집에 적합하며, 실사 이미지와 큰 편집에는 25스텝 기본 모델을 사용하세요. 1스텝 프리뷰는 실험적이니 간단한 프롬프트에만 사용하세요.
 
 ## 알파 채널 출력
 

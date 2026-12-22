@@ -2,7 +2,7 @@
 title: "Qwen-Image-2.1 en ComfyUI: texto a imagen, edición y salida 2K"
 description: "Un checkpoint de Qwen-Image-2.1 cubre texto a imagen y edición por instrucciones en ComfyUI, con salida 2K, canal alfa y hasta 16 referencias."
 sidebarTitle: "Qwen-Image-2.1"
-translationSourceHash: 00beffa8
+translationSourceHash: d44ed701
 translationFrom: tutorials/image/qwen/qwen-image-2-1.mdx
 translationBlockHashes:
   "_intro": 1aac4055
@@ -12,6 +12,7 @@ translationBlockHashes:
   "VAE decoding artifacts": 8c94f042
   "Faster sampling with the Turbo LoRA": 7c22e331
   "Faster sampling with the Lightning LoRA": fa73c3a1
+  "Faster sampling with the DMD2 LoRAs": 3d024304
   "Alpha channel output": d52c962c
 ---
 
@@ -293,6 +294,22 @@ Los flujos de trabajo base hacen el muestreo en 25 pasos. [Qwen-Image-2.1-Lightn
 El LoRA funciona con `cfg` 1 y una programación de cuatro pasos. Su tarjeta lista una cuadrícula `1.0, 0.75, 0.5, 0.25`, que es la cuadrícula antes del desplazamiento temporal exponencial con el que se construye la programación, no los valores con los que se ejecuta el sampler. Las configuraciones de muestreo de Qwen-Image-2.1 de ComfyUI llevan el mismo desplazamiento, ajustado a 1024x1024, así que `steps` 4 con `euler` y `simple` de la plantilla reproduce allí la programación destilada: aproximadamente `1.0, 0.857, 0.667, 0.4`. Establece `steps` en 4 en el nodo del subgrafo Qwen Image 2.1 y deja el scheduler tal como viene.
 
 Un nodo `ManualSigmas` está marcado como experimental y pasa sus números sin cambios, así que una programación escrita a mano tiene que partir de los valores desplazados. ComfyUI ajusta su desplazamiento a 1024x1024, por lo que la coincidencia se pierde en otros tamaños de salida.
+
+## Muestreo más rápido con los LoRA DMD2
+
+[linoyts/Qwen-Image-2.1-DMD2-2steps](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-2steps) es un LoRA destilado DMD2 no oficial de 2 pasos para el checkpoint base, y [linoyts/Qwen-Image-2.1-DMD2-1step](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-1step) es una vista previa de 1 paso con dos adaptadores. Ambos repositorios se publican bajo la licencia no comercial Qwen Research License.
+
+| Adaptador | Archivo | Programación |
+| --- | --- | --- |
+| 2 pasos, V1.5 | [pytorch_lora_weights_v1_5.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-2steps/blob/main/pytorch_lora_weights_v1_5.safetensors) | 2 pasos, sigmas `1.0, 0.5, 0` |
+| 2 pasos, versión inicial | [pytorch_lora_weights.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-2steps/blob/main/pytorch_lora_weights.safetensors) | 2 pasos, sigmas `1.0, 0.5, 0` |
+| Vista previa de 1 paso | [qwen21_1step_dual_critic.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-1step/blob/main/qwen21_1step_dual_critic.safetensors), [qwen21_1step_dual_critic_warmstart.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-1step/blob/main/qwen21_1step_dual_critic_warmstart.safetensors) | 1 paso, sigmas `1.0, 0` |
+
+Descarga el archivo en `ComfyUI/models/loras/` y cárgalo con un nodo `LoraLoaderModelOnly` en la línea del modelo que alimenta al sampler.
+
+Ambos adaptadores funcionan con `cfg` 1 y el sampler `euler`. Las tarjetas entrenan con sigmas fijas sin desplazamiento de resolución, así que el programador `simple` de la plantilla base no reproduce su programación. Usa la ruta de muestreo personalizada de las plantillas Turbo: `ManualSigmas` con `1.0, 0.5, 0` para 2 pasos o `1.0, 0` para 1 paso, `KSamplerSelect` en `euler` y `CFGGuider` configurado en `cfg` 1.
+
+V1.5 es la versión de 2 pasos más reciente, con mejor adherencia al prompt y fidelidad de edición que la primera. El adaptador de 2 pasos sirve para ediciones pequeñas; para imágenes realistas y ediciones grandes, usa el modelo base de 25 pasos. La vista previa de 1 paso es experimental, así que úsala solo con prompts simples.
 
 ## Salida del canal alpha
 
