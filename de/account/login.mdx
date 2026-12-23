@@ -2,18 +2,20 @@
 title: Bei Ihrem Comfy-Konto anmelden
 sidebarTitle: Anmelden
 description: "Anmeldung bei ComfyUI per E-Mail, Google, GitHub oder SSO, in Comfy Cloud oder der lokalen App, inklusive API-Schlüssel für selbst gehostete Server."
-translationSourceHash: bc45a3f1
+translationSourceHash: 12be7fc2
 translationFrom: account/login.mdx
 translationBlockHashes:
   "_intro": 44dd4e2e
   "Supported login methods": 5155a1b8
   "Sign in with single sign-on (SSO)": 29672a3c
-  "Logging in on Comfy Cloud": dbed147d
+  "Logging in on Comfy Cloud": 75b8dae7
+  "Sign out of all devices": 3d0ed3e6
   "Logging in locally": 517b8d2d
-  "Forgot your password": 17e2e7df
+  "Forgot your password": 2d0ae6b8
   "Troubleshooting login issues": c6d9550e
   "Security tips": 51f3c4c0
 ---
+
 import GetApiKey from "/snippets/de/get-api-key.mdx"
 
 Ihr Comfy-Konto bietet Ihnen Zugriff auf [Partner-Nodes (Partner Node)](/de/tutorials/partner-nodes/overview) und [Cloud-Abonnements](https://www.comfy.org/cloud), sodass Sie Premium-Funktionen und -Dienste auf der gesamten ComfyUI-Plattform nutzen können.
@@ -46,13 +48,21 @@ SSO-Konten können sich noch nicht in der ComfyUI Desktop-App anmelden. Verwende
 
 So greifen Sie auf Ihr Comfy-Konto für ComfyUI in Comfy Cloud zu:
 
-1. Rufen Sie [Comfy Cloud](https://www.comfy.org) auf
-2. Klicken Sie auf **Log in** oder **Sign in**
-3. Wählen Sie Ihre Anmeldemethode:
-   - **E-Mail**: Geben Sie Ihre E-Mail-Adresse und Ihr Passwort ein und klicken Sie dann auf **Log in**
-   - **Google**: Klicken Sie auf die Google-Anmeldeschaltfläche und authentifizieren Sie sich
-   - **GitHub**: Klicken Sie auf die GitHub-Anmeldeschaltfläche und authentifizieren Sie sich
-   - **SSO**: Klicken Sie auf **Continue with SSO** (geben Sie zuerst Ihre E-Mail-Adresse ein oder gehen Sie direkt zu SSO) und schließen Sie die Anmeldung bei Ihrem Identitätsanbieter ab
+1. Rufen Sie [Comfy Cloud](https://cloud.comfy.org) auf. Die Anmeldeseite öffnet sich unter `cloud.comfy.org/cloud/login`.
+2. Wählen Sie Ihre Anmeldemethode:
+   - **Google**: Klicken Sie auf **Mit Google anmelden** und authentifizieren Sie sich
+   - **GitHub**: Klicken Sie auf **Mit Github anmelden** und authentifizieren Sie sich
+   - **SSO**: Klicken Sie auf **Mit SSO fortfahren** und schließen Sie die Anmeldung bei Ihrem Identitätsanbieter ab
+   - **E-Mail**: Klicken Sie auf **Stattdessen E-Mail verwenden**, geben Sie Ihre E-Mail-Adresse und Ihr Passwort ein und klicken Sie dann auf **Anmelden**
+
+## Von allen Geräten abmelden
+
+Wenn Sie sich auf einem Gerät angemeldet haben, das Sie nicht mehr verwenden, etwa einen gemeinsam genutzten oder verlorenen Computer, können Sie alle Sitzungen auf einmal abmelden:
+
+1. Öffnen Sie **Einstellungen** und wählen Sie **Benutzer**.
+2. Klicken Sie auf **Von allen Geräten abmelden**.
+
+Comfy Cloud beendet alle Sitzungen, die bei Ihrem Konto angemeldet sind, einschließlich des Browsers, den Sie gerade verwenden, und leitet Sie zurück zur Anmeldeseite. Die Schaltfläche wird in Comfy Cloud angezeigt, wenn Sie sich über den Browser anmelden; sie wird nicht angezeigt, wenn Sie sich mit einem API-Schlüssel anmelden. Speichern Sie alle noch nicht gespeicherten Arbeiten, bevor Sie fortfahren.
 
 ## Lokal anmelden
 
@@ -124,12 +134,13 @@ Bitte folgen Sie den folgenden Schritten, um einen API-Schlüssel zu beantragen 
 
 Wenn Sie sich nicht mehr an Ihr Passwort erinnern (bei der Anmeldung per E-Mail):
 
-1. Klicken Sie auf der Anmeldeseite auf den Link **Forgot password?**
-2. Geben Sie Ihre registrierte E-Mail-Adresse ein
-3. Prüfen Sie Ihre E-Mails auf Anweisungen zum Zurücksetzen des Passworts
-4. Klicken Sie auf den Link zum Zurücksetzen in der E-Mail
-5. Erstellen Sie ein neues Passwort
-6. Melden Sie sich mit Ihrem neuen Passwort an
+1. Klicken Sie auf der Anmeldeseite auf **Stattdessen E-Mail verwenden**
+2. Klicken Sie auf den Link **Passwort vergessen?**
+3. Geben Sie Ihre registrierte E-Mail-Adresse ein
+4. Prüfen Sie Ihre E-Mails auf Anweisungen zum Zurücksetzen des Passworts
+5. Klicken Sie auf den Link zum Zurücksetzen in der E-Mail
+6. Erstellen Sie ein neues Passwort
+7. Melden Sie sich mit Ihrem neuen Passwort an
 
 ## Anmeldeprobleme beheben
 
