@@ -2,12 +2,12 @@
 title: "MiniMax H3 en ComfyUI: generación de video de pesos abiertos"
 description: "MiniMax H3 de pesos abiertos en ComfyUI: flujos de texto a video, imagen a video y referencia a video, con audio estéreo nativo y aceleración Sage Attention."
 sidebarTitle: "Descripción general"
-translationSourceHash: a233169c
+translationSourceHash: 55d83c6d
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
   "Key features": 8ca92280
-  "Getting started": ced94a98
+  "Getting started": 2b2509ca
   "Choosing the checkpoint precision": 4a53fdf9
   "Workflow index": c798b108
   "Setting the output resolution": 1fda252d
@@ -16,6 +16,7 @@ translationBlockHashes:
   "Sampler and scheduler": 0e6c2466
   "Speeding up generation with Sage Attention": 24cc9a70
   "Speeding up generation with sparse attention": 801c9acf
+  "Speeding up generation with Forecast Cache": 3fda1405
   "Commercial licensing": 201e2de5
 ---
 import UpdateReminder from "/snippets/es/tutorials/update-reminder.mdx";
@@ -47,7 +48,7 @@ Los pesos abiertos de H3 te permiten ejecutar el modelo de forma local. El uso c
 
 ## Primeros pasos
 
-1. Actualizar ComfyUI: las plantillas base T2V/I2V/R2V necesitan **0.30.0+**; Multiframe Reference **0.34.0+**; Fun ControlNet Union, atención dispersa y Model Attention Backend **0.35.0+**; FastH3 **0.36.0+**, FastH3 OmniRef **0.43.0+**
+1. Actualizar ComfyUI: las plantillas base T2V/I2V/R2V necesitan **0.30.0+**; Multiframe Reference **0.34.0+**; Fun ControlNet Union, atención dispersa y Model Attention Backend **0.35.0+**; FastH3 **0.36.0+**, FastH3 OmniRef **0.43.0+**; Forecast Cache **0.50.0+**
 2. **Biblioteca de plantillas** > **Video** > elige un flujo de trabajo de MiniMax H3
 3. Descarga los modelos desde la ventana emergente (decenas de GB; deja tiempo y espacio en disco)
 
@@ -229,6 +230,18 @@ Las llamadas que tienen éxito registran `sparse (<b>, <n>, <h>, <d>), sinks <k>
 Hay tres condiciones que nunca registran nada, incluso con `verbose` activado: las activaciones que no son bfloat16 en la ruta de H3, un `head_dim` distinto de **128** y las frecuencias de rope ausentes se degradan en silencio.
 
 `vsa` está ligado al checkpoint de FastH3. Lee una rama gruesa aprendida de las capas `to_gate_compress` que solo traen esos pesos, así que en cualquier otro checkpoint de H3 el nodo imprime `VSA: the model has no to_gate_compress layers; running the fine stage without the coarse branch` y ejecuta solo la etapa fina. Esa advertencia no depende de `verbose`.
+
+## Acelerar la generación con Forecast Cache
+
+**Forecast Cache** (0.50.0+, experimental) omite llamadas al modelo y predice los pasos omitidos a partir de los últimos calculados. Añádelo entre `UNETLoader` y `BasicGuider`, después de los nodos de LoRA y de atención. Cada ejecución registra una línea en la consola, por ejemplo `ForecastCache - forecast 9/25 model calls (1.56x speedup).`, donde la aceleración es la ratio de llamadas al modelo, no el tiempo real.
+
+| Pasos | Ajustes | Llamadas predichas | Aceleración |
+| --- | --- | --- | --- |
+| 50 | por defecto | 24/50 | 1.92x |
+| 25 | por defecto | 9/25 | 1.56x |
+| 25 | `reuse_threshold` **0.4**, `max_skip` **3** | 13/25 | 2.08x |
+
+En una GPU de 8 GB, un clip de 8 segundos a 864×1184 y 50 pasos mantuvo la VRAM estable en 6.8 GB, y la fila de 25 pasos es el mismo clip a 960×1280. Subir `reuse_threshold` de su valor por defecto **0.2** a **0.4** con `max_skip` **3** emborronó el movimiento (visible en la mano del sujeto); deja `max_skip` en su valor por defecto **2** cuando algo se mueve en el plano. Los pasos anteriores a `start_percent` (**0.15**), los posteriores a `end_percent` (**0.9**) y los tres primeros siempre se calculan.
 
 ## Licencia comercial
 

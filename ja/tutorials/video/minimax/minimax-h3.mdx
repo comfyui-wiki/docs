@@ -2,12 +2,12 @@
 title: "MiniMax H3: ComfyUI オープンウェイトの動画生成"
 description: "ComfyUI でオープンウェイトの MiniMax H3 を使用: テキストから動画、画像から動画、参照から動画のワークフロー、ネイティブステレオオーディオ、Sage Attention による高速化。"
 sidebarTitle: "概要"
-translationSourceHash: a233169c
+translationSourceHash: 55d83c6d
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
   "Key features": 8ca92280
-  "Getting started": ced94a98
+  "Getting started": 2b2509ca
   "Choosing the checkpoint precision": 4a53fdf9
   "Workflow index": c798b108
   "Setting the output resolution": 1fda252d
@@ -16,6 +16,7 @@ translationBlockHashes:
   "Sampler and scheduler": 0e6c2466
   "Speeding up generation with Sage Attention": 24cc9a70
   "Speeding up generation with sparse attention": 801c9acf
+  "Speeding up generation with Forecast Cache": 3fda1405
   "Commercial licensing": 201e2de5
 ---
 
@@ -48,7 +49,7 @@ H3 のオープンウェイトはローカルで実行できます。ローカ�
 
 ## はじめに
 
-1. ComfyUI を更新: 基本 T2V/I2V/R2V テンプレートは **0.30.0+**、マルチフレーム参照 **0.34.0+**、Fun ControlNet Union・スパースアテンション・Model Attention Backend **0.35.0+**、FastH3 **0.36.0+**、FastH3 OmniRef **0.43.0+**
+1. ComfyUI を更新: 基本 T2V/I2V/R2V テンプレートは **0.30.0+**、マルチフレーム参照 **0.34.0+**、Fun ControlNet Union・スパースアテンション・Model Attention Backend **0.35.0+**、FastH3 **0.36.0+**、FastH3 OmniRef **0.43.0+**、Forecast Cache **0.50.0+**
 2. **テンプレートライブラリ** > **ビデオ** > MiniMax H3 ワークフローを選択
 3. ポップアップからモデルをダウンロード（数十 GB、時間とディスクを確保）
 
@@ -230,6 +231,18 @@ dense のままになる呼び出しは `dense (<n> tokens): <reason>` または
 `verbose` をオンにしてもログが出ない条件が 3 つあります。H3 経路の活性化が bfloat16 でない、`head_dim` が **128** でない、rope 周波数が無い場合で、いずれも黙って dense に戻ります。
 
 `vsa` は FastH3 チェックポイントに紐づきます。そのウェイトだけが持つ `to_gate_compress` 層が供給する粗いブランチを読むため、他の H3 チェックポイントではノードが `VSA: the model has no to_gate_compress layers; running the fine stage without the coarse branch` を出力し、細かい段階だけを実行します。この警告は `verbose` では制御されません。
+
+## Forecast Cache による生成の高速化
+
+**Forecast Cache**（0.50.0+、実験的）は一部のモデル呼び出しをスキップし、スキップしたステップを直近の計算結果から予測します。`UNETLoader` と `BasicGuider` の間、LoRA と attention ノードの後ろに追加します。実行ごとにコンソールへ 1 行のログが出ます（例: `ForecastCache - forecast 9/25 model calls (1.56x speedup).`）。この高速化率はモデル呼び出し回数の比で、実時間の比ではありません。
+
+| ステップ数 | 設定 | 予測された呼び出し数 | 高速化率 |
+| --- | --- | --- | --- |
+| 50 | 既定 | 24/50 | 1.92x |
+| 25 | 既定 | 9/25 | 1.56x |
+| 25 | `reuse_threshold` **0.4**、`max_skip` **3** | 13/25 | 2.08x |
+
+8 GB の GPU で、864×1184・50 ステップの 8 秒クリップは VRAM が 6.8 GB で安定し、25 ステップの行は同じ長さの 960×1280 のクリップです。`reuse_threshold` を既定の **0.2** から **0.4**、`max_skip` を **3** に上げると動きにスメアが発生しました（被写体の手に見えます）。動きのあるショットでは `max_skip` を既定の **2** のままにしてください。`start_percent`（既定 **0.15**）より前、`end_percent`（既定 **0.9**）以降、および最初の 3 ステップは常に計算されます。
 
 ## 商用ライセンス
 

@@ -2,12 +2,12 @@
 title: "MiniMax H3：ComfyUI 开放权重视频生成"
 description: "在 ComfyUI 中使用开放权重的 MiniMax H3：文生视频、图生视频与参考生视频工作流，支持原生立体声音频与 Sage Attention 加速。"
 sidebarTitle: "概述"
-translationSourceHash: a233169c
+translationSourceHash: 55d83c6d
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
   "Key features": 8ca92280
-  "Getting started": ced94a98
+  "Getting started": 2b2509ca
   "Choosing the checkpoint precision": 4a53fdf9
   "Workflow index": c798b108
   "Setting the output resolution": 1fda252d
@@ -16,6 +16,7 @@ translationBlockHashes:
   "Sampler and scheduler": 0e6c2466
   "Speeding up generation with Sage Attention": 24cc9a70
   "Speeding up generation with sparse attention": 801c9acf
+  "Speeding up generation with Forecast Cache": 3fda1405
   "Commercial licensing": 201e2de5
 ---
 
@@ -48,7 +49,7 @@ H3 的开放权重可在本地运行。对本地生成的输出进行商业使�
 
 ## 入门
 
-1. 更新 ComfyUI：基础 T2V/I2V/R2V 模板需 **0.30.0+**；多帧参考 **0.34.0+**；Fun ControlNet Union、稀疏注意力与 Model Attention Backend **0.35.0+**；FastH3 **0.36.0+**，FastH3 OmniRef **0.43.0+**
+1. 更新 ComfyUI：基础 T2V/I2V/R2V 模板需 **0.30.0+**；多帧参考 **0.34.0+**；Fun ControlNet Union、稀疏注意力与 Model Attention Backend **0.35.0+**；FastH3 **0.36.0+**，FastH3 OmniRef **0.43.0+**；Forecast Cache **0.50.0+**
 2. **模板库** > **视频** > 选择 MiniMax H3 工作流
 3. 按弹窗下载模型（数十 GB，预留时间与磁盘）
 
@@ -230,6 +231,18 @@ FastH3 用 **`vsa`**、`keep_percent` **10**；见 [FastH3 页面](/zh/tutorials
 有三种情况即使打开 `verbose` 也不会输出日志：H3 路径上的激活值不是 bfloat16、`head_dim` 不是 **128**、缺少 rope 频率，都会静默退回稠密。
 
 `vsa` 绑定在 FastH3 检查点上。它要读取只有该权重才有的 `to_gate_compress` 层提供的粗粒度分支，所以在其他 H3 检查点上节点会输出 `VSA: the model has no to_gate_compress layers; running the fine stage without the coarse branch`，只跑细粒度阶段。该警告不受 `verbose` 控制。
+
+## 使用 Forecast Cache 加速生成
+
+**Forecast Cache**（0.50.0+，实验性）会跳过部分模型调用，并根据最近几次实际计算预测被跳过的步骤。在 `UNETLoader` 与 `BasicGuider` 之间加入此节点，位置在 LoRA 与 attention 节点之后。每次运行控制台会输出一行日志，例如 `ForecastCache - forecast 9/25 model calls (1.56x speedup).`，其中的加速比是模型调用次数之比，不是实际耗时之比。
+
+| 步数 | 设置 | 预测的调用数 | 加速比 |
+| --- | --- | --- | --- |
+| 50 | 默认 | 24/50 | 1.92x |
+| 25 | 默认 | 9/25 | 1.56x |
+| 25 | `reuse_threshold` **0.4**，`max_skip` **3** | 13/25 | 2.08x |
+
+在 8 GB 显卡上，8 秒片段以 864×1184、50 步运行时显存稳定在 6.8 GB；表格中 25 步那一行是同样长度、960×1280 的片段。把 `reuse_threshold` 从默认 **0.2** 调到 **0.4** 并把 `max_skip` 设为 **3** 会产生拖影（主体手部可见）；画面有运动时保持 `max_skip` 为默认的 **2**。`start_percent`（默认 **0.15**）之前、`end_percent`（默认 **0.9**）之后，以及前三步始终会实际计算。
 
 ## 商业许可
 

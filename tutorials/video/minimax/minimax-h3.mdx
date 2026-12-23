@@ -33,7 +33,7 @@ H3's open weights let you run the model locally. Commercial use of locally gener
 
 ## Getting started
 
-1. Update ComfyUI: base T2V/I2V/R2V templates need **0.30.0+**; Multiframe Reference **0.34.0+**; Fun ControlNet Union, sparse attention, and Model Attention Backend **0.35.0+**; FastH3 **0.36.0+**, FastH3 OmniRef **0.43.0+**
+1. Update ComfyUI: base T2V/I2V/R2V templates need **0.30.0+**; Multiframe Reference **0.34.0+**; Fun ControlNet Union, sparse attention, and Model Attention Backend **0.35.0+**; FastH3 **0.36.0+**, FastH3 OmniRef **0.43.0+**; Forecast Cache **0.50.0+**
 2. **Template Library** > **Video** > pick a MiniMax H3 workflow
 3. Download models from the pop-up (tens of GB; allow time and disk space)
 
@@ -215,6 +215,18 @@ Calls that succeed log `sparse (<b>, <n>, <h>, <d>), sinks <k>/<q>` or `sparse p
 Three conditions never log, even with `verbose` on: activations that are not bfloat16 on the H3 path, a `head_dim` other than **128**, and missing rope frequencies all fall back silently.
 
 `vsa` is bound to the FastH3 checkpoint. It reads a learned coarse branch from `to_gate_compress` layers that only those weights carry, so on any other H3 checkpoint the node prints `VSA: the model has no to_gate_compress layers; running the fine stage without the coarse branch` and runs the fine stage alone. That warning is not gated by `verbose`.
+
+## Speeding up generation with Forecast Cache
+
+**Forecast Cache** (0.50.0+, experimental) skips model calls and forecasts the skipped steps from the last computed ones. Add it between `UNETLoader` and `BasicGuider`, after the LoRA and attention nodes. The console logs one line per run, for example `ForecastCache - forecast 9/25 model calls (1.56x speedup).`, where the speedup is the call ratio rather than wall-clock time.
+
+| Steps | Settings | Calls forecast | Speedup |
+| --- | --- | --- | --- |
+| 50 | defaults | 24/50 | 1.92x |
+| 25 | defaults | 9/25 | 1.56x |
+| 25 | `reuse_threshold` **0.4**, `max_skip` **3** | 13/25 | 2.08x |
+
+On an 8 GB GPU, an 8-second clip at 864×1184 and 50 steps held VRAM steady at 6.8 GB, and the 25-step row is the same clip length at 960×1280. Raising `reuse_threshold` from its default **0.2** to **0.4** with `max_skip` **3** smeared motion, visible on the subject's hand; keep `max_skip` at the default **2** when parts of the shot move. Steps before `start_percent` (**0.15**), steps from `end_percent` (**0.9**) on, and the first three steps are always computed.
 
 ## Commercial licensing
 

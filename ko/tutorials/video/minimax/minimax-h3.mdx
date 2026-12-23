@@ -2,12 +2,12 @@
 title: "MiniMax H3: ComfyUI 오픈 가중치 비디오 생성"
 description: "ComfyUI에서 오픈 가중치 MiniMax H3 사용: 텍스트 기반, 이미지 기반, 레퍼런스 기반 비디오 워크플로와 네이티브 스테레오 오디오, Sage Attention 가속."
 sidebarTitle: "개요"
-translationSourceHash: a233169c
+translationSourceHash: 55d83c6d
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
   "Key features": 8ca92280
-  "Getting started": ced94a98
+  "Getting started": 2b2509ca
   "Choosing the checkpoint precision": 4a53fdf9
   "Workflow index": c798b108
   "Setting the output resolution": 1fda252d
@@ -16,6 +16,7 @@ translationBlockHashes:
   "Sampler and scheduler": 0e6c2466
   "Speeding up generation with Sage Attention": 24cc9a70
   "Speeding up generation with sparse attention": 801c9acf
+  "Speeding up generation with Forecast Cache": 3fda1405
   "Commercial licensing": 201e2de5
 ---
 
@@ -48,7 +49,7 @@ H3의 오픈 가중치는 로컬에서 실행할 수 있습니다. 로컬에서 
 
 ## 시작하기
 
-1. ComfyUI 업데이트: 기본 T2V/I2V/R2V 템플릿 **0.30.0+**, 멀티프레임 레퍼런스 **0.34.0+**, Fun ControlNet Union·스파스 어텐션·Model Attention Backend **0.35.0+**, FastH3 **0.36.0+**, FastH3 OmniRef **0.43.0+**
+1. ComfyUI 업데이트: 기본 T2V/I2V/R2V 템플릿 **0.30.0+**, 멀티프레임 레퍼런스 **0.34.0+**, Fun ControlNet Union·스파스 어텐션·Model Attention Backend **0.35.0+**, FastH3 **0.36.0+**, FastH3 OmniRef **0.43.0+**, Forecast Cache **0.50.0+**
 2. **템플릿 라이브러리** > **비디오** > MiniMax H3 워크플로 선택
 3. 팝업에서 모델 다운로드(수십 GB, 시간·디스크 확보)
 
@@ -230,6 +231,18 @@ dense로 남는 호출은 `dense (<n> tokens): <reason>` 또는 `dense (<b>, <n>
 `verbose`를 켜도 로그가 없는 경우가 세 가지 있습니다. H3 경로의 활성값이 bfloat16이 아니거나, `head_dim`이 **128**이 아니거나, rope 주파수가 없으면 조용히 dense로 돌아갑니다.
 
 `vsa`는 FastH3 체크포인트에 묶여 있습니다. 해당 가중치에만 있는 `to_gate_compress` 레이어가 주는 거친 브랜치를 읽기 때문에, 다른 H3 체크포인트에서는 노드가 `VSA: the model has no to_gate_compress layers; running the fine stage without the coarse branch`를 출력하고 세밀 단계만 실행합니다. 이 경고는 `verbose`와 무관합니다.
+
+## Forecast Cache로 생성 가속
+
+**Forecast Cache**(0.50.0+, 실험적)는 일부 모델 호출을 건너뛰고 건너뛴 단계를 최근 계산 결과에서 예측합니다. `UNETLoader`와 `BasicGuider` 사이, LoRA와 attention 노드 뒤에 추가합니다. 실행할 때마다 콘솔에 한 줄 로그가 출력됩니다(예: `ForecastCache - forecast 9/25 model calls (1.56x speedup).`). 이 가속률은 모델 호출 횟수의 비율이며 실제 소요 시간의 비율은 아닙니다.
+
+| 단계 수 | 설정 | 예측된 호출 수 | 가속률 |
+| --- | --- | --- | --- |
+| 50 | 기본값 | 24/50 | 1.92x |
+| 25 | 기본값 | 9/25 | 1.56x |
+| 25 | `reuse_threshold` **0.4**, `max_skip` **3** | 13/25 | 2.08x |
+
+8GB GPU에서 864×1184·50단계의 8초 클립은 VRAM이 6.8GB로 유지되었고, 25단계 행은 같은 길이의 960×1280 클립입니다. `reuse_threshold`를 기본값 **0.2**에서 **0.4**로, `max_skip`을 **3**으로 올리면 움직임이 번집니다(피사체의 손에서 보입니다). 움직임이 있는 장면에서는 `max_skip`을 기본값 **2**로 두세요. `start_percent`(기본 **0.15**) 이전, `end_percent`(기본 **0.9**) 이후, 그리고 처음 세 단계는 항상 실제로 계산됩니다.
 
 ## 상업적 라이선스
 

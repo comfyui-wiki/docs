@@ -2,12 +2,12 @@
 title: "MiniMax H3 в ComfyUI: генерация видео с открытыми весами"
 description: "Открытая модель MiniMax H3 в ComfyUI: рабочие процессы текст в видео, изображение в видео и видео по референсу, нативное стереоаудио и ускорение Sage Attention."
 sidebarTitle: "Обзор"
-translationSourceHash: a233169c
+translationSourceHash: 55d83c6d
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
   "Key features": 8ca92280
-  "Getting started": ced94a98
+  "Getting started": 2b2509ca
   "Choosing the checkpoint precision": 4a53fdf9
   "Workflow index": c798b108
   "Setting the output resolution": 1fda252d
@@ -16,6 +16,7 @@ translationBlockHashes:
   "Sampler and scheduler": 0e6c2466
   "Speeding up generation with Sage Attention": 24cc9a70
   "Speeding up generation with sparse attention": 801c9acf
+  "Speeding up generation with Forecast Cache": 3fda1405
   "Commercial licensing": 201e2de5
 ---
 
@@ -48,7 +49,7 @@ import UpdateReminder from "/snippets/ru/tutorials/update-reminder.mdx";
 
 ## Начало работы
 
-1. Обновите ComfyUI: базовым шаблонам T2V/I2V/R2V требуется версия **0.30.0+**; Multiframe Reference требует **0.34.0+**; Fun ControlNet Union, разреженное внимание и Бэкенд внимания модели требуют **0.35.0+**; FastH3 требует **0.36.0+**, FastH3 OmniRef требует **0.43.0+**
+1. Обновите ComfyUI: базовым шаблонам T2V/I2V/R2V требуется версия **0.30.0+**; Multiframe Reference требует **0.34.0+**; Fun ControlNet Union, разреженное внимание и Бэкенд внимания модели требуют **0.35.0+**; FastH3 требует **0.36.0+**, FastH3 OmniRef требует **0.43.0+**; Forecast Cache требует **0.50.0+**
 2. **Template Library** > **Video** > выберите рабочий процесс MiniMax H3
 3. Скачайте модели из всплывающего окна (десятки ГБ; понадобятся время и место на диске)
 
@@ -230,6 +231,18 @@ FastH3 использует **`vsa`** при `keep_percent` **10**; см. [ст�
 Три условия никогда не попадают в журнал, даже при включённом `verbose`: активации, которые не являются bfloat16 на пути H3, `head_dim`, отличный от **128**, и отсутствующие частоты rope. Во всех этих случаях происходит тихий откат к плотному режиму.
 
 `vsa` привязан к чекпойнту FastH3. Он читает обученную грубую ветвь из слоёв `to_gate_compress`, которые несут только эти веса, поэтому на любом другом чекпойнте H3 узел выводит `VSA: the model has no to_gate_compress layers; running the fine stage without the coarse branch` и выполняет только тонкую стадию. Это предупреждение не зависит от `verbose`.
+
+## Ускорение генерации с помощью Forecast Cache
+
+**Forecast Cache** (0.50.0+, экспериментальный) пропускает вызовы модели и предсказывает пропущенные шаги по последним вычисленным. Добавьте его между `UNETLoader` и `BasicGuider`, после узлов LoRA и attention. Каждый запуск пишет в консоль одну строку, например `ForecastCache - forecast 9/25 model calls (1.56x speedup).` В этой строке ускорение считается как отношение числа вызовов модели, а не реальное время.
+
+| Шаги | Настройки | Предсказанные вызовы | Ускорение |
+| --- | --- | --- | --- |
+| 50 | по умолчанию | 24/50 | 1.92x |
+| 25 | по умолчанию | 9/25 | 1.56x |
+| 25 | `reuse_threshold` **0.4**, `max_skip` **3** | 13/25 | 2.08x |
+
+На GPU с 8 ГБ 8-секундный ролик 864×1184 на 50 шагах держал видеопамять на уровне 6.8 ГБ; строка на 25 шагах относится к ролику той же длины в 960×1280. Если поднять `reuse_threshold` с значения по умолчанию **0.2** до **0.4** при `max_skip` **3**, движение смазывается (это видно по руке персонажа); оставляйте `max_skip` на значении по умолчанию **2**, когда в кадре есть движение. Шаги до `start_percent` (**0.15**), от `end_percent` (**0.9**) и первые три шага всегда вычисляются.
 
 ## Коммерческое лицензирование
 
