@@ -3,7 +3,7 @@ title: "Precios de los Nodos asociados"
 description: "Precios en créditos de los Nodos asociados de cada proveedor (Anthropic, OpenAI, Kling, Luma), por modelo, tipo de token y tipo de generación."
 sidebarTitle: "Precios"
 mode: "wide"
-translationSourceHash: 3ea72098
+translationSourceHash: 32a3d205
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -23,7 +23,7 @@ translationBlockHashes:
   "Hi3D": 2bd7f647
   "Higgsfield": eed76dcb
   "Hitpaw": 320c0537
-  "Ideogram": 32233375
+  "Ideogram": cfaf1f8e
   "Krea": 5cd8e461
   "Kling": 7415c0b0
   "Lightricks": 576c4fd2
@@ -946,13 +946,13 @@ Créditos totales = **(créditos / s) × duración del video**. Las tarifas depe
 
 | Nodo                                         | Calidad  | Créditos / imagen |
 | :------------------------------------------- | :------- | :---------------- |
-| Ideogram 4.5 Text to Image                   | very_low | 2.41            |
 | Ideogram 4.5 Text to Image                   | low      | 9.05            |
 | Ideogram 4.5 Text to Image                   | medium   | 18.1            |
-| Ideogram 4.5 Text to Image                   | high     | 60.35           |
+| Ideogram 4.5 Text to Image                   | high     | 30.17           |
+| Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | very_low | 2.41            |
 | Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | low      | 9.05            |
 | Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | medium   | 18.1            |
-| Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | high     | 60.35           |
+| Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | high     | 66.38           |
 
 **Ideogram 4.6** factura texto a imagen por calidad y tamaño de salida: los preajustes 1K y 2K comparten tarifa y 4K cuesta más.
 
@@ -987,6 +987,12 @@ Edit y Precise Edit usan las mismas tarifas. Una salida de como máximo 4,194,30
 | Ideogram Vector Generate SVG | high    | No                     | 60.35          |
 | Ideogram Vector Generate SVG | high    | Sí                     | 96.55          |
 | Ideogram Vector Image to SVG | —       | —                      | 30.17          |
+
+| Nodo              | Créditos / capa |
+| :----------------- | :---------------: |
+| Ideogram Layerize | 9.05            |
+
+**Ideogram Layerize** factura por cada capa de la ejecución. Añade `at most 10 layers` al prompt para limitar el número de capas.
 
 ## Krea
 

@@ -886,13 +886,13 @@ Total credits = **(credits / sec) × video duration**. Rates depend on input FPS
 
 | Node                                         | quality  | Credits / image |
 | :------------------------------------------- | :------- | :-------------- |
-| Ideogram 4.5 Text to Image                   | very_low | 2.41            |
 | Ideogram 4.5 Text to Image                   | low      | 9.05            |
 | Ideogram 4.5 Text to Image                   | medium   | 18.1            |
-| Ideogram 4.5 Text to Image                   | high     | 60.35           |
+| Ideogram 4.5 Text to Image                   | high     | 30.17           |
+| Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | very_low | 2.41            |
 | Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | low      | 9.05            |
 | Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | medium   | 18.1            |
-| Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | high     | 60.35           |
+| Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | high     | 66.38           |
 
 **Ideogram 4.6** bills text to image by quality and output size: the 1K and 2K presets share one rate, 4K costs more.
 
@@ -927,6 +927,12 @@ Edit and Precise Edit use the same rates. An output of at most 4,194,304 pixels,
 | Ideogram Vector Generate SVG | high    | No               | 60.35         |
 | Ideogram Vector Generate SVG | high    | Yes              | 96.55         |
 | Ideogram Vector Image to SVG | —       | —                | 30.17         |
+
+| Node              | Credits / layer |
+| :----------------- | :---------------: |
+| Ideogram Layerize | 9.05            |
+
+**Ideogram Layerize** bills for each layer in the run. Add `at most 10 layers` to the prompt to cap the layer count.
 
 ## Krea
 

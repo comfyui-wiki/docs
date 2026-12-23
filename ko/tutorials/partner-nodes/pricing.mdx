@@ -3,7 +3,7 @@ title: "Partner Node 가격"
 description: "Anthropic, OpenAI, Kling, Luma 등 모든 제공업체의 Partner Node 크레딧 가격을 모델, 토큰 유형, 생성 유형별로 구분합니다."
 sidebarTitle: "가격 정책"
 mode: "wide"
-translationSourceHash: 3ea72098
+translationSourceHash: 32a3d205
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -23,7 +23,7 @@ translationBlockHashes:
   "Hi3D": 2bd7f647
   "Higgsfield": eed76dcb
   "Hitpaw": 320c0537
-  "Ideogram": 32233375
+  "Ideogram": cfaf1f8e
   "Krea": 5cd8e461
   "Kling": 7415c0b0
   "Lightricks": 576c4fd2
@@ -946,13 +946,13 @@ HeyGen Video 1.0 클립은 5~30초이며 초 단위로 청구됩니다. 초당 �
 
 | 노드                                         | 품질     | 크레딧 / 이미지 |
 | :------------------------------------------- | :------- | :-------------- |
-| Ideogram 4.5 Text to Image                   | very_low | 2.41            |
 | Ideogram 4.5 Text to Image                   | low      | 9.05            |
 | Ideogram 4.5 Text to Image                   | medium   | 18.1            |
-| Ideogram 4.5 Text to Image                   | high     | 60.35           |
+| Ideogram 4.5 Text to Image                   | high     | 30.17           |
+| Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | very_low | 2.41            |
 | Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | low      | 9.05            |
 | Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | medium   | 18.1            |
-| Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | high     | 60.35           |
+| Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | high     | 66.38           |
 
 **Ideogram 4.6**의 텍스트→이미지는 품질과 출력 크기로 과금됩니다. 1K와 2K 프리셋은 같은 가격이고 4K는 더 비쌉니다.
 
@@ -987,6 +987,12 @@ HeyGen Video 1.0 클립은 5~30초이며 초 단위로 청구됩니다. 초당 �
 | Ideogram Vector Generate SVG                 | high     | 없음        | 60.35        |
 | Ideogram Vector Generate SVG                 | high     | 있음        | 96.55        |
 | Ideogram Vector Image to SVG                 | —        | —           | 30.17        |
+
+| 노드              | 크레딧 / 레이어 |
+| :----------------- | :---------------: |
+| Ideogram Layerize | 9.05            |
+
+**Ideogram Layerize**는 실행에서 생성되는 레이어마다 과금합니다. 프롬프트에 `at most 10 layers`를 추가하면 레이어 수를 제한할 수 있습니다.
 
 ## Krea
 

@@ -3,7 +3,7 @@ title: "Preise für Partner-Nodes"
 description: "Preise für Partner-Nodes in Credits: alle Anbieter wie Anthropic, OpenAI, Kling und Luma, aufgeschlüsselt nach Modell, Token-Typ und Generierungstyp."
 sidebarTitle: "Preise"
 mode: "wide"
-translationSourceHash: 3ea72098
+translationSourceHash: 32a3d205
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -23,7 +23,7 @@ translationBlockHashes:
   "Hi3D": 2bd7f647
   "Higgsfield": eed76dcb
   "Hitpaw": 320c0537
-  "Ideogram": 32233375
+  "Ideogram": cfaf1f8e
   "Krea": 5cd8e461
   "Kling": 7415c0b0
   "Lightricks": 576c4fd2
@@ -945,13 +945,13 @@ Credits insgesamt = **(Credits / Sek.) × Videodauer**. Die Sätze hängen von d
 
 | Node                                         | Qualität | Credits / Bild |
 | :------------------------------------------- | :------- | :-------------: |
-| Ideogram 4.5 Text to Image                   | very_low | 2.41            |
 | Ideogram 4.5 Text to Image                   | low      | 9.05            |
 | Ideogram 4.5 Text to Image                   | medium   | 18.1            |
-| Ideogram 4.5 Text to Image                   | high     | 60.35           |
+| Ideogram 4.5 Text to Image                   | high     | 30.17           |
+| Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | very_low | 2.41            |
 | Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | low      | 9.05            |
 | Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | medium   | 18.1            |
-| Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | high     | 60.35           |
+| Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | high     | 66.38           |
 
 **Ideogram 4.6** rechnet Text zu Bild nach Qualität und Ausgabeformat ab: Die Presets 1K und 2K haben denselben Satz, 4K kostet mehr.
 
@@ -986,6 +986,12 @@ Edit und Precise Edit verwenden dieselben Sätze. Eine Ausgabe mit höchstens 4.
 | Ideogram Vector Generate SVG | high     | No             | 60.35         |
 | Ideogram Vector Generate SVG | high     | Yes            | 96.55         |
 | Ideogram Vector Image to SVG | –        | –              | 30.17         |
+
+| Node              | Credits / Ebene |
+| :----------------- | :---------------: |
+| Ideogram Layerize | 9.05            |
+
+**Ideogram Layerize** rechnet jede Ebene einer Ausführung ab. Mit `at most 10 layers` im Prompt lässt sich die Ebenenzahl begrenzen.
 
 ## Krea
 
