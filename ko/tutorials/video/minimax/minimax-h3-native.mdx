@@ -2,13 +2,13 @@
 title: "MiniMax H3: ComfyUI 네이티브 T2V·I2V·R2V 워크플로"
 description: "ComfyUI에서 MiniMax H3 네이티브 비디오 워크플로 실행: T2V·I2V·R2V 템플릿과 가이드 고정, 잠재 노이즈 마스크."
 sidebarTitle: "네이티브 워크플로"
-translationSourceHash: c3880c03
+translationSourceHash: a1196a6b
 translationFrom: tutorials/video/minimax/minimax-h3-native.mdx
 translationBlockHashes:
   "_intro": dde651e5
-  "MiniMax H3 Text to Video (T2V)": 78f47079
+  "MiniMax H3 Text to Video (T2V)": eb2974d8
   "MiniMax H3 Image to Video (I2V)": 1f81423d
-  "MiniMax H3 Reference to Video (R2V)": 45caa77a
+  "MiniMax H3 Reference to Video (R2V)": 6234b956
   "Advanced workflows with the native nodes": b1299fd7
 ---
 
@@ -73,7 +73,7 @@ ComfyUI/
 2. **한 블록**: 샷, 카메라, 대사, SFX, 음악을 같은 블록에
 3. **해상도**: 16:9 네이티브 **1344×768**(단변 768px); **32** 배수
 4. **길이**: 24fps **17k+5** 그리드
-5. **첫/끝 프레임**: `MiniMaxH3ImageToVideo` `first_frame`/`last_frame`으로 FL2VA
+5. **참조 비디오 샘플링**: 텍스트 인코더는 참조 비디오를 **2 fps**(24 fps 기준 12프레임마다)로 타임스탬프와 함께 샘플링합니다. `vae`를 연결하면 확산 모델은 잘린 클립을 전체 프레임의 latent로 받습니다. 짧은 동작(손이 휴대폰을 드는 모습, 입 모양)은 샘플링된 프레임 사이에 빠질 수 있으니 프롬프트에 적으세요
 6. **Turbo**: 기본 **20** 스텝; `turbo_mode` **8** 스텝 Lightning LoRA(빠름, 모션/오디오 약간 soft). 모션 품질은 **25** 등. 빠른 동작과 카메라 무브는 짧은 turbo 스케줄에서 가장 먼저 뭉개집니다. 정지 샷이 아니라 실제 움직임이 있는 클립에서 스텝 수를 비교하세요
 
 공식 기본 가이드: [프롬프트 가이드](/ko/tutorials/video/minimax/minimax-h3-prompt-guide).
@@ -219,15 +219,16 @@ ComfyUI/
 2. **역할**: 각 참조가 정체성, 스타일, 모션, 카메라, 목소리 중 무엇을 담당하는지
 3. **한도**: 이미지 **9**, 비디오 **3**, 독립 오디오 **3**
 4. **비디오 FPS와 길이**: **24fps**로 읽고 메타데이터는 쓰지 않으므로 먼저 프레임레이트를 변환하세요. 참조 비디오는 생성 `length`에 맞춰 잘리므로, 5초 생성에 15초 참조를 넣으면 앞 5초만 쓰입니다. 대응 사운드트랙은 잘리지 않고 전체 길이로 들어갑니다
-5. **비디오 사운드**: 화면과 사운드트랙 분리; `ref_video_audio_N` ↔ `ref_video_N` 없으면 `<Audio N>` 참조로 쓰이지 않음
-6. **오디오 번호**: 비디오 사운드트랙이 먼저 `<Audio N>`, 이후 독립 클립; 화면 번호와 독립
-7. **VAE**: 비디오 사운드트랙 `vae`+`audio_vae`; 독립 오디오 `audio_vae`만
-8. **오디오 용도**: 예 `use <Audio 1> exactly as it is` / `follow the timbre of <Audio 2>`
-9. **목소리**: Audio 참조는 음색이지 대사 아님; 연기 명시; 엄격하면 화자당 1 Audio 참조
-10. **`ref_image_size`**: 기본 **`match`**. **`max`** 단변 2048·느림·작은 파일 확대 안 함; 필요 시 2048 단변·32 배수로 사전 스케일
-11. **가중치**: R2V **`ref2va`**, T2V/I2V **`fl2va`** 아님
-12. **Turbo**: 선택 **4** 스텝 Lightning(빠름, 참조 약함); 밀착 참조 **20–25** 스텝
-13. **스타일 LoRA**: 참조와 경쟁; 기본 schedule 강도 ~**0.5**
+5. **참조 비디오 샘플링**: 텍스트 인코더는 참조 비디오를 타임스탬프와 함께 **2 fps**로 읽고, 확산 모델은 클립 전체를 latent로 받습니다. 0.5초 미만의 동작(손이 휴대폰을 드는 모습, 입 모양)은 샘플링된 프레임 사이에 빠질 수 있으니 프롬프트에 적으세요
+6. **비디오 사운드**: 화면과 사운드트랙 분리; `ref_video_audio_N` ↔ `ref_video_N` 없으면 `<Audio N>` 참조로 쓰이지 않음
+7. **오디오 번호**: 비디오 사운드트랙이 먼저 `<Audio N>`, 이후 독립 클립; 화면 번호와 독립
+8. **VAE**: 비디오 사운드트랙 `vae`+`audio_vae`; 독립 오디오 `audio_vae`만
+9. **오디오 용도**: 예 `use <Audio 1> exactly as it is` / `follow the timbre of <Audio 2>`
+10. **목소리**: Audio 참조는 음색이지 대사 아님; 연기 명시; 엄격하면 화자당 1 Audio 참조
+11. **`ref_image_size`**: 기본 **`match`**. **`max`** 단변 2048·느림·작은 파일 확대 안 함; 필요 시 2048 단변·32 배수로 사전 스케일
+12. **가중치**: R2V **`ref2va`**, T2V/I2V **`fl2va`** 아님
+13. **Turbo**: 선택 **4** 스텝 Lightning(빠름, 참조 약함); 밀착 참조 **20–25** 스텝
+14. **스타일 LoRA**: 참조와 경쟁; 기본 schedule 강도 ~**0.5**
 
 공식 ref 가이드: [프롬프트 가이드](/ko/tutorials/video/minimax/minimax-h3-prompt-guide).
 

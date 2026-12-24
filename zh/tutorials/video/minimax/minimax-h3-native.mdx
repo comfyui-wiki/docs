@@ -2,13 +2,13 @@
 title: "MiniMax H3：ComfyUI 原生文生视频、图生视频与参考生视频工作流"
 description: "在 ComfyUI 中运行 MiniMax H3 原生视频工作流：文生视频、图生视频与参考生视频三个模板，含帧锚定与潜在噪声蒙版。"
 sidebarTitle: "原生工作流"
-translationSourceHash: c3880c03
+translationSourceHash: a1196a6b
 translationFrom: tutorials/video/minimax/minimax-h3-native.mdx
 translationBlockHashes:
   "_intro": dde651e5
-  "MiniMax H3 Text to Video (T2V)": 78f47079
+  "MiniMax H3 Text to Video (T2V)": eb2974d8
   "MiniMax H3 Image to Video (I2V)": 1f81423d
-  "MiniMax H3 Reference to Video (R2V)": 45caa77a
+  "MiniMax H3 Reference to Video (R2V)": 6234b956
   "Advanced workflows with the native nodes": b1299fd7
 ---
 本页涵盖三个基础 MiniMax H3 模板及原生节点高级技巧。能力与模板选择见 [MiniMax H3 概览](/zh/tutorials/video/minimax/minimax-h3)。
@@ -72,7 +72,7 @@ ComfyUI/
 2. **一块写完**：镜头、运镜、对白、音效、音乐放在同一提示词块
 3. **分辨率**：16:9 原生 **1344×768**（短边 768px）；对齐 **32** 倍数
 4. **时长**：24fps 下对齐 **17k+5** 帧网格
-5. **首尾帧**：在 `MiniMaxH3ImageToVideo` 的 `first_frame`/`last_frame` 接图即为 FL2VA
+5. **参考视频采样**：文本编码器按 **2 fps**（24 fps 下每 12 帧取一帧）并带时间戳采样参考视频；接上 `vae` 后，扩散模型以 latent 拿到截断后的完整片段。短暂动作（手拿起手机、口型）可能落在采样帧之间，请在提示词里写明
 6. **Turbo**：默认 **20** 步；`turbo_mode` 为 **8** 步 Lightning LoRA（更快，运动/音频略软）。可提高步数（如 **25**）改善运动。快速动作与镜头运动最先被短 turbo 调度抹平。要在有真实运动的片段上比较步数，别用静止镜头判断
 
 官方基础指南：[提示词指南](/zh/tutorials/video/minimax/minimax-h3-prompt-guide)。
@@ -218,15 +218,16 @@ ComfyUI/
 2. **分工**：写明各参考驱动身份、风格、运动、运镜或声音
 3. **上限**：**9** 图、**3** 视频、**3** 独立音频
 4. **视频帧率与长度**：按 **24fps** 读取，无元数据，请先转换帧率。参考视频还会按生成的 `length` 截断，5 秒的生成里放 15 秒参考只会用前 5 秒。配套音轨不会被截断，仍按完整长度进入
-5. **视频声音**：画面与音轨分开；`ref_video_audio_N` 须对应 `ref_video_N`，否则文件内声音不会成为 `<Audio N>` 参考
-6. **音频编号**：视频音轨先占 `<Audio N>`，再排独立音频；与画面编号独立
-7. **VAE**：视频音轨需 `vae`+`audio_vae`；独立音频仅需 `audio_vae`
-8. **音频用途**：如 `use <Audio 1> exactly as it is` 或 `follow the timbre of <Audio 2>`
-9. **音色**：Audio 参考是音色而非台词；写明表演；多说话人时每人一段 Audio 更稳
-10. **`ref_image_size`**：默认 **`match`**。**`max`** 短边 2048、更慢且不放大小图；需时先缩放到 2048 短边（32 倍数）
-11. **权重**：R2V 用 **`ref2va`**，非 T2V/I2V 的 **`fl2va`**
-12. **Turbo**：可选 **4** 步 Lightning（更快、参考更弱）；要紧贴参考用 **20–25** 步
-13. **风格 LoRA**：与参考竞争；基础 schedule 上强度约 **0.5**
+5. **参考视频采样**：文本编码器以 **2 fps** 并带时间戳读取参考视频，扩散模型则拿到完整片段的 latent。不到半秒的细节（手拿起手机、口型）可能落在采样帧之间，请在提示词里写明
+6. **视频声音**：画面与音轨分开；`ref_video_audio_N` 须对应 `ref_video_N`，否则文件内声音不会成为 `<Audio N>` 参考
+7. **音频编号**：视频音轨先占 `<Audio N>`，再排独立音频；与画面编号独立
+8. **VAE**：视频音轨需 `vae`+`audio_vae`；独立音频仅需 `audio_vae`
+9. **音频用途**：如 `use <Audio 1> exactly as it is` 或 `follow the timbre of <Audio 2>`
+10. **音色**：Audio 参考是音色而非台词；写明表演；多说话人时每人一段 Audio 更稳
+11. **`ref_image_size`**：默认 **`match`**。**`max`** 短边 2048、更慢且不放大小图；需时先缩放到 2048 短边（32 倍数）
+12. **权重**：R2V 用 **`ref2va`**，非 T2V/I2V 的 **`fl2va`**
+13. **Turbo**：可选 **4** 步 Lightning（更快、参考更弱）；要紧贴参考用 **20–25** 步
+14. **风格 LoRA**：与参考竞争；基础 schedule 上强度约 **0.5**
 
 官方参考指南：[提示词指南](/zh/tutorials/video/minimax/minimax-h3-prompt-guide)。
 

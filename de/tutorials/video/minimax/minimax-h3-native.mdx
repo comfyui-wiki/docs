@@ -2,13 +2,13 @@
 title: "MiniMax H3 in ComfyUI: Text zu Video, Bild zu Video und Referenz zu Video"
 description: "MiniMax-H3-Workflows nativ in ComfyUI: Text zu Video, Bild zu Video und Referenz zu Video als Templates, mit Guide-Verankerung und Masken."
 sidebarTitle: "Native Workflows"
-translationSourceHash: c3880c03
+translationSourceHash: a1196a6b
 translationFrom: tutorials/video/minimax/minimax-h3-native.mdx
 translationBlockHashes:
   "_intro": dde651e5
-  "MiniMax H3 Text to Video (T2V)": 78f47079
+  "MiniMax H3 Text to Video (T2V)": eb2974d8
   "MiniMax H3 Image to Video (I2V)": 1f81423d
-  "MiniMax H3 Reference to Video (R2V)": 45caa77a
+  "MiniMax H3 Reference to Video (R2V)": 6234b956
   "Advanced workflows with the native nodes": b1299fd7
 ---
 
@@ -73,7 +73,7 @@ ComfyUI/
 2. **Ein Block**: Shots, Kamera, Dialog, SFX und Musik zusammen
 3. **Auflösung**: Natives 16:9 ist **1344×768** (768px an der kurzen Kante); auf Vielfache von **32** runden
 4. **Dauer**: Rastet bei 24fps auf **17k+5** Frames ein
-5. **Erstes/letztes Bild**: Verbinden Sie Bilder mit `first_frame` / `last_frame` am Node `MiniMaxH3ImageToVideo` für FL2VA
+5. **Referenzvideo-Sampling**: Der Text-Encoder tastet das Referenzvideo mit **2 fps** (jedes 12. Frame bei 24 fps) und Zeitstempeln ab; mit verbundenem `vae` erhält das Diffusionsmodell den gekürzten Clip als Latent in voller Bildrate. Kurze Aktionen (eine Hand, die ein Telefon hochhebt, eine Mundbewegung) können zwischen den abgetasteten Frames liegen; beschreiben Sie sie im Prompt
 6. **Turbo**: Standard sind **20** Schritte; aktivieren Sie `turbo_mode` für den **8**-Schritte-Lightning-LoRA (schneller, etwas weichere Bewegung und weicheres Audio). Erhöhen Sie die Schritte (z. B. **25**) für eine bessere Bewegungsqualität. Schnelle Action und Kamerabewegungen sind das Erste, was ein kurzer Turbo-Zeitplan weichzeichnet. Vergleichen Sie die Schrittanzahl an einem Clip mit echter Bewegung, nicht an einer statischen Aufnahme
 
 Offizielle Basis-Anleitung: [Prompt-Guide](/de/tutorials/video/minimax/minimax-h3-prompt-guide).
@@ -219,15 +219,16 @@ ComfyUI/
 2. **Rollen zuweisen**: Geben Sie an, welche Referenz Identität, Stil, Bewegung, Kamera oder Stimme steuert
 3. **Grenzen**: Bis zu **9** Bilder, **3** Videos, **3** eigenständige Audioclips
 4. **Video-FPS und Länge**: Referenzvideos werden mit **24fps** ohne Metadaten gelesen; konvertieren Sie daher andere Bildraten zuerst. Das Video wird außerdem auf die Generierungs-`length` gekürzt, sodass eine 15-s-Referenz in einer 5-s-Aufnahme nur ihre ersten 5 s beiträgt. Die zugehörige Tonspur wird nicht gekürzt und geht vollständig ein
-5. **Video-Ton**: Bild und Tonspur sind separate Referenzen. Verbinden Sie `ref_video_audio_N` passend zu `ref_video_N`, sonst wird der Ton der Datei nicht als `<Audio N>` verwendet
-6. **Audio-Nummerierung**: Video-Tonspuren erhalten zuerst `<Audio N>` (Video-Reihenfolge), danach folgen eigenständige Clips. Video- und Bild-Indizes sind unabhängig
-7. **VAE-Verkabelung**: Video-Ton benötigt `vae` + `audio_vae`; eigenständiges Audio nur `audio_vae`
-8. **Audio-Rollen**: z. B. `use <Audio 1> exactly as it is` gegenüber `follow the timbre of <Audio 2>`
-9. **Stimme**: Audio liefert das Timbre, nicht die Wörter. Geben Sie die Sprechweise an; eine Audio-Referenz pro Sprecher, wenn die Zuordnung exakt sein muss
-10. **`ref_image_size`**: Standard ist **`match`** (an Canvas einpassen). **`max`** behält 2048px an der kurzen Kante und ist deutlich langsamer; kleine Dateien werden dabei nicht hochskaliert (Seiten auf 32 runden). Skalieren Sie bei Bedarf vorab auf 2048 an der kurzen Kante
-11. **Gewichte**: R2V verwendet **`ref2va`**, nicht das T2V/I2V-Modell **`fl2va`**
-12. **Turbo**: Optionales **4**-Step-Lightning-LoRA (schneller, schwächere Referenz-/Audio-Treue). Bevorzugen Sie **20–25** Schritte, wenn die Referenzen halten müssen
-13. **Style-LoRAs**: Konkurrieren mit Referenzen; verwenden Sie eine niedrige Stärke (~**0.5**) im Basis-Schedule, wenn die Treue wichtig ist
+5. **Referenzvideo-Sampling**: Der Text-Encoder sieht das Referenzvideo mit **2 fps** und Zeitstempeln, während das Diffusionsmodell den gesamten Clip als Latents erhält. Kurze Aktionen (eine Hand, die ein Telefon hochhebt, eine Mundform) können zwischen den abgetasteten Frames liegen; beschreiben Sie sie im Prompt
+6. **Video-Ton**: Bild und Tonspur sind separate Referenzen. Verbinden Sie `ref_video_audio_N` passend zu `ref_video_N`, sonst wird der Ton der Datei nicht als `<Audio N>` verwendet
+7. **Audio-Nummerierung**: Video-Tonspuren erhalten zuerst `<Audio N>` (Video-Reihenfolge), danach folgen eigenständige Clips. Video- und Bild-Indizes sind unabhängig
+8. **VAE-Verkabelung**: Video-Ton benötigt `vae` + `audio_vae`; eigenständiges Audio nur `audio_vae`
+9. **Audio-Rollen**: z. B. `use <Audio 1> exactly as it is` gegenüber `follow the timbre of <Audio 2>`
+10. **Stimme**: Audio liefert das Timbre, nicht die Wörter. Geben Sie die Sprechweise an; eine Audio-Referenz pro Sprecher, wenn die Zuordnung exakt sein muss
+11. **`ref_image_size`**: Standard ist **`match`** (an Canvas einpassen). **`max`** behält 2048px an der kurzen Kante und ist deutlich langsamer; kleine Dateien werden dabei nicht hochskaliert (Seiten auf 32 runden). Skalieren Sie bei Bedarf vorab auf 2048 an der kurzen Kante
+12. **Gewichte**: R2V verwendet **`ref2va`**, nicht das T2V/I2V-Modell **`fl2va`**
+13. **Turbo**: Optionales **4**-Step-Lightning-LoRA (schneller, schwächere Referenz-/Audio-Treue). Bevorzugen Sie **20–25** Schritte, wenn die Referenzen halten müssen
+14. **Style-LoRAs**: Konkurrieren mit Referenzen; verwenden Sie eine niedrige Stärke (~**0.5**) im Basis-Schedule, wenn die Treue wichtig ist
 
 Offizieller Referenz-Leitfaden: [Prompt-Leitfaden](/de/tutorials/video/minimax/minimax-h3-prompt-guide).
 
