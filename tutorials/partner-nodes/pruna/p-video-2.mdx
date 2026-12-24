@@ -1,13 +1,13 @@
 ---
-title: "Pruna P-Video-2 in ComfyUI: text, image, reference, and avatar video"
-description: "Generate video with Pruna P-Video-2 partner nodes in ComfyUI: text and image to video, reference-driven Pro clips, and talking portraits from a script or audio."
+title: "Pruna P-Video-2 in ComfyUI: text, avatar, replace and lip-sync video"
+description: "Generate video with Pruna P-Video-2 partner nodes in ComfyUI: text and image to video, references, talking portraits, character replacement, and lip sync."
 sidebarTitle: "Pruna P-Video-2"
 ---
 
 import ReqHint from "/snippets/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/tutorials/update-reminder.mdx";
 
-Pruna P-Video-2 is Pruna's quality-focused video generation model, available in ComfyUI through four partner nodes: **Pruna P-Video-2 Text to Video**, **Pruna P-Video-2 Image to Video**, **Pruna P-Video-2 Pro Reference to Video**, and **Pruna P-Video-2 Pro Avatar**. The text and image nodes produce clips from 1 to 20 seconds at 720p or 1080p, at 24 or 48 fps, in seven aspect ratios (16:9, 9:16, 4:3, 3:4, 3:2, 2:3, 1:1), with native audio: ambience, sound effects, and lip-synced dialogue generated from the prompt.
+Pruna P-Video-2 is Pruna's quality-focused video generation model, available in ComfyUI through six partner nodes: **Pruna P-Video-2 Text to Video**, **Pruna P-Video-2 Image to Video**, **Pruna P-Video-2 Pro Reference to Video**, **Pruna P-Video-2 Pro Avatar**, **Pruna P-Video-2 Pro Replace**, and **Pruna P-Video-2 Pro Lipsync**. The text and image nodes produce clips from 1 to 20 seconds at 720p or 1080p, at 24 or 48 fps, in seven aspect ratios (16:9, 9:16, 4:3, 3:4, 3:2, 2:3, 1:1), with native audio: ambience, sound effects, and lip-synced dialogue generated from the prompt.
 
 The image-to-video node animates a first frame with an optional last frame, and both nodes accept an optional audio input that drives the motion and becomes the soundtrack. A draft mode renders faster, less detailed previews billed at 60% of the standard rate, so you can iterate on composition before committing to a full-quality render.
 
@@ -24,8 +24,10 @@ The nodes run entirely on Pruna's servers through the Comfy API. No model downlo
 - **First and last frame**: image-to-video animates between two images with closely matched aspect ratios
 - **References**: images, videos, and audio drive a Pro clip, addressed as `@Image1`, `@Video1`, and `@Audio1`
 - **Talking portraits**: the Avatar node lip-syncs a portrait to a written script or your own recording
+- **Character replacement**: the Replace node swaps one or two people in a clip for people from your photos, keeping the original motion, camera and sound
+- **Lip sync**: the Lipsync node matches one face in a clip to a new speech recording, which replaces the soundtrack
 
-See [Pricing](/tutorials/partner-nodes/pricing) for the text to video and image to video rates; the Pro nodes bill per second by resolution and mode, plus the reference media they carry.
+See [Pricing](/tutorials/partner-nodes/pricing) for the rates; the Pro nodes bill per second, by resolution or mode depending on the node.
 
 ## P-Video-2: Text to Video
 
@@ -120,6 +122,46 @@ The video matches the speech length and is cut at 3 minutes. The portrait keeps 
     Download JSON or search "Pruna P-Video-2 Pro Avatar: Portrait to Talking Video" in Template Library
   </Card>
 </CardGroup>
+
+## P-Video-2 Pro: Replace
+
+Swap one or two people in a video for the people in your photos. The output is 24 fps and keeps the source motion, camera movement and sound.
+
+- **Video**: 1 to 120 seconds, with an aspect ratio between 1:4 and 4:1
+- **Photos**: one per new person, up to two. With two photos and no prompt the people are replaced from left to right, and when the clip shows only one person, a second person is added
+- **Prompt**: optional, up to 5000 characters. When the clip has several people or cuts, name who changes in each shot and who stays unchanged
+- **Resolution**: 480p for a quick check, 768p (default) through 4k for delivery
+
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pruna_p_video_2_pro_replace-1.webp" alt="Pruna P-Video-2 Pro Replace workflow" />
+
+<CardGroup cols={1}>
+  <Card title="Download Workflow" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_pruna_p_video_2_pro_replace.json">
+    Download JSON or search "Video Character Replacement: Pruna P-Video-2 Pro Replace" in Template Library
+  </Card>
+</CardGroup>
+
+The sample files are [pruna_harbor_walk.mp4](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/pruna_harbor_walk.mp4) for the source clip and [pruna_harbor_portrait.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/pruna_harbor_portrait.png) for the new person.
+
+## P-Video-2 Pro: Lipsync
+
+Match the lips of one person in a video to a new speech recording. The recording replaces the soundtrack, and the output is at most 1080p at 24 fps.
+
+- **Video**: a clear view of the speaker's mouth, H.264 MP4 up to 200 MB. When several faces appear, only one is synced
+- **Audio**: the new speech. Both inputs must be at least 1 second long, and at least one of them 60 seconds or shorter
+- **Length**: the shorter clip sets the output length. Trim leading silence and match the durations to keep the full line and shot
+- **Seed**: keep it fixed to repeat the result
+
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pruna_p_video_2_pro_lipsync-1.webp" alt="Pruna P-Video-2 Pro Lipsync workflow" />
+
+<CardGroup cols={1}>
+  <Card title="Download Workflow" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_pruna_p_video_2_pro_lipsync.json">
+    Download JSON or search "Lip Sync: Pruna P-Video-2 Pro Lipsync" in Template Library
+  </Card>
+</CardGroup>
+
+The sample files are [pruna_radio_host.mp4](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/pruna_radio_host.mp4) for the video and [pruna_radio_line.mp3](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/pruna_radio_line.mp3) for the new speech.
+
+Both Pro templates require ComfyUI 0.50.1 or later.
 
 ## Text to video and image to video options
 

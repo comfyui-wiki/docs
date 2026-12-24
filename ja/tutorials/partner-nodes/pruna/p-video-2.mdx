@@ -1,23 +1,25 @@
 ---
-title: "Pruna P-Video-2: ComfyUI でのテキスト、画像、参照、アバター動画"
-description: "ComfyUI の Pruna P-Video-2 パートナーノードで動画を生成: テキストと画像から動画、参照素材で駆動する Pro クリップ、スクリプトまたは音声で動かすトーキングポートレート。"
+title: "Pruna P-Video-2: ComfyUI のテキスト・アバター・置き換え・リップシンク動画"
+description: "ComfyUI の Pruna P-Video-2 パートナーノードで動画を生成: テキストと画像から動画、参照素材、トーキングポートレート、キャラクター置き換え、リップシンク。"
 sidebarTitle: "Pruna P-Video-2"
-translationSourceHash: 47d634c0
+translationSourceHash: 2ee4a072
 translationFrom: tutorials/partner-nodes/pruna/p-video-2.mdx
 translationBlockHashes:
-  "_intro": 017ba8ad
-  "What P-Video-2 is good at": 7725ac13
+  "_intro": 3629a54e
+  "What P-Video-2 is good at": be1868db
   "P-Video-2: Text to Video": 11a179d9
   "P-Video-2: Image to Video": 0923131a
   "P-Video-2 Pro: Reference to Video": 55f04164
   "P-Video-2 Pro: Avatar": d1e353a0
+  "P-Video-2 Pro: Replace": 2d19e190
+  "P-Video-2 Pro: Lipsync": 5db492cf
   "Text to video and image to video options": 0c6b290f
 ---
 
 import ReqHint from "/snippets/ja/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/ja/tutorials/update-reminder.mdx";
 
-Pruna P-Video-2 は、Pruna の品質重視のビデオ生成モデルで、ComfyUI では 4 つのパートナーノード **Pruna P-Video-2 Text to Video**、**Pruna P-Video-2 Image to Video**、**Pruna P-Video-2 Pro Reference to Video**、**Pruna P-Video-2 Pro Avatar** として利用できます。テキストと画像からビデオへのノードは 1～20 秒のクリップを 720p または 1080p、24 または 48 fps で生成し、7 つのアスペクト比（16:9、9:16、4:3、3:4、3:2、2:3、1:1）に対応しています。さらにネイティブオーディオとして、環境音、サウンドエフェクト、プロンプトから生成されるリップシンク済みのセリフを含みます。
+Pruna P-Video-2 は、Pruna の品質重視のビデオ生成モデルで、ComfyUI では 6 つのパートナーノード **Pruna P-Video-2 Text to Video**、**Pruna P-Video-2 Image to Video**、**Pruna P-Video-2 Pro Reference to Video**、**Pruna P-Video-2 Pro Avatar**、**Pruna P-Video-2 Pro Replace**、**Pruna P-Video-2 Pro Lipsync** として利用できます。テキストと画像からビデオへのノードは 1～20 秒のクリップを 720p または 1080p、24 または 48 fps で生成し、7 つのアスペクト比（16:9、9:16、4:3、3:4、3:2、2:3、1:1）に対応しています。さらにネイティブオーディオとして、環境音、サウンドエフェクト、プロンプトから生成されるリップシンク済みのセリフを含みます。
 
 画像から動画へのノードは、最初のフレームをオプションの最後のフレームとともにアニメーション化します。どちらのノードもオプションのオーディオ入力を受け付け、そのオーディオがモーションを駆動し、サウンドトラックになります。ドラフトモードでは、より高速で詳細度の低いプレビューをスタンダード料金の 60% でレンダリングできるため、フル品質のレンダリングに進む前に構図をじっくり検討できます。
 
@@ -30,12 +32,14 @@ Pruna P-Video-2 は、Pruna の品質重視のビデオ生成モデルで、Comf
 
 - **ネイティブオーディオ**: 環境音、サウンドエフェクト、リップシンクされたセリフを含むサウンドトラックを生成するか、接続されたオーディオトラックに従います
 - **柔軟な出力**: 720p または 1080p、24 または 48 fps、1～20 秒（またはプロンプトから選ばれる `auto` の再生時間）、7 つのアスペクト比
-- **ドラフトモード**: スタンダードの 60% の料金で、より高速かつ詳細さを抑えたプレビュー
+- **ドラフトモード**: スタンダード料金の 60% で、より高速かつ詳細さを抑えたプレビュー
 - **最初と最後のフレーム**: 画像から動画へは、アスペクト比が近い 2 枚の画像間でアニメーションします
-- **参照素材**: 画像、動画、音声で Pro クリップを駆動し、プロンプトでは `@Image1`、`@Video1`、`@Audio1` として参照します
-- **トーキングポートレート**: Avatar ノードがポートレートをスクリプトまたは自分の録音にリップシンクします
+- **参照素材**: 画像、ビデオ、オーディオがプロクリップを駆動し、`@Image1`、`@Video1`、`@Audio1` として指定します
+- **トーキングポートレート**: Avatar ノードは、ポートレートを台本または自分の録音に合わせてリップシンクします
+- **キャラクター置換**: Replace ノードは、クリップ内の 1 人または 2 人を写真の人物と入れ替え、元の動き、カメラ、サウンドを維持します
+- **リップシンク**: Lipsync ノードは、クリップ内の 1 つの顔を新しい音声録音に合わせ、その録音でサウンドトラックを置き換えます
 
-[料金](/ja/tutorials/partner-nodes/pricing)にはテキストからビデオと画像からビデオの料金が掲載されています。Pro の 2 ノードは解像度とモードに応じて秒単位で課金され、参照素材の分が加算されます。
+料金については[料金](/ja/tutorials/partner-nodes/pricing)をご覧ください。プロノードは秒単位で課金され、料金はノードに応じて解像度またはモードによって決まります。
 
 ## P-Video-2: テキストからビデオ
 
@@ -130,6 +134,46 @@ Pruna P-Video-2 は、Pruna の品質重視のビデオ生成モデルで、Comf
     JSON をダウンロードするか、テンプレートライブラリで "Pruna P-Video-2 Pro Avatar: Portrait to Talking Video" を検索してください
   </Card>
 </CardGroup>
+
+## P-Video-2 Pro: 置き換え
+
+動画内の 1 人または 2 人を、写真に写っている人物に置き換えます。出力は 24 fps で、ソースの動き、カメラの動き、サウンドを保持します。
+
+- **ビデオ**: 1～120 秒、アスペクト比は 1:4～4:1
+- **写真**: 新しい人物ごとに 1 枚、最大 2 枚。写真 2 枚でプロンプトなしの場合、人物は左から右へ置き換えられ、クリップに 1 人しか写っていない場合は 2 人目の人物が追加されます
+- **プロンプト**: 任意、最大 5000 文字。クリップに複数の人物やカットがある場合は、各ショットで誰が変わり、誰が変わらないのかを指定してください
+- **解像度**: 480p はすばやい確認用、768p（デフォルト）から 4k は納品用
+
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pruna_p_video_2_pro_replace-1.webp" alt="Pruna P-Video-2 Pro Replace workflow" />
+
+<CardGroup cols={1}>
+  <Card title="ワークフローをダウンロード" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_pruna_p_video_2_pro_replace.json">
+    JSON をダウンロードするか、テンプレートライブラリで「Video Character Replacement: Pruna P-Video-2 Pro Replace」を検索してください
+  </Card>
+</CardGroup>
+
+サンプルファイルは、ソースクリップ用の [pruna_harbor_walk.mp4](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/pruna_harbor_walk.mp4) と、新しい人物用の [pruna_harbor_portrait.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/pruna_harbor_portrait.png) です。
+
+## P-Video-2 Pro: リップシンク
+
+ビデオ内の1人の人物の唇を、新しい音声録音に合わせます。この録音がサウンドトラックを置き換え、出力は最大1080p、24 fpsです。
+
+- **ビデオ**: 話者の口元がはっきり見えるもの、H.264 MP4、最大200 MB。複数の顔が現れる場合、同期されるのは1人だけです
+- **オーディオ**: 新しい音声。両方の入力は少なくとも1秒の長さが必要で、少なくとも1つは60秒以下である必要があります
+- **長さ**: 短い方のクリップが出力の長さを決めます。先頭の無音をトリミングし、長さを合わせて、台詞とショット全体を保持します
+- **シード**: 結果を再現するには固定したままにします
+
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pruna_p_video_2_pro_lipsync-1.webp" alt="Pruna P-Video-2 Pro リップシンクのワークフロー" />
+
+<CardGroup cols={1}>
+  <Card title="ワークフローをダウンロード" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_pruna_p_video_2_pro_lipsync.json">
+    JSONをダウンロードするか、テンプレートライブラリで「Lip Sync: Pruna P-Video-2 Pro Lipsync」を検索してください
+  </Card>
+</CardGroup>
+
+サンプルファイルは、ビデオ用が [pruna_radio_host.mp4](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/pruna_radio_host.mp4) 、新しい音声用が [pruna_radio_line.mp3](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/pruna_radio_line.mp3) です。
+
+両方の Pro テンプレートには ComfyUI 0.50.1 以降が必要です。
 
 ## テキストからビデオと画像からビデオのオプション
 

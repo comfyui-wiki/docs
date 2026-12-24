@@ -1,24 +1,25 @@
 ---
-title: "Pruna P-Video-2: Text und Bild zu Video in ComfyUI"
-description: "Mit Pruna P-Video-2 Partner-Nodes in ComfyUI Video aus Text oder einem Startbild erzeugen: 1 bis 20 Sekunden, 720p oder 1080p, natives Audio, Draft-Modus."
+title: "Pruna P-Video-2 in ComfyUI: Text, Avatar, Ersetzen und Lip-Sync"
+description: "Video mit den Pruna P-Video-2 Partner-Nodes in ComfyUI erzeugen: Text und Bild zu Video, Referenzen, sprechende Porträts, Ersetzen und Lip-Sync."
 sidebarTitle: "Pruna P-Video-2"
-translationSourceHash: 47d634c0
+translationSourceHash: 2ee4a072
 translationFrom: tutorials/partner-nodes/pruna/p-video-2.mdx
 translationBlockHashes:
-  "_intro": 017ba8ad
-  "What P-Video-2 is good at": 7725ac13
+  "_intro": 3629a54e
+  "What P-Video-2 is good at": be1868db
   "P-Video-2: Text to Video": 11a179d9
   "P-Video-2: Image to Video": 0923131a
   "P-Video-2 Pro: Reference to Video": 55f04164
   "P-Video-2 Pro: Avatar": d1e353a0
+  "P-Video-2 Pro: Replace": 2d19e190
+  "P-Video-2 Pro: Lipsync": 5db492cf
   "Text to video and image to video options": 0c6b290f
 ---
-
 
 import ReqHint from "/snippets/de/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/de/tutorials/update-reminder.mdx";
 
-Pruna P-Video-2 ist Prunas auf Qualität ausgerichtetes Modell zur Videogenerierung, das in ComfyUI über vier Partner-Nodes verfügbar ist: **Pruna P-Video-2 Text zu Video**, **Pruna P-Video-2 Bild zu Video**, **Pruna P-Video-2 Pro Referenz zu Video** und **Pruna P-Video-2 Pro Avatar**. Die Text- und Bild-Nodes erzeugen Clips von 1 bis 20 Sekunden in 720p oder 1080p, mit 24 oder 48 fps, in sieben Seitenverhältnissen (16:9, 9:16, 4:3, 3:4, 3:2, 2:3, 1:1) und mit nativem Audio: Umgebungsgeräusche, Soundeffekte und lippensynchroner Dialog, generiert aus dem Prompt.
+Pruna P-Video-2 ist Prunas auf Qualität ausgerichtetes Modell zur Videogenerierung, das in ComfyUI über sechs Partner-Nodes verfügbar ist: **Pruna P-Video-2 Text zu Video**, **Pruna P-Video-2 Bild zu Video**, **Pruna P-Video-2 Pro Referenz zu Video**, **Pruna P-Video-2 Pro Avatar**, **Pruna P-Video-2 Pro Replace** und **Pruna P-Video-2 Pro Lipsync**. Die Text- und Bild-Nodes erzeugen Clips von 1 bis 20 Sekunden in 720p oder 1080p, mit 24 oder 48 fps, in sieben Seitenverhältnissen (16:9, 9:16, 4:3, 3:4, 3:2, 2:3, 1:1) und mit nativem Audio: Umgebungsgeräusche, Soundeffekte und lippensynchroner Dialog, generiert aus dem Prompt.
 
 Der Bild zu Video-Node animiert ein Startbild mit einem optionalen Endbild, und beide Nodes akzeptieren eine optionale Audio-Eingabe, die die Bewegung steuert und zum Soundtrack wird. Ein Entwurfsmodus rendert schnellere, weniger detaillierte Vorschauen, die mit 60 % des Standardpreises abgerechnet werden, sodass Sie die Komposition iterativ verbessern können, bevor Sie sich für ein Rendering in voller Qualität entscheiden.
 
@@ -34,9 +35,11 @@ Die Nodes laufen vollständig auf Prunas Servern über die Comfy API. Es sind ke
 - **Draft-Modus**: schnellere, weniger detaillierte Vorschauen zu 60 % des Standardtarifs
 - **Erstes und letztes Bild**: Bild zu Video animiert zwischen zwei Bildern mit nahezu identischen Seitenverhältnissen
 - **Referenzen**: Bilder, Videos und Audio steuern einen Pro-Clip und werden als `@Image1`, `@Video1` und `@Audio1` adressiert
-- **Sprechende Porträts**: der Avatar-Node synchronisiert die Lippen eines Porträts mit einem geschriebenen Skript oder Ihrer eigenen Aufzeichnung
+- **Sprechende Porträts**: der Avatar-Node synchronisiert ein Porträt lippensynchron mit einem schriftlichen Skript oder Ihrer eigenen Aufzeichnung
+- **Personenaustausch**: der Replace-Node ersetzt eine oder zwei Personen in einem Clip durch Personen aus Ihren Fotos und behält dabei die ursprüngliche Bewegung, Kamera und den Ton bei
+- **Lip-Sync**: der Lipsync-Node gleicht ein Gesicht in einem Clip mit einer neuen Sprachaufzeichnung ab, die die Tonspur ersetzt
 
-Die Tarife für Text zu Video und Bild zu Video finden Sie unter [Pricing](/de/tutorials/partner-nodes/pricing); die Pro-Nodes werden sekundengenau nach Auflösung und Modus abgerechnet, zuzüglich der mitgeführten Referenzmedien.
+Die Tarife finden Sie unter [Pricing](/de/tutorials/partner-nodes/pricing); die Pro-Nodes rechnen pro Sekunde ab, je nach Node nach Auflösung oder Modus.
 
 ## P-Video-2: Text zu Video
 
@@ -131,6 +134,46 @@ Das Video entspricht in seiner Länge der Sprachausgabe und wird bei 3 Minuten g
     Laden Sie die JSON herunter oder suchen Sie in der Vorlagenbibliothek nach „Pruna P-Video-2 Pro Avatar: Portrait to Talking Video“
   </Card>
 </CardGroup>
+
+## P-Video-2 Pro: Ersetzen
+
+Tauschen Sie eine oder zwei Personen in einem Video gegen die Personen auf Ihren Fotos aus. Die Ausgabe hat 24 fps und behält die Bewegung der Quelle, die Kamerabewegung und den Ton bei.
+
+- **Video**: 1 bis 120 Sekunden, mit einem Seitenverhältnis zwischen 1:4 und 4:1
+- **Fotos**: eines pro neuer Person, bis zu zwei. Bei zwei Fotos und ohne Prompt werden die Personen von links nach rechts ersetzt, und wenn der Clip nur eine Person zeigt, wird eine zweite Person hinzugefügt
+- **Prompt**: optional, bis zu 5.000 Zeichen. Wenn der Clip mehrere Personen oder Schnitte enthält, benennen Sie, wer sich in jeder Einstellung ändert und wer unverändert bleibt
+- **Auflösung**: 480p für eine schnelle Prüfung, 768p (Standard) bis 4k für die Auslieferung
+
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pruna_p_video_2_pro_replace-1.webp" alt="Pruna P-Video-2 Pro Replace Workflow" />
+
+<CardGroup cols={1}>
+  <Card title="Workflow herunterladen" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_pruna_p_video_2_pro_replace.json">
+    JSON herunterladen oder in der Vorlagenbibliothek nach „Video Character Replacement: Pruna P-Video-2 Pro Replace“ suchen
+  </Card>
+</CardGroup>
+
+Die Beispieldateien sind [pruna_harbor_walk.mp4](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/pruna_harbor_walk.mp4) für den Quellclip und [pruna_harbor_portrait.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/pruna_harbor_portrait.png) für die neue Person.
+
+## P-Video-2 Pro: Lipsync
+
+Passen Sie die Lippen einer Person in einem Video an eine neue Sprachaufnahme an. Die Aufzeichnung ersetzt die Tonspur, und die Ausgabe hat höchstens 1080p bei 24 fps.
+
+- **Video**: eine klare Ansicht des Mundes der sprechenden Person, H.264 MP4 bis 200 MB. Wenn mehrere Gesichter zu sehen sind, wird nur eines synchronisiert
+- **Audio**: die neue Sprachaufnahme. Beide Eingänge müssen mindestens 1 Sekunde lang sein, und mindestens einer von ihnen 60 Sekunden oder kürzer
+- **Länge**: Der kürzere Clip bestimmt die Ausgabelänge. Kürzen Sie führende Stille und gleichen Sie die Dauern an, um die vollständige Zeile und Einstellung zu behalten
+- **Seed**: Behalten Sie ihn unverändert, um das Ergebnis zu wiederholen
+
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pruna_p_video_2_pro_lipsync-1.webp" alt="Pruna P-Video-2 Pro Lipsync workflow" />
+
+<CardGroup cols={1}>
+  <Card title="Workflow herunterladen" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_pruna_p_video_2_pro_lipsync.json">
+    JSON herunterladen oder in der Vorlagenbibliothek nach „Lip Sync: Pruna P-Video-2 Pro Lipsync“ suchen
+  </Card>
+</CardGroup>
+
+Die Beispieldateien sind [pruna_radio_host.mp4](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/pruna_radio_host.mp4) für das Video und [pruna_radio_line.mp3](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/pruna_radio_line.mp3) für die neue Sprachaufnahme.
+
+Beide Pro-Vorlagen erfordern ComfyUI 0.50.1 oder später.
 
 ## Optionen für Text zu Video und Bild zu Video
 
