@@ -65,7 +65,7 @@ $ comfy [OPTIONS] COMMAND [ARGS]...
 * `jobs`: 列出、检查并实时监视 ComfyUI 提示。
 * `build`: 将本地 ComfyUI 环境打包为无服务器构建。
 * `deploy`: 创建并管理无服务器部署。
-* `storage`: Comfy 存储守护进程：签发、列出和撤销其凭据。
+* `storage`: Comfy 存储：守护进程凭据、存储位置及其授权。
 * `project`: 项目约定：初始化与状态。
 * `assets`: 将项目资产推送到运行目标（本地或云端），并在锁文件中跟踪它们。
 * `agent`: 本地 comfy agent：它可以访问什么，以及如何让它访问更多。
@@ -543,7 +543,7 @@ $ comfy nodes [OPTIONS] COMMAND [ARGS]...
 
 * `ls`: 列出节点类。
 * `show`: 显示某个节点类的完整 schema：输入、输出、默认值、约束。
-* `search`: 按名称、显示名称、分类或描述搜索节点类（不区分大小写、与词序无关；无匹配时回退到近似名称匹配）。
+* `search`: 按名称、显示名称、分类或描述搜索节点类（不区分大小写、与词序无关；无匹配时回退到部分匹配，再到近似名称匹配）。
 * `upstream`: 列出输出可以连接到 `<name>` 的连线输入的节点。
 * `downstream`: 列出可以接受 `<name>` 任一输出类型的节点。
 * `path`: 从一种类型到另一种类型的路由路径（例如 MODEL -> IMAGE）。
@@ -911,7 +911,7 @@ $ comfy deploy [OPTIONS] COMMAND [ARGS]...
 * `models`: 直接将模型文件添加到部署、列出它们，或移除它们。
 
 ### `storage` {#cli-storage}
-Comfy 存储守护进程：签发、列出和撤销其凭据。仅限 Comfy 管理员。
+Comfy 存储：守护进程凭据、存储位置及其授权。仅限 Comfy 管理员。
 
 **用法**：
 
@@ -926,6 +926,8 @@ $ comfy storage [OPTIONS] COMMAND [ARGS]...
 **命令**：
 
 * `daemon-credential`: 签发、列出和撤销 Comfy 存储守护进程轮询 Asset Manager 所用的凭据。
+* `location`: 列出、查看、测试、注册和移除 Comfy 存储守护进程提供的存储位置。
+* `grant`: 将 Comfy 的存储位置提供给工作区或个人、接受提供、查看授权并撤销授权。
 
 ### `storage daemon-credential` {#cli-storage-daemon-credential}
 签发、列出和撤销 Comfy 存储守护进程轮询 Asset Manager 所用的凭据。每 90 天轮换一次：签发新凭据，让守护进程改用新凭据，然后等 `ls` 显示旧凭据的上次轮询已超过一分钟时撤销它。使用你的 `comfy cloud login` 登录状态或 `COMFY_CLOUD_AUTH_TOKEN` 调用 `COMFY_ASSET_MANAGER_URL`，否则调用生产平台 API。
@@ -945,6 +947,47 @@ $ comfy storage daemon-credential [OPTIONS] COMMAND [ARGS]...
 * `issue`: 为 Comfy 存储守护进程签发凭据。密钥只显示一次：配合 `--secret-file <path>` 时写入只有你可读的新文件，从不打印。已存在的文件会被拒绝。
 * `ls`: 列出 Comfy 存储守护进程的凭据，最新的在前，包含已撤销的。
 * `revoke`: 撤销一个存储守护进程凭据。参数为 `credential_id`（`ls` 显示的值）。持有该凭据的守护进程会停止：不再接受命令，下次轮询也会被拒绝。`--yes` / `-y` 跳过确认提示。
+
+### `storage location` {#cli-storage-location}
+列出、查看、测试、注册和移除 Comfy 存储守护进程提供的存储位置。使用你的 `comfy cloud login` 登录状态或 `COMFY_CLOUD_AUTH_TOKEN` 调用 `COMFY_ASSET_MANAGER_URL`，否则调用生产平台 API。
+
+**用法**：
+
+```console
+$ comfy storage location [OPTIONS] COMMAND [ARGS]...
+```
+
+**选项**：
+
+* `--help`: 显示此消息并退出。
+
+**命令**：
+
+* `ls`: 列出 Comfy 的存储位置，最新的在前，包含所有状态。
+* `show`: 查看 Comfy 的某个存储位置（任意状态）。参数为 `location_id`。
+* `test`: 测试存储位置：由 Comfy 的一个存储守护进程以该位置的主体身份写入、读取并删除一个对象。最多等待 30 秒，测试未成功时以 1 退出。参数为 `location_id`。
+* `register`: 将一个完整的 Google Cloud Storage 存储桶注册为 Comfy 的存储位置，在测试通过前处于待定状态。会打印添加 IAM 绑定的 `gcloud` 命令，但从不执行。参数为 `location_id` 和 `--bucket <bucket>`。
+* `remove`: 移除 Comfy 中未被任何内容使用的存储位置。移除不可恢复。`--yes` 跳过确认提示。参数为 `location_id`。
+
+### `storage grant` {#cli-storage-grant}
+将 Comfy 的某个存储位置提供给工作区或个人、接受该提供、查看授权并撤销授权。Comfy 管理员提出提供；被授予的个人接受；双方均可查看和撤销。使用你的 `comfy cloud login` 登录状态或 `COMFY_CLOUD_AUTH_TOKEN` 调用 `COMFY_ASSET_MANAGER_URL`，否则调用生产平台 API。
+
+**用法**：
+
+```console
+$ comfy storage grant [OPTIONS] COMMAND [ARGS]...
+```
+
+**选项**：
+
+* `--help`: 显示此消息并退出。
+
+**命令**：
+
+* `offer`: 以 Comfy 管理员身份将 Comfy 的存储位置提供给工作区或个人。参数为 `location_id` 和 `--scope <workspace:<id>|user:<id>@workspace:<id>>`。
+* `accept`: 作为被授予的个人接受授权，使该范围的上传可以使用其存储位置。参数为 `grant_id`。
+* `show`: 以任一方管理员身份查看任一状态的授权。参数为 `grant_id`。
+* `revoke`: 以任一方管理员身份撤销授权。会先读取授权并指明结束的位置和范围；只有新的提供才能恢复。`--yes` 跳过确认提示。参数为 `grant_id`。
 
 ### `project` {#cli-project}
 项目约定：初始化与状态。

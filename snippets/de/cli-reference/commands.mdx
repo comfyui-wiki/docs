@@ -65,6 +65,7 @@ Befehle auf oberster Ebene. `comfy generate`, `comfy node` und `comfy model` hab
 * `jobs`: ComfyUI-Prompts auflisten, prüfen und live verfolgen.
 * `build`: Eine lokale ComfyUI-Umgebung in einen serverlosen Build verpacken.
 * `deploy`: Serverlose Deployments erstellen und verwalten.
+* `storage`: Comfy-Speicher: Daemon-Anmeldedaten, Speicherorte und ihre Zuteilungen.
 * `project`: Projektkonventionen: init und status.
 * `assets`: Projekt-Assets an das Ausführungsziel (lokal oder Cloud) übertragen und im Lock verfolgen.
 * `agent`: Der lokale comfy-Agent: worauf er zugreifen darf und wie Sie ihm mehr Zugriff geben.
@@ -542,7 +543,7 @@ $ comfy nodes [OPTIONS] COMMAND [ARGS]...
 
 * `ls`: Node-Klassen auflisten.
 * `show`: Das vollständige Schema für eine Node-Klasse anzeigen: Eingänge, Ausgänge, Standardwerte, Einschränkungen.
-* `search`: Node-Klassen nach Name, Anzeigename, Kategorie oder Beschreibung durchsuchen (Groß-/Kleinschreibung egal, unabhängig von der Wortreihenfolge; greift ersatzweise auf ähnliche Namen zurück).
+* `search`: Node-Klassen nach Name, Anzeigename, Kategorie oder Beschreibung durchsuchen (Groß-/Kleinschreibung egal, unabhängig von der Wortreihenfolge; greift ersatzweise zuerst auf Teilübereinstimmungen und dann auf ähnliche Namen zurück).
 * `upstream`: Nodes auflisten, deren Ausgänge in die Verbindungseingänge von `<name>` fließen können.
 * `downstream`: Nodes auflisten, die einen der Ausgabetypen von `<name>` akzeptieren.
 * `path`: Geroutete Pfade von einem Typ zu einem anderen (z. B. MODEL -> IMAGE).
@@ -908,6 +909,85 @@ $ comfy deploy [OPTIONS] COMMAND [ARGS]...
 * `history`: Die Releases auflisten, die ein Deployment ausgeführt hat, neueste zuerst, samt dem, was es jeweils bewegt hat.
 * `refs`: Deployment-Referenzkataloge prüfen.
 * `models`: Modelldateien direkt zu einem Deployment hinzufügen, auflisten und entfernen.
+
+### `storage` {#cli-storage}
+Comfy-Speicher: Daemon-Anmeldedaten, Speicherorte und ihre Zuteilungen. Nur für Comfy-Administratoren.
+
+**Verwendung**:
+
+```console
+$ comfy storage [OPTIONS] COMMAND [ARGS]...
+```
+
+**Optionen**:
+
+* `--help`: Diese Meldung anzeigen und beenden.
+
+**Befehle**:
+
+* `daemon-credential`: Anmeldedaten ausgeben, auflisten und widerrufen, mit denen Comfy-Speicher-Daemons Asset Manager abfragen.
+* `location`: Die Speicherorte auflisten, anzeigen, testen, registrieren und entfernen, die Comfy-Speicher-Daemons bedienen.
+* `grant`: Einen Comfy-Speicherort einem Workspace oder einer Person anbieten, ein Angebot annehmen, eine Zuteilung anzeigen und widerrufen.
+
+### `storage daemon-credential` {#cli-storage-daemon-credential}
+Anmeldedaten ausgeben, auflisten und widerrufen, mit denen Comfy-Speicher-Daemons Asset Manager abfragen. Alle 90 Tage rotieren: neue Anmeldedaten ausgeben, die Daemons darauf umstellen und die alten erst widerrufen, wenn `ls` zeigt, dass ihre letzte Abfrage über eine Minute zurückliegt. Ruft `COMFY_ASSET_MANAGER_URL` auf, sonst die Produktions-Plattform-API, mit Ihrer `comfy cloud login`-Anmeldung oder `COMFY_CLOUD_AUTH_TOKEN`.
+
+**Verwendung**:
+
+```console
+$ comfy storage daemon-credential [OPTIONS] COMMAND [ARGS]...
+```
+
+**Optionen**:
+
+* `--help`: Diese Meldung anzeigen und beenden.
+
+**Befehle**:
+
+* `issue`: Anmeldedaten für Comfy-Speicher-Daemons ausgeben. Das Geheimnis wird nur einmal angezeigt: mit `--secret-file <path>` landet es in einer neuen Datei, die nur Sie lesen können, und wird nie ausgegeben. Eine vorhandene Datei wird abgelehnt.
+* `ls`: Die Anmeldedaten der Comfy-Speicher-Daemons auflisten, neueste zuerst, widerrufene eingeschlossen.
+* `revoke`: Anmeldedaten eines Speicher-Daemons widerrufen. Nimmt `credential_id` (wie `ls` sie zeigt). Jeder Daemon mit diesen Anmeldedaten stoppt: Er nimmt keine Befehle mehr an, und die nächste Abfrage wird abgelehnt. `--yes` / `-y` überspringt die Bestätigung.
+
+### `storage location` {#cli-storage-location}
+Die Speicherorte auflisten, anzeigen, testen, registrieren und entfernen, die Comfy-Speicher-Daemons bedienen. Ruft `COMFY_ASSET_MANAGER_URL` auf, sonst die Produktions-Plattform-API, mit Ihrer `comfy cloud login`-Anmeldung oder `COMFY_CLOUD_AUTH_TOKEN`.
+
+**Verwendung**:
+
+```console
+$ comfy storage location [OPTIONS] COMMAND [ARGS]...
+```
+
+**Optionen**:
+
+* `--help`: Diese Meldung anzeigen und beenden.
+
+**Befehle**:
+
+* `ls`: Die Speicherorte von Comfy auflisten, neueste zuerst, in jedem Zustand.
+* `show`: Einen Speicherort von Comfy in jedem Zustand anzeigen. Nimmt `location_id`.
+* `test`: Einen Speicherort testen: Einer der Comfy-Speicher-Daemons schreibt, liest und löscht dort ein Objekt als Prinzipal des Speicherorts. Wartet bis zu 30 Sekunden auf das Ergebnis und beendet mit Code 1, wenn der Test nicht erfolgreich war. Nimmt `location_id`.
+* `register`: Einen ganzen Google Cloud Storage-Bucket als Speicherort von Comfy registrieren, ausstehend bis ein Test besteht. Gibt den `gcloud`-Befehl aus, der die IAM-Bindung hinzufügt, und führt ihn nie aus. Nimmt `location_id` und `--bucket <bucket>`.
+* `remove`: Einen Speicherort von Comfy entfernen, den nichts nutzt. Das Entfernen ist endgültig. `--yes` überspringt die Bestätigung. Nimmt `location_id`.
+
+### `storage grant` {#cli-storage-grant}
+Einen Comfy-Speicherort einem Workspace oder einer Person anbieten, ein Angebot annehmen, eine Zuteilung anzeigen und widerrufen. Comfy-Administratoren bieten an; die Person, für die eine Zuteilung gilt, nimmt an; beide Seiten zeigen an und widerrufen. Ruft `COMFY_ASSET_MANAGER_URL` auf, sonst die Produktions-Plattform-API, mit Ihrer `comfy cloud login`-Anmeldung oder `COMFY_CLOUD_AUTH_TOKEN`.
+
+**Verwendung**:
+
+```console
+$ comfy storage grant [OPTIONS] COMMAND [ARGS]...
+```
+
+**Optionen**:
+
+* `--help`: Diese Meldung anzeigen und beenden.
+
+**Befehle**:
+
+* `offer`: Einen Comfy-Speicherort als Comfy-Administrator einem Workspace oder einer Person anbieten. Nimmt `location_id` und `--scope <workspace:<id>|user:<id>@workspace:<id>>`.
+* `accept`: Eine Zuteilung als die Person annehmen, für die sie gilt, sodass Uploads des Scopes ihren Speicherort nutzen dürfen. Nimmt `grant_id`.
+* `show`: Eine Zuteilung in jedem Zustand anzeigen, als Administrator einer der beiden Seiten. Nimmt `grant_id`.
+* `revoke`: Eine Zuteilung als Administrator einer der beiden Seiten widerrufen. Liest zuerst die Zuteilung und nennt den Speicherort und den Scope, den sie beendet; nur ein neues Angebot stellt sie wieder her. `--yes` überspringt die Bestätigung. Nimmt `grant_id`.
 
 ### `project` {#cli-project}
 Projektkonventionen: init und status.

@@ -65,7 +65,7 @@ $ comfy [OPTIONS] COMMAND [ARGS]...
 * `jobs`: ComfyUI 프롬프트를 나열하고 검사하며 실시간으로 지켜봅니다.
 * `build`: 로컬 ComfyUI 환경을 서버리스 빌드로 패키징합니다.
 * `deploy`: 서버리스 배포를 생성하고 관리합니다.
-* `storage`: Comfy 스토리지 데몬: 자격 증명을 발급, 나열, 해지합니다.
+* `storage`: Comfy 스토리지: 데몬 자격 증명, 스토리지 위치 및 해당 부여입니다.
 * `project`: 프로젝트 규약: 초기화 및 상태.
 * `assets`: 프로젝트 에셋을 실행 대상(로컬 또는 클라우드)으로 푸시하고 잠금 파일에서 추적합니다.
 * `agent`: 로컬 comfy 에이전트: 접근할 수 있는 대상과 더 많은 대상에 접근하도록 허용하는 방법.
@@ -543,7 +543,7 @@ $ comfy nodes [OPTIONS] COMMAND [ARGS]...
 
 * `ls`: 노드 클래스를 나열합니다.
 * `show`: 하나의 노드 클래스에 대한 전체 스키마를 표시합니다: 입력, 출력, 기본값, 제약 조건.
-* `search`: 이름, 표시 이름, 카테고리 또는 설명으로 노드 클래스를 검색합니다(대소문자 구분 없음, 단어 순서 무관, 일치하는 항목이 없으면 유사한 이름으로 대체 검색).
+* `search`: 이름, 표시 이름, 카테고리 또는 설명으로 노드 클래스를 검색합니다(대소문자 구분 없음, 단어 순서 무관, 일치하는 항목이 없으면 부분 일치, 그다음 유사한 이름으로 대체 검색).
 * `upstream`: 출력이 `<name>`의 연결 입력으로 들어갈 수 있는 노드를 나열합니다.
 * `downstream`: `<name>`의 출력 타입 중 하나를 받아들이는 노드를 나열합니다.
 * `path`: 한 타입에서 다른 타입으로의 라우팅 경로(예: MODEL -> IMAGE).
@@ -911,7 +911,7 @@ $ comfy deploy [OPTIONS] COMMAND [ARGS]...
 * `models`: 모델 파일을 배포에 바로 추가하고, 나열하고, 제거합니다.
 
 ### `storage` {#cli-storage}
-Comfy 스토리지 데몬: 자격 증명을 발급, 나열, 해지합니다. Comfy 관리자 전용입니다.
+Comfy 스토리지: 데몬 자격 증명, 스토리지 위치 및 해당 부여입니다. Comfy 관리자 전용입니다.
 
 **사용법**:
 
@@ -926,6 +926,8 @@ $ comfy storage [OPTIONS] COMMAND [ARGS]...
 **명령**:
 
 * `daemon-credential`: Comfy 스토리지 데몬이 Asset Manager를 폴링하는 데 쓰는 자격 증명을 발급, 나열, 해지합니다.
+* `location`: Comfy 스토리지 데몬이 제공하는 스토리지 위치를 나열, 표시, 테스트, 등록, 제거합니다.
+* `grant`: Comfy 스토리지 위치를 워크스페이스나 개인에게 제공하고, 제공을 수락하며, 부여를 표시하고 취소합니다.
 
 ### `storage daemon-credential` {#cli-storage-daemon-credential}
 Comfy 스토리지 데몬이 Asset Manager를 폴링하는 데 쓰는 자격 증명을 발급, 나열, 해지합니다. 90일마다 교체하세요: 새 자격 증명을 발급하고 데몬을 새것으로 옮긴 뒤, `ls`에 이전 자격 증명의 마지막 폴링이 1분 이상 지난 것으로 표시되면 해지합니다. `comfy cloud login` 로그인 또는 `COMFY_CLOUD_AUTH_TOKEN`으로 `COMFY_ASSET_MANAGER_URL`을 호출하며, 설정하지 않으면 프로덕션 플랫폼 API를 호출합니다.
@@ -945,6 +947,47 @@ $ comfy storage daemon-credential [OPTIONS] COMMAND [ARGS]...
 * `issue`: Comfy 스토리지 데몬용 자격 증명을 발급합니다. 시크릿은 한 번만 표시됩니다: `--secret-file <path>`를 지정하면 사용자만 읽을 수 있는 새 파일에 쓰고 출력하지 않습니다. 이미 있는 파일은 거부됩니다.
 * `ls`: Comfy 스토리지 데몬 자격 증명을 최신순으로 나열하며 해지된 것도 포함합니다.
 * `revoke`: 스토리지 데몬 자격 증명을 해지합니다. 인수는 `credential_id`(`ls`에 표시되는 값)입니다. 해당 자격 증명을 가진 데몬은 중지됩니다: 더 이상 명령을 받지 않고 다음 폴링도 거부됩니다. `--yes` / `-y`는 확인 프롬프트를 건너뜁니다.
+
+### `storage location` {#cli-storage-location}
+Comfy 스토리지 데몬이 제공하는 스토리지 위치를 나열, 표시, 테스트, 등록, 제거합니다. `comfy cloud login` 로그인 또는 `COMFY_CLOUD_AUTH_TOKEN`으로 `COMFY_ASSET_MANAGER_URL`을 호출하며, 설정하지 않으면 프로덕션 플랫폼 API를 호출합니다.
+
+**사용법**:
+
+```console
+$ comfy storage location [OPTIONS] COMMAND [ARGS]...
+```
+
+**옵션**:
+
+* `--help`: 이 메시지를 표시하고 종료합니다.
+
+**명령**:
+
+* `ls`: Comfy 스토리지 위치를 최신순으로 모든 상태에서 나열합니다.
+* `show`: Comfy 스토리지 위치 하나를 상태와 관계없이 표시합니다. 인수는 `location_id`입니다.
+* `test`: 스토리지 위치를 테스트합니다: Comfy 스토리지 데몬 중 하나가 해당 위치의 보안 주체로 객체를 하나 쓰고, 읽고, 삭제합니다. 최대 30초 동안 결과를 기다리며, 테스트가 성공하지 않으면 종료 코드 1로 종료합니다. 인수는 `location_id`입니다.
+* `register`: Google Cloud Storage 버킷 전체를 Comfy 스토리지 위치로 등록하며, 테스트를 통과할 때까지 대기 상태입니다. IAM 바인딩을 추가하는 `gcloud` 명령을 출력하지만 실행하지는 않습니다. 인수는 `location_id`, 옵션은 `--bucket <bucket>`입니다.
+* `remove`: Comfy에서 아무것도 사용하지 않는 스토리지 위치를 제거합니다. 제거는 되돌릴 수 없습니다. `--yes`는 확인 프롬프트를 건너뜁니다. 인수는 `location_id`입니다.
+
+### `storage grant` {#cli-storage-grant}
+Comfy 스토리지 위치를 워크스페이스나 개인에게 제공하고, 제공을 수락하며, 부여를 표시하고 취소합니다. 제공은 Comfy 관리자가 하고, 부여 대상인 개인이 수락하며, 양쪽 모두 표시와 취소를 할 수 있습니다. `comfy cloud login` 로그인 또는 `COMFY_CLOUD_AUTH_TOKEN`으로 `COMFY_ASSET_MANAGER_URL`을 호출하며, 설정하지 않으면 프로덕션 플랫폼 API를 호출합니다.
+
+**사용법**:
+
+```console
+$ comfy storage grant [OPTIONS] COMMAND [ARGS]...
+```
+
+**옵션**:
+
+* `--help`: 이 메시지를 표시하고 종료합니다.
+
+**명령**:
+
+* `offer`: Comfy 관리자로서 Comfy 스토리지 위치를 워크스페이스나 개인에게 제공합니다. 인수는 `location_id`, 옵션은 `--scope <workspace:<id>|user:<id>@workspace:<id>>`입니다.
+* `accept`: 부여 대상인 개인으로서 부여를 수락하여 해당 범위의 업로드가 스토리지 위치를 사용할 수 있게 합니다. 인수는 `grant_id`입니다.
+* `show`: 어느 한쪽의 관리자로서 상태와 관계없이 부여 하나를 표시합니다. 인수는 `grant_id`입니다.
+* `revoke`: 어느 한쪽의 관리자로서 부여를 취소합니다. 먼저 부여를 읽고 종료되는 위치와 범위를 알려 줍니다. 복원은 새 제공으로만 가능합니다. `--yes`는 확인 프롬프트를 건너뜁니다. 인수는 `grant_id`입니다.
 
 ### `project` {#cli-project}
 프로젝트 규약: init 및 status.

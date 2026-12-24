@@ -65,6 +65,7 @@ Comandos de nivel superior. `comfy generate`, `comfy node` y `comfy model` tiene
 * `jobs`: Listar, inspeccionar y observar en vivo los prompts de ComfyUI.
 * `build`: Empaquetar un entorno local de ComfyUI en una compilación sin servidor.
 * `deploy`: Crear y gestionar implementaciones sin servidor.
+* `storage`: Almacenamiento de Comfy: credenciales de demonios, ubicaciones de almacenamiento y sus concesiones.
 * `project`: Convenciones del proyecto: inicialización y estado.
 * `assets`: Enviar los recursos del proyecto al destino de ejecución (local o cloud) y rastrearlos en el archivo de bloqueo.
 * `agent`: El agente local de comfy: a qué puede acceder y cómo permitirle acceder a más.
@@ -542,7 +543,7 @@ $ comfy nodes [OPTIONS] COMMAND [ARGS]...
 
 * `ls`: Lista las clases de nodos.
 * `show`: Muestra el esquema completo de una clase de nodo: entradas, salidas, valores predeterminados, restricciones.
-* `search`: Busca clases de nodos por nombre, nombre para mostrar, categoría o descripción (sin distinguir mayúsculas y minúsculas, sin depender del orden de las palabras; si no hay coincidencias, recurre a nombres parecidos).
+* `search`: Busca clases de nodos por nombre, nombre para mostrar, categoría o descripción (sin distinguir mayúsculas y minúsculas, sin depender del orden de las palabras; si no hay coincidencias, recurre primero a coincidencias parciales y luego a nombres parecidos).
 * `upstream`: Lista los nodos cuyas salidas pueden alimentar las entradas de conexión de `<name>`.
 * `downstream`: Lista los nodos que aceptan cualquiera de los tipos de salida de `<name>`.
 * `path`: Rutas enrutadas de un tipo a otro (p. ej. MODEL -> IMAGE).
@@ -908,6 +909,85 @@ $ comfy deploy [OPTIONS] COMMAND [ARGS]...
 * `history`: Listar las releases que ejecutó un despliegue, más recientes primero, con lo que las movió.
 * `refs`: Inspeccionar los catálogos de referencia de despliegues.
 * `models`: Agregar archivos de modelos directamente a un despliegue, listarlos y quitarlos.
+
+### `storage` {#cli-storage}
+Almacenamiento de Comfy: credenciales de demonios, ubicaciones de almacenamiento y sus concesiones. Solo para administradores de Comfy.
+
+**Uso**:
+
+```console
+$ comfy storage [OPTIONS] COMMAND [ARGS]...
+```
+
+**Opciones**:
+
+* `--help`: Mostrar este mensaje y salir.
+
+**Comandos**:
+
+* `daemon-credential`: Emite, lista y revoca las credenciales con las que los demonios de almacenamiento de Comfy consultan Asset Manager.
+* `location`: Lista, muestra, prueba, registra y elimina las ubicaciones de almacenamiento que sirven los demonios de almacenamiento de Comfy.
+* `grant`: Ofrece una ubicación de almacenamiento de Comfy a un espacio de trabajo o a una persona, acepta una oferta, muestra una concesión y la revoca.
+
+### `storage daemon-credential` {#cli-storage-daemon-credential}
+Emite, lista y revoca las credenciales con las que los demonios de almacenamiento de Comfy consultan Asset Manager. Rota cada 90 días: emite una credencial nueva, mueve los demonios a ella y luego revoca la anterior cuando `ls` muestre que su última consulta tiene más de un minuto. Llama a `COMFY_ASSET_MANAGER_URL` o, si no, a la API de la plataforma de producción, con tu inicio de sesión de `comfy cloud login` o `COMFY_CLOUD_AUTH_TOKEN`.
+
+**Uso**:
+
+```console
+$ comfy storage daemon-credential [OPTIONS] COMMAND [ARGS]...
+```
+
+**Opciones**:
+
+* `--help`: Mostrar este mensaje y salir.
+
+**Comandos**:
+
+* `issue`: Emite una credencial para los demonios de almacenamiento de Comfy. Su secreto se muestra una sola vez: con `--secret-file <path>` se escribe en un archivo nuevo que solo tú puedes leer, y nunca se imprime. Si el archivo ya existe, se rechaza.
+* `ls`: Lista las credenciales de los demonios de almacenamiento de Comfy, las más recientes primero, incluidas las revocadas.
+* `revoke`: Revoca una credencial de demonio de almacenamiento. Recibe `credential_id` (como lo muestra `ls`). Todo demonio que la tenga se detiene: deja de aceptar comandos y su siguiente consulta se rechaza. `--yes` / `-y` omite la confirmación.
+
+### `storage location` {#cli-storage-location}
+Lista, muestra, prueba, registra y elimina las ubicaciones de almacenamiento que sirven los demonios de almacenamiento de Comfy. Llama a `COMFY_ASSET_MANAGER_URL` o, si no, a la API de la plataforma de producción, con tu inicio de sesión de `comfy cloud login` o `COMFY_CLOUD_AUTH_TOKEN`.
+
+**Uso**:
+
+```console
+$ comfy storage location [OPTIONS] COMMAND [ARGS]...
+```
+
+**Opciones**:
+
+* `--help`: Mostrar este mensaje y salir.
+
+**Comandos**:
+
+* `ls`: Lista las ubicaciones de almacenamiento de Comfy, las más recientes primero, en cualquier estado.
+* `show`: Muestra una ubicación de almacenamiento de Comfy en cualquier estado. Recibe `location_id`.
+* `test`: Prueba una ubicación de almacenamiento: uno de los demonios de almacenamiento de Comfy escribe, lee y borra un objeto allí como principal de la ubicación. Espera hasta 30 segundos el resultado y sale con código 1 si la prueba no tuvo éxito. Recibe `location_id`.
+* `register`: Registra un bucket completo de Google Cloud Storage como una ubicación de almacenamiento de Comfy, pendiente hasta que pase una prueba. Imprime el comando `gcloud` que añade el enlace IAM y nunca lo ejecuta. Recibe `location_id` y `--bucket <bucket>`.
+* `remove`: Elimina una ubicación de almacenamiento de Comfy que nada usa. La eliminación es definitiva. `--yes` omite la confirmación. Recibe `location_id`.
+
+### `storage grant` {#cli-storage-grant}
+Ofrece una ubicación de almacenamiento de Comfy a un espacio de trabajo o a una persona, acepta una oferta, muestra una concesión y la revoca. Los administradores de Comfy ofrecen; la persona destinataria acepta; cualquiera de las dos partes la muestra y la revoca. Llama a `COMFY_ASSET_MANAGER_URL` o, si no, a la API de la plataforma de producción, con tu inicio de sesión de `comfy cloud login` o `COMFY_CLOUD_AUTH_TOKEN`.
+
+**Uso**:
+
+```console
+$ comfy storage grant [OPTIONS] COMMAND [ARGS]...
+```
+
+**Opciones**:
+
+* `--help`: Mostrar este mensaje y salir.
+
+**Comandos**:
+
+* `offer`: Ofrece una ubicación de almacenamiento de Comfy a un espacio de trabajo o a una persona, como administrador de Comfy. Recibe `location_id` y `--scope <workspace:<id>|user:<id>@workspace:<id>>`.
+* `accept`: Acepta una concesión, como la persona destinataria, para que las subidas de ese ámbito puedan usar su ubicación de almacenamiento. Recibe `grant_id`.
+* `show`: Muestra una concesión, en cualquier estado, como administrador de cualquiera de las dos partes. Recibe `grant_id`.
+* `revoke`: Revoca una concesión, como administrador de cualquiera de las dos partes. Primero lee la concesión e indica la ubicación y el ámbito que termina; solo una nueva oferta la restaura. `--yes` omite la confirmación. Recibe `grant_id`.
 
 ### `project` {#cli-project}
 Convenciones de proyecto: init y status.
