@@ -3,7 +3,7 @@ title: "Partner Node 定价"
 description: "各提供商（包括 Anthropic、OpenAI、Kling 和 Luma）的 Partner Node 积分定价，按模型、Token 类型和生成类型细分。"
 sidebarTitle: "定价"
 mode: "wide"
-translationSourceHash: 32a3d205
+translationSourceHash: 6f2ad3d0
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -12,7 +12,7 @@ translationBlockHashes:
   "BFL": e16ba33d
   "Bria": fdc972a8
   "Breeze": f55a4832
-  "ByteDance": e464649a
+  "ByteDance": fad190ec
   "Clarity AI": 3d568b52
   "Creatify": be26edaf
   "ElevenLabs": ec04b00a
@@ -39,7 +39,7 @@ translationBlockHashes:
   "Patina": d489c37e
   "Pika": 66ba8620
   "Pixverse": 958df384
-  "Pruna": 0fb74380
+  "Pruna": 768455d2
   "Quiver": 91a5c859
   "Qwen": 22dbe478
   "Recast": 08972adb
@@ -332,6 +332,12 @@ Seedream 5.0 Pro 使用基于分辨率的计费方式：**1K**（≤2.61 百�
 | Seedance 2.6       | 1080p      | 是       |           2.323 |
 | Seedance 2.6       | 4k         | 否       |           1.569 |
 | Seedance 2.6       | 4k         | 是       |           0.966 |
+| Seedance 2.6 Flash | 480p       | 否       |           1.569 |
+| Seedance 2.6 Flash | 480p       | 是       |           0.966 |
+| Seedance 2.6 Flash | 720p       | 否       |           1.418 |
+| Seedance 2.6 Flash | 720p       | 是       |           0.845 |
+| Seedance 2.6 Flash | 1080p      | 否       |           1.267 |
+| Seedance 2.6 Flash | 1080p      | 是       |           0.754 |
 | Seedance 2.5       | 480p, 720p | 否       |           3.229 |
 | Seedance 2.5       | 480p, 720p | 是       |           1.931 |
 | Seedance 2.5       | 1080p      | 否       |           3.530 |
@@ -344,6 +350,8 @@ Seedream 5.0 Pro 使用基于分辨率的计费方式：**1K**（≤2.61 百�
 **视频输入**表示已连接参考视频。文本、图片和音频参考均视为无视频输入。线上徽章除上述公式外，不再另设最低 Token 计费门槛。
 
 **Seedance 2.5 Flash** 只生成 480p 和 720p，最长 30 秒，两档费率相同。5 秒 720p 成片在无视频输入时约需 230 积分。
+
+**Seedance 2.6 Flash** 生成 480p、720p 和 1080p，最长 30 秒；480p 与 720p 同档费率，1080p 费率更低。5 秒 720p 的 Seedance 2.6 Flash 成片在无视频输入时约需 154 积分。
 
 相同时长下，4k 单帧的 Token 数量约为 1080p 的四倍，因此每 1K Token 单价更低，但总费用更高。
 
@@ -1831,6 +1839,26 @@ P-Video-2 Pro Avatar 按对口型的语音秒数计费：朗读的脚本或连�
 | 1080p  | 18.1      |
 | 2k     | 24.14     |
 | 4k     | 36.21     |
+
+### 视频：P-Video-2 Pro Replace
+
+P-Video-2 Pro Replace 用你照片中的人物替换视频里的一到两个人，保留原视频的动作、镜头和声音。按输出视频的秒数计费，输出时长与输入视频一致：1 到 120 秒，画面宽高比 1:4 至 4:1。输出为 24 fps。
+
+| 分辨率 | 积分 / 秒 |
+| :----- | :-------- |
+| 480p   | 15.09     |
+| 768p   | 30.17     |
+| 1080p  | 36.21     |
+| 2k     | 42.24     |
+| 4k     | 54.31     |
+
+### 视频：P-Video-2 Pro Lipsync
+
+P-Video-2 Pro Lipsync 把画面中人物的口型同步到新的语音，并以这段语音作为音轨。按输出秒数计费，输出时长取视频与音频中较短的一方；两者至少有一个不超过 60 秒。视频至少 1 秒且不超过 200 MB，音频至少 1 秒，输出为 24 fps，最高 1080p。
+
+| 节点                  | 积分 / 秒 |
+| :-------------------- | :-------- |
+| P-Video-2 Pro Lipsync | 7.54      |
 
 ### 视频：P-Video Upscale
 

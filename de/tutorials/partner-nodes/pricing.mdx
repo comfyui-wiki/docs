@@ -3,7 +3,7 @@ title: "Preise für Partner-Nodes"
 description: "Preise für Partner-Nodes in Credits: alle Anbieter wie Anthropic, OpenAI, Kling und Luma, aufgeschlüsselt nach Modell, Token-Typ und Generierungstyp."
 sidebarTitle: "Preise"
 mode: "wide"
-translationSourceHash: 32a3d205
+translationSourceHash: 6f2ad3d0
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -12,7 +12,7 @@ translationBlockHashes:
   "BFL": e16ba33d
   "Bria": fdc972a8
   "Breeze": f55a4832
-  "ByteDance": e464649a
+  "ByteDance": fad190ec
   "Clarity AI": 3d568b52
   "Creatify": be26edaf
   "ElevenLabs": ec04b00a
@@ -39,7 +39,7 @@ translationBlockHashes:
   "Patina": d489c37e
   "Pika": 66ba8620
   "Pixverse": 958df384
-  "Pruna": 0fb74380
+  "Pruna": 768455d2
   "Quiver": 91a5c859
   "Qwen": 22dbe478
   "Recast": 08972adb
@@ -331,6 +331,12 @@ Tokenbasierte Abrechnung. Das Live-Preis-Badge von ComfyUI schätzt die Tokens a
 | Seedance 2.6       | 1080p      | Ja           |               2.323 |
 | Seedance 2.6       | 4k         | Nein         |               1.569 |
 | Seedance 2.6       | 4k         | Ja           |               0.966 |
+| Seedance 2.6 Flash | 480p       | Nein         |               1.569 |
+| Seedance 2.6 Flash | 480p       | Ja           |               0.966 |
+| Seedance 2.6 Flash | 720p       | Nein         |               1.418 |
+| Seedance 2.6 Flash | 720p       | Ja           |               0.845 |
+| Seedance 2.6 Flash | 1080p      | Nein         |               1.267 |
+| Seedance 2.6 Flash | 1080p      | Ja           |               0.754 |
 | Seedance 2.5       | 480p, 720p | Nein         |               3.229 |
 | Seedance 2.5       | 480p, 720p | Ja           |               1.931 |
 | Seedance 2.5       | 1080p      | Nein         |               3.530 |
@@ -343,6 +349,8 @@ Tokenbasierte Abrechnung. Das Live-Preis-Badge von ComfyUI schätzt die Tokens a
 **Videoeingabe** bedeutet, dass ein Referenzvideo verbunden ist. Text-, Bild- und Audioreferenzen zählen nicht als Videoeingabe. Das Live-Badge wendet über die obige Formel hinaus keine separate Mindest-Token-Untergrenze an.
 
 **Seedance 2.5 Flash** erzeugt nur 480p und 720p, bis zu 30 Sekunden, und berechnet für beide denselben Satz. Ein 5-Sekunden-720p-Flash-Clip ohne Videoeingabe kostet etwa 230 Credits.
+
+**Seedance 2.6 Flash** erzeugt 480p, 720p und 1080p, bis zu 30 Sekunden; 480p und 720p kosten denselben Satz, 1080p einen niedrigeren. Ein 5-Sekunden-720p-Clip von Seedance 2.6 Flash ohne Videoeingabe kostet etwa 154 Credits.
 
 Ein 4k-Frame enthält bei gleicher Dauer etwa viermal so viele Tokens wie ein 1080p-Frame, daher ist der Satz pro 1K-Token niedriger, während die Gesamtabbuchung höher ist.
 
@@ -1830,6 +1838,26 @@ P-Video-2 Pro Avatar rechnet pro Sekunde der Sprache ab, die es lippensynchron m
 | 1080p      | 18.1           |
 | 2k         | 24.14          |
 | 4k         | 36.21          |
+
+### Video: P-Video-2 Pro Replace
+
+P-Video-2 Pro Replace ersetzt eine oder zwei Personen in einem Video durch die Personen auf deinen Fotos und behält Bewegung, Kamera und Ton des Originals bei. Es rechnet pro Sekunde des Ausgabevideos ab, das die Länge des Eingabevideos übernimmt: 1 bis 120 Sekunden mit einem Seitenverhältnis von 1:4 bis 4:1. Die Ausgabe läuft mit 24 fps.
+
+| Auflösung | Credits / Sek. |
+| :-------- | :------------- |
+| 480p      | 15.09          |
+| 768p      | 30.17          |
+| 1080p     | 36.21          |
+| 2k        | 42.24          |
+| 4k        | 54.31          |
+
+### Video: P-Video-2 Pro Lipsync
+
+P-Video-2 Pro Lipsync synchronisiert die Lippen einer Person in einem Video mit neuer Sprache, die zur Tonspur wird. Es rechnet pro Sekunde der Ausgabe ab, die so lang ist wie das Kürzere von Video und Audio; mindestens eines von beiden muss 60 Sekunden oder kürzer sein. Das Video muss mindestens 1 Sekunde lang und höchstens 200 MB groß sein, das Audio mindestens 1 Sekunde, und die Ausgabe läuft mit 24 fps bis 1080p.
+
+| Node                  | Credits / Sek. |
+| :-------------------- | :------------- |
+| P-Video-2 Pro Lipsync | 7.54           |
 
 ### Video: P-Video Upscale
 

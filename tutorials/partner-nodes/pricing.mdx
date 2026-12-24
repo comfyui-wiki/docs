@@ -272,6 +272,12 @@ Token-based billing. The live ComfyUI price badge estimates tokens as **floor((o
 | Seedance 2.6       | 1080p      | yes         |               2.323 |
 | Seedance 2.6       | 4k         | no          |               1.569 |
 | Seedance 2.6       | 4k         | yes         |               0.966 |
+| Seedance 2.6 Flash | 480p       | no          |               1.569 |
+| Seedance 2.6 Flash | 480p       | yes         |               0.966 |
+| Seedance 2.6 Flash | 720p       | no          |               1.418 |
+| Seedance 2.6 Flash | 720p       | yes         |               0.845 |
+| Seedance 2.6 Flash | 1080p      | no          |               1.267 |
+| Seedance 2.6 Flash | 1080p      | yes         |               0.754 |
 | Seedance 2.5       | 480p, 720p | no          |               3.229 |
 | Seedance 2.5       | 480p, 720p | yes         |               1.931 |
 | Seedance 2.5       | 1080p      | no          |               3.530 |
@@ -284,6 +290,8 @@ Token-based billing. The live ComfyUI price badge estimates tokens as **floor((o
 **Video input** means a reference video is connected. Text, image, and audio references count as no video input. The live badge does not apply a separate minimum-token floor beyond the formula above.
 
 **Seedance 2.5 Flash** generates 480p and 720p only, up to 30 seconds, and bills the same rate at both. A 5 second 720p Flash clip with no video input costs about 230 credits.
+
+**Seedance 2.6 Flash** generates 480p, 720p and 1080p, up to 30 seconds; 480p and 720p bill one rate and 1080p a lower rate. A 5 second 720p Seedance 2.6 Flash clip with no video input costs about 154 credits.
 
 A 4k frame carries about four times the tokens of a 1080p frame at the same duration, so the per-1K-token rate is lower while the total charge is higher.
 
@@ -1771,6 +1779,26 @@ P-Video-2 Pro Avatar bills per second of the speech it lip-syncs: a spoken scrip
 | 1080p      | 18.1          |
 | 2k         | 24.14         |
 | 4k         | 36.21         |
+
+### Video: P-Video-2 Pro Replace
+
+P-Video-2 Pro Replace swaps one or two people in a video for the people in your photos, keeping the original motion, camera and sound. It bills per second of the output video, which runs for the input video length: 1 to 120 seconds with an aspect ratio from 1:4 to 4:1. Output is 24 fps.
+
+| resolution | Credits / sec |
+| :--------- | :------------ |
+| 480p       | 15.09         |
+| 768p       | 30.17         |
+| 1080p      | 36.21         |
+| 2k         | 42.24         |
+| 4k         | 54.31         |
+
+### Video: P-Video-2 Pro Lipsync
+
+P-Video-2 Pro Lipsync syncs a person's lips to new speech, and the speech becomes the soundtrack. It bills per second of the output, which runs for the shorter of the video and the audio; at least one of them must be 60 seconds or shorter. The video must be at least 1 second long and at most 200 MB, the audio at least 1 second, and the output is 24 fps at up to 1080p.
+
+| Node                  | Credits / sec |
+| :-------------------- | :------------ |
+| P-Video-2 Pro Lipsync | 7.54          |
 
 ### Video: P-Video Upscale
 

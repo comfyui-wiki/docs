@@ -3,7 +3,7 @@ title: "Partner Node 価格"
 description: "Anthropic、OpenAI、Kling、Luma など全プロバイダーの Partner Node クレジット価格。モデル、トークン種別、生成種別ごとに分類。"
 sidebarTitle: "料金"
 mode: "wide"
-translationSourceHash: 32a3d205
+translationSourceHash: 6f2ad3d0
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -12,7 +12,7 @@ translationBlockHashes:
   "BFL": e16ba33d
   "Bria": fdc972a8
   "Breeze": f55a4832
-  "ByteDance": e464649a
+  "ByteDance": fad190ec
   "Clarity AI": 3d568b52
   "Creatify": be26edaf
   "ElevenLabs": ec04b00a
@@ -39,7 +39,7 @@ translationBlockHashes:
   "Patina": d489c37e
   "Pika": 66ba8620
   "Pixverse": 958df384
-  "Pruna": 0fb74380
+  "Pruna": 768455d2
   "Quiver": 91a5c859
   "Qwen": 22dbe478
   "Recast": 08972adb
@@ -332,6 +332,12 @@ Seedream 5.0 Proは解像度ベースの課金方式を採用しています：*
 | Seedance 2.6       | 1080p      | あり     |                   2.323 |
 | Seedance 2.6       | 4k         | なし     |                   1.569 |
 | Seedance 2.6       | 4k         | あり     |                   0.966 |
+| Seedance 2.6 Flash | 480p       | なし     |                   1.569 |
+| Seedance 2.6 Flash | 480p       | あり     |                   0.966 |
+| Seedance 2.6 Flash | 720p       | なし     |                   1.418 |
+| Seedance 2.6 Flash | 720p       | あり     |                   0.845 |
+| Seedance 2.6 Flash | 1080p      | なし     |                   1.267 |
+| Seedance 2.6 Flash | 1080p      | あり     |                   0.754 |
 | Seedance 2.5       | 480p, 720p | なし     |                   3.229 |
 | Seedance 2.5       | 480p, 720p | あり     |                   1.931 |
 | Seedance 2.5       | 1080p      | なし     |                   3.530 |
@@ -344,6 +350,8 @@ Seedream 5.0 Proは解像度ベースの課金方式を採用しています：*
 **動画入力**は、参照動画が接続されていることを意味します。テキスト、画像、音声の参照は動画入力なしとしてカウントされます。ライブバッジは、上記の計算式以外に別途の最低トークン課金を適用しません。
 
 **Seedance 2.5 Flash** は 480p と 720p のみ、最長 30 秒で、どちらも同じ料金です。動画入力なしの 5 秒 720p は約 230 クレジットです。
+
+**Seedance 2.6 Flash** は 480p、720p、1080p を最長 30 秒生成します。480p と 720p は同じ料金、1080p はより低い料金です。動画入力なしの 5 秒 720p は約 154 クレジットです。
 
 同じ長さでは 4k の 1 フレームあたりのトークン数が 1080p の約 4 倍になるため、1K トークンあたりの単価は低くなりますが、合計料金は高くなります。
 
@@ -1831,6 +1839,26 @@ P-Video-2 Pro Avatar はリップシンクする音声の秒単位で課金さ�
 | 1080p | 18.1 |
 | 2k | 24.14 |
 | 4k | 36.21 |
+
+### ビデオ：P-Video-2 Pro Replace
+
+P-Video-2 Pro Replace は、動画内の 1〜2 人を写真の人物に置き換え、元の動き、カメラ、音声をそのまま保ちます。出力動画の秒数で課金され、出力の長さは入力動画と同じ 1〜120 秒、アスペクト比は 1:4〜4:1 です。出力は 24 fps です。
+
+| 解像度 | クレジット / 秒 |
+| :----- | :-------------- |
+| 480p   | 15.09           |
+| 768p   | 30.17           |
+| 1080p  | 36.21           |
+| 2k     | 42.24           |
+| 4k     | 54.31           |
+
+### ビデオ：P-Video-2 Pro Lipsync
+
+P-Video-2 Pro Lipsync は動画内の人物の口元を新しい音声に合わせ、その音声をサウンドトラックにします。出力の秒数で課金され、出力の長さは動画とオーディオの短い方です。どちらか一方は 60 秒以下である必要があります。動画は 1 秒以上かつ 200 MB 以下、オーディオは 1 秒以上で、出力は最大 1080p、24 fps です。
+
+| ノード                | クレジット / 秒 |
+| :-------------------- | :-------------- |
+| P-Video-2 Pro Lipsync | 7.54            |
 
 ### ビデオ：P-Video Upscale
 
