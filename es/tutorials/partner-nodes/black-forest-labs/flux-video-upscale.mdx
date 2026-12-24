@@ -2,29 +2,29 @@
 title: "FLUX Video Upscale: ampliación de video con IA a 4K en ComfyUI"
 description: "Amplía video a 1080p, 2K o 4K con el nodo asociado FLUX Video Upscale en ComfyUI. El modo preciso conserva la fuente; el creativo añade detalle fino."
 sidebarTitle: "Flux Video Upscale"
-translationSourceHash: c9a77b7f
+translationSourceHash: 25e10e64
 translationFrom: tutorials/partner-nodes/black-forest-labs/flux-video-upscale.mdx
 translationBlockHashes:
-  "_intro": 8145bbdc
-  "What FLUX Video Upscale is good at": fe089b0c
+  "_intro": 71ba6544
+  "What FLUX Video Upscale is good at": 1e44e34b
   "Use it": db50366b
-  "FLUX Video Upscale workflow": 385ffc6b
+  "FLUX Video Upscale workflow": 4f25068e
   "Precise or creative mode": 0b5bff02
-  "Prompt tips": fcc48c30
-  "Limits": 29580224
+  "Prompt tips": c44d796e
+  "Limits": db588c5d
 ---
 
 import ReqHint from "/snippets/es/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/es/tutorials/update-reminder.mdx";
 
-FLUX Video Upscale es la herramienta de superresolución para video impulsada por FLUX 3 de Black Forest Labs, disponible en ComfyUI como nodo asociado. Amplía clips a 1080p, 2K o 4K manteniendo la relación de aspecto de la fuente y su pista de audio.
+FLUX Video Upscale es la herramienta de superresolución para video impulsada por FLUX 3 de Black Forest Labs, disponible en ComfyUI como nodo asociado. Amplía clips a 1080p, 2K o 4K, o de 1x a 5x, manteniendo la relación de aspecto de la fuente y su pista de audio.
 
 ## Para qué sirve FLUX Video Upscale
 
-- **Escala a 4K**: Eleva la resolución del video a 1080p, 2K o 4K en una sola llamada a la API
+- **Escala a 4K**: Eleva la resolución del video a 1080p, 2K o 4K en una sola llamada a la API, o lo escala de 1x a 5x
 - **Dos modos**: El modo preciso conserva la fuente tal cual; el modo creativo restaura e inventa detalles finos
 - **Audio conservado**: La salida mantiene la pista de audio del clip de origen
-- **Hasta 20 segundos**: Acepta clips de hasta 20 segundos con una resolución de origen de hasta 2560x1440
+- **Hasta 60 segundos**: Acepta clips de hasta 60 segundos con una resolución de origen de hasta 2560x1440
 
 ## Úsalo
 
@@ -49,22 +49,22 @@ Amplía un clip de video existente con el nodo de socio **Flux Video Upscale**, 
   </Card>
 </CardGroup>
 
-La plantilla conecta una fuente **Load Video** al nodo **Flux Video Upscale** y escribe el resultado con **Save Video**. Elige una resolución objetivo o un factor de ampliación entre 1.5x y 3x, selecciona un modo y ejecuta.
+La plantilla conecta una fuente **Load Video** al nodo **Flux Video Upscale V2** y escribe el resultado con **Save Video**. Elige una resolución objetivo o un factor de ampliación entre 1x y 5x, selecciona un modo y ejecuta.
 
 ### Resolución objetivo o factor de ampliación
 
-El nodo **Flux Video Upscale** ajusta la salida dentro de una resolución objetivo o la escala por un factor que elijas:
+El nodo **Flux Video Upscale V2** ajusta la salida dentro de una resolución objetivo o la escala por un factor que elijas:
 
 | `target_resolution` | Caja de salida |
 | --- | --- |
 | `1080p` | 1920x1080 |
 | `2K` | 2560x1440 |
 | `4K` | 3840x2160 |
-| `by factor` | Usa `upscale_factor`, de 1.5 a 3.0 en pasos de 0.1 |
+| `by factor` | Usa `upscale_factor`, de 1.0 a 5.0 en pasos de 0.1: hasta 5x en modo creative y 3x en modo precise, y 1x refina el clip sin ampliarlo |
 
-El objetivo es una caja, no un tamaño exacto. La salida conserva la relación de aspecto de la fuente y la caja se gira para clips verticales. Una fuente demasiado pequeña para llenar la caja a 3x se amplía 3x y queda más pequeña que el objetivo. Una fuente que ya llena más de dos tercios de la caja se reduce primero para que la ampliación sea de al menos 1.5x; desactiva **auto_downscale** para rechazar esas fuentes en su lugar.
+El objetivo es una caja, no un tamaño exacto. La salida conserva la relación de aspecto de la fuente y la caja se gira para clips verticales, y una fuente demasiado pequeña para llenar la caja al factor máximo (5x en modo creative, 3x en modo precise) sale más pequeña que el objetivo. Las fuentes más grandes que la caja objetivo, o con más de 2560x1440 píxeles de área, se reducen primero mientras **auto_downscale** está activado; desactívalo para rechazar esas fuentes en su lugar.
 
-Los flujos de trabajo más antiguos pueden seguir abriendo el nodo obsoleto **Flux Video Upscale (Legacy)**, que solo tiene `upscale_factor`. Ambas versiones llaman a la misma API y se facturan igual.
+Los flujos de trabajo más antiguos pueden seguir abriendo el nodo obsoleto **Flux Video Upscale (Legacy)**, que solo tiene `upscale_factor`, de 1.5x a 3x. Ambos nodos llaman a la misma API y se facturan igual.
 
 ## Modo preciso o creativo
 
@@ -77,12 +77,13 @@ La opción **mode** del nodo selecciona cómo trata el upscaler tu metraje:
 
 - Parte de la fuente menos comprimida que tengas. Los artefactos de compresión limitan cuánto detalle real puede recuperar el ampliador.
 - Usa el modo creativo para material generado, paisajes, texturas y multitudes; usa el modo preciso cuando los rostros, los productos o los recursos de marca deban permanecer exactamente como están.
-- Un prompt breve que describa el contenido del clip puede orientar el modo creativo hacia el tipo de detalle adecuado, por ejemplo "detailed armor plating and reptilian skin texture". Déjalo vacío para una ampliación neutra.
-- El prompt no cambia el contenido del clip. Solo orienta el detalle mejorado, así que no se necesitan cadenas de acciones, movimientos de cámara ni indicaciones de audio.
+- Un prompt en oraciones completas que describa el contenido del clip puede orientar el modo creativo hacia el tipo de detalle adecuado, por ejemplo "detailed armor plating and reptilian skin texture". El modo creativo ignora las frases de tres palabras o menos. Déjalo vacío para una ampliación neutra.
+- El prompt no cambia el contenido del clip. Solo orienta el detalle mejorado, así que no hacen falta cadenas de acciones, movimientos de cámara ni indicaciones de audio.
 - Realiza la ampliación como último paso, después de editar y recortar, para que solo pagues por el material que conserves.
 
 ## Límites
 
-- Los clips de entrada están limitados a entre 1 y 20 segundos, con al menos 64px y una relación de aspecto entre 1:4 y 4:1. Las fuentes con un área mayor a 2560x1440 necesitan **auto_downscale** habilitado.
-- El factor de upscale va de 1.5x a 3x, y la salida mantiene la relación de aspecto de la fuente. Las fuentes muy grandes reciben un upscale menor al solicitado.
-- La salida es de 24 fps, limitada a aproximadamente 14.4 megapíxeles por fotograma, y mantiene la pista de audio de la fuente.
+- Los clips de entrada se limitan a entre 1 y 60 segundos (los clips de hasta 61 segundos se recortan a 60), con una relación de aspecto entre 1:4 y 4:1. Las fuentes con un área mayor a 2560x1440 píxeles necesitan **auto_downscale** habilitado.
+- El factor de upscale va de 1x a 5x en modo creativo y de 1x a 3x en modo preciso, en incrementos de 0.1, y la salida mantiene la relación de aspecto de la fuente. El límite por fotograma de aproximadamente 14.4 megapíxeles limita el factor: una fuente de 720p alcanza aproximadamente 3.9x.
+- Cada lado de la salida debe tener al menos 130 píxeles.
+- La salida mantiene la frecuencia de cuadros de la fuente hasta 30 fps (60 fps pasa a 30 fps), está limitada a aproximadamente 14.4 megapíxeles por fotograma y conserva la pista de audio de la fuente.

@@ -2,30 +2,29 @@
 title: "FLUX Video Upscale：AI 视频放大，将 AI 生成视频高清化至 4K"
 description: "使用 ComfyUI 中的 FLUX Video Upscale 合作伙伴节点，可将视频放大至 1080p、2K 或 4K。精确模式保留原始画面，创意模式添加新的细节。"
 sidebarTitle: "FLUX Video Upscale"
-translationSourceHash: c9a77b7f
+translationSourceHash: 25e10e64
 translationFrom: tutorials/partner-nodes/black-forest-labs/flux-video-upscale.mdx
 translationBlockHashes:
-  "_intro": 8145bbdc
-  "What FLUX Video Upscale is good at": fe089b0c
+  "_intro": 71ba6544
+  "What FLUX Video Upscale is good at": 1e44e34b
   "Use it": db50366b
-  "FLUX Video Upscale workflow": 385ffc6b
+  "FLUX Video Upscale workflow": 4f25068e
   "Precise or creative mode": 0b5bff02
-  "Prompt tips": fcc48c30
-  "Limits": 29580224
+  "Prompt tips": c44d796e
+  "Limits": db588c5d
 ---
-
 
 import ReqHint from "/snippets/zh/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/zh/tutorials/update-reminder.mdx";
 
-FLUX Video Upscale 是 Black Forest Labs 推出的一款由 FLUX 3 驱动的视频超分辨率工具，在 ComfyUI 中以合作伙伴节点形式提供。它可将视频片段放大至 1080p、2K 或 4K，同时保留来源的宽高比和音频轨道。
+FLUX Video Upscale 是 Black Forest Labs 推出的一款由 FLUX 3 驱动的视频超分辨率工具，在 ComfyUI 中以合作伙伴节点的形式提供。它可将视频片段放大至 1080p、2K 或 4K，也可按 1x 至 5x 的比例放大，同时保留来源视频的宽高比和音频轨道。
 
 ## Flux Video Upscale 擅长什么
 
-- **升级到 4K**：通过一次 API 调用将视频分辨率提升至 1080p、2K 或 4K
+- **升级到 4K**：通过一次 API 调用将视频分辨率提升至 1080p、2K 或 4K，或将其按 1x 至 5x 缩放
 - **两种模式**：精确模式会完全保留来源内容；创意模式会恢复并创造精细细节
 - **保留音频**：输出会保留来源片段的音轨
-- **最长 20 秒**：接受最长 20 秒、来源分辨率最高为 2560x1440 的片段
+- **最长 60 秒**：接受最长 60 秒、来源分辨率最高为 2560x1440 的片段
 
 ## 使用它
 
@@ -46,26 +45,26 @@ FLUX Video Upscale 是 Black Forest Labs 推出的一款由 FLUX 3 驱动的视�
 
 <CardGroup cols={1}>
   <Card title="下载工作流" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_flux_video_upscale.json">
-    下载 JSON，或在模板库中搜索 "Flux Video Upscale"
+    下载 JSON，或在模板库中搜索 “Flux Video Upscale”
   </Card>
 </CardGroup>
 
-该模板把 **Load Video** 来源接到 **Flux Video Upscale** 节点，并用 **Save Video** 写出结果。选择目标分辨率，或 1.5x 到 3x 之间的放大倍数，再选择模式，然后运行。
+该模板将 **Load Video** 来源连接到 **Flux Video Upscale V2** 节点，并用 **Save Video** 写出结果。选择目标分辨率，或 1x 到 5x 之间的放大倍数，选择模式后运行。
 
 ### 目标分辨率或放大倍数
 
-**Flux Video Upscale** 节点会把输出放入一个目标分辨率之内，或者按你选定的倍数放大：
+**Flux Video Upscale V2** 节点会把输出放入一个目标分辨率之内，或者按你选定的倍数放大：
 
 | `target_resolution` | 输出盒子 |
 | --- | --- |
 | `1080p` | 1920x1080 |
 | `2K` | 2560x1440 |
 | `4K` | 3840x2160 |
-| `by factor` | 使用 `upscale_factor`，1.5 到 3.0，步长 0.1 |
+| `by factor` | 使用 `upscale_factor`，1.0 到 5.0，步长 0.1：创意模式最高 5x，精确模式最高 3x；1x 只优化视频片段而不放大 |
 
-目标分辨率是一个盒子，不是精确尺寸。输出保持来源的宽高比，竖屏片段下目标盒子会转为竖向；来源太小、放大 3 倍也填不满盒子时，会按 3 倍放大，结果小于目标尺寸。已经填满盒子三分之二以上面积的来源会先被缩小，以保证至少放大 1.5 倍；关闭 **auto_downscale** 则会改为拒绝这类来源。
+目标是一个盒子，而不是精确尺寸。输出保持来源的宽高比，竖屏片段会将目标盒子转为竖向；若来源太小，即使按最大倍数（创意模式 5x、精确模式 3x）放大也填不满盒子，则输出会小于目标尺寸。大于目标盒子、或面积超过 2560x1440 像素的来源，在 **auto_downscale** 开启时会先被缩小；关闭它则会改为拒绝这些来源。
 
-较旧的工作流仍可能打开已弃用的 **Flux Video Upscale (Legacy)** 节点，该节点只有 `upscale_factor`。两个版本调用同一个 API，计费方式也相同。
+较旧的工作流仍可能打开已弃用的 **Flux Video Upscale (Legacy)** 节点，该节点只有 `upscale_factor`，范围为 1.5x 到 3x。两个节点调用同一个 API，计费方式也相同。
 
 ## 精确模式或创意模式
 
@@ -78,12 +77,13 @@ FLUX Video Upscale 是 Black Forest Labs 推出的一款由 FLUX 3 驱动的视�
 
 - 从你手头压缩程度最低的来源开始。压缩伪影会限制放大模型能够恢复的真实细节量。
 - 对于已生成的素材、风景、纹理和人群，使用创意模式；当人脸、产品或品牌资产必须保持原样时，使用精确模式。
-- 用简短的提示词描述视频片段的内容，可以引导创意模式朝着正确的细节类型发展，例如"精细的装甲板与爬行动物皮肤纹理"。将其留空则进行中性放大。
-- 提示词不会改变视频片段的内容。它只引导被增强的细节，因此无需动作链、相机运动或音频线索。
+- 用完整句子写成、描述视频片段内容的提示词，可以引导创意模式朝着合适的细节类型发展，例如"精细的装甲板与爬行动物皮肤纹理"。创意模式会忽略三个词或更短的短语。将其留空则进行中性放大。
+- 提示词不会改变视频片段的内容，它只引导被增强的细节，因此无需动作链、相机运动或音频线索。
 - 将图像放大作为最后一步，放在编辑和修剪之后执行，这样你只需为保留下来的素材付费。
 
 ## 限制
 
-- 输入片段限制为 1 到 20 秒，至少 64px，宽高比介于 1:4 到 4:1 之间。面积超过 2560x1440 的来源需要启用 **auto_downscale**。
-- 放大倍数范围为 1.5x 到 3x，输出会保持来源的宽高比。非常大的来源，实际放大的倍数会低于设定值。
-- 输出为 24 fps，每帧上限约为 14.4 百万像素，并保留来源音频轨道。
+- 输入片段时长限制为 1 到 60 秒（最长 61 秒的片段会被裁剪到 60 秒），宽高比介于 1:4 到 4:1 之间。面积超过 2560x1440 像素的来源需要启用 **auto_downscale**。
+- 放大倍数在创意模式下为 1x 到 5x，在精确模式下为 1x 到 3x，步进为 0.1，输出会保持来源的宽高比。每帧约 14.4 百万像素的上限会限制放大倍数：720p 来源最高约为 3.9x。
+- 输出的每条边都必须至少为 130 像素。
+- 输出会保持来源的帧率，最高 30 fps（60 fps 会变为 30 fps），每帧上限约为 14.4 百万像素，并保留来源的音频轨道。
