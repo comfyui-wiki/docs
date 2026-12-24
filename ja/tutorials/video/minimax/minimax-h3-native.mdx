@@ -2,13 +2,13 @@
 title: "MiniMax H3: ComfyUI ネイティブ T2V・I2V・R2V ワークフロー"
 description: "ComfyUI で MiniMax H3 のネイティブ動画ワークフローを実行：T2V・I2V・R2V テンプレート、ガイドアンカーと潜在ノイズマスク。"
 sidebarTitle: "ネイティブワークフロー"
-translationSourceHash: a1196a6b
+translationSourceHash: aa7f9fa2
 translationFrom: tutorials/video/minimax/minimax-h3-native.mdx
 translationBlockHashes:
   "_intro": dde651e5
-  "MiniMax H3 Text to Video (T2V)": eb2974d8
+  "MiniMax H3 Text to Video (T2V)": 78f47079
   "MiniMax H3 Image to Video (I2V)": 1f81423d
-  "MiniMax H3 Reference to Video (R2V)": 6234b956
+  "MiniMax H3 Reference to Video (R2V)": 8f4c2d0d
   "Advanced workflows with the native nodes": b1299fd7
 ---
 
@@ -73,7 +73,7 @@ ComfyUI/
 2. **1 ブロック**: ショット、カメラ、台詞、SFX、音楽を同じブロックに
 3. **解像度**: 16:9 ネイティブ **1344×768**（短辺 768px）; **32** 倍数
 4. **長さ**: 24fps で **17k+5** グリッド
-5. **参照ビデオのサンプリング**: テキストエンコーダーは参照ビデオを **2 fps**（24 fps なら 12 フレームごと）でタイムスタンプ付きでサンプリングします。`vae` を接続すると、拡散モデルは切り詰められたクリップを全フレームの latent として受け取ります。短い動作（手がスマホを持ち上げる動きや口の形）はサンプル間で落ちることがあるため、プロンプトに書いてください
+5. **先頭/末尾フレーム**: `MiniMaxH3ImageToVideo` の `first_frame` / `last_frame` で FL2VA
 6. **Turbo**: 既定 **20** ステップ; `turbo_mode` で **8** ステップ Lightning LoRA（速い、モーション/音声ややソフト）。モーション品質は **25** などに増やす。速い動作とカメラワークは短い turbo スケジュールで最初に甘くなります。静止カットではなく実際に動くクリップでステップ数を比べてください
 
 公式ベースガイド: [プロンプトガイド](/ja/tutorials/video/minimax/minimax-h3-prompt-guide)。
@@ -219,7 +219,7 @@ ComfyUI/
 2. **役割**: 各参照がアイデンティティ、スタイル、モーション、カメラ、声のどれを担うか
 3. **上限**: 画像 **9**、ビデオ **3**、独立オーディオ **3**
 4. **ビデオ FPS と長さ**: **24fps** で読み込み（メタデータなし）なので、先にフレームレートを変換します。参照ビデオは生成の `length` に切り詰められるため、5 秒の生成に 15 秒の参照を入れても最初の 5 秒しか使われません。対応するサウンドトラックは切り詰められず、そのまま全長で入ります
-5. **参照ビデオのサンプリング**: テキストエンコーダーは参照ビデオを **2 fps** のタイムスタンプ付きで読み込み、拡散モデルはクリップ全体を latent として受け取ります。0.5 秒未満の動作（手に取る動きや口の形）はサンプル間で落ちることがあるため、プロンプトに書いてください
+5. **参照ビデオのサンプリング**: テキストエンコーダーは参照ビデオを **2 fps**（24 fps なら 12 フレームごと）でタイムスタンプ付きでサンプリングします。`vae` を接続すると、拡散モデルは切り詰められたクリップを全フレームの latent として受け取ります。短い動作（手がスマホを持ち上げる動きや口の形）はサンプル間で落ちることがあるため、プロンプトに書いてください
 6. **ビデオ音声**: 映像とサウンドトラックは別参照。`ref_video_audio_N` を `ref_video_N` に対応させないと `<Audio N>` 参照にならない
 7. **オーディオ番号**: ビデオのサウンドトラックが先に `<Audio N>`、その後独立クリップ; 映像番号とは独立
 8. **VAE**: ビデオのサウンドトラックは `vae` + `audio_vae`; 独立オーディオは `audio_vae` のみ

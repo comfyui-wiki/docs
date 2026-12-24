@@ -65,7 +65,7 @@ ComfyUI/
 2. **One block**: Shots, camera, dialogue, SFX, and music together
 3. **Resolution**: Native 16:9 is **1344×768** (768px short edge); round to multiples of **32**
 4. **Duration**: Snaps to **17k+5** frames at 24fps
-5. **Reference video sampling**: The text encoder samples a reference video at **2 fps** (every 12th frame at 24 fps) with timestamps; with `vae` connected, the diffusion model gets the trimmed clip at full frame rate as latents. Brief actions (a hand lifting a phone, a mouth shape) can fall between the sampled frames, so describe them in the prompt
+5. **First/last frame**: Wire images to `first_frame` / `last_frame` on `MiniMaxH3ImageToVideo` for FL2VA
 6. **Turbo**: Default **20** steps; enable `turbo_mode` for **8**-step Lightning LoRA (faster, slightly softer motion/audio). Raise steps (e.g. **25**) for motion quality. Fast action and camera moves are the first thing a short turbo schedule softens. Compare step counts on a clip with real movement, not on a static shot
 
 Official base guide: [prompt guide](/tutorials/video/minimax/minimax-h3-prompt-guide).
@@ -211,7 +211,7 @@ ComfyUI/
 2. **Assign roles**: Say which reference drives identity, style, motion, camera, or voice
 3. **Limits**: Up to **9** images, **3** videos, **3** standalone audio clips
 4. **Video FPS and length**: Reference video is read as **24fps** with no metadata, so convert other frame rates first. It is also trimmed to the generation `length`, so a 15s reference in a 5s take only contributes its first 5s. The paired soundtrack is not trimmed and enters in full
-5. **Reference video sampling**: The text encoder sees a reference video at **2 fps** with timestamps; the diffusion model gets the full clip as latents. Brief actions (a hand lifting a phone, a mouth shape) can fall between the sampled frames, so describe them in the prompt
+5. **Reference video sampling**: The text encoder samples a reference video at **2 fps** (every 12th frame at 24 fps) with timestamps; with `vae` connected, the diffusion model gets the trimmed clip at full frame rate as latents. Brief actions (a hand lifting a phone, a mouth shape) can fall between the sampled frames, so describe them in the prompt
 6. **Video sound**: Picture and soundtrack are separate references. Wire `ref_video_audio_N` to match `ref_video_N` or the file's audio is not used as `<Audio N>`
 7. **Audio numbering**: Video soundtracks get `<Audio N>` first (video order), then standalone clips. Video and picture indices are independent
 8. **VAE wiring**: Video soundtrack needs `vae` + `audio_vae`; standalone audio needs `audio_vae` only
