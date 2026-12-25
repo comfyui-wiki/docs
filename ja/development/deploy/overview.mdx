@@ -3,12 +3,12 @@ title: "ComfyUI のデプロイ"
 sidebarTitle: "概要"
 description: "Comfy Cloud、マネージド Comfy API デプロイ、セルフホストを比較して、ComfyUI の実行方法を選択します。"
 icon: "map"
-translationSourceHash: 3704afe2
+translationSourceHash: 4eb106e9
 translationFrom: development/deploy/overview.mdx
 translationBlockHashes:
   "_intro": 42fa61ba
   "Deploy from the ComfyUI app": 8914d993
-  "Run a deployment from the Cloud editor": 8c61fba1
+  "Run a deployment from the Cloud editor": d14a33ca
   "Run Workflows from your application": f95d4434
 ---
 
@@ -63,12 +63,12 @@ Comfy Cloud エディターからデプロイを作成し、その上でワー�
 
 Comfy Cloud エディタはワークスペースのデプロイ上で動かせます。ワークフローは、そのエンドポイントが使う ComfyUI のバージョン、カスタムノード、モデルと同じ環境で構築できます。このスイッチャーは Comfy Cloud にのみあり、ローカルアプリとデスクトップアプリにはありません。
 
-デプロイスイッチャーは [Run バー](/ja/interface/overview#run-バー)にある **Run** の左のボタンです。状態アイコンが表示され、ホバーするとこのブラウザが何で動作しているかが分かります。**Running on Comfy Cloud**、または選択したデプロイです。選択すると **Run on** メニューが開きます。
+デプロイスイッチャーは [Run バー](/ja/interface/overview#run-バー)にある **Run** の左のボタンです。状態アイコンと、このブラウザが動作している環境の名前（**Comfy Cloud**、または選択したデプロイ）が表示されます。デプロイに Build と Release がある場合は、その両方が名前の横に表示されます。狭い画面ではアイコンのみが表示され、ツールチップには常にこのブラウザが動作している環境が表示されます。選択すると **Run on** メニューが開きます。
 
 - **Comfy Cloud** は Comfy 独自のノードセットを使います。ワークスペースに既定のデプロイがなければ、エディタはここから始まります。
-- それ以外の各行は現在のワークスペースのデプロイです。1 行目は Build 名で、Build がない場合はデプロイ自体の名前です。2 行目はデプロイ名または短い ID と、現在実行している Release です。準備ができていない行には **Stopped** または **Starting** が表示され、各行にはそのデプロイが開いているワークフローを実行できるか（**Runs this workflow**、**Missing N nodes**、**Not checked**）も表示されます。
+- それ以外の各行は現在のワークスペースのデプロイです。1 行目はデプロイ自体の名前で、デプロイに名前がない場合は Build 名です。行の残りには Build（または短い ID）と Release バージョンが表示されます。準備ができていない行には **Stopped** または **Starting** が表示され、各行にはそのデプロイが開いているワークフローを実行できるか（**Runs this workflow**、**Missing N nodes**、**Not checked**）も表示されます。
 - **Use the workspace default** は、ワークスペースに既定のデプロイがあり、このブラウザが自分でデプロイを選んでいるときだけ表示されます。選ぶと自分の選択を破棄し、ワークスペースの既定デプロイに再読み込みします。
-- **Create a custom deployment** は Developer Platform を開きます。そこでは自前のカスタムノードとモデルを使うデプロイを作成できます。
+- **Create a custom build** は Developer Platform を開きます。そこでは自前のカスタムノードとモデルを使うデプロイを作成できます。名前付きプロジェクトから作成した場合は、新しいビルドがそのプロジェクトに作成されます。
 
 停止中のデプロイは Developer Platform で起動するまで、起動中のデプロイは準備ができるまでジョブを実行しません。ボタンのツールチップにもその旨が表示されます。
 
@@ -78,7 +78,7 @@ Comfy Cloud エディタはワークスペースのデプロイ上で動かせ�
 
 ボタンはワークスペースのデプロイ一覧が読み込まれると表示されます。Comfy Cloud では、API キーではなくアカウントでサインインしている場合にのみ表示されます。表示されない場合、エディタは Comfy Cloud で動作し、デプロイのリンクも拒否されます。
 
-ワークスペースにデプロイがない場合、メニューには **This workspace has no deployments yet.** と表示されます。
+ワークスペースにデプロイがない場合、メニューには **This workspace has no deployments yet.** と表示されます。名前付きプロジェクトにデプロイがない場合は **No deployments in this project yet.** と表示され、デプロイを追加できる人には **Create a custom build** が案内されます。
 
 ### ワークスペースの既定デプロイを設定する
 

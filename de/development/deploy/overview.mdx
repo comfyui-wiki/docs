@@ -3,12 +3,12 @@ title: "ComfyUI bereitstellen"
 sidebarTitle: "Übersicht"
 description: "Vergleichen Sie Comfy Cloud, verwaltete Comfy API-Bereitstellungen und Self-Hosting und wählen Sie so, wie Sie ComfyUI ausführen."
 icon: "map"
-translationSourceHash: 3704afe2
+translationSourceHash: 4eb106e9
 translationFrom: development/deploy/overview.mdx
 translationBlockHashes:
   "_intro": 42fa61ba
   "Deploy from the ComfyUI app": 8914d993
-  "Run a deployment from the Cloud editor": 8c61fba1
+  "Run a deployment from the Cloud editor": d14a33ca
   "Run Workflows from your application": f95d4434
 ---
 
@@ -63,12 +63,12 @@ Wie Sie ein Deployment aus dem Editor von Comfy Cloud erstellen, Ihre Workflows 
 
 Der Editor von Comfy Cloud kann eines der Deployments Ihres Workspace ausführen, sodass Sie gegen dieselbe ComfyUI-Version, dieselben Custom Nodes und dieselben Modelle bauen wie der Endpunkt. Diesen Umschalter gibt es nur in Comfy Cloud; die lokale App und die Desktop-App haben ihn nicht.
 
-Der Umschalter ist die Schaltfläche in der [Run-Leiste](/de/interface/overview#run-leiste), links neben **Run**. Er zeigt ein Statussymbol, und sein Tooltip nennt, was dieser Browser ausführt: **Läuft auf Comfy Cloud** oder das von Ihnen gewählte Deployment. Wählen Sie ihn aus, um das Menü **Run on** zu öffnen.
+Der Umschalter ist die Schaltfläche in der [Run-Leiste](/de/interface/overview#run-leiste), links neben **Run**. Er zeigt ein Statussymbol und den Namen dessen, was dieser Browser ausführt: **Comfy Cloud** oder das von Ihnen gewählte Deployment. Hat das Deployment einen Build und ein Release, erscheinen beide neben dem Namen. Auf schmalen Bildschirmen wird nur das Symbol angezeigt, und der Tooltip nennt immer, was dieser Browser ausführt. Wählen Sie ihn aus, um das Menü **Run on** zu öffnen.
 
 - **Comfy Cloud** verwendet den Node-Satz von Comfy und ist der Ausgangspunkt des Editors, sofern der Workspace kein Standard-Deployment hat.
-- Jede weitere Zeile ist ein Deployment im aktuellen Workspace. Die erste Zeile ist der Name des Builds oder, wenn kein Build vorhanden ist, der eigene Name des Deployments; die zweite Zeile enthält den Namen oder die Kurz-ID des Deployments mit dem Release, das es gerade ausführt. Eine Zeile, die nicht bereit ist, zeigt **Gestoppt** oder **Wird gestartet**, und jede Zeile meldet außerdem, ob dieses Deployment den geöffneten Workflow ausführen kann: **Führt diesen Workflow aus**, **Fehlende N Nodes** oder **Nicht geprüft**.
+- Jede weitere Zeile ist ein Deployment im aktuellen Workspace. Die erste Zeile ist der eigene Name des Deployments oder, wenn es keinen Namen hat, der Name des Builds; der Rest der Zeile enthält den Build (oder eine Kurz-ID) und die Release-Version. Eine Zeile, die nicht bereit ist, zeigt **Gestoppt** oder **Wird gestartet**, und jede Zeile meldet außerdem, ob dieses Deployment den geöffneten Workflow ausführen kann: **Führt diesen Workflow aus**, **Fehlende N Nodes** oder **Nicht geprüft**.
 - **Workspace-Standard verwenden** erscheint, wenn der Workspace ein Standard-Deployment hat und dieser Browser eine eigene Auswahl getroffen hat. Damit verwerfen Sie die Auswahl und laden den Workspace-Standard neu.
-- **Benutzerdefiniertes Deployment erstellen** öffnet die Developer Platform, auf der Sie ein Deployment mit Ihren eigenen Custom Nodes und Modellen einrichten.
+- **Eigenen Build erstellen** öffnet die Developer Platform, auf der Sie ein Deployment mit Ihren eigenen Custom Nodes und Modellen einrichten. In einem benannten Projekt wird der neue Build in diesem Projekt erstellt.
 
 {/* Screenshot: die Run-Leiste im Editor von Comfy Cloud mit dem Deployment-Umschalter links neben Run und dem geöffneten Menü Run on, das Comfy Cloud und die Deployments des Workspace zeigt */}
 
@@ -80,7 +80,7 @@ Um den Editor über einen Link auf einem Deployment zu öffnen, verwenden Sie `h
 
 Die Schaltfläche erscheint, sobald die Deployment-Liste Ihres Workspace geladen ist, und Comfy Cloud bietet sie nur an, wenn Sie mit Ihrem Konto und nicht mit einem API-Schlüssel angemeldet sind. Ohne sie läuft der Editor auf Comfy Cloud, und Deployment-Links werden abgelehnt.
 
-Ein Workspace ohne Deployments zeigt im Menü **Dieser Workspace hat noch keine Deployments.** an.
+Ein Workspace ohne Deployments zeigt im Menü **Dieser Workspace hat noch keine Deployments.** an. Ein benanntes Projekt ohne Deployments zeigt **No deployments in this project yet.**, und wer Deployments hinzufügen kann, bekommt einen Hinweis auf **Eigenen Build erstellen**.
 
 ### Standard-Deployment für einen Workspace festlegen
 

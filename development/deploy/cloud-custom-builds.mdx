@@ -37,12 +37,12 @@ If your Workflow uses Custom Nodes Comfy Cloud doesn't support, Comfy Cloud show
     ![Comfy Cloud dialog for a Workflow with Custom Nodes Comfy Cloud doesn't have, listing the missing Nodes above the Read the docs link, the Build with your agent button, and the Create on Platform button](/images/development/deploy/run-on-custom-deployment.png)
 
     <Tip>
-      To create a Build without the dialog, click the cloud menu to the left of **Run**. By default, it's set to **Comfy Cloud**.
+      To create a Build without the dialog, click the menu to the left of **Run**. By default, it shows **Comfy Cloud**.
 
-      - If your workspace has no deployments yet, select **Create a custom deployment**, and then click **Create on Platform**.
+      - If your workspace has no deployments yet, select **Create a custom build**, and then click **Create on Platform**.
       - If it already has deployments, select **Manage deployments**.
 
-      ![Run on menu open next to the Run button, with Comfy Cloud checked, the message This workspace has no deployments yet, and Create a custom deployment below it](/images/development/deploy/run-on.png)
+      ![Run on menu open next to the Run button, with Comfy Cloud checked, the message This workspace has no deployments yet, and Create a custom build below it](/images/development/deploy/run-on.png)
     </Tip>
   </Step>
   <Step title="Start a new Build">
@@ -113,7 +113,7 @@ A deployment is your Build running on Comfy Cloud GPUs. Deploy the Build, and th
 4. Leave the other settings at their defaults. With **Always-warm workers** at `0`, the deployment turns its GPUs off when no jobs come in. By default, **Keep worker up after a job** keeps a GPU on for 3 minutes after the last job, and that idle time is billed at the GPU rate.
 5. Check the **Estimated cost** panel. It shows the GPU time per hour and the model storage per month.
 6. Click **Create deployment**. The deployment's page opens. Wait until the status under the deployment's name reads **Ready**.
-7. In the Comfy Cloud editor, click the cloud menu to the left of **Run**. Under **Run on**, select your deployment. The editor reloads, and your tabs stay open.
+7. In the Comfy Cloud editor, click the menu to the left of **Run**. Under **Run on**, select your deployment. The editor reloads, and your tabs stay open.
 
     ![Run on menu open next to the Run button, with a check mark next to the selected deployment](/images/development/deploy/selected-deployment.jpg)
 
@@ -173,7 +173,7 @@ You can upload in the Comfy Cloud editor or on the Developer Platform. Pick the 
 
 Once the model is uploaded, you can use it on Comfy Cloud or on your deployment.
 
-1. In the cloud menu to the left of **Run**, select where to run: **Comfy Cloud**, or your deployment.
+1. In the menu to the left of **Run**, select where to run: **Comfy Cloud**, or your deployment.
 2. Add a `Load LoRA (Model and CLIP)` Node, or open a Workflow that has one.
 3. In the Node's `lora_name` list, select your file.
 4. Click **Run**.

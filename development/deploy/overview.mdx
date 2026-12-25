@@ -56,12 +56,12 @@ To create a deployment from the Comfy Cloud editor, run your Workflows on it, an
 
 The Comfy Cloud editor can run one of your workspace deployments, so you build against the same ComfyUI version, custom nodes, and models the endpoint runs. This switcher exists only in Comfy Cloud; the local and Desktop apps do not have it.
 
-The switcher is the button in the [Run bar](/interface/overview#run-bar), to the left of **Run**. It shows a status icon, and its tooltip names what this browser runs: **Running on Comfy Cloud**, or the deployment you picked. Select it to open the **Run on** menu.
+The switcher is the button in the [Run bar](/interface/overview#run-bar), to the left of **Run**. It shows a status icon and the name of what this browser runs: **Comfy Cloud**, or the deployment you picked. When the deployment has a Build and a Release, both appear beside the name. Narrow screens show only the icon, and the tooltip always names what this browser runs. Select it to open the **Run on** menu.
 
 - **Comfy Cloud** uses Comfy's own node set and is where the editor starts unless the workspace has a default deployment.
-- Each other row is a deployment in the current workspace. Its first line is the Build name, or the deployment's own name when it has no Build, and the second line carries the deployment name or short ID with the Release it runs now. A row that is not ready shows **Stopped** or **Starting**, and each row also reports whether that deployment can run the open workflow: **Runs this workflow**, **Missing N nodes**, or **Not checked**.
+- Each other row is a deployment in the current workspace. Its first line is the deployment's own name, or the Build name when the deployment is unnamed, and the rest of the row carries the Build (or a short ID) and the Release version. A row that is not ready shows **Stopped** or **Starting**, and each row also reports whether that deployment can run the open workflow: **Runs this workflow**, **Missing N nodes**, or **Not checked**.
 - **Use the workspace default** appears when the workspace has a default deployment and this browser picked one of its own. It drops the pick and reloads onto the workspace default.
-- **Create a custom deployment** opens the Developer Platform, where you set up a deployment with your own custom nodes and models.
+- **Create a custom build** opens the Developer Platform, where you set up a deployment with your own custom nodes and models. From a named project, the new build lands in that project.
 
 {/* screenshot: the Run bar in the Comfy Cloud editor with the deployment switcher left of Run, and the Run on menu open showing Comfy Cloud and the workspace deployments */}
 
@@ -73,7 +73,7 @@ To open the editor on a deployment from a link, use `https://cloud.comfy.org/?wo
 
 The button appears once your workspace's deployment list loads, and Comfy Cloud offers it only when you are signed in with your account rather than an API key. Without it, the editor runs on Comfy Cloud and deployment links are refused.
 
-A workspace with no deployments shows **This workspace has no deployments yet.** in the menu.
+A workspace with no deployments shows **This workspace has no deployments yet.** in the menu. A named project with none shows **No deployments in this project yet.**, and people who can add deployments are pointed to **Create a custom build**.
 
 ### Set the default deployment for a workspace
 

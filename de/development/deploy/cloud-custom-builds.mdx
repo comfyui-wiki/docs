@@ -3,12 +3,12 @@ title: "Benutzerdefinierte Builds zu Comfy Cloud hinzufügen"
 sidebarTitle: "Benutzerdefinierte Builds"
 description: "Führen Sie einen Workflow mit eigenen Custom Nodes auf Comfy Cloud aus: Build erstellen, Deployment im Editor ausführen, LoRA hochladen und Deployment löschen."
 icon: "puzzle-piece"
-translationSourceHash: 32a72ce2
+translationSourceHash: 930b73bc
 translationFrom: development/deploy/cloud-custom-builds.mdx
 translationBlockHashes:
   "_intro": e3391d5a
-  "Create a Build from your Workflow": b1e881b7
-  "Add your own LoRA or model": a02d3811
+  "Create a Build from your Workflow": 9b522b4e
+  "Add your own LoRA or model": f66cac06
   "Stop or delete your deployment": c6996c1e
   "Next steps": 8e7e9a10
 ---
@@ -46,12 +46,12 @@ Wenn Ihr Workflow Custom Nodes verwendet, die Comfy Cloud nicht unterstützt, ze
     ![Comfy Cloud-Dialog für einen Workflow mit Custom Nodes, die Comfy Cloud nicht hat, mit den fehlenden Nodes oberhalb des Links Dokumentation lesen, der Schaltfläche Mit Ihrem Agent erstellen und der Schaltfläche Auf der Platform erstellen](/images/development/deploy/run-on-custom-deployment.png)
 
     <Tip>
-      Um einen Build ohne den Dialog zu erstellen, klicken Sie auf das Cloud-Menü links von **Run**. Standardmäßig ist es auf **Comfy Cloud** eingestellt.
+      Um einen Build ohne den Dialog zu erstellen, klicken Sie auf das Menü links von **Run**. Standardmäßig zeigt es **Comfy Cloud**.
 
-      - Wenn Ihr Workspace noch keine Deployments hat, wählen Sie **Benutzerdefiniertes Deployment erstellen** und klicken Sie dann auf **Auf der Platform erstellen**.
+      - Wenn Ihr Workspace noch keine Deployments hat, wählen Sie **Eigenen Build erstellen** und klicken Sie dann auf **Auf der Platform erstellen**.
       - Wenn bereits Deployments vorhanden sind, wählen Sie **Deployments verwalten**.
 
-      ![Das Menü Run on geöffnet neben der Schaltfläche Run, mit aktiviertem Comfy Cloud, der Meldung This workspace has no deployments yet und Create a custom deployment darunter](/images/development/deploy/run-on.png)
+      ![Das Menü Run on geöffnet neben der Schaltfläche Run, mit aktiviertem Comfy Cloud, der Meldung This workspace has no deployments yet und Create a custom build darunter](/images/development/deploy/run-on.png)
     </Tip>
   </Step>
   <Step title="Neuen Build starten">
@@ -122,7 +122,7 @@ Ein Deployment ist Ihr Build, das auf den Cloud-GPUs von Comfy Cloud läuft. Ste
 4. Belassen Sie die übrigen Einstellungen bei ihren Standardwerten. Mit **Always-warm workers** auf `0` schaltet das Deployment seine GPUs ab, wenn keine Aufträge eingehen. Standardmäßig hält **Keep worker up after a job** eine GPU nach der letzten Aufgabe noch 3 Minuten lang aktiv, und diese Leerlaufzeit wird zum GPU-Preis abgerechnet.
 5. Prüfen Sie den Bereich **Estimated cost**. Er zeigt die GPU-Zeit pro Stunde und den Modellspeicher pro Monat.
 6. Klicken Sie auf **Create deployment**. Die Seite des Deployments wird geöffnet. Warten Sie, bis der Status unter dem Namen des Deployments **Bereit** lautet.
-7. Klicken Sie im Comfy Cloud Editor auf das Cloud-Menü links neben **Run**. Wählen Sie unter **Run on** Ihr Deployment aus. Der Editor wird neu geladen, und Ihre Tabs bleiben geöffnet.
+7. Klicken Sie im Comfy Cloud Editor auf das Menü links neben **Run**. Wählen Sie unter **Run on** Ihr Deployment aus. Der Editor wird neu geladen, und Ihre Tabs bleiben geöffnet.
 
     ![Geöffnetes Run-on-Menü neben der Schaltfläche Run, mit einem Häkchen neben dem ausgewählten Deployment](/images/development/deploy/selected-deployment.jpg)
 
@@ -182,7 +182,7 @@ Sie können im Comfy Cloud Editor oder auf der Developer Platform hochladen. Wä
 
 Sobald das Modell hochgeladen ist, können Sie es auf Comfy Cloud oder in Ihrem Deployment verwenden.
 
-1. Wählen Sie im Cloud-Menü links von **Run** aus, wo ausgeführt werden soll: **Comfy Cloud** oder Ihr Deployment.
+1. Wählen Sie im Menü links von **Run** aus, wo ausgeführt werden soll: **Comfy Cloud** oder Ihr Deployment.
 2. Fügen Sie einen Node `Load LoRA (Model and CLIP)` hinzu, oder öffnen Sie einen Workflow, der einen enthält.
 3. Wählen Sie in der Liste `lora_name` des Nodes Ihre Datei aus.
 4. Klicken Sie auf **Run**.

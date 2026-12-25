@@ -3,12 +3,12 @@ title: "Agregar Builds personalizados a Comfy Cloud"
 sidebarTitle: "Builds personalizados"
 description: "Ejecuta un flujo de trabajo con nodos personalizados en Comfy Cloud: crea un Build, ejecuta su despliegue desde el editor, sube un LoRA y elimina el despliegue."
 icon: "puzzle-piece"
-translationSourceHash: 32a72ce2
+translationSourceHash: 930b73bc
 translationFrom: development/deploy/cloud-custom-builds.mdx
 translationBlockHashes:
   "_intro": e3391d5a
-  "Create a Build from your Workflow": b1e881b7
-  "Add your own LoRA or model": a02d3811
+  "Create a Build from your Workflow": 9b522b4e
+  "Add your own LoRA or model": f66cac06
   "Stop or delete your deployment": c6996c1e
   "Next steps": 8e7e9a10
 ---
@@ -45,12 +45,12 @@ Si tu flujo de trabajo usa nodos personalizados que Comfy Cloud no admite, Comfy
     ![Diálogo de Comfy Cloud para un flujo de trabajo con nodos personalizados que Comfy Cloud no tiene, donde se enumeran los nodos faltantes encima del enlace Leer la documentación, el botón Crea con tu agente y el botón Create on Platform](/images/development/deploy/run-on-custom-deployment.png)
 
     <Tip>
-      Para crear una Build sin el diálogo, haz clic en el menú de la nube a la izquierda de **Run**. De forma predeterminada, está configurado en **Comfy Cloud**.
+      Para crear una Build sin el diálogo, haz clic en el menú a la izquierda de **Run**. De forma predeterminada, muestra **Comfy Cloud**.
 
-      - Si tu espacio de trabajo aún no tiene implementaciones, selecciona **Create a custom deployment** y luego haz clic en **Create on Platform**.
+      - Si tu espacio de trabajo aún no tiene implementaciones, selecciona **Create a custom build** y luego haz clic en **Create on Platform**.
       - Si ya tiene implementaciones, selecciona **Manage deployments**.
 
-    ![Menú Run on abierto junto al botón Run, con Comfy Cloud marcado, el mensaje This workspace has no deployments yet y Create a custom deployment debajo](/images/development/deploy/run-on.png)
+    ![Menú Run on abierto junto al botón Run, con Comfy Cloud marcado, el mensaje This workspace has no deployments yet y Create a custom build debajo](/images/development/deploy/run-on.png)
     </Tip>
   </Step>
   <Step title="Iniciar una Build nueva">
@@ -121,7 +121,7 @@ Un despliegue es tu Build ejecutándose en las GPU en la nube de Comfy Cloud. De
 4. Deja las demás configuraciones con sus valores predeterminados. Con **Always-warm workers** en `0`, el despliegue apaga sus GPU cuando no llegan tareas. De forma predeterminada, **Keep worker up after a job** mantiene una GPU encendida durante 3 minutos después de la última tarea, y ese tiempo de inactividad se factura a la tarifa de la GPU.
 5. Revisa el panel **Estimated cost**. Muestra el tiempo de GPU por hora y el almacenamiento del modelo por mes.
 6. Haz clic en **Create deployment**. Se abre la página del despliegue. Espera hasta que el estado debajo del nombre del despliegue indique **Ready**.
-7. En el editor de Comfy Cloud, haz clic en el menú de la nube a la izquierda de **Run**. En **Run on**, selecciona tu despliegue. El editor se recarga y tus pestañas permanecen abiertas.
+7. En el editor de Comfy Cloud, haz clic en el menú a la izquierda de **Run**. En **Run on**, selecciona tu despliegue. El editor se recarga y tus pestañas permanecen abiertas.
 
     ![Menú Run on abierto junto al botón Run, con una marca de verificación junto al despliegue seleccionado](/images/development/deploy/selected-deployment.jpg)
 
@@ -181,7 +181,7 @@ Puedes subir el modelo en el editor de Comfy Cloud o en la Developer Platform. E
 
 Una vez subido el modelo, puedes usarlo en Comfy Cloud o en tu despliegue.
 
-1. En el menú de la nube a la izquierda de **Run**, selecciona dónde ejecutar: **Comfy Cloud** o tu despliegue.
+1. En el menú a la izquierda de **Run**, selecciona dónde ejecutar: **Comfy Cloud** o tu despliegue.
 2. Agrega un nodo `Load LoRA (Model and CLIP)` o abre un flujo de trabajo que ya tenga uno.
 3. En la lista `lora_name` del nodo, selecciona tu archivo.
 4. Haz clic en **Run**.

@@ -3,12 +3,12 @@ title: "向 Comfy Cloud 添加自定义构建"
 sidebarTitle: "自定义构建"
 description: "在 Comfy Cloud 上使用你自己的自定义节点运行工作流：创建构建、从编辑器中运行其部署、上传 LoRA，并删除部署。"
 icon: "puzzle-piece"
-translationSourceHash: 32a72ce2
+translationSourceHash: 930b73bc
 translationFrom: development/deploy/cloud-custom-builds.mdx
 translationBlockHashes:
   "_intro": e3391d5a
-  "Create a Build from your Workflow": b1e881b7
-  "Add your own LoRA or model": a02d3811
+  "Create a Build from your Workflow": 9b522b4e
+  "Add your own LoRA or model": f66cac06
   "Stop or delete your deployment": c6996c1e
   "Next steps": 8e7e9a10
 ---
@@ -45,12 +45,12 @@ translationBlockHashes:
     ![Comfy Cloud 针对包含其不支持的自定义节点的工作流所显示的对话框，在 Read the docs 链接上方列出缺失节点，并包含使用你的 agent 构建按钮和在平台上创建按钮](/images/development/deploy/run-on-custom-deployment.png)
 
     <Tip>
-      如需不通过对话框创建 Build，请点击 **运行** 左侧的云端菜单。默认情况下，它被设为 **Comfy Cloud**。
+      如需不通过对话框创建 Build，请点击 **运行** 左侧的菜单。默认情况下，它显示 **Comfy Cloud**。
 
-      - 如果你的工作区还没有任何部署，选择 **创建自定义部署**，然后点击 **在平台上创建**。
+      - 如果你的工作区还没有任何部署，选择 **创建自定义构建**，然后点击 **在平台上创建**。
       - 如果已有部署，选择 **管理部署**。
 
-    ![运行按钮旁打开的运行菜单，其中已勾选 Comfy Cloud，显示消息“此工作区还没有任何部署”，下方是创建自定义部署](/images/development/deploy/run-on.png)
+    ![运行按钮旁打开的运行菜单，其中已勾选 Comfy Cloud，显示消息“此工作区还没有任何部署”，下方是创建自定义构建](/images/development/deploy/run-on.png)
     </Tip>
   </Step>
   <Step title="开始一个新的 Build">
@@ -121,7 +121,7 @@ translationBlockHashes:
 4. 其他设置保持默认值。当 **Always-warm workers** 为 `0` 时，部署会在没有任务进入时关闭其 GPU。默认情况下，**Keep worker up after a job** 会在最后一个任务结束后让 GPU 继续运行 3 分钟，这段空闲时间会按 GPU 费率计费。
 5. 查看 **Estimated cost** 面板。它会显示每小时的 GPU 时间和每月的模型存储费用。
 6. 点击 **Create deployment**。随后会打开该部署的页面。等待部署名称下方的状态显示为 **Ready**。
-7. 在 Comfy Cloud 编辑器中，点击 **运行** 左侧的云端菜单。在 **运行于** 下，选择你的部署。编辑器会重新加载，你的标签页会保持打开。
+7. 在 Comfy Cloud 编辑器中，点击 **运行** 左侧的菜单。在 **运行于** 下，选择你的部署。编辑器会重新加载，你的标签页会保持打开。
 
     ![运行按钮旁展开的运行于菜单，所选部署旁带有勾选标记](/images/development/deploy/selected-deployment.jpg)
 
@@ -181,7 +181,7 @@ translationBlockHashes:
 
 模型上传后，你可以在 Comfy Cloud 或你的部署上使用它。
 
-1. 在**运行**左侧的云菜单中，选择运行位置：**Comfy Cloud** 或你的部署。
+1. 在**运行**左侧的菜单中，选择运行位置：**Comfy Cloud** 或你的部署。
 2. 添加一个 `Load LoRA (Model and CLIP)` 节点，或打开包含该节点的工作流。
 3. 在该节点的 `lora_name` 列表中，选择你的文件。
 4. 点击**运行**。
