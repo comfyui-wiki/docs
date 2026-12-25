@@ -2,13 +2,13 @@
 title: "MiniMax H3: ComfyUI 오픈 가중치 비디오 생성"
 description: "ComfyUI에서 오픈 가중치 MiniMax H3 사용: 텍스트 기반, 이미지 기반, 레퍼런스 기반 비디오 워크플로와 네이티브 스테레오 오디오, Sage Attention 가속."
 sidebarTitle: "개요"
-translationSourceHash: 55d83c6d
+translationSourceHash: 850c0ad7
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
   "Key features": 8ca92280
   "Getting started": 2b2509ca
-  "Choosing the checkpoint precision": 4a53fdf9
+  "Choosing the checkpoint precision": f4af439e
   "Workflow index": c798b108
   "Setting the output resolution": 1fda252d
   "Clip length": 2d495d82
@@ -74,6 +74,8 @@ VRAM에 맞는 최소 빌드 선택. `UNETLoader` 파일만 변경; 양자화는
 링크는 T2V/I2V `fl2va`; `ref2va`는 같은 폴더·크기.**Comfy Kitchen attention은 `int8_convrot` checkpoint 실행 불가**; 해당 백엔드는 `bf16` 선택.
 
 VRAM 부족 시 한 단계 축소. CPU offload는 정밀도보다 느림. RTX 30 시리즈 INT8 행렬 약 2× FP16, FP8 경로 없어 동일 크기에서 INT8이 FP8보다 빠른 경우 많음.
+
+커뮤니티 GGUF 빌드는 가중치를 더 양자화해 [ComfyUI-GGUF](https://github.com/city96/ComfyUI-GGUF) 노드로 불러오며, 예를 들어 [unsloth/MiniMax-H3-GGUF](https://huggingface.co/unsloth/MiniMax-H3-GGUF)(비공식)가 있습니다. 각 레이어 계산 전에 가중치를 즉석에서 역양자화하므로 위의 INT8 빌드보다 스텝이 느립니다. INT8 빌드가 VRAM에 들어가지 않을 때만 사용하세요.
 
 비디오·오디오 VAE 필요: [비디오 fp16/int8_convrot](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae), [오디오 fp32](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_audio_vae_fp32.safetensors). 템플릿 int8 비디오 + fp32 오디오; int8 비디오는 ComfyUI 0.36.0+ 디코드 약 2×. `VAELoader`에서 교체.
 

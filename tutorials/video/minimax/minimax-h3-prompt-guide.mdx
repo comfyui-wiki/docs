@@ -36,6 +36,7 @@ Write prompts in **English**. Dialogue/lyrics in `<d>` tags; on-screen text verb
 7. **Audio fields**: `overall_soundscape` = ambient/SFX/non-verbal (1–4 sentences; `N/A` only if truly silent). Dialogue and diegetic music stay in shots. `non_diegetic_music` = score only (1–3 sentences; `N/A` if none). If unwanted speech appears, fill both fields explicitly
 8. **No negatives**: `BasicGuider` runs at `cfg` 1 with no negative branch. Ban lists add unwanted concepts. State what should appear (or use R2V retention fields: `fully_preserved`, `partially_preserved`, etc.)
 9. **Reference sheets (R2V)**: One image can hold multiple panels. Give the sheet its own `<Picture N>` (not only inside `<Subject N>`), describe panels, and point shots at a panel (e.g. full front view of `<Picture 2>`). Label panels clearly
+10. **360 panorama environments (R2V)**: A 360° equirectangular panorama can serve as the room a scene takes place in. Define the room as a `<Subject N>` built from the panorama `<Picture N>`, and state that the panorama's left and right edges meet. Ask for the room to be reprojected from each new camera position, and place the character and camera by landmarks in the room. Areas the panorama does not show are invented
 
 Workflow-specific tags and controls live on each workflow page.
 

@@ -2,13 +2,13 @@
 title: "MiniMax H3 in ComfyUI: Videogenerierung mit offenen Gewichten"
 description: "Open-Weights-MiniMax H3 in ComfyUI: Workflows für Text zu Video, Bild zu Video und Referenz zu Video mit nativem Stereo-Audio und Sage Attention."
 sidebarTitle: "Übersicht"
-translationSourceHash: 55d83c6d
+translationSourceHash: 850c0ad7
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
   "Key features": 8ca92280
   "Getting started": 2b2509ca
-  "Choosing the checkpoint precision": 4a53fdf9
+  "Choosing the checkpoint precision": f4af439e
   "Workflow index": c798b108
   "Setting the output resolution": 1fda252d
   "Clip length": 2d495d82
@@ -74,6 +74,8 @@ Wählen Sie den kleinsten Build, der in den VRAM passt. Ändern Sie nur die Date
 Die Links führen zu `fl2va` (T2V/I2V); `ref2va`-Dateien liegen im selben Ordner mit denselben Größen. **Die Comfy Kitchen Attention kann keine `int8_convrot` Checkpoints ausführen**; verwenden Sie mit diesem Backend einen `bf16`-Build.
 
 Wenn der VRAM knapp ist, gehen Sie eine Größenstufe herunter: CPU-Offload kostet mehr als Abstriche bei der Präzision. Auf der RTX-30-Serie sind INT8-Matrixoperationen etwa 2× so schnell wie FP16, und es gibt keinen FP8-Pfad, daher ist INT8 bei gleicher Dateigröße oft schneller als FP8.
+
+Community-GGUF-Builds quantisieren die Gewichte weiter und werden über die [ComfyUI-GGUF](https://github.com/city96/ComfyUI-GGUF)-Nodes geladen, zum Beispiel [unsloth/MiniMax-H3-GGUF](https://huggingface.co/unsloth/MiniMax-H3-GGUF) (inoffiziell). Sie dequantisieren die Gewichte im laufenden Betrieb vor der Berechnung jeder Schicht, daher sind die Schritte langsamer als bei den INT8-Builds oben; verwenden Sie sie nur, wenn kein INT8-Build passt.
 
 H3 benötigt außerdem Video- und Audio-VAEs: [Video fp16 / int8_convrot](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae) und [Audio fp32](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_audio_vae_fp32.safetensors). Die Vorlagen verwenden int8-Video + fp32-Audio; int8-Video dekodiert auf ComfyUI 0.36.0+ etwa 2× schneller. Tauschen Sie die Dateien im `VAELoader` wie beim Diffusionsmodell aus.
 

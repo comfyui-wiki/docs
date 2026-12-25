@@ -59,6 +59,8 @@ Links are `fl2va` (T2V/I2V); `ref2va` files are in the same folder at the same s
 
 If VRAM is tight, step down a size: CPU offload costs more than precision tradeoffs. On RTX 30-series, INT8 matrix ops are ~2× FP16 and there is no FP8 path, so INT8 often beats FP8 at the same file size.
 
+Community GGUF builds quantize the weights further and load through the [ComfyUI-GGUF](https://github.com/city96/ComfyUI-GGUF) nodes, for example [unsloth/MiniMax-H3-GGUF](https://huggingface.co/unsloth/MiniMax-H3-GGUF) (unofficial). They dequantize the weights on the fly before each layer computes, so steps run slower than with the INT8 builds above; use them only when no INT8 build fits.
+
 H3 also needs video and audio VAEs: [video fp16 / int8_convrot](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae) and [audio fp32](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_audio_vae_fp32.safetensors). Templates use int8 video + fp32 audio; int8 video decodes ~2× faster on ComfyUI 0.36.0+. Swap files on `VAELoader` like the diffusion model.
 
 ## Workflow index

@@ -2,13 +2,13 @@
 title: "MiniMax H3：ComfyUI 开放权重视频生成"
 description: "在 ComfyUI 中使用开放权重的 MiniMax H3：文生视频、图生视频与参考生视频工作流，支持原生立体声音频与 Sage Attention 加速。"
 sidebarTitle: "概述"
-translationSourceHash: 55d83c6d
+translationSourceHash: 850c0ad7
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
   "Key features": 8ca92280
   "Getting started": 2b2509ca
-  "Choosing the checkpoint precision": 4a53fdf9
+  "Choosing the checkpoint precision": f4af439e
   "Workflow index": c798b108
   "Setting the output resolution": 1fda252d
   "Clip length": 2d495d82
@@ -74,6 +74,8 @@ H3 的开放权重可在本地运行。对本地生成的输出进行商业使�
 链接为 T2V/I2V 的 `fl2va`；`ref2va` 同目录同尺寸。**Comfy Kitchen attention 无法运行 `int8_convrot` checkpoint**，使用该后端时请选 `bf16`。
 
 显存不足请降一档：CPU offload 比精度取舍更慢。RTX 30 系上 INT8 矩阵约 2× FP16，且无 FP8 路径，同尺寸下 INT8 常快于 FP8。
+
+社区的 GGUF 构建把权重进一步量化，并通过 [ComfyUI-GGUF](https://github.com/city96/ComfyUI-GGUF) 节点加载，例如 [unsloth/MiniMax-H3-GGUF](https://huggingface.co/unsloth/MiniMax-H3-GGUF)（非官方）。它们在每层计算前即时反量化权重，所以单步比上面的 INT8 构建慢；只在没有 INT8 构建能放进显存时使用。
 
 还需视频与音频 VAE：[视频 fp16/int8_convrot](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae) 与 [音频 fp32](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_audio_vae_fp32.safetensors)。模板为 int8 视频 + fp32 音频；int8 视频在 ComfyUI 0.36.0+ 解码约快 2 倍。在 `VAELoader` 上换文件即可。
 
