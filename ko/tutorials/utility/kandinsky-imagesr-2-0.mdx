@@ -2,12 +2,12 @@
 title: "Kandinsky ImageSR 2.0: ComfyUI 4배 AI 이미지 업스케일링"
 description: "Kandinsky ImageSR 2.0으로 ComfyUI에서 이미지를 최대 4배까지 업스케일링하세요. 프롬프트 없이 텍스처를 재구성하는 1단계 diffusion 업스케일러로, 큰 출력은 타일링해 VRAM을 절약합니다."
 sidebarTitle: "Kandinsky ImageSR 2.0"
-translationSourceHash: ad94dde9
+translationSourceHash: 68a2e1d4
 translationFrom: tutorials/utility/kandinsky-imagesr-2-0.mdx
 translationBlockHashes:
   "_intro": cc87c7d5
   "Model highlights": 09c1dfa6
-  "Image Upscale: Kandinsky ImageSR 2.0 {#utility_kandinsky_imagesr_2_0_upscale_image}": ecfc3251
+  "Image Upscale: Kandinsky ImageSR 2.0 {#utility_kandinsky_imagesr_2_0_upscale_image}": 38d021fc
   "Related pages": f6f322b7
 ---
 import UpdateReminder from "/snippets/ko/tutorials/update-reminder.mdx"
@@ -65,7 +65,7 @@ Kandinsky ImageSR 2.0은 Kandinsky 팀이 만든 1-step diffusion upscaler입니
 
 - **업스케일 배율**: `1`, `2` 또는 `4`. 배율 1은 캔버스를 유지하고 세부 정보만 추가합니다
 - **창의성**(0에서 8까지, 템플릿 값 4): 값이 높을수록 더 많은 텍스처를 만들어냅니다. 텍스트, 얼굴, 로고에서는 값을 낮추고 **이미지 비교**에서 결과를 확인하세요
-- **타일링 활성화**: 템플릿에서는 꺼져 있습니다. 큰 출력에서 최대 메모리를 줄여 줍니다. 이음새를 부드럽게 하려면 1024 px 타일과 타일의 4분의 1인 256 px 겹침으로 시작하세요
+- **타일링 활성화**: 템플릿에서 켜져 있습니다. 큰 출력에서 최대 메모리를 줄여 줍니다. 1024 × 1024 px 타일과 타일의 4분의 1인 256 px 겹침을 유지해 sampler도 타일별로 실행되게 하세요
 - **색상 일치 강도**: `1`이면 결과가 소스와 정확히 일치합니다. 모델 고유의 색상을 더 유지하려면 값을 낮추세요
 
 ### 모델 다운로드

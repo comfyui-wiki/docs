@@ -2,12 +2,12 @@
 title: "Kandinsky ImageSR 2.0: увеличение разрешения изображений в 4 раза с помощью ИИ в ComfyUI"
 description: "Увеличение разрешения до 4x в ComfyUI с Kandinsky ImageSR 2.0: одношаговый diffusion-апскейлер воссоздаёт текстуру без промпта и тайлит большие выходы для VRAM."
 sidebarTitle: "Kandinsky ImageSR 2.0"
-translationSourceHash: ad94dde9
+translationSourceHash: 68a2e1d4
 translationFrom: tutorials/utility/kandinsky-imagesr-2-0.mdx
 translationBlockHashes:
   "_intro": cc87c7d5
   "Model highlights": 09c1dfa6
-  "Image Upscale: Kandinsky ImageSR 2.0 {#utility_kandinsky_imagesr_2_0_upscale_image}": ecfc3251
+  "Image Upscale: Kandinsky ImageSR 2.0 {#utility_kandinsky_imagesr_2_0_upscale_image}": 38d021fc
   "Related pages": f6f322b7
 ---
 import UpdateReminder from "/snippets/ru/tutorials/update-reminder.mdx"
@@ -65,7 +65,7 @@ Kandinsky ImageSR 2.0 — это одношаговый diffusion upscaler от 
 
 - **Upscale factor**: `1`, `2` или `4`. Коэффициент 1 сохраняет холст и только добавляет детали
 - **Creativity** (от 0 до 8, значение в шаблоне 4): более высокие значения добавляют больше текстуры. Уменьшите его для текста, лиц и логотипов и проверьте результат в узле **Сравнение изображений**
-- **Enable tiling**: в шаблоне выключено. Снижает пиковое потребление памяти при больших выходных изображениях. Начните с плиток 1024 px и перекрытия 256 px (четверть плитки), чтобы смягчить швы
+- **Enable tiling**: в шаблоне включено. Снижает пиковое потребление памяти при больших выходных изображениях. Оставьте плитки 1024 × 1024 px с перекрытием 256 px (четверть плитки), чтобы sampler также работал по плиткам
 - **Color match strength**: при значении `1` результат точно совпадает с источником. Уменьшите значение, чтобы сохранить больше собственного цвета модели
 
 ### Загрузки моделей

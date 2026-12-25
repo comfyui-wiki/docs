@@ -2,12 +2,12 @@
 title: "Kandinsky ImageSR 2.0：ComfyUI 4x AI 图像放大"
 description: "使用 Kandinsky ImageSR 2.0 在 ComfyUI 中将图像放大至多 4 倍。这款一步扩散放大模型无需提示词即可重建纹理，并对大型输出分块处理，以控制在显存范围内。"
 sidebarTitle: "Kandinsky ImageSR 2.0"
-translationSourceHash: ad94dde9
+translationSourceHash: 68a2e1d4
 translationFrom: tutorials/utility/kandinsky-imagesr-2-0.mdx
 translationBlockHashes:
   "_intro": cc87c7d5
   "Model highlights": 09c1dfa6
-  "Image Upscale: Kandinsky ImageSR 2.0 {#utility_kandinsky_imagesr_2_0_upscale_image}": ecfc3251
+  "Image Upscale: Kandinsky ImageSR 2.0 {#utility_kandinsky_imagesr_2_0_upscale_image}": 38d021fc
   "Related pages": f6f322b7
 ---
 import UpdateReminder from "/snippets/zh/tutorials/update-reminder.mdx"
@@ -65,7 +65,7 @@ Kandinsky ImageSR 2.0 是 Kandinsky 团队推出的单步扩散 upscaler。它�
 
 - **放大倍数**：`1`、`2` 或 `4`。倍数为 1 时保留画布，仅增加细节
 - **创意度**（0 到 8，模板值为 4）：数值越高，虚构的纹理会越多。处理文字、人脸和标志时请降低该值，并在**图像对比**中检查结果
-- **启用分块**：模板中为关闭状态。它可降低大型输出的峰值内存。可从 1024 px 的分块和 256 px 的重叠开始（重叠为分块的四分之一），以柔化接缝
+- **启用分块**：模板中为开启状态。它可降低大型输出的峰值内存。保留 1024 × 1024 px 的分块和 256 px 的重叠（重叠为分块的四分之一），让采样器也按分块运行
 - **颜色匹配强度**：设为 `1` 时，结果与来源完全一致。调低可保留更多模型自身的颜色
 
 ### 模型下载

@@ -2,12 +2,12 @@
 title: "Kandinsky ImageSR 2.0: ComfyUI で4倍AI画像アップスケーリング"
 description: "ComfyUI で Kandinsky ImageSR 2.0 を使い画像を最大4倍にアップスケール。プロンプトなしでテクスチャを再構築する1ステップ拡散アップスケーラーで、大きな出力はタイル分割して VRAM に収めます。"
 sidebarTitle: "Kandinsky ImageSR 2.0"
-translationSourceHash: ad94dde9
+translationSourceHash: 68a2e1d4
 translationFrom: tutorials/utility/kandinsky-imagesr-2-0.mdx
 translationBlockHashes:
   "_intro": cc87c7d5
   "Model highlights": 09c1dfa6
-  "Image Upscale: Kandinsky ImageSR 2.0 {#utility_kandinsky_imagesr_2_0_upscale_image}": ecfc3251
+  "Image Upscale: Kandinsky ImageSR 2.0 {#utility_kandinsky_imagesr_2_0_upscale_image}": 38d021fc
   "Related pages": f6f322b7
 ---
 import UpdateReminder from "/snippets/ja/tutorials/update-reminder.mdx"
@@ -65,7 +65,7 @@ Kandinsky ImageSR 2.0 は、Kandinsky チームによる 1 ステップの diffu
 
 - **アップスケール倍率**: `1`、`2`、`4`。倍率 1 はキャンバスをそのままに、ディテールのみを追加します
 - **Creativity**（0〜8、テンプレート値は 4）: 値が高いほどテクスチャをより多く創作します。テキスト、顔、ロゴでは値を下げ、**画像比較** で結果を確認してください
-- **Enable tiling**: テンプレートではオフです。大きな出力でのピークメモリを削減します。まずは 1024 px のタイルと、タイルの 1/4 にあたる 256 px のオーバーラップから始めると、継ぎ目が目立たなくなります
+- **Enable tiling**: テンプレートではオンです。大きな出力でのピークメモリを削減します。1024 × 1024 px のタイルと、タイルの 1/4 にあたる 256 px のオーバーラップを保ち、サンプラーもタイルごとに実行されるようにします
 - **Color match strength**: `1` では結果がソースと完全に一致します。下げるとモデル自身の色をより多く保ちます
 
 ### モデルのダウンロード

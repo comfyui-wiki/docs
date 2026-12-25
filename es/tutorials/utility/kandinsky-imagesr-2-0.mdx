@@ -2,12 +2,12 @@
 title: "Kandinsky ImageSR 2.0 en ComfyUI: ampliación de imágenes con IA a 4x"
 description: "Amplía imágenes a 4x con Kandinsky ImageSR 2.0: upscaler de difusión de un paso que recrea textura sin prompt y usa mosaicos en salidas grandes sin agotar VRAM."
 sidebarTitle: "Kandinsky ImageSR 2.0"
-translationSourceHash: ad94dde9
+translationSourceHash: 68a2e1d4
 translationFrom: tutorials/utility/kandinsky-imagesr-2-0.mdx
 translationBlockHashes:
   "_intro": cc87c7d5
   "Model highlights": 09c1dfa6
-  "Image Upscale: Kandinsky ImageSR 2.0 {#utility_kandinsky_imagesr_2_0_upscale_image}": ecfc3251
+  "Image Upscale: Kandinsky ImageSR 2.0 {#utility_kandinsky_imagesr_2_0_upscale_image}": 38d021fc
   "Related pages": f6f322b7
 ---
 import UpdateReminder from "/snippets/es/tutorials/update-reminder.mdx"
@@ -65,7 +65,7 @@ Abrir la plantilla desde la Biblioteca de plantillas carga el archivo por ti. Si
 
 - **Factor de aumento**: `1`, `2` o `4`. El factor 1 conserva el lienzo y solo añade detalle
 - **Creatividad** (0 a 8, valor de plantilla 4): los valores más altos inventan más textura. Bájala para texto, rostros y logotipos, y revisa el resultado en **Comparar imágenes**
-- **Activar mosaico**: desactivado en la plantilla. Reduce la memoria máxima en las salidas grandes. Empieza con mosaicos de 1024 px y una superposición de 256 px, que es un cuarto del mosaico, para suavizar las uniones
+- **Activar mosaico**: activado en la plantilla. Reduce la memoria máxima en las salidas grandes. Mantén mosaicos de 1024 × 1024 px con una superposición de 256 px, que es un cuarto del mosaico, para que el sampler también se ejecute por mosaico
 - **Intensidad de coincidencia de color**: en `1`, el resultado coincide exactamente con la fuente. Bájala para conservar más del color propio del modelo
 
 ### Descargas de modelos

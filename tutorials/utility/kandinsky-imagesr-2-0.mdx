@@ -59,7 +59,7 @@ Opening the template from Template Library loads the file for you. If you import
 
 - **Upscale factor**: `1`, `2` or `4`. Factor 1 keeps the canvas and only adds detail
 - **Creativity** (0 to 8, template value 4): higher values invent more texture. Lower it for text, faces and logos, and check the result in **Compare Images**
-- **Enable tiling**: off in the template. It cuts peak memory on large outputs. Start with 1024 px tiles and a 256 px overlap, which is a quarter of the tile, to soften seams
+- **Enable tiling**: on in the template. It cuts peak memory on large outputs. Keep 1024 × 1024 px tiles with a 256 px overlap, which is a quarter of the tile, so the sampler runs per tile
 - **Color match strength**: on `1` the result matches the source exactly. Lower it to keep more of the model's own colour
 
 ### Model downloads
