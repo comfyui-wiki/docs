@@ -81,6 +81,29 @@ describe("collectAnchors", () => {
       rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  test("stops wrapped snippet imports at a code fence", () => {
+    const dir = mkdtempSync(join(tmpdir(), "anchor-fenced-import-"));
+    const file = join(dir, "fenced.mdx");
+    writeFileSync(
+      file,
+      [
+        "import syntax:",
+        "",
+        "```mdx",
+        'import InstallLink from "/snippets/install/install-link.mdx"',
+        "```",
+        "",
+      ].join("\n")
+    );
+    try {
+      // check-anchors.py only matches imports inside fence-free prose segments,
+      // so an example import inside a fenced block must not add anchors
+      expect(collectAnchors(file)).not.toContain("manual-installation");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });
 
 describe("suggestAnchorFix", () => {

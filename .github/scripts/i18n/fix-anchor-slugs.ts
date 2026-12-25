@@ -197,10 +197,13 @@ export function collectAnchorEntries(
       }
       // A formatter may wrap `import X` / `from "/snippets/…"` across lines;
       // check-anchors.py matches the regex over the whole prose segment, so
-      // joining the continuation lines keeps the two in step.
+      // joining the continuation lines keeps the two in step. The segment ends
+      // at a fence: an example import inside a fenced block is not a page
+      // import, and check-anchors.py never matches fenced lines.
       if (/^\s*import\b/.test(line) && !/["']\/snippets\//.test(line)) {
         let joined = line;
         for (let j = li + 1; j < Math.min(li + 6, lines.length); j++) {
+          if (/^(```+|~~~+)/.test(lines[j].trimStart())) break;
           joined += "\n" + lines[j];
           if (/from\s*["'][^"']+["']/.test(joined)) break;
         }
