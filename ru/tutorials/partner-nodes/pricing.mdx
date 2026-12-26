@@ -3,13 +3,13 @@ title: "Цены на партнёрские узлы"
 description: "Цены партнёрских узлов в кредитах для всех провайдеров, включая Anthropic, OpenAI, Kling и Luma, с разбивкой по моделям, типам токенов и генерации."
 sidebarTitle: "Цены"
 mode: "wide"
-translationSourceHash: fe764f6f
+translationSourceHash: 3cc61053
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
   "Anthropic": a6d78113
   "Beeble": d1b19f61
-  "BFL": fceecf52
+  "BFL": 8331b204
   "Bria": fdc972a8
   "Breeze": f55a4832
   "ByteDance": fad190ec
@@ -213,7 +213,7 @@ translationBlockHashes:
 
 ### Видео: Flux Video Upscale
 
-Ставки указаны **за выходной мегапиксель в секунду**. Всего кредитов = **кредиты / MP / сек × выходные мегапиксели × `duration`**. `target_resolution` задаёт размер вывода: `1080p`, `2K` и `4K` вписывают источник в этот размер, а `by factor` масштабирует источник на `upscale_factor` (от 1.5 до 3). Вывод ограничен примерно 14.4 MP на кадр.
+Ставки указаны **за выходной мегапиксель в секунду**. Всего кредитов = **кредиты / MP / сек × выходные мегапиксели × `duration`**. **Flux Video Upscale V2** задаёт размер вывода с помощью `target_resolution`: `1080p`, `2K` и `4K` вписывают источник в этот размер, а `by factor` масштабирует его на `upscale_factor`, до 5× в режиме `creative` и до 3× в режиме `precise`. Узел **Flux Video Upscale (Legacy)** предлагает только `upscale_factor` (от 1.5 до 3). Оба узла считают по одному тарифу. Исходные клипы длятся до 60 секунд, вывод ограничен примерно 14.4 MP на кадр.
 
 | Узел               | Режим     | Кредиты / MP / сек |
 | :----------------- | :-------- | :----------------- |

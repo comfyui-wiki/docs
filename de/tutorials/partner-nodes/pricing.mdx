@@ -3,13 +3,13 @@ title: "Preise für Partner-Nodes"
 description: "Preise für Partner-Nodes in Credits: alle Anbieter wie Anthropic, OpenAI, Kling und Luma, aufgeschlüsselt nach Modell, Token-Typ und Generierungstyp."
 sidebarTitle: "Preise"
 mode: "wide"
-translationSourceHash: fe764f6f
+translationSourceHash: 3cc61053
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
   "Anthropic": a6d78113
   "Beeble": d1b19f61
-  "BFL": fceecf52
+  "BFL": 8331b204
   "Bria": fdc972a8
   "Breeze": f55a4832
   "ByteDance": fad190ec
@@ -210,7 +210,7 @@ Credits insgesamt = **(Credits / Sek.) × `duration`**. Quellclips von 0.7 bis 1
 
 ### Video: Flux Video Upscale
 
-Die Tarife gelten **pro Ausgabe-Megapixel pro Sekunde**. Credits insgesamt = **Credits / MP / Sek. × Ausgabe-Megapixel × `duration`**. `target_resolution` legt die Ausgabegröße fest: `1080p`, `2K` und `4K` passen die Quelle in diese Größe ein, und `by factor` skaliert die Quelle mit `upscale_factor` (1.5 bis 3). Die Ausgabe ist auf etwa 14.4 MP pro Frame begrenzt.
+Die Tarife gelten **pro Ausgabe-Megapixel pro Sekunde**. Credits insgesamt = **Credits / MP / Sek. × Ausgabe-Megapixel × `duration`**. **Flux Video Upscale V2** legt die Ausgabegröße mit `target_resolution` fest: `1080p`, `2K` und `4K` passen die Quelle in diese Größe ein, und `by factor` skaliert sie mit `upscale_factor`, bis zu 5× im Modus `creative` und 3× im Modus `precise`. Der Legacy-Node **Flux Video Upscale (Legacy)** bietet nur `upscale_factor` von 1.5 bis 3. Beide Nodes berechnen dieselben Tarife. Quellclips laufen bis zu 60 Sekunden, und die Ausgabe ist auf etwa 14.4 MP pro Frame begrenzt.
 
 | Node               | Modus     | Credits / MP / Sek. |
 | :----------------- | :-------- | :------------------ |

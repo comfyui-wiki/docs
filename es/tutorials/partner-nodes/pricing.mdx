@@ -3,13 +3,13 @@ title: "Precios de los Nodos asociados"
 description: "Precios en créditos de los Nodos asociados de cada proveedor (Anthropic, OpenAI, Kling, Luma), por modelo, tipo de token y tipo de generación."
 sidebarTitle: "Precios"
 mode: "wide"
-translationSourceHash: fe764f6f
+translationSourceHash: 3cc61053
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
   "Anthropic": a6d78113
   "Beeble": d1b19f61
-  "BFL": fceecf52
+  "BFL": 8331b204
   "Bria": fdc972a8
   "Breeze": f55a4832
   "ByteDance": fad190ec
@@ -211,7 +211,7 @@ Créditos totales = **(créditos / seg) × `duration`**. Los clips de origen de 
 
 ### Video: Flux Video Upscale
 
-Las tarifas son **por megapíxel de salida por segundo**. Créditos totales = **créditos / MP / seg × megapíxeles de salida × `duration`**. `target_resolution` fija el tamaño de salida: `1080p`, `2K` y `4K` encajan el video en ese tamaño, y `by factor` lo escala según `upscale_factor` (1.5 a 3). La salida está limitada a unos 14.4 MP por fotograma.
+Las tarifas son **por megapíxel de salida por segundo**. Créditos totales = **créditos / MP / seg × megapíxeles de salida × `duration`**. **Flux Video Upscale V2** fija el tamaño de salida con `target_resolution`: `1080p`, `2K` y `4K` encajan el video en ese tamaño, y `by factor` lo escala según `upscale_factor`, hasta 5× en modo `creative` y 3× en `precise`. El nodo **Flux Video Upscale (Legacy)** solo ofrece `upscale_factor`, de 1.5 a 3. Ambos nodos cobran las mismas tarifas. Los clips de origen duran hasta 60 segundos y la salida está limitada a unos 14.4 MP por fotograma.
 
 | Nodo               | Modo      | Créditos / MP / seg |
 | :----------------- | :-------- | :----------------- |

@@ -151,7 +151,7 @@ Total credits = **(credits / sec) × `duration`**. Source clips of 0.7 to 15 sec
 
 ### Video: Flux Video Upscale
 
-Rates are **per output megapixel per second**. Total credits = **credits / MP / sec × output megapixels × `duration`**. `target_resolution` sets the output size: `1080p`, `2K` and `4K` fit the source into that size, and `by factor` scales the source by `upscale_factor` (1.5 to 3). Output is capped at about 14.4 MP per frame.
+Rates are **per output megapixel per second**. Total credits = **credits / MP / sec × output megapixels × `duration`**. **Flux Video Upscale V2** sets the output with `target_resolution`: `1080p`, `2K` and `4K` fit the source into that size, and `by factor` scales it by `upscale_factor`, up to 5× in `creative` mode and 3× in `precise`. The legacy **Flux Video Upscale (Legacy)** node only takes `upscale_factor` from 1.5 to 3. Both nodes bill the same rates. Source clips run up to 60 seconds, and output is capped at about 14.4 MP per frame.
 
 | Node               | mode      | Credits / MP / sec |
 | :----------------- | :-------- | :----------------- |

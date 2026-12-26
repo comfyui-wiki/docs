@@ -3,13 +3,13 @@ title: "Partner Node 定价"
 description: "各提供商（包括 Anthropic、OpenAI、Kling 和 Luma）的 Partner Node 积分定价，按模型、Token 类型和生成类型细分。"
 sidebarTitle: "定价"
 mode: "wide"
-translationSourceHash: fe764f6f
+translationSourceHash: 3cc61053
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
   "Anthropic": a6d78113
   "Beeble": d1b19f61
-  "BFL": fceecf52
+  "BFL": 8331b204
   "Bria": fdc972a8
   "Breeze": f55a4832
   "ByteDance": fad190ec
@@ -211,7 +211,7 @@ translationBlockHashes:
 
 ### 视频：FLUX 视频放大
 
-费率按**每输出百万像素每秒**计费。总积分 = **积分 / MP / 秒 × 输出百万像素 × 时长**。`target_resolution` 决定输出尺寸：`1080p`、`2K` 和 `4K` 会把视频装进对应尺寸，`by factor` 按 `upscale_factor`（1.5 到 3 倍）放大。每帧输出上限约 14.4 MP。
+费率按**每输出百万像素每秒**计费。总积分 = **积分 / MP / 秒 × 输出百万像素 × 时长**。**Flux Video Upscale V2** 用 `target_resolution` 决定输出：`1080p`、`2K` 和 `4K` 会把视频装进对应尺寸，`by factor` 按 `upscale_factor` 放大，`creative` 模式最高 5×，`precise` 模式最高 3×。旧版 **Flux Video Upscale (Legacy)** 节点只有 `upscale_factor`，范围 1.5 到 3。两个节点费率相同。源视频最长 60 秒，每帧输出上限约 14.4 MP。
 
 | 节点                | 模式      | 积分 / MP / 秒 |
 | :------------------ | :-------- | :------------- |
