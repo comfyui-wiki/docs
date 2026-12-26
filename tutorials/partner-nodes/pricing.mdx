@@ -28,11 +28,11 @@ Partner Nodes are billed per call in credits. Comfy API GPU time and Comfy Cloud
 
 | Model      | Input credits / 1K | 5m Cache Write credits / 1K | 1h Cache Write credits / 1K | Cache Hit credits / 1K | Output credits / 1K |
 | :--------- | -----------------: | --------------------------: | --------------------------: | ---------------------: | :------------------ |
-| Opus 5.5         |              1.207 |                     1.509 |                       2.414 |                 0.121 | 6.035               |
+| Opus 5.6, Opus 5.5 |              1.207 |                     1.509 |                       2.414 |                 0.121 | 6.035               |
 | Opus 5, Opus 4.8 |              1.509 |                     1.886 |                       3.017 |                 0.151 | 7.543               |
 | Fable 5.2        |              2.414 |                     3.017 |                       4.828 |                 0.241 | 12.069              |
 | Fable 5.1, Fable 5 |              3.017 |                     3.772 |                       6.035 |                 0.302 | 15.087              |
-| Sonnet 5.5, Sonnet 5 |              0.603 |                     0.754 |                       1.207 |                 0.060 | 3.017               |
+| Sonnet 5.6, Sonnet 5.5, Sonnet 5 |              0.603 |                     0.754 |                       1.207 |                 0.060 | 3.017               |
 | Opus 4.7, Opus 4.6 |              1.055 |                     1.319 |                       2.110 |                 0.106 | 5.275               |
 | Sonnet 4.6       |              0.633 |                     0.791 |                       1.266 |                 0.063 | 3.165               |
 | Haiku 4.5        |              0.211 |                     0.264 |                       0.422 |                 0.021 | 1.055               |
@@ -117,7 +117,7 @@ Total credits = **(credits / sec) × `duration`** (`duration` is 5–20 seconds 
 
 ### Video: FLUX 3.1
 
-Total credits = **(credits / sec) × `duration`** (`duration` is 5–20 seconds). A launch rate of half the rates below applies until December 23, 2026 (00:00 UTC), and three quarters of them until January 6, 2027 (00:00 UTC). The rows below list the standard rates, which apply from that date.
+Total credits = **(credits / sec) × `duration`** (`duration` is 5–20 seconds). A launch rate of half the rates below applied through December 23, 2026 (00:00 UTC). Three quarters of them apply until January 6, 2027 (00:00 UTC). The rows below list the standard rates, which apply from January 6, 2027.
 
 | Node                        | mode    | 720p  | 1080p | 1440p | 2160p  |
 | :-------------------------- | :------ | ----: | ----: | ----: | -----: |
@@ -151,7 +151,7 @@ Total credits = **(credits / sec) × `duration`**. Source clips of 0.7 to 15 sec
 
 ### Video: Flux Video Upscale
 
-Rates are **per output megapixel per second**. Total credits = **credits / MP / sec × output megapixels × `duration`**. `target_resolution` sets the output size: `1080p`, `2K` and `4K` fit the source into that size, and `by factor` scales the source by `upscale_factor` (1.5 to 3). Output is capped at about 14.4 MP per frame.
+Rates are **per output megapixel per second**. Total credits = **credits / MP / sec × output megapixels × `duration`**. **Flux Video Upscale V2** sets the output with `target_resolution`: `1080p`, `2K` and `4K` fit the source into that size, and `by factor` scales it by `upscale_factor`, up to 5× in `creative` mode and 3× in `precise`. The legacy **Flux Video Upscale (Legacy)** node only takes `upscale_factor` from 1.5 to 3. Both nodes bill the same rates. Source clips run up to 60 seconds, and output is capped at about 14.4 MP per frame.
 
 | Node               | mode      | Credits / MP / sec |
 | :----------------- | :-------- | :----------------- |
@@ -272,6 +272,12 @@ Token-based billing. The live ComfyUI price badge estimates tokens as **floor((o
 | Seedance 2.6       | 1080p      | yes         |               2.323 |
 | Seedance 2.6       | 4k         | no          |               1.569 |
 | Seedance 2.6       | 4k         | yes         |               0.966 |
+| Seedance 2.6 Flash | 480p       | no          |               1.569 |
+| Seedance 2.6 Flash | 480p       | yes         |               0.966 |
+| Seedance 2.6 Flash | 720p       | no          |               1.418 |
+| Seedance 2.6 Flash | 720p       | yes         |               0.845 |
+| Seedance 2.6 Flash | 1080p      | no          |               1.267 |
+| Seedance 2.6 Flash | 1080p      | yes         |               0.754 |
 | Seedance 2.5       | 480p, 720p | no          |               3.229 |
 | Seedance 2.5       | 480p, 720p | yes         |               1.931 |
 | Seedance 2.5       | 1080p      | no          |               3.530 |
@@ -284,6 +290,8 @@ Token-based billing. The live ComfyUI price badge estimates tokens as **floor((o
 **Video input** means a reference video is connected. Text, image, and audio references count as no video input. The live badge does not apply a separate minimum-token floor beyond the formula above.
 
 **Seedance 2.5 Flash** generates 480p and 720p only, up to 30 seconds, and bills the same rate at both. A 5 second 720p Flash clip with no video input costs about 230 credits.
+
+**Seedance 2.6 Flash** generates 480p, 720p and 1080p, up to 30 seconds; 480p and 720p bill one rate and 1080p a lower rate. A 5 second 720p Seedance 2.6 Flash clip with no video input costs about 154 credits.
 
 A 4k frame carries about four times the tokens of a 1080p frame at the same duration, so the per-1K-token rate is lower while the total charge is higher.
 
@@ -886,13 +894,13 @@ Total credits = **(credits / sec) × video duration**. Rates depend on input FPS
 
 | Node                                         | quality  | Credits / image |
 | :------------------------------------------- | :------- | :-------------- |
-| Ideogram 4.5 Text to Image                   | very_low | 2.41            |
 | Ideogram 4.5 Text to Image                   | low      | 9.05            |
 | Ideogram 4.5 Text to Image                   | medium   | 18.1            |
-| Ideogram 4.5 Text to Image                   | high     | 60.35           |
+| Ideogram 4.5 Text to Image                   | high     | 30.17           |
+| Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | very_low | 2.41            |
 | Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | low      | 9.05            |
 | Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | medium   | 18.1            |
-| Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | high     | 60.35           |
+| Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | high     | 66.38           |
 
 **Ideogram 4.6** bills text to image by quality and output size: the 1K and 2K presets share one rate, 4K costs more.
 
@@ -927,6 +935,12 @@ Edit and Precise Edit use the same rates. An output of at most 4,194,304 pixels,
 | Ideogram Vector Generate SVG | high    | No               | 60.35         |
 | Ideogram Vector Generate SVG | high    | Yes              | 96.55         |
 | Ideogram Vector Image to SVG | —       | —                | 30.17         |
+
+| Node              | Credits / layer |
+| :----------------- | :---------------: |
+| Ideogram Layerize | 9.05            |
+
+**Ideogram Layerize** bills for each layer in the run. Add `at most 10 layers` to the prompt to cap the layer count.
 
 ## Krea
 
@@ -1424,6 +1438,17 @@ Per generated image. The charge combines the output size with the prompt and ref
 
 The table is the text-only, `enhance_prompt` on slice of this formula. Output credits = `max(pixels, 4,194,304) / 1,024 × 0.00114657` (use `0.00229315` on Highspeed): **4.70 credits** at 2K (4 MP) and about **18.79 credits** at 4K, or **9.39** / **37.57** on Highspeed. Prompt tokens bill at **0.000694 credits** each: **0–300** with no references and enhancement off, **900–5,000** with no references and enhancement on, or **2,000 + 300 × (n − 1)** to **6,500 + 800 × (n − 1)** with `n` reference images. Each reference image also adds **2,050–8,194** image tokens at **0.000453 credits** each (**0.000905** on Highspeed), or about **0.93 to 3.71 credits** (**1.86 to 7.42** on Highspeed). A 2K image with enhancement off costs about **4.70 credits**. A custom size bills its own area with a floor of 4 MP.
 
+## MOSS
+
+| Node       | resolution | prompt_enhance | Credits / image |
+| :----------- | :----------- | :--------------- | ----------------: |
+| MOSS Image | 1K         | off            |           10.86 |
+| MOSS Image | 1K         | on             |           13.88 |
+| MOSS Image | 2K         | off            |           16.29 |
+| MOSS Image | 2K         | on             |           19.31 |
+
+**MOSS Image** bills one flat rate per generated image. `MOSS-Image-SFT-1.0` and `MOSS-Image-Base-1.0` bill the same rate. `prompt_enhance` adds a higher rate on its own; when bounding boxes are connected, the enhancement is not applied and the lower rate applies.
+
 ## OpenAI
 
 DALL·E and Sora use fixed per-image or per-second rates. **OpenAI GPT Image 2** and **OpenAI ChatGPT** bill from API token usage.
@@ -1755,6 +1780,26 @@ P-Video-2 Pro Avatar bills per second of the speech it lip-syncs: a spoken scrip
 | 2k         | 24.14         |
 | 4k         | 36.21         |
 
+### Video: P-Video-2 Pro Replace
+
+P-Video-2 Pro Replace swaps one or two people in a video for the people in your photos, keeping the original motion, camera and sound. It bills per second of the output video, which runs for the input video length: 1 to 120 seconds with an aspect ratio from 1:4 to 4:1. Output is 24 fps.
+
+| resolution | Credits / sec |
+| :--------- | :------------ |
+| 480p       | 15.09         |
+| 768p       | 30.17         |
+| 1080p      | 36.21         |
+| 2k         | 42.24         |
+| 4k         | 54.31         |
+
+### Video: P-Video-2 Pro Lipsync
+
+P-Video-2 Pro Lipsync syncs a person's lips to new speech, and the speech becomes the soundtrack. It bills per second of the output, which runs for the shorter of the video and the audio; at least one of them must be 60 seconds or shorter. The video must be at least 1 second long and at most 200 MB, the audio at least 1 second, and the output is 24 fps at up to 1080p.
+
+| Node                  | Credits / sec |
+| :-------------------- | :------------ |
+| P-Video-2 Pro Lipsync | 7.54          |
+
 ### Video: P-Video Upscale
 
 Pruna P-Video Upscale bills per second of output video. Total credits = **(credits / sec) × output length**. The rate follows `target`, output above 30 fps costs twice the rate, and a source larger than the target keeps its size.
@@ -2053,18 +2098,18 @@ Multiview applies when `image_left`, `image_right` or `image_back` is connected,
 
 ### Video
 
-Approximate rates shown in the node are **per source frame** (not per second). Total credits ≈ **(credits / src frame) × input frame count**. With **apo-8** interpolation enabled, add **~0.14** (1080p) or **~0.28** (4K) per source frame to the upscale rate.
+Approximate rates shown in the node are **per source frame** (not per second). Total credits ≈ **(credits / src frame) × input frame count**. With **apo-8** interpolation enabled, add **~0.05** (1080p) or **~0.19** (4K) per source frame to the upscale rate.
 
 | upscaler_model             | upscaler_resolution | Credits / src frame |
 | :------------------------- | :------------------ | :------------------ |
-| Starlight (Astra) Fast     | FullHD (1080p)      | ~0.43               |
-|                            | 4K (2160p)          | ~0.85               |
-| Starlight Precise 2.5      | FullHD (1080p)      | ~0.70               |
-|                            | 4K (2160p)          | ~1.54               |
-| Astra 2                    | FullHD (1080p)      | ~1.72               |
-|                            | 4K (2160p)          | ~2.85               |
-| Starlight (Astra) Creative | FullHD (1080p)      | ~2.25               |
-|                            | 4K (2160p)          | ~3.99               |
+| Starlight (Astra) Fast     | FullHD (1080p)      | ~0.46               |
+|                            | 4K (2160p)          | ~1.01               |
+| Starlight Precise 2.5      | FullHD (1080p)      | ~0.93               |
+|                            | 4K (2160p)          | ~2.03               |
+| Astra 2                    | FullHD (1080p)      | ~2.41               |
+|                            | 4K (2160p)          | ~4.02               |
+| Starlight (Astra) Creative | FullHD (1080p)      | ~3.14               |
+|                            | 4K (2160p)          | ~5.61               |
 | Starlight 2.7              | FullHD (1080p)      | ~0.93               |
 |                            | 4K (2160p)          | ~2.03               |
 | Starlight Fast 3           | FullHD (1080p)      | ~0.93               |

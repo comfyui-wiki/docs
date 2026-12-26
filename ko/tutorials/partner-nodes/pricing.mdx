@@ -3,16 +3,16 @@ title: "Partner Node 가격"
 description: "Anthropic, OpenAI, Kling, Luma 등 모든 제공업체의 Partner Node 크레딧 가격을 모델, 토큰 유형, 생성 유형별로 구분합니다."
 sidebarTitle: "가격 정책"
 mode: "wide"
-translationSourceHash: c83045f0
+translationSourceHash: 3cc61053
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
-  "Anthropic": 76466de9
+  "Anthropic": a6d78113
   "Beeble": d1b19f61
-  "BFL": e16ba33d
+  "BFL": 8331b204
   "Bria": fdc972a8
   "Breeze": f55a4832
-  "ByteDance": e464649a
+  "ByteDance": fad190ec
   "Clarity AI": 3d568b52
   "Creatify": be26edaf
   "ElevenLabs": ec04b00a
@@ -23,7 +23,7 @@ translationBlockHashes:
   "Hi3D": 2bd7f647
   "Higgsfield": eed76dcb
   "Hitpaw": 320c0537
-  "Ideogram": 32233375
+  "Ideogram": cfaf1f8e
   "Krea": 5cd8e461
   "Kling": 7415c0b0
   "Lightricks": 576c4fd2
@@ -33,12 +33,13 @@ translationBlockHashes:
   "Meta": 51fcac51
   "Mirelo": 2d5811ca
   "Minimax": 730b6d8b
+  "MOSS": 2c2ae7d4
   "OpenAI": d1b4410c
   "OpenRouter": 3de75ece
   "Patina": d489c37e
   "Pika": 66ba8620
   "Pixverse": 958df384
-  "Pruna": 0fb74380
+  "Pruna": 768455d2
   "Quiver": 91a5c859
   "Qwen": 22dbe478
   "Recast": 08972adb
@@ -50,7 +51,7 @@ translationBlockHashes:
   "Sonilo": 66cc2806
   "sync.so": 590402a9
   "Tencent": 1b8145ac
-  "Topaz": 304ef71a
+  "Topaz": a50e8db3
   "Tripo": 0f44565f
   "TypeSafe": 414b3128
   "VEED": ddf83ffd
@@ -87,11 +88,11 @@ translationBlockHashes:
 
 | 모델       | 입력 크레딧 / 1K | 5분 캐시 쓰기 크레딧 / 1K | 1시간 캐시 쓰기 크레딧 / 1K | 캐시 적중 크레딧 / 1K | 출력 크레딧 / 1K |
 | :--------- | -----------------: | --------------------------: | --------------------------: | ---------------------: | :------------------ |
-| Opus 5.5         |              1.207 |                     1.509 |                       2.414 |                 0.121 | 6.035               |
+| Opus 5.6, Opus 5.5 |              1.207 |                     1.509 |                       2.414 |                 0.121 | 6.035               |
 | Opus 5, Opus 4.8 |              1.509 |                     1.886 |                       3.017 |                 0.151 | 7.543               |
 | Fable 5.2        |              2.414 |                     3.017 |                       4.828 |                 0.241 | 12.069              |
 | Fable 5.1, Fable 5 |              3.017 |                     3.772 |                       6.035 |                 0.302 | 15.087              |
-| Sonnet 5.5, Sonnet 5 |              0.603 |                     0.754 |                       1.207 |                 0.060 | 3.017               |
+| Sonnet 5.6, Sonnet 5.5, Sonnet 5 |              0.603 |                     0.754 |                       1.207 |                 0.060 | 3.017               |
 | Opus 4.7, Opus 4.6   |              1.055 |                     1.319 |                       2.110 |                 0.106 | 5.275               |
 | Sonnet 4.6           |              0.633 |                     0.791 |                       1.266 |                 0.063 | 3.165               |
 | Haiku 4.5            |              0.211 |                     0.264 |                       0.422 |                 0.021 | 1.055               |
@@ -176,7 +177,7 @@ translationBlockHashes:
 
 ### 비디오: FLUX 3.1
 
-총 크레딧 = **(크레딧 / 초) × `duration`** (`duration`은 5–20초). 출시 가격은 이 표의 절반이며 2026년 12월 23일(00:00 UTC)까지 적용됩니다. 그 뒤 2027년 1월 6일(00:00 UTC)까지는 4분의 3입니다. 아래 표는 표준 가격이며 해당 시점부터 적용됩니다.
+총 크레딧 = **(크레딧 / 초) × `duration`** (`duration`은 5–20초). 출시 가격은 이 표의 절반이며 2026년 12월 23일(00:00 UTC)까지 적용되었습니다. 그 뒤 2027년 1월 6일(00:00 UTC)까지는 4분의 3이며, 아래 표는 표준 가격으로 2027년 1월 6일(00:00 UTC)부터 적용됩니다.
 
 | 노드                        | mode    | 720p  | 1080p | 1440p | 2160p  |
 | :-------------------------- | :------ | ----: | ----: | ----: | -----: |
@@ -210,7 +211,7 @@ translationBlockHashes:
 
 ### 비디오: FLUX 비디오 업스케일
 
-요금은 **출력 메가픽셀당 초당** 기준. 총 크레딧 = **크레딧 / MP / 초 × 출력 메가픽셀 × 지속 시간**. `target_resolution`이 출력 크기를 정합니다. `1080p`, `2K`, `4K`는 원본을 해당 크기에 맞추고, `by factor`는 `upscale_factor`(1.5~3배)만큼 확대합니다. 프레임당 출력은 약 14.4MP가 상한입니다.
+요금은 **출력 메가픽셀당 초당** 기준. 총 크레딧 = **크레딧 / MP / 초 × 출력 메가픽셀 × 지속 시간**. **Flux Video Upscale V2**는 `target_resolution`으로 출력 크기를 정합니다. `1080p`, `2K`, `4K`는 원본을 해당 크기에 맞추고, `by factor`는 `upscale_factor`만큼 확대합니다(`creative` 모드 최대 5배, `precise` 모드 최대 3배). 레거시 **Flux Video Upscale (Legacy)** 노드는 `upscale_factor`(1.5~3배)만 제공합니다. 두 노드의 요금은 같습니다. 원본 클립은 최대 60초이며, 프레임당 출력은 약 14.4MP가 상한입니다.
 
 | 노드                   | 모드     | 크레딧 / MP / 초 |
 | :--------------------- | :------- | :-------------- |
@@ -331,6 +332,12 @@ Seedream 5.0 Pro는 해상도 기반 요금제를 사용합니다: **1K** (≤2.
 | Seedance 2.6       | 1080p      | 예          |            2.323 |
 | Seedance 2.6       | 4k         | 아니요      |            1.569 |
 | Seedance 2.6       | 4k         | 예          |            0.966 |
+| Seedance 2.6 Flash | 480p       | 아니요      |            1.569 |
+| Seedance 2.6 Flash | 480p       | 예          |            0.966 |
+| Seedance 2.6 Flash | 720p       | 아니요      |            1.418 |
+| Seedance 2.6 Flash | 720p       | 예          |            0.845 |
+| Seedance 2.6 Flash | 1080p      | 아니요      |            1.267 |
+| Seedance 2.6 Flash | 1080p      | 예          |            0.754 |
 | Seedance 2.5       | 480p, 720p | 아니요      |            3.229 |
 | Seedance 2.5       | 480p, 720p | 예          |            1.931 |
 | Seedance 2.5       | 1080p      | 아니요      |            3.530 |
@@ -343,6 +350,8 @@ Seedream 5.0 Pro는 해상도 기반 요금제를 사용합니다: **1K** (≤2.
 **비디오 입력**은 참조 비디오가 연결됨을 의미합니다. 텍스트, 이미지 및 오디오 참조는 비디오 입력 없음으로 간주됩니다. 라이브 배지는 위의 계산식 외에 별도의 최소 토큰 과금 하한을 적용하지 않습니다.
 
 **Seedance 2.5 Flash**는 480p와 720p만, 최대 30초까지 생성하며 두 해상도의 요율이 같습니다. 비디오 입력이 없는 5초 720p 클립은 약 230 크레딧입니다.
+
+**Seedance 2.6 Flash**는 480p, 720p, 1080p를 최대 30초까지 생성하며, 480p와 720p는 같은 요율, 1080p는 더 낮은 요율입니다. 비디오 입력이 없는 5초 720p 클립은 약 154 크레딧입니다.
 
 같은 길이에서 4k 프레임은 1080p 프레임보다 토큰이 약 4배 많으므로 1K 토큰당 단가는 낮지만 총 비용은 더 높습니다.
 
@@ -945,13 +954,13 @@ HeyGen Video 1.0 클립은 5~30초이며 초 단위로 청구됩니다. 초당 �
 
 | 노드                                         | 품질     | 크레딧 / 이미지 |
 | :------------------------------------------- | :------- | :-------------- |
-| Ideogram 4.5 Text to Image                   | very_low | 2.41            |
 | Ideogram 4.5 Text to Image                   | low      | 9.05            |
 | Ideogram 4.5 Text to Image                   | medium   | 18.1            |
-| Ideogram 4.5 Text to Image                   | high     | 60.35           |
+| Ideogram 4.5 Text to Image                   | high     | 30.17           |
+| Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | very_low | 2.41            |
 | Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | low      | 9.05            |
 | Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | medium   | 18.1            |
-| Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | high     | 60.35           |
+| Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | high     | 66.38           |
 
 **Ideogram 4.6**의 텍스트→이미지는 품질과 출력 크기로 과금됩니다. 1K와 2K 프리셋은 같은 가격이고 4K는 더 비쌉니다.
 
@@ -986,6 +995,12 @@ HeyGen Video 1.0 클립은 5~30초이며 초 단위로 청구됩니다. 초당 �
 | Ideogram Vector Generate SVG                 | high     | 없음        | 60.35        |
 | Ideogram Vector Generate SVG                 | high     | 있음        | 96.55        |
 | Ideogram Vector Image to SVG                 | —        | —           | 30.17        |
+
+| 노드              | 크레딧 / 레이어 |
+| :----------------- | :---------------: |
+| Ideogram Layerize | 9.05            |
+
+**Ideogram Layerize**는 실행에서 생성되는 레이어마다 과금합니다. 프롬프트에 `at most 10 layers`를 추가하면 레이어 수를 제한할 수 있습니다.
 
 ## Krea
 
@@ -1483,6 +1498,17 @@ Ultra 모드(Meshy 7.5, Meshy 7.1, Meshy 7, `latest` 모델에서 사용 가능)
 
 위 표는 텍스트 전용이며 `enhance_prompt`가 켜진 경우의 요금입니다. 전체 계산식은 다음과 같습니다. 출력 크레딧 = `max(픽셀 수, 4,194,304) / 1,024 × 0.00114657`(Highspeed는 `0.00229315`). 2K(4 MP)는 **4.70 크레딧**, 4K는 약 **18.79 크레딧**, Highspeed는 **9.39** / **37.57**입니다. 프롬프트 토큰은 토큰당 **0.000694 크레딧**이며, 참조 이미지 없이 확장이 꺼지면 **0–300**, 참조 이미지 없이 확장이 켜지면 **900–5,000**, 참조 이미지가 `n`장일 때는 **2,000 + 300 × (n − 1)**에서 **6,500 + 800 × (n − 1)**입니다. 각 참조 이미지는 여기에 **2,050–8,194**개의 이미지 토큰을 토큰당 **0.000453 크레딧**(Highspeed는 **0.000905**)으로 더하며, 약 **0.93~3.71 크레딧**(Highspeed는 **1.86~7.42 크레딧**)입니다. 확장을 끈 2K 이미지는 약 **4.70 크레딧**입니다. 사용자 지정 크기는 해당 면적으로 계산되며 최소 4메가픽셀이 적용됩니다.
 
+## MOSS
+
+| 노드       | 해상도 | prompt_enhance | 크레딧 / 이미지 |
+| :----------- | :------- | :--------------- | ----------------: |
+| MOSS Image | 1K     | 끔             |           10.86 |
+| MOSS Image | 1K     | 켬             |           13.88 |
+| MOSS Image | 2K     | 끔             |           16.29 |
+| MOSS Image | 2K     | 켬             |           19.31 |
+
+**MOSS Image**는 생성한 이미지 한 장당 정액으로 청구됩니다. `MOSS-Image-SFT-1.0`과 `MOSS-Image-Base-1.0`은 같은 요율입니다. `prompt_enhance`를 켜면 더 높은 요율이 적용되고, 바운딩 박스를 연결하면 프롬프트 확장이 적용되지 않아 낮은 요율이 적용됩니다.
+
 ## OpenAI
 
 DALL·E와 Sora는 이미지당 또는 초당 고정 요금을 사용합니다. **OpenAI GPT Image 2** 및 **OpenAI ChatGPT**는 API 토큰 사용량에 따라 청구됩니다.
@@ -1812,6 +1838,26 @@ P-Video-2 Pro Avatar는 립싱크하는 음성 1초당 청구합니다. 음성�
 | 2k     | 24.14       |
 | 4k     | 36.21       |
 
+### 비디오: P-Video-2 Pro Replace
+
+P-Video-2 Pro Replace는 동영상 속 한두 명을 사진 속 인물로 바꾸며, 원본의 동작과 카메라, 소리를 그대로 유지합니다. 출력 동영상 1초당 청구하며, 출력 길이는 입력 동영상과 같은 1~120초, 화면 비율은 1:4~4:1입니다. 출력은 24 fps입니다.
+
+| 해상도 | 크레딧 / 초 |
+| :----- | :---------- |
+| 480p   | 15.09       |
+| 768p   | 30.17       |
+| 1080p  | 36.21       |
+| 2k     | 42.24       |
+| 4k     | 54.31       |
+
+### 비디오: P-Video-2 Pro Lipsync
+
+P-Video-2 Pro Lipsync는 동영상 속 인물의 입모양을 새 음성에 맞추고, 그 음성을 사운드트랙으로 사용합니다. 출력 1초당 청구하며, 출력 길이는 동영상과 오디오 중 짧은 쪽입니다. 둘 중 하나는 60초 이하여야 합니다. 동영상은 1초 이상, 최대 200 MB, 오디오는 1초 이상이어야 하며, 출력은 최대 1080p, 24 fps입니다.
+
+| 노드                  | 크레딧 / 초 |
+| :-------------------- | :---------- |
+| P-Video-2 Pro Lipsync | 7.54        |
+
 ### 비디오: P-Video Upscale
 
 Pruna P-Video Upscale는 출력 비디오 1초당 청구합니다. 총 크레딧 = **(크레딧 / 초) × 출력 길이**. 요금은 `target`을 따르며, 30 fps를 초과하는 출력은 두 배의 요금이 적용되고, 소스가 대상보다 크면 원래 크기가 유지됩니다.
@@ -2110,18 +2156,18 @@ Multiview는 `image_left`, `image_right` 또는 `image_back`이 연결된 경우
 
 ### 비디오
 
-노드에 표시된 대략적인 요율은 **소스 프레임당** (초당이 아님)입니다. 총 크레딧 ≈ **(크레딧 / 소스 프레임) × 입력 프레임 수**. **apo-8** 보간이 활성화되면 업스케일 요율에 소스 프레임당 **~0.14** (1080p) 또는 **~0.28** (4K)을 추가합니다.
+노드에 표시된 대략적인 요율은 **소스 프레임당** (초당이 아님)입니다. 총 크레딧 ≈ **(크레딧 / 소스 프레임) × 입력 프레임 수**. **apo-8** 보간이 활성화되면 업스케일 요율에 소스 프레임당 **~0.05** (1080p) 또는 **~0.19** (4K)을 추가합니다.
 
 | 업스케일러 모델             | 업스케일러 해상도 | 크레딧 / 소스 프레임 |
 | :------------------------- | :------------------ | :------------------ |
-| Starlight (Astra) Fast     | FullHD (1080p)      | ~0.43               |
-|                            | 4K (2160p)          | ~0.85               |
-| Starlight Precise 2.5      | FullHD (1080p)      | ~0.70               |
-|                            | 4K (2160p)          | ~1.54               |
-| Astra 2                    | FullHD (1080p)      | ~1.72               |
-|                            | 4K (2160p)          | ~2.85               |
-| Starlight (Astra) Creative | FullHD (1080p)      | ~2.25               |
-|                            | 4K (2160p)          | ~3.99               |
+| Starlight (Astra) Fast     | FullHD (1080p)      | ~0.46               |
+|                            | 4K (2160p)          | ~1.01               |
+| Starlight Precise 2.5      | FullHD (1080p)      | ~0.93               |
+|                            | 4K (2160p)          | ~2.03               |
+| Astra 2                    | FullHD (1080p)      | ~2.41               |
+|                            | 4K (2160p)          | ~4.02               |
+| Starlight (Astra) Creative | FullHD (1080p)      | ~3.14               |
+|                            | 4K (2160p)          | ~5.61               |
 | Starlight 2.7              | FullHD (1080p)      | ~0.93               |
 |                            | 4K (2160p)          | ~2.03               |
 | Starlight Fast 3           | FullHD (1080p)      | ~0.93               |
