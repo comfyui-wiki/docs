@@ -2,12 +2,12 @@
 title: "MiniMax H3: ComfyUI 오픈 가중치 비디오 생성"
 description: "ComfyUI에서 오픈 가중치 MiniMax H3 사용: 텍스트 기반, 이미지 기반, 레퍼런스 기반 비디오 워크플로와 네이티브 스테레오 오디오, Sage Attention 가속."
 sidebarTitle: "개요"
-translationSourceHash: 850c0ad7
+translationSourceHash: 7509323b
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
   "Key features": 8ca92280
-  "Getting started": 2b2509ca
+  "Getting started": 7b2ce4a6
   "Choosing the checkpoint precision": f4af439e
   "Workflow index": c798b108
   "Setting the output resolution": 1fda252d
@@ -15,7 +15,7 @@ translationBlockHashes:
   "Step count": aae396d1
   "Sampler and scheduler": 0e6c2466
   "Speeding up generation with Sage Attention": 24cc9a70
-  "Speeding up generation with sparse attention": 801c9acf
+  "Speeding up generation with sparse attention": fc1869e5
   "Speeding up generation with Forecast Cache": 3fda1405
   "Commercial licensing": 201e2de5
 ---
@@ -49,7 +49,7 @@ H3의 오픈 가중치는 로컬에서 실행할 수 있습니다. 로컬에서 
 
 ## 시작하기
 
-1. ComfyUI 업데이트: 기본 T2V/I2V/R2V 템플릿 **0.30.0+**, 멀티프레임 레퍼런스 **0.34.0+**, Fun ControlNet Union·스파스 어텐션·Model Attention Backend **0.35.0+**, FastH3 **0.36.0+**, FastH3 OmniRef **0.43.0+**, Forecast Cache **0.50.0+**
+1. ComfyUI 업데이트: 기본 T2V/I2V/R2V 템플릿 **0.30.0+**, 멀티프레임 레퍼런스 **0.34.0+**, Fun ControlNet Union·스파스 어텐션·Model Attention Backend **0.35.0+**, FastH3 **0.36.0+**, FastH3 OmniRef **0.43.0+**, `spark-attn` **0.48.0+**, Forecast Cache **0.50.0+**
 2. **템플릿 라이브러리** > **비디오** > MiniMax H3 워크플로 선택
 3. 팝업에서 모델 다운로드(수십 GB, 시간·디스크 확보)
 
@@ -205,11 +205,13 @@ Turbo는 schedule만 단축, 스텝당 시간 동일(로드 시 병합). 4스텝
 
 ## 스파스 어텐션으로 생성 가속
 
-**Model Sparse Attention**(0.35.0+, 실험) 긴 클립 attention 비용 절감. 베이스 H3 **`sol-attn`**(`sla`/`vsa`는 대응 가중치). CUDA + `comfy-kitchen` `sol_attn`, 없으면 dense.
+**Model Sparse Attention**(0.35.0+, 실험) 긴 클립 attention 비용 절감. 베이스 H3에서는 학습이 필요 없는 **`sol-attn`**과 **`spark-attn`** 두 가지를 씁니다(`spark-attn`은 **0.48.0+** 필요, `sla`/`vsa`는 대응 가중치 필요). CUDA + `comfy-kitchen` `sol_attn`, 없으면 dense.
 
-- 기본 `start_percent` **0.2**, `end_percent` **1.0**. ~**0.4** 시작·**0.9** 종료로 처음/끝 프레임 보호.
-- H3 **`sink_conditioning`** **`exact_kv_and_rows`** 유지.
-- **`tau`**: 클수록 sparse/빠름(`1.0` ~16% 정확 블록, `1.3` 기본, `2.0` ~2.7%).
+- 0.48.0+ 기본값은 `start_percent` **0.0**, `end_percent` **1.0**(`start_percent`는 이전 **0.2**). `start_percent`를 **0.2**~**0.4**, `end_percent`를 **0.9**로 두면 처음/끝 프레임을 보호합니다.
+- H3 **`sink_conditioning`** **`exact_kv_and_rows`** 유지(묶인 텍스트·오디오·참조 행 보호; `spark-attn`에서는 모든 조건 행이 정확히 계산됩니다).
+- **`tau`** (`sol-attn`): 클수록 sparse/빠름(`1.0` ~16% 정확 블록, `1.3` 기본, `2.0` ~2.7%).
+- **`keep_percent`** (`spark-attn`, 기본 **20**): 각 쿼리 블록이 정확히 유지하는 키 블록 비율이며, 나머지 블록은 하나의 요약 키로 각 쿼리 행에 전달됩니다. 높을수록 dense에 가깝고 낮을수록 빠릅니다. `spark-attn`은 헤드별로 키가 비슷한 토큰을 묶고 `extra_tokens`는 무시합니다.
+- `spark-attn`은 전체 스텝 schedule용입니다(기본 **20**스텝). 4–8스텝 turbo schedule에서는 `keep_percent`를 올리거나 노드를 빼세요.
 - `min_tokens`(기본 **12288**) 미만 이득 작음.
 
 FastH3 **`vsa`**, `keep_percent` **10**; [FastH3 페이지](/ko/tutorials/video/minimax/minimax-h3-fastvideo).

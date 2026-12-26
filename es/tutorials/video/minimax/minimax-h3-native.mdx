@@ -2,7 +2,7 @@
 title: "MiniMax H3 en ComfyUI: flujos nativos T2V, I2V y R2V"
 description: "Ejecuta en ComfyUI los flujos nativos de video de MiniMax H3: plantillas T2V, I2V y R2V, con anclaje de guías y máscaras de ruido."
 sidebarTitle: "Flujos nativos"
-translationSourceHash: af2c685c
+translationSourceHash: d723fb3f
 translationFrom: tutorials/video/minimax/minimax-h3-native.mdx
 translationBlockHashes:
   "_intro": dde651e5
@@ -10,7 +10,7 @@ translationBlockHashes:
   "MiniMax H3 Image to Video (I2V)": 1f81423d
   "MiniMax H3 Reference to Video (R2V)": 8f4c2d0d
   "MiniMax H3 Character Swap": 4381f0b2
-  "Advanced workflows with the native nodes": b1299fd7
+  "Advanced workflows with the native nodes": 6d7c02bf
 ---
 
 Esta página cubre las tres plantillas base de MiniMax H3 y las técnicas avanzadas con nodos nativos. Para conocer las capacidades y elegir plantilla, consulta la [descripción general de MiniMax H3](/es/tutorials/video/minimax/minimax-h3).
@@ -368,12 +368,13 @@ El tamaño del lienzo intercambia calidad de voz por tiempo de render. Una pasad
 | `method` | Pesos que necesita |
 | --- | --- |
 | `sol-attn` | Ninguno. Funciona en cualquier checkpoint H3 |
+| `spark-attn` | Ninguno. Funciona en cualquier checkpoint H3, ComfyUI **0.48.0+** |
 | `sla` | Un modelo destilado con esta selección. Un checkpoint H3 base no sirve |
 | `vsa` | Checkpoints FastH3-VSA del flujo de [aceleración FastVideo](/es/tutorials/video/minimax/minimax-h3-fastvideo) |
 
-`start_percent` y `end_percent` delimitan dónde se aplica la dispersión. Fuera de esa ventana la atención vuelve a ser densa, y el nodo viene con `start_percent` en **0.2** y `end_percent` en **1.0**, lo que deja dispersos los últimos pasos. Pon el final en **0.9** para que el cierre se desruide a atención completa, y adelanta el inicio por debajo de 0.2 cuando quieras más ahorro: la parte media del muestreo aguanta mejor la dispersión que los extremos.
+`start_percent` y `end_percent` delimitan dónde se aplica la dispersión. Fuera de esa ventana la atención vuelve a ser densa, y en 0.48.0+ el nodo viene con `start_percent` en **0.0** (**0.2** antes) y `end_percent` en **1.0**, lo que deja dispersos los últimos pasos. Pon `start_percent` entre **0.2** y **0.4** y el final en **0.9** para que el cierre se desruide a atención completa: la parte media del muestreo aguanta mejor la dispersión que los extremos.
 
-`tau` (por defecto **1.3**) es el deslizador de velocidad y calidad de `sol-attn`. Más alto es más disperso: **1.0** mantiene exactos alrededor del 16% de los bloques clave, **1.5** un 7%, **2.0** un 2.7%. No hay un valor óptimo, solo un punto en ese intercambio. `sla` y `vsa` cambian `tau` por `keep_percent` (por defecto **10**), la proporción de bloques clave que cada bloque de consulta conserva exactos.
+`tau` (por defecto **1.3**) es el deslizador de velocidad y calidad de `sol-attn`. Más alto es más disperso: **1.0** mantiene exactos alrededor del 16% de los bloques clave, **1.5** un 7%, **2.0** un 2.7%. No hay un valor óptimo, solo un punto en ese intercambio. `sla` y `vsa` cambian `tau` por `keep_percent` (**10**), la proporción de bloques clave que cada bloque de consulta conserva exactos. `spark-attn` también usa `keep_percent` (predeterminado **20**), agrupa los tokens por similitud de clave en cada cabeza e ignora `extra_tokens`. Está pensado para programaciones completas; en ejecuciones turbo de 4 a 8 pasos, sube `keep_percent` o quita el nodo.
 
 `min_tokens` (**12288**) deja densas las secuencias más cortas sin avisar. Con el lienzo 16:9 de la plantilla, **864×480**, un clip de 5 s reúne unos **15k** tokens y sí se dispersa, mientras que uno de 3 s ronda los **9k** y no gana nada hasta que bajes `min_tokens`. La cuenta es por pasada hacia delante, así que con las ventanas de contexto conectadas pasa a ser por ventana, y una pasada de baja resolución puede quedarse por debajo del umbral. Activa `verbose` para registrar si cada forma se ejecutó en disperso y por qué se quedó en denso.
 

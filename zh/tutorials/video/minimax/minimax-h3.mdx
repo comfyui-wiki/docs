@@ -2,12 +2,12 @@
 title: "MiniMax H3：ComfyUI 开放权重视频生成"
 description: "在 ComfyUI 中使用开放权重的 MiniMax H3：文生视频、图生视频与参考生视频工作流，支持原生立体声音频与 Sage Attention 加速。"
 sidebarTitle: "概述"
-translationSourceHash: 850c0ad7
+translationSourceHash: 7509323b
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
   "Key features": 8ca92280
-  "Getting started": 2b2509ca
+  "Getting started": 7b2ce4a6
   "Choosing the checkpoint precision": f4af439e
   "Workflow index": c798b108
   "Setting the output resolution": 1fda252d
@@ -15,7 +15,7 @@ translationBlockHashes:
   "Step count": aae396d1
   "Sampler and scheduler": 0e6c2466
   "Speeding up generation with Sage Attention": 24cc9a70
-  "Speeding up generation with sparse attention": 801c9acf
+  "Speeding up generation with sparse attention": fc1869e5
   "Speeding up generation with Forecast Cache": 3fda1405
   "Commercial licensing": 201e2de5
 ---
@@ -49,7 +49,7 @@ H3 的开放权重可在本地运行。对本地生成的输出进行商业使�
 
 ## 入门
 
-1. 更新 ComfyUI：基础 T2V/I2V/R2V 模板需 **0.30.0+**；多帧参考 **0.34.0+**；Fun ControlNet Union、稀疏注意力与 Model Attention Backend **0.35.0+**；FastH3 **0.36.0+**，FastH3 OmniRef **0.43.0+**；Forecast Cache **0.50.0+**
+1. 更新 ComfyUI：基础 T2V/I2V/R2V 模板需 **0.30.0+**；多帧参考 **0.34.0+**；Fun ControlNet Union、稀疏注意力与 Model Attention Backend **0.35.0+**；FastH3 **0.36.0+**，FastH3 OmniRef **0.43.0+**；`spark-attn` **0.48.0+**；Forecast Cache **0.50.0+**
 2. **模板库** > **视频** > 选择 MiniMax H3 工作流
 3. 按弹窗下载模型（数十 GB，预留时间与磁盘）
 
@@ -205,11 +205,13 @@ Turbo 缩短的是 schedule，不是单步耗时（加载时合并）。4 步 Lo
 
 ## 使用稀疏注意力加速生成
 
-**Model Sparse Attention**（0.35.0+，实验性）降低长片段 attention 成本。基座 H3 用 **`sol-attn`**（`sla`/`vsa` 需匹配权重）。需 CUDA 与 `comfy-kitchen` 的 `sol_attn`，否则保持稠密。
+**Model Sparse Attention**（0.35.0+，实验性）降低长片段 attention 成本。基座 H3 可用两种免训练方法：**`sol-attn`** 与 **`spark-attn`**（`spark-attn` 需 **0.48.0+**；`sla`/`vsa` 需匹配权重）。需 CUDA 与 `comfy-kitchen` 的 `sol_attn`，否则保持稠密。
 
-- 默认 `start_percent` **0.2**、`end_percent` **1.0**。可约 **0.4** 起、**0.9** 止以保护首尾帧。
-- H3 保持 **`sink_conditioning`** 为 **`exact_kv_and_rows`**。
-- **`tau`** 越大越稀疏越快（`1.0` 约 16% 精确块，`1.3` 默认，`2.0` 约 2.7%）。
+- 0.48.0+ 的默认值是 `start_percent` **0.0**、`end_percent` **1.0**（`start_percent` 此前为 **0.2**）。把 `start_percent` 设为 **0.2** 到 **0.4**、`end_percent` 设为 **0.9**，可保护首尾帧。
+- H3 保持 **`sink_conditioning`** 为 **`exact_kv_and_rows`**（保护打包的文本/音频/参考行；用 `spark-attn` 时所有条件行都精确计算）。
+- **`tau`**（`sol-attn`）越大越稀疏越快（`1.0` 约 16% 精确块，`1.3` 默认，`2.0` 约 2.7%）。
+- **`keep_percent`**（`spark-attn`，默认 **20**）：每个查询块精确保留的键块比例，其余块以一条汇总键到达每个查询行。越高越接近稠密，越低越快。`spark-attn` 会按每个头把键相似的 token 分到同一块，并忽略 `extra_tokens`。
+- `spark-attn` 面向完整步数的 schedule（默认 **20** 步）。在 4–8 步 turbo schedule 上请提高 `keep_percent`，或不接该节点。
 - 短于 `min_tokens`（默认 **12288**）收益很小。
 
 FastH3 用 **`vsa`**、`keep_percent` **10**；见 [FastH3 页面](/zh/tutorials/video/minimax/minimax-h3-fastvideo)。

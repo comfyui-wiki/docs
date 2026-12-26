@@ -2,12 +2,12 @@
 title: "MiniMax H3: ComfyUI オープンウェイトの動画生成"
 description: "ComfyUI でオープンウェイトの MiniMax H3 を使用: テキストから動画、画像から動画、参照から動画のワークフロー、ネイティブステレオオーディオ、Sage Attention による高速化。"
 sidebarTitle: "概要"
-translationSourceHash: 850c0ad7
+translationSourceHash: 7509323b
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
   "Key features": 8ca92280
-  "Getting started": 2b2509ca
+  "Getting started": 7b2ce4a6
   "Choosing the checkpoint precision": f4af439e
   "Workflow index": c798b108
   "Setting the output resolution": 1fda252d
@@ -15,7 +15,7 @@ translationBlockHashes:
   "Step count": aae396d1
   "Sampler and scheduler": 0e6c2466
   "Speeding up generation with Sage Attention": 24cc9a70
-  "Speeding up generation with sparse attention": 801c9acf
+  "Speeding up generation with sparse attention": fc1869e5
   "Speeding up generation with Forecast Cache": 3fda1405
   "Commercial licensing": 201e2de5
 ---
@@ -49,7 +49,7 @@ H3 のオープンウェイトはローカルで実行できます。ローカ�
 
 ## はじめに
 
-1. ComfyUI を更新: 基本 T2V/I2V/R2V テンプレートは **0.30.0+**、マルチフレーム参照 **0.34.0+**、Fun ControlNet Union・スパースアテンション・Model Attention Backend **0.35.0+**、FastH3 **0.36.0+**、FastH3 OmniRef **0.43.0+**、Forecast Cache **0.50.0+**
+1. ComfyUI を更新: 基本 T2V/I2V/R2V テンプレートは **0.30.0+**、マルチフレーム参照 **0.34.0+**、Fun ControlNet Union・スパースアテンション・Model Attention Backend **0.35.0+**、FastH3 **0.36.0+**、FastH3 OmniRef **0.43.0+**、`spark-attn` **0.48.0+**、Forecast Cache **0.50.0+**
 2. **テンプレートライブラリ** > **ビデオ** > MiniMax H3 ワークフローを選択
 3. ポップアップからモデルをダウンロード（数十 GB、時間とディスクを確保）
 
@@ -205,11 +205,13 @@ Turbo は schedule を短くするだけで 1 ステップは速くなりませ�
 
 ## スパースアテンションによる生成の高速化
 
-**Model Sparse Attention**（0.35.0+、実験的）が長クリップの attention コストを削減。ベース H3 は **`sol-attn`**（`sla`/`vsa` は対応ウェイト必要）。CUDA + `comfy-kitchen` の `sol_attn`、なければ dense のまま。
+**Model Sparse Attention**（0.35.0+、実験的）が長クリップの attention コストを削減。ベース H3 ではトレーニング不要の **`sol-attn`** と **`spark-attn`** の 2 つが使えます（`spark-attn` は **0.48.0+**、`sla`/`vsa` は対応ウェイトが必要）。CUDA + `comfy-kitchen` の `sol_attn`、なければ dense のまま。
 
-- 既定 `start_percent` **0.2**、`end_percent` **1.0**。約 **0.4** 開始・**0.9** 終了で首尾フレーム保護。
-- H3 は **`sink_conditioning`** を **`exact_kv_and_rows`** のまま。
-- **`tau`**: 大きいほど疎/速（`1.0` 約 16% 正確ブロック、`1.3` 既定、`2.0` 約 2.7%）。
+- 0.48.0+ の既定値は `start_percent` **0.0**、`end_percent` **1.0**（`start_percent` は従来 **0.2**）。`start_percent` を **0.2**〜**0.4**、`end_percent` を **0.9** にすると首尾フレームを保護できます。
+- H3 は **`sink_conditioning`** を **`exact_kv_and_rows`** のまま（まとめられたテキスト・音声・参照の行を保護。`spark-attn` ではすべての条件行が正確に計算されます）。
+- **`tau`**（`sol-attn`）: 大きいほど疎/速（`1.0` 約 16% 正確ブロック、`1.3` 既定、`2.0` 約 2.7%）。
+- **`keep_percent`**（`spark-attn`、既定 **20**）: 各クエリブロックが正確に保持するキーブロックの割合で、残りのブロックは 1 つの要約キーとして各クエリ行に届きます。大きいほど dense に近く、小さいほど高速。`spark-attn` はヘッドごとにキーの似たトークンをまとめ、`extra_tokens` は無視します。
+- `spark-attn` はフルステップのスケジュール向けです（既定 **20** ステップ）。4–8 ステップの turbo スケジュールでは `keep_percent` を上げるか、ノードを外してください。
 - `min_tokens`（既定 **12288**）未満は効果小。
 
 FastH3 は **`vsa`**、`keep_percent` **10**; [FastH3 ページ](/ja/tutorials/video/minimax/minimax-h3-fastvideo)。
