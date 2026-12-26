@@ -2,7 +2,7 @@
 title: "LTX-2：ComfyUI 音视频同步生成工作流"
 sidebarTitle: "LTX-2.0"
 description: "在 ComfyUI 中使用 LTX-2 同步生成视频与音频：文生视频、图生视频、视频转视频控制、关键帧插值与 2 倍升采样。"
-translationSourceHash: afee4d8b
+translationSourceHash: 47d47f7b
 translationFrom: tutorials/video/ltx/ltx-2.mdx
 translationBlockHashes:
   "_intro": 200008b9
@@ -10,6 +10,7 @@ translationBlockHashes:
   "Model checkpoints": 5ebb1371
   "Getting started": f4d654f6
   "Workflows": 39f6cbc1
+  "Temporal upscaling": f527c644
   "Prompting tips": fd6195b0
   "Resources": a5eb906f
 ---
@@ -199,6 +200,16 @@ LTX-2 已原生支持 ComfyUI。开始使用：
     下载默认输入视频，或使用你自己的视频。
   </Card>
 </CardGroup>
+
+## 时间升采样
+
+LTX-2 模板最后带一个空间升采样阶段，把输出分辨率放大一倍。改用时间放大器做时间升采样阶段，则把帧率翻倍，并减轻快速运动物体上的拖影。
+
+把 [ltx-2-temporal-upscaler-x2-1.0.safetensors](https://huggingface.co/Lightricks/LTX-2/blob/main/ltx-2-temporal-upscaler-x2-1.0.safetensors) 下载到 `ComfyUI/models/latent_upscale_models/`。复制模板里的空间升采样阶段，把它的 `LatentUpscaleModelLoader` 指向时间放大器文件，并把视频 latent 接到 `LTXVLatentUpsampler`。
+
+时间升采样阶段按片段原帧率的两倍运行。把这个阶段的正向与负向条件接到一个 `LTXVConditioning` 节点上，24 fps 的片段设为 48 fps，并把视频输出设为 48 fps。这样翻倍后的帧仍覆盖相同时长，第一遍生成的音频长度不变。
+
+这个阶段放在生成之后的成片上运行：直接按两倍帧数采样要慢得多。每隔一帧丢弃一帧，即可回到原帧率。要 4 倍帧率就重复整个阶段；把两个时间放大器串在同一个阶段里，效果不如分成独立阶段。
 
 ## 提示词技巧
 

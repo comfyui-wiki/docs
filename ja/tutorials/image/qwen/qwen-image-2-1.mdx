@@ -2,7 +2,7 @@
 title: "Qwen-Image-2.1: ComfyUI テキストからの画像生成・編集と 2K 出力"
 description: "Qwen-Image-2.1 は 1 つのチェックポイントでテキストからの画像生成と指示ベースの編集をこなし、ComfyUI でネイティブ 2K 出力、アルファチャンネル、最大 16 枚の参照画像に対応します。"
 sidebarTitle: "Qwen-Image-2.1"
-translationSourceHash: 00beffa8
+translationSourceHash: d44ed701
 translationFrom: tutorials/image/qwen/qwen-image-2-1.mdx
 translationBlockHashes:
   "_intro": 1aac4055
@@ -12,6 +12,7 @@ translationBlockHashes:
   "VAE decoding artifacts": 8c94f042
   "Faster sampling with the Turbo LoRA": 7c22e331
   "Faster sampling with the Lightning LoRA": fa73c3a1
+  "Faster sampling with the DMD2 LoRAs": 3d024304
   "Alpha channel output": d52c962c
 ---
 
@@ -293,6 +294,22 @@ Qwen-Image-2.1 標準の VAE は、ディテールの多い写実的な出力に
 この LoRA は `cfg` 1、4 ステップのスケジュールで動作します。モデルカードに記載されている `1.0, 0.75, 0.5, 0.25` のグリッドは、スケジュールに適用される指数シフト（exponential shift）を通す前の値で、サンプラーが実際に使う値ではありません。ComfyUI の Qwen-Image-2.1 のサンプリング設定には同じシフトが 1024x1024 に合わせて組み込まれているため、`steps` を 4 にしてテンプレートの `euler` と `simple` をそのまま使うと、蒸留時のスケジュール（およそ `1.0, 0.857, 0.667, 0.4`）が再現されます。Qwen Image 2.1 のサブグラフノードで `steps` を 4 に設定し、スケジューラはテンプレートのままにしてください。
 
 `ManualSigmas` ノードは実験的とされており、入力した数値をそのまま渡すため、手書きのスケジュールにはシフト後の値を最初から入れる必要があります。ComfyUI のシフトは 1024x1024 に合わせてあるので、出力サイズが離れるほど一致度は下がります。
+
+## DMD2 LoRA で高速にサンプリングする
+
+[linoyts/Qwen-Image-2.1-DMD2-2steps](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-2steps) はベースチェックポイント向けの非公式な 2 ステップ DMD2 蒸留 LoRA で、[linoyts/Qwen-Image-2.1-DMD2-1step](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-1step) は 2 種類のアダプターを含む 1 ステップのプレビューです。どちらのリポジトリも非商用の Qwen Research License で公開されています。
+
+| アダプター | ファイル | スケジュール |
+| --- | --- | --- |
+| 2 ステップ、V1.5 | [pytorch_lora_weights_v1_5.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-2steps/blob/main/pytorch_lora_weights_v1_5.safetensors) | 2 ステップ、sigmas `1.0, 0.5, 0` |
+| 2 ステップ、初版 | [pytorch_lora_weights.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-2steps/blob/main/pytorch_lora_weights.safetensors) | 2 ステップ、sigmas `1.0, 0.5, 0` |
+| 1 ステップ、プレビュー | [qwen21_1step_dual_critic.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-1step/blob/main/qwen21_1step_dual_critic.safetensors)、[qwen21_1step_dual_critic_warmstart.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-1step/blob/main/qwen21_1step_dual_critic_warmstart.safetensors) | 1 ステップ、sigmas `1.0, 0` |
+
+ファイルを `ComfyUI/models/loras/` にダウンロードし、サンプラーへ向かうモデルのラインに `LoraLoaderModelOnly` ノードで読み込みます。
+
+どちらのアダプターも `cfg` 1、`euler` サンプラーで動作します。モデルカードは固定 sigmas で学習しており、解像度シフトもありません。そのためベーステンプレートの `simple` スケジューラーでは同じスケジュールを再現できません。Turbo テンプレートと同じカスタムサンプリング構成を使ってください。`ManualSigmas` に 2 ステップなら `1.0, 0.5, 0`、1 ステップなら `1.0, 0` を入力し、`KSamplerSelect` は `euler`、`CFGGuider` は `cfg` 1 に設定します。
+
+V1.5 は新しい 2 ステップ版で、初版よりプロンプトへの追従性と編集の忠実度が向上しています。2 ステップのアダプターは小さな編集に向き、写実的な画像や大きな編集には 25 ステップのベースモデルを使ってください。1 ステップのプレビューは実験的で、簡単なプロンプトだけに使ってください。
 
 ## アルファチャンネル出力
 

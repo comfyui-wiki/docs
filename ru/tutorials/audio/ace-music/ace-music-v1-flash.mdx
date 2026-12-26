@@ -2,11 +2,11 @@
 title: "ACE Music V1 Flash в ComfyUI: текст в музыку"
 description: "Создавайте в ComfyUI песни длительностью до 10 минут с ACE Music V1 Flash по описанию и тексту песни: 48 кГц, стерео, 30 языков."
 sidebarTitle: "ACE Music V1 Flash"
-translationSourceHash: f5830baa
+translationSourceHash: 6650ef93
 translationFrom: tutorials/audio/ace-music/ace-music-v1-flash.mdx
 translationBlockHashes:
   "_intro": 09959f53
-  "ACE Music V1 Flash workflow": 0c8392e1
+  "ACE Music V1 Flash workflow": 987eefcc
   "ACE Music V1 Flash + YuE2: Text to Music {#audio_ace_music_flash_yue2}": f2d2dea8
   "ACE Music V1 Flash + YuE2: Music Cover {#audio_ace_music_flash_cover}": 9316c62b
   "Model downloads": c88bfdf0
@@ -48,6 +48,8 @@ ACE Music V1 Flash: открытая модель музыки от ACE для �
 Описание и текст песни вместе ограничены 4096 символами.
 
 Узел **ACE Music Flash Generate ABC** пишет партитуру и план YAML (bpm, тональность, размер, язык) и передаёт оба узлу **ACE Music Flash Generate Music**. Чтобы работать без партитуры, отсоедините связи `abc` и `plan` у Generate Music и установите его `plan_mode` в `generate`; тогда `generate missing ABC` решает, писать ли собственную партитуру (`true`) или работать без неё (`false`, самый быстрый вариант). Пока связь плана подключена, оставляйте `plan_mode` в `use supplied plan`. Не обходите узел ABC через `Ctrl+B`: при обходе его вход caption передаётся в оба текстовых выхода, и Generate Music не может прочитать caption как план.
+
+У узлов **ACE Music Flash Generate ABC** и **ACE Music Flash Generate Music** есть расширенная настройка `loop_depth` (по умолчанию **2**, диапазон 1–20), которая задаёт, сколько раз каждый токен проходит через средние 8 слоёв модели. Увеличьте значение до **4–6**, если хотите более сложную и разнообразную музыку. Результат сходится быстро, поэтому дальнейшее увеличение в основном добавляет время генерации.
 
 Этот граф не поддерживает референсное аудио и клонирование голоса, пение в тембре референс-трека, перерисовку секций, повторную генерацию с префиксом, стриминг, стемы и транскрипцию.
 

@@ -2,12 +2,12 @@
 title: "MiniMax H3 プロンプトガイド: ComfyUI ショット・セリフ・スタイル"
 description: "ComfyUI で MiniMax H3 の動画プロンプトを書く：公式ガイド、ショットとカットのルール、セリフタグ、キャンバスサイズ、スタイル埋め込み。"
 sidebarTitle: "プロンプトガイド"
-translationSourceHash: 6f328efa
+translationSourceHash: fae58495
 translationFrom: tutorials/video/minimax/minimax-h3-prompt-guide.mdx
 translationBlockHashes:
   "_intro": da22cc9d
   "Official guides": 3d762c67
-  "General tips": 447ee59b
+  "General tips": ab3acb62
   "Canvas size": 8c15c46c
   "Shots and cuts": 70427226
   "Camera motion": 90c133e5
@@ -48,6 +48,7 @@ non_diegetic_music: ...
 7. **オーディオフィールド**: `overall_soundscape` = 環境音/SFX/非言語音（1〜4 文。`N/A` は本当に無音の場合のみ）。台詞とダイジェティック音楽はショット内に残す。`non_diegetic_music` = スコアのみ（1〜3 文。なければ `N/A`）。不要な発話が現れる場合は、両方のフィールドを明示的に埋める
 8. **ネガティブは使わない**: `BasicGuider` は `cfg` 1 で動作し、ネガティブ分岐はない。禁止リストは不要な概念を追加してしまう。表示すべき内容を記述する（または R2V の保持フィールド `fully_preserved`、`partially_preserved` などを使用する）
 9. **参照シート（R2V）**: 1 枚の画像に複数のパネルを含めることができる。シート自体に専用の `<Picture N>` を付け（`<Subject N>` 内だけに書かない）、パネルを説明し、ショットからパネルを指定する（例: `<Picture 2>` の正面全身）。パネルには明確にラベルを付ける
+10. **360 度パノラマ環境（R2V）**: 360° の正距円筒パノラマ画像は、シーンの舞台となる部屋として使えます。部屋を、パノラマ画像 `<Picture N>` から作る `<Subject N>` として定義し、パノラマ画像の左右の端がつながることを伝えます。新しいカメラ位置ごとに部屋を再投影するよう指示し、パノラマ内の目印を基準にキャラクターとカメラを配置します。パノラマに写っていない領域はモデルが作り出します
 
 ワークフロー固有のタグとコントロールは各ワークフローページにあります。
 

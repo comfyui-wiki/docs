@@ -33,7 +33,7 @@ H3's open weights let you run the model locally. Commercial use of locally gener
 
 ## Getting started
 
-1. Update ComfyUI: base T2V/I2V/R2V templates need **0.30.0+**; Multiframe Reference **0.34.0+**; Fun ControlNet Union, sparse attention, and Model Attention Backend **0.35.0+**; FastH3 **0.36.0+**, FastH3 OmniRef **0.43.0+**
+1. Update ComfyUI: base T2V/I2V/R2V templates need **0.30.0+**; Multiframe Reference **0.34.0+**; Fun ControlNet Union, sparse attention, and Model Attention Backend **0.35.0+**; FastH3 **0.36.0+**, FastH3 OmniRef **0.43.0+**; `spark-attn` **0.48.0+**; Forecast Cache **0.50.0+**
 2. **Template Library** > **Video** > pick a MiniMax H3 workflow
 3. Download models from the pop-up (tens of GB; allow time and disk space)
 
@@ -59,6 +59,8 @@ Links are `fl2va` (T2V/I2V); `ref2va` files are in the same folder at the same s
 
 If VRAM is tight, step down a size: CPU offload costs more than precision tradeoffs. On RTX 30-series, INT8 matrix ops are ~2× FP16 and there is no FP8 path, so INT8 often beats FP8 at the same file size.
 
+Community GGUF builds quantize the weights further and load through the [ComfyUI-GGUF](https://github.com/city96/ComfyUI-GGUF) nodes, for example [unsloth/MiniMax-H3-GGUF](https://huggingface.co/unsloth/MiniMax-H3-GGUF) (unofficial). They dequantize the weights on the fly before each layer computes, so steps run slower than with the INT8 builds above; use them only when no INT8 build fits.
+
 H3 also needs video and audio VAEs: [video fp16 / int8_convrot](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae) and [audio fp32](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_audio_vae_fp32.safetensors). Templates use int8 video + fp32 audio; int8 video decodes ~2× faster on ComfyUI 0.36.0+. Swap files on `VAELoader` like the diffusion model.
 
 ## Workflow index
@@ -83,7 +85,7 @@ Six template workflows ship today (examples, not an exhaustive list). The librar
   </Card>
 </CardGroup>
 
-**MiniMax H3 Image to Video** covers T2V and first/last-frame I2V (`t2va` / `fl2va`). **MiniMax H3 Reference to Video** covers R2V (`ref2va`).
+**MiniMax H3 Image to Video** covers T2V and first/last-frame I2V (`t2va` / `fl2va`). **MiniMax H3 Reference to Video** covers R2V (`ref2va`). `ref2va` follows references but can render less clean output than `fl2va`, so use the T2V/I2V templates when no reference has to hold.
 
 <Note>
 Reference conditioning only applies when it reaches the sampler. T2V/I2V templates sample inside a subgraph wired to **Image to Video** only. A **Reference to Video** node on the canvas is ignored without error. Use the R2V template (or a workflow built from it) for reference-driven output.
@@ -155,6 +157,8 @@ Guidance by content:
 
 Audio converges later than video in the joint denoise. Speech and timbre need **12+** steps; at **8** steps audio is often the weak link.
 
+Drafts settle the prompt and seed, not the final look: on T2V/I2V, a turbo pass is cheap enough to iterate on, then rerun the chosen prompt and seed at the final resolution and **20–25** steps with turbo off (more for high-frequency detail). Noise shape depends on the latent size, so the same seed starts from different noise at a new resolution. Turbo smooths fine detail and softens audio, so judge those on the final pass.
+
 ## Sampler and scheduler
 
 Templates use **`res_multistep`** + **`simple`**. T2V/I2V/FastH3 hide these inside the subgraph; R2V, Multiframe, and Fun ControlNet expose `KSamplerSelect` and `BasicScheduler` on canvas.
@@ -185,11 +189,13 @@ Add **Model Attention Backend** (`comfy kitchen attention`) on the model path to
 
 ## Speeding up generation with sparse attention
 
-**Model Sparse Attention** (0.35.0+, experimental) cuts attention cost on long clips. For base H3 use `method` **`sol-attn`** (`sla`/`vsa` need matching weights). Needs CUDA + `sol_attn` from `comfy-kitchen`; otherwise layers stay dense.
+**Model Sparse Attention** (0.35.0+, experimental) cuts attention cost on long clips. Base H3 checkpoints can use the two training-free methods, **`sol-attn`** and **`spark-attn`** (`spark-attn` needs **0.48.0+**; `sla`/`vsa` need matching weights). Needs CUDA + `sol_attn` from `comfy-kitchen`; otherwise layers stay dense.
 
-- Defaults `start_percent` **0.2**, `end_percent` **1.0**. Later start (~**0.4**) and earlier end (~**0.9**) protect opening/closing frames.
-- Keep **`sink_conditioning`** at **`exact_kv_and_rows`** on H3 (protects packed text/audio/reference rows).
-- **`tau`**: higher = sparser/faster (`1.0` ~16% exact blocks, `1.3` default, `2.0` ~2.7%).
+- `start_percent` defaults to **0.0** and `end_percent` to **1.0** on 0.48.0+ (`start_percent` was **0.2** before). Set `start_percent` **0.2** to **0.4** and `end_percent` **0.9** to protect opening and closing frames.
+- Keep **`sink_conditioning`** at **`exact_kv_and_rows`** on H3 (protects packed text/audio/reference rows; with `spark-attn`, every conditioning row is kept exact).
+- **`tau`** (`sol-attn`): higher = sparser/faster (`1.0` ~16% exact blocks, `1.3` default, `2.0` ~2.7%).
+- **`keep_percent`** (`spark-attn`, default **20**): share of key blocks each query block keeps exactly; every other block reaches each query row as one summarized key. Higher is closer to dense, lower is faster. `spark-attn` groups tokens per head so similar keys share a block, and ignores `extra_tokens`.
+- `spark-attn` targets full step schedules (default **20** steps). On 4–8 step turbo schedules, raise `keep_percent` or leave the node out.
 - Short sequences below `min_tokens` (default **12288**) see little gain.
 
 FastH3 uses **`vsa`** at `keep_percent` **10**; see [FastH3 page](/tutorials/video/minimax/minimax-h3-fastvideo).
@@ -213,6 +219,18 @@ Calls that succeed log `sparse (<b>, <n>, <h>, <d>), sinks <k>/<q>` or `sparse p
 Three conditions never log, even with `verbose` on: activations that are not bfloat16 on the H3 path, a `head_dim` other than **128**, and missing rope frequencies all fall back silently.
 
 `vsa` is bound to the FastH3 checkpoint. It reads a learned coarse branch from `to_gate_compress` layers that only those weights carry, so on any other H3 checkpoint the node prints `VSA: the model has no to_gate_compress layers; running the fine stage without the coarse branch` and runs the fine stage alone. That warning is not gated by `verbose`.
+
+## Speeding up generation with Forecast Cache
+
+**Forecast Cache** (0.50.0+, experimental) skips model calls and forecasts the skipped steps from the last computed ones. Add it between `UNETLoader` and `BasicGuider`, after the LoRA and attention nodes. The console logs one line per run, for example `ForecastCache - forecast 9/25 model calls (1.56x speedup).`, where the speedup is the call ratio rather than wall-clock time.
+
+| Steps | Settings | Calls forecast | Speedup |
+| --- | --- | --- | --- |
+| 50 | defaults | 24/50 | 1.92x |
+| 25 | defaults | 9/25 | 1.56x |
+| 25 | `reuse_threshold` **0.4**, `max_skip` **3** | 13/25 | 2.08x |
+
+On an 8 GB GPU, an 8-second clip at 864×1184 and 50 steps held VRAM steady at 6.8 GB, and the 25-step row is the same clip length at 960×1280. Raising `reuse_threshold` from its default **0.2** to **0.4** with `max_skip` **3** smeared motion, visible on the subject's hand; keep `max_skip` at the default **2** when parts of the shot move. Steps before `start_percent` (**0.15**), steps from `end_percent` (**0.9**) on, and the first three steps are always computed.
 
 ## Commercial licensing
 

@@ -2,20 +2,21 @@
 title: "MiniMax H3: ComfyUI オープンウェイトの動画生成"
 description: "ComfyUI でオープンウェイトの MiniMax H3 を使用: テキストから動画、画像から動画、参照から動画のワークフロー、ネイティブステレオオーディオ、Sage Attention による高速化。"
 sidebarTitle: "概要"
-translationSourceHash: 67ba7337
+translationSourceHash: 7509323b
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
   "Key features": 8ca92280
-  "Getting started": ced94a98
-  "Choosing the checkpoint precision": 4a53fdf9
-  "Workflow index": bdc3b9f8
+  "Getting started": 7b2ce4a6
+  "Choosing the checkpoint precision": f4af439e
+  "Workflow index": c798b108
   "Setting the output resolution": 1fda252d
   "Clip length": 2d495d82
-  "Step count": d2a8a6f8
+  "Step count": aae396d1
   "Sampler and scheduler": 0e6c2466
   "Speeding up generation with Sage Attention": 24cc9a70
-  "Speeding up generation with sparse attention": 801c9acf
+  "Speeding up generation with sparse attention": fc1869e5
+  "Speeding up generation with Forecast Cache": 3fda1405
   "Commercial licensing": 201e2de5
 ---
 
@@ -48,7 +49,7 @@ H3 のオープンウェイトはローカルで実行できます。ローカ�
 
 ## はじめに
 
-1. ComfyUI を更新: 基本 T2V/I2V/R2V テンプレートは **0.30.0+**、マルチフレーム参照 **0.34.0+**、Fun ControlNet Union・スパースアテンション・Model Attention Backend **0.35.0+**、FastH3 **0.36.0+**、FastH3 OmniRef **0.43.0+**
+1. ComfyUI を更新: 基本 T2V/I2V/R2V テンプレートは **0.30.0+**、マルチフレーム参照 **0.34.0+**、Fun ControlNet Union・スパースアテンション・Model Attention Backend **0.35.0+**、FastH3 **0.36.0+**、FastH3 OmniRef **0.43.0+**、`spark-attn` **0.48.0+**、Forecast Cache **0.50.0+**
 2. **テンプレートライブラリ** > **ビデオ** > MiniMax H3 ワークフローを選択
 3. ポップアップからモデルをダウンロード（数十 GB、時間とディスクを確保）
 
@@ -74,6 +75,8 @@ VRAM に収まる最小ビルドを選びます。`UNETLoader` のファイル�
 
 VRAM が足りない場合は 1 段下げます。CPU offload は精度より遅いです。RTX 30 系では INT8 行列が FP16 の約 2×で FP8 経路がないため、同サイズでは INT8 が FP8 より速いことが多いです。
 
+コミュニティの GGUF ビルドは重みをさらに量子化し、[ComfyUI-GGUF](https://github.com/city96/ComfyUI-GGUF) ノードで読み込みます（例: [unsloth/MiniMax-H3-GGUF](https://huggingface.co/unsloth/MiniMax-H3-GGUF)（非公式））。各レイヤーの計算前に重みをその場で逆量子化するため、上記の INT8 ビルドより 1 ステップが遅くなります。INT8 ビルドが VRAM に収まらない場合にのみ使ってください。
+
 動画・音声 VAE も必要です: [動画 fp16 / int8_convrot](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae) と [音声 fp32](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_audio_vae_fp32.safetensors)。テンプレートは int8 動画 + fp32 音声; int8 動画は ComfyUI 0.36.0+ でデコード約 2×。拡散モデルと同様に `VAELoader` で差し替えます。
 
 ## ワークフロー索引
@@ -98,7 +101,7 @@ VRAM が足りない場合は 1 段下げます。CPU offload は精度より遅
   </Card>
 </CardGroup>
 
-**MiniMax H3 Image to Video** が T2V と先頭/末尾フレーム I2V（`t2va` / `fl2va`）を、**MiniMax H3 Reference to Video** が R2V（`ref2va`）を担当します。
+**MiniMax H3 Image to Video** が T2V と先頭/末尾フレーム I2V（`t2va` / `fl2va`）を、**MiniMax H3 Reference to Video** が R2V（`ref2va`）を担当します。`ref2va` は参照に追従しますが、出力は `fl2va` よりクリーンさに劣ることがあります。参照を保持する必要がない場合は T2V/I2V テンプレートを使ってください。
 
 <Note>
 参照条件はサンプラーに届いたときだけ効きます。T2V/I2V テンプレートはサブグラフ内で **Image to Video** のみにサンプルします。キャンバスの **Reference to Video** はエラーなく無視されます。参照駆動には R2V テンプレート（またはそれを基にしたワークフロー）を使ってください。
@@ -170,6 +173,8 @@ Turbo は schedule を短くするだけで 1 ステップは速くなりませ�
 
 音声は共同デノイズで映像より収束が遅い。音声・音色は **12+** ステップ; **8** では音声が弱いことが多い。
 
+下書きは最終的な見た目ではなく、プロンプトとシードを決めるためのものです。T2V/I2V では turbo パスで安価に反復し、決まったら turbo をオフにし、最終解像度で同じプロンプトとシードを **20–25** ステップで再レンダリングします（高周波詳細はさらにステップを増やします）。ノイズの形状は latent のサイズで決まるため、解像度を変えると同じシードでも異なるノイズから開始します。Turbo は細部を滑らかにし、音声を弱めるので、これらは最終パスで判断してください。
+
 ## サンプラーとスケジューラ
 
 テンプレートは **`res_multistep`** + **`simple`**。T2V/I2V/FastH3 はサブグラフ内; R2V、マルチフレーム、Fun ControlNet はキャンバスに `KSamplerSelect` と `BasicScheduler`。
@@ -200,11 +205,13 @@ Turbo は schedule を短くするだけで 1 ステップは速くなりませ�
 
 ## スパースアテンションによる生成の高速化
 
-**Model Sparse Attention**（0.35.0+、実験的）が長クリップの attention コストを削減。ベース H3 は **`sol-attn`**（`sla`/`vsa` は対応ウェイト必要）。CUDA + `comfy-kitchen` の `sol_attn`、なければ dense のまま。
+**Model Sparse Attention**（0.35.0+、実験的）が長クリップの attention コストを削減。ベース H3 ではトレーニング不要の **`sol-attn`** と **`spark-attn`** の 2 つが使えます（`spark-attn` は **0.48.0+**、`sla`/`vsa` は対応ウェイトが必要）。CUDA + `comfy-kitchen` の `sol_attn`、なければ dense のまま。
 
-- 既定 `start_percent` **0.2**、`end_percent` **1.0**。約 **0.4** 開始・**0.9** 終了で首尾フレーム保護。
-- H3 は **`sink_conditioning`** を **`exact_kv_and_rows`** のまま。
-- **`tau`**: 大きいほど疎/速（`1.0` 約 16% 正確ブロック、`1.3` 既定、`2.0` 約 2.7%）。
+- 0.48.0+ の既定値は `start_percent` **0.0**、`end_percent` **1.0**（`start_percent` は従来 **0.2**）。`start_percent` を **0.2**〜**0.4**、`end_percent` を **0.9** にすると首尾フレームを保護できます。
+- H3 は **`sink_conditioning`** を **`exact_kv_and_rows`** のまま（まとめられたテキスト・音声・参照の行を保護。`spark-attn` ではすべての条件行が正確に計算されます）。
+- **`tau`**（`sol-attn`）: 大きいほど疎/速（`1.0` 約 16% 正確ブロック、`1.3` 既定、`2.0` 約 2.7%）。
+- **`keep_percent`**（`spark-attn`、既定 **20**）: 各クエリブロックが正確に保持するキーブロックの割合で、残りのブロックは 1 つの要約キーとして各クエリ行に届きます。大きいほど dense に近く、小さいほど高速。`spark-attn` はヘッドごとにキーの似たトークンをまとめ、`extra_tokens` は無視します。
+- `spark-attn` はフルステップのスケジュール向けです（既定 **20** ステップ）。4–8 ステップの turbo スケジュールでは `keep_percent` を上げるか、ノードを外してください。
 - `min_tokens`（既定 **12288**）未満は効果小。
 
 FastH3 は **`vsa`**、`keep_percent` **10**; [FastH3 ページ](/ja/tutorials/video/minimax/minimax-h3-fastvideo)。
@@ -228,6 +235,18 @@ dense のままになる呼び出しは `dense (<n> tokens): <reason>` または
 `verbose` をオンにしてもログが出ない条件が 3 つあります。H3 経路の活性化が bfloat16 でない、`head_dim` が **128** でない、rope 周波数が無い場合で、いずれも黙って dense に戻ります。
 
 `vsa` は FastH3 チェックポイントに紐づきます。そのウェイトだけが持つ `to_gate_compress` 層が供給する粗いブランチを読むため、他の H3 チェックポイントではノードが `VSA: the model has no to_gate_compress layers; running the fine stage without the coarse branch` を出力し、細かい段階だけを実行します。この警告は `verbose` では制御されません。
+
+## Forecast Cache による生成の高速化
+
+**Forecast Cache**（0.50.0+、実験的）は一部のモデル呼び出しをスキップし、スキップしたステップを直近の計算結果から予測します。`UNETLoader` と `BasicGuider` の間、LoRA と attention ノードの後ろに追加します。実行ごとにコンソールへ 1 行のログが出ます（例: `ForecastCache - forecast 9/25 model calls (1.56x speedup).`）。この高速化率はモデル呼び出し回数の比で、実時間の比ではありません。
+
+| ステップ数 | 設定 | 予測された呼び出し数 | 高速化率 |
+| --- | --- | --- | --- |
+| 50 | 既定 | 24/50 | 1.92x |
+| 25 | 既定 | 9/25 | 1.56x |
+| 25 | `reuse_threshold` **0.4**、`max_skip` **3** | 13/25 | 2.08x |
+
+8 GB の GPU で、864×1184・50 ステップの 8 秒クリップは VRAM が 6.8 GB で安定し、25 ステップの行は同じ長さの 960×1280 のクリップです。`reuse_threshold` を既定の **0.2** から **0.4**、`max_skip` を **3** に上げると動きにスメアが発生しました（被写体の手に見えます）。動きのあるショットでは `max_skip` を既定の **2** のままにしてください。`start_percent`（既定 **0.15**）より前、`end_percent`（既定 **0.9**）以降、および最初の 3 ステップは常に計算されます。
 
 ## 商用ライセンス
 

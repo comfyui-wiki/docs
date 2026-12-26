@@ -2,7 +2,7 @@
 title: "LTX-2 en ComfyUI: flujos de trabajo de audio y video sincronizados"
 sidebarTitle: "LTX-2.0"
 description: "Genera video y audio sincronizados en ComfyUI con LTX-2: texto a video, imagen a video, control video a video, interpolación de keyframes y upscalers 2x."
-translationSourceHash: afee4d8b
+translationSourceHash: 47d47f7b
 translationFrom: tutorials/video/ltx/ltx-2.mdx
 translationBlockHashes:
   "_intro": 200008b9
@@ -10,6 +10,7 @@ translationBlockHashes:
   "Model checkpoints": 5ebb1371
   "Getting started": f4d654f6
   "Workflows": 39f6cbc1
+  "Temporal upscaling": f527c644
   "Prompting tips": fd6195b0
   "Resources": a5eb906f
 ---
@@ -197,6 +198,16 @@ Genera videos con control estructural usando IC-LoRAs.
     Descarga el video de entrada predeterminado, o usa el tuyo.
   </Card>
 </CardGroup>
+
+## Escalado temporal
+
+Las plantillas de LTX-2 terminan con una pasada de escalado espacial que duplica la resolución de salida. Una pasada temporal con el upscaler temporal duplica en cambio la tasa de fotogramas y reduce el emborronamiento en sujetos de movimiento rápido.
+
+Descarga [ltx-2-temporal-upscaler-x2-1.0.safetensors](https://huggingface.co/Lightricks/LTX-2/blob/main/ltx-2-temporal-upscaler-x2-1.0.safetensors) en `ComfyUI/models/latent_upscale_models/`. Duplica la pasada de escalado espacial de la plantilla, apunta su `LatentUpscaleModelLoader` al archivo del upscaler temporal y conecta el latent de vídeo a `LTXVLatentUpsampler`.
+
+La pasada temporal se ejecuta al doble de la tasa de fotogramas del clip. Añade un nodo `LTXVConditioning` a 48 fps para un clip de 24 fps en el condicionamiento positivo y negativo de la pasada temporal, y ajusta la salida de vídeo a 48 fps. Así los fotogramas duplicados cubren la misma duración y el audio de la primera pasada conserva su longitud.
+
+Ejecuta la pasada sobre el clip terminado, después de la generación: muestrear el doble de fotogramas directamente tarda mucho más. Descarta un fotograma de cada dos para volver a la tasa original. Para 4x, repite la pasada completa; encadenar dos upscalers temporales en una misma etapa da peores resultados que mantener las pasadas separadas.
 
 ## Consejos para escribir prompts
 

@@ -2,15 +2,15 @@
 title: "MiniMax H3: ComfyUI ネイティブ T2V・I2V・R2V ワークフロー"
 description: "ComfyUI で MiniMax H3 のネイティブ動画ワークフローを実行：T2V・I2V・R2V テンプレート、ガイドアンカーと潜在ノイズマスク。"
 sidebarTitle: "ネイティブワークフロー"
-translationSourceHash: 79fd2621
+translationSourceHash: d723fb3f
 translationFrom: tutorials/video/minimax/minimax-h3-native.mdx
 translationBlockHashes:
   "_intro": dde651e5
   "MiniMax H3 Text to Video (T2V)": 78f47079
   "MiniMax H3 Image to Video (I2V)": 1f81423d
-  "MiniMax H3 Reference to Video (R2V)": 45caa77a
+  "MiniMax H3 Reference to Video (R2V)": 8f4c2d0d
   "MiniMax H3 Character Swap": 4381f0b2
-  "Advanced workflows with the native nodes": b1299fd7
+  "Advanced workflows with the native nodes": 6d7c02bf
 ---
 
 
@@ -221,15 +221,16 @@ ComfyUI/
 2. **役割**: 各参照がアイデンティティ、スタイル、モーション、カメラ、声のどれを担うか
 3. **上限**: 画像 **9**、ビデオ **3**、独立オーディオ **3**
 4. **ビデオ FPS と長さ**: **24fps** で読み込み（メタデータなし）なので、先にフレームレートを変換します。参照ビデオは生成の `length` に切り詰められるため、5 秒の生成に 15 秒の参照を入れても最初の 5 秒しか使われません。対応するサウンドトラックは切り詰められず、そのまま全長で入ります
-5. **ビデオ音声**: 映像とサウンドトラックは別参照。`ref_video_audio_N` を `ref_video_N` に対応させないと `<Audio N>` 参照にならない
-6. **オーディオ番号**: ビデオのサウンドトラックが先に `<Audio N>`、その後独立クリップ; 映像番号とは独立
-7. **VAE**: ビデオのサウンドトラックは `vae` + `audio_vae`; 独立オーディオは `audio_vae` のみ
-8. **オーディオ用途**: 例 `use <Audio 1> exactly as it is` / `follow the timbre of <Audio 2>`
-9. **声**: Audio 参照は音色であり台詞ではない; 演技を指定; 厳密なら話者ごとに 1 Audio 参照
-10. **`ref_image_size`**: 既定 **`match`**。**`max`** は短辺 2048 で遅く、小ファイルは拡大しない; 必要なら 2048 短辺・32 倍数に事前スケール
-11. **ウェイト**: R2V は **`ref2va`**（T2V/I2V の **`fl2va`** ではない）
-12. **Turbo**: 任意 **4** ステップ Lightning（速い、参照弱い）; 厳密なら **20–25** ステップ
-13. **スタイル LoRA**: 参照と競合; 基線 schedule で強度約 **0.5**
+5. **参照ビデオのサンプリング**: テキストエンコーダーは参照ビデオを **2 fps**（24 fps なら 12 フレームごと）でタイムスタンプ付きでサンプリングします。`vae` を接続すると、拡散モデルは切り詰められたクリップを全フレームの latent として受け取ります。短い動作（手がスマホを持ち上げる動きや口の形）はサンプル間で落ちることがあるため、プロンプトに書いてください
+6. **ビデオ音声**: 映像とサウンドトラックは別参照。`ref_video_audio_N` を `ref_video_N` に対応させないと `<Audio N>` 参照にならない
+7. **オーディオ番号**: ビデオのサウンドトラックが先に `<Audio N>`、その後独立クリップ; 映像番号とは独立
+8. **VAE**: ビデオのサウンドトラックは `vae` + `audio_vae`; 独立オーディオは `audio_vae` のみ
+9. **オーディオ用途**: 例 `use <Audio 1> exactly as it is` / `follow the timbre of <Audio 2>`
+10. **声**: Audio 参照は音色であり台詞ではない; 演技を指定; 厳密なら話者ごとに 1 Audio 参照
+11. **`ref_image_size`**: 既定 **`match`**。**`max`** は短辺 2048 で遅く、小ファイルは拡大しない; 必要なら 2048 短辺・32 倍数に事前スケール
+12. **ウェイト**: R2V は **`ref2va`**（T2V/I2V の **`fl2va`** ではない）
+13. **Turbo**: 任意 **4** ステップ Lightning（速い、参照弱い）; 厳密なら **20–25** ステップ
+14. **スタイル LoRA**: 参照と競合; 基線 schedule で強度約 **0.5**
 
 公式 ref ガイド: [プロンプトガイド](/ja/tutorials/video/minimax/minimax-h3-prompt-guide)。
 
@@ -368,12 +369,13 @@ H3 ノードの `positive` と latent を `MiniMaxH3AddGuide` に接続:
 | `method` | 必要な重み |
 | --- | --- |
 | `sol-attn` | 不要。どの H3 チェックポイントでも動きます |
+| `spark-attn` | 不要。どの H3 チェックポイントでも動きます。ComfyUI **0.48.0+** |
 | `sla` | この選択方式で蒸留されたモデル。ベースの H3 チェックポイントでは動きません |
 | `vsa` | [FastVideo 高速化](/ja/tutorials/video/minimax/minimax-h3-fastvideo)ワークフローの FastH3-VSA チェックポイント |
 
-`start_percent` と `end_percent` がスパース化する区間を決めます。区間の外は密アテンションです。`start_percent` の既定値は **0.2**、`end_percent` は **1.0** で、最後のステップまでスパースのままになります。終了点を **0.9** にすると収束前の数ステップが密で回り、さらに節約したいときは開始点を 0.2 より前にします。スケジュールの中盤は両端よりスパース化に耐えます。
+`start_percent` と `end_percent` がスパース化する区間を決めます。区間の外は密アテンションです。`start_percent` の既定値は 0.48.0+ で **0.0**（それ以前は **0.2**）、`end_percent` は **1.0** で、最後のステップまでスパースのままになります。`start_percent` を **0.2**〜**0.4**、終了点を **0.9** にすると、収束前の数ステップが密で回ります。スケジュールの中盤は両端よりスパース化に耐えます。
 
-`tau`（既定 **1.3**）は `sol-attn` の速度と品質のスライダーです。大きいほどスパースになり、**1.0** でキーブロックの約 16%、**1.5** で約 7%、**2.0** で約 2.7% を正確に保ちます。最適値はなく、このトレードオフ上の一点を選ぶだけです。`sla` と `vsa` では `tau` の代わりに `keep_percent`（既定 **10**）を使い、各クエリブロックが正確に保つキーブロックの割合を指定します。
+`tau`（既定 **1.3**）は `sol-attn` の速度と品質のスライダーです。大きいほどスパースになり、**1.0** でキーブロックの約 16%、**1.5** で約 7%、**2.0** で約 2.7% を正確に保ちます。最適値はなく、このトレードオフ上の一点を選ぶだけです。`sla` と `vsa` では `tau` の代わりに `keep_percent`（**10**）を使い、各クエリブロックが正確に保つキーブロックの割合を指定します。`spark-attn` も `keep_percent`（既定 **20**）を使い、ヘッドごとにキーの似たトークンをまとめ、`extra_tokens` は無視します。フルステップのスケジュール向けで、4–8 ステップの turbo 実行では `keep_percent` を上げるかノードを外してください。
 
 `min_tokens`（既定 **12288**）未満のシーケンスは、何も表示せず密のまま実行されます。16:9 テンプレートのキャンバス **864×480** では 5 秒クリップが約 **15k** トークンに達してスパースになり、3 秒クリップは **9k** 前後で `min_tokens` を下げるまで効果が出ません。この数は 1 回のフォワードパスあたりなので、コンテキストウィンドウを接続するとウィンドウ単位になり、解像度の低いパスはしきい値を下回ることがあります。`verbose` を有効にすると、各形状がスパースで走ったか、密のままだった理由がログに出ます。
 

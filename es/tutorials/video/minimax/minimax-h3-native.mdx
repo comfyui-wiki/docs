@@ -2,15 +2,15 @@
 title: "MiniMax H3 en ComfyUI: flujos nativos T2V, I2V y R2V"
 description: "Ejecuta en ComfyUI los flujos nativos de video de MiniMax H3: plantillas T2V, I2V y R2V, con anclaje de guías y máscaras de ruido."
 sidebarTitle: "Flujos nativos"
-translationSourceHash: 79fd2621
+translationSourceHash: d723fb3f
 translationFrom: tutorials/video/minimax/minimax-h3-native.mdx
 translationBlockHashes:
   "_intro": dde651e5
   "MiniMax H3 Text to Video (T2V)": 78f47079
   "MiniMax H3 Image to Video (I2V)": 1f81423d
-  "MiniMax H3 Reference to Video (R2V)": 45caa77a
+  "MiniMax H3 Reference to Video (R2V)": 8f4c2d0d
   "MiniMax H3 Character Swap": 4381f0b2
-  "Advanced workflows with the native nodes": b1299fd7
+  "Advanced workflows with the native nodes": 6d7c02bf
 ---
 
 Esta página cubre las tres plantillas base de MiniMax H3 y las técnicas avanzadas con nodos nativos. Para conocer las capacidades y elegir plantilla, consulta la [descripción general de MiniMax H3](/es/tutorials/video/minimax/minimax-h3).
@@ -220,15 +220,16 @@ ComfyUI/
 2. **Asigna roles**: Indica qué referencia controla la identidad, el estilo, el movimiento, la cámara o la voz
 3. **Límites**: Hasta **9** imágenes, **3** videos y **3** clips de audio independientes
 4. **FPS y duración del video**: El video de referencia se lee a **24fps** sin metadatos, así que convierte otras frecuencias de fotogramas primero. Además se recorta a la `length` de la generación: una referencia de 15 s en una toma de 5 s solo aporta sus primeros 5 s. La pista de audio emparejada no se recorta y entra completa
-5. **Sonido del video**: La imagen y la pista de sonido son referencias separadas. Conecta `ref_video_audio_N` para que coincida con `ref_video_N`, o el audio del archivo no se usará como `<Audio N>`
-6. **Numeración del audio**: Las pistas de sonido del video reciben `<Audio N>` primero (según el orden de los videos) y luego los clips independientes. Los índices de video e imagen son independientes
-7. **Conexión del VAE**: La pista de sonido del video necesita `vae` + `audio_vae`; el audio independiente solo necesita `audio_vae`
-8. **Roles del audio**: por ejemplo, `use <Audio 1> exactly as it is` frente a `follow the timbre of <Audio 2>`
-9. **Voz**: El audio aporta timbre, no palabras. Especifica la interpretación; usa una referencia de audio por hablante cuando la asignación deba ser exacta
-10. **`ref_image_size`**: El valor predeterminado es **`match`** (ajustar al lienzo). **`max`** mantiene 2048px en el lado corto y es mucho más lento; no escala archivos pequeños (redondea los lados a 32). Escala previamente a 2048 en el lado corto cuando sea necesario
-11. **Pesos**: R2V usa el modelo **`ref2va`**, no el **`fl2va`** de T2V/I2V
-12. **Turbo**: LoRA Lightning opcional de **4** pasos (más rápido, con referencias y audio más débiles). Prefiere **20–25** pasos cuando las referencias deban mantenerse
-13. **LoRA de estilo**: Compiten con las referencias; usa una fuerza baja (~**0.5**) con el scheduler base cuando importe la fidelidad
+5. **Muestreo del video de referencia**: El codificador de texto muestrea el video de referencia a **2 fps** (un fotograma de cada 12 a 24 fps) con marcas de tiempo; con `vae` conectado, el modelo de difusión recibe el clip recortado como latentes a plena frecuencia de fotogramas. Las acciones breves (una mano levantando un teléfono, la forma de la boca) pueden caer entre los fotogramas muestreados, así que descríbelas en el prompt
+6. **Sonido del video**: La imagen y la pista de sonido son referencias separadas. Conecta `ref_video_audio_N` para que coincida con `ref_video_N`, o el audio del archivo no se usará como `<Audio N>`
+7. **Numeración del audio**: Las pistas de sonido del video reciben `<Audio N>` primero (según el orden de los videos) y luego los clips independientes. Los índices de video e imagen son independientes
+8. **Conexión del VAE**: La pista de sonido del video necesita `vae` + `audio_vae`; el audio independiente solo necesita `audio_vae`
+9. **Roles del audio**: por ejemplo, `use <Audio 1> exactly as it is` frente a `follow the timbre of <Audio 2>`
+10. **Voz**: El audio aporta timbre, no palabras. Especifica la interpretación; usa una referencia de audio por hablante cuando la asignación deba ser exacta
+11. **`ref_image_size`**: El valor predeterminado es **`match`** (ajustar al lienzo). **`max`** mantiene 2048px en el lado corto y es mucho más lento; no escala archivos pequeños (redondea los lados a 32). Escala previamente a 2048 en el lado corto cuando sea necesario
+12. **Pesos**: R2V usa el modelo **`ref2va`**, no el **`fl2va`** de T2V/I2V
+13. **Turbo**: LoRA Lightning opcional de **4** pasos (más rápido, con referencias y audio más débiles). Prefiere **20–25** pasos cuando las referencias deban mantenerse
+14. **LoRA de estilo**: Compiten con las referencias; usa una fuerza baja (~**0.5**) con el scheduler base cuando importe la fidelidad
 
 Guía oficial de referencias: [guía de prompt](/es/tutorials/video/minimax/minimax-h3-prompt-guide).
 
@@ -367,12 +368,13 @@ El tamaño del lienzo intercambia calidad de voz por tiempo de render. Una pasad
 | `method` | Pesos que necesita |
 | --- | --- |
 | `sol-attn` | Ninguno. Funciona en cualquier checkpoint H3 |
+| `spark-attn` | Ninguno. Funciona en cualquier checkpoint H3, ComfyUI **0.48.0+** |
 | `sla` | Un modelo destilado con esta selección. Un checkpoint H3 base no sirve |
 | `vsa` | Checkpoints FastH3-VSA del flujo de [aceleración FastVideo](/es/tutorials/video/minimax/minimax-h3-fastvideo) |
 
-`start_percent` y `end_percent` delimitan dónde se aplica la dispersión. Fuera de esa ventana la atención vuelve a ser densa, y el nodo viene con `start_percent` en **0.2** y `end_percent` en **1.0**, lo que deja dispersos los últimos pasos. Pon el final en **0.9** para que el cierre se desruide a atención completa, y adelanta el inicio por debajo de 0.2 cuando quieras más ahorro: la parte media del muestreo aguanta mejor la dispersión que los extremos.
+`start_percent` y `end_percent` delimitan dónde se aplica la dispersión. Fuera de esa ventana la atención vuelve a ser densa, y en 0.48.0+ el nodo viene con `start_percent` en **0.0** (**0.2** antes) y `end_percent` en **1.0**, lo que deja dispersos los últimos pasos. Pon `start_percent` entre **0.2** y **0.4** y el final en **0.9** para que el cierre se desruide a atención completa: la parte media del muestreo aguanta mejor la dispersión que los extremos.
 
-`tau` (por defecto **1.3**) es el deslizador de velocidad y calidad de `sol-attn`. Más alto es más disperso: **1.0** mantiene exactos alrededor del 16% de los bloques clave, **1.5** un 7%, **2.0** un 2.7%. No hay un valor óptimo, solo un punto en ese intercambio. `sla` y `vsa` cambian `tau` por `keep_percent` (por defecto **10**), la proporción de bloques clave que cada bloque de consulta conserva exactos.
+`tau` (por defecto **1.3**) es el deslizador de velocidad y calidad de `sol-attn`. Más alto es más disperso: **1.0** mantiene exactos alrededor del 16% de los bloques clave, **1.5** un 7%, **2.0** un 2.7%. No hay un valor óptimo, solo un punto en ese intercambio. `sla` y `vsa` cambian `tau` por `keep_percent` (**10**), la proporción de bloques clave que cada bloque de consulta conserva exactos. `spark-attn` también usa `keep_percent` (predeterminado **20**), agrupa los tokens por similitud de clave en cada cabeza e ignora `extra_tokens`. Está pensado para programaciones completas; en ejecuciones turbo de 4 a 8 pasos, sube `keep_percent` o quita el nodo.
 
 `min_tokens` (**12288**) deja densas las secuencias más cortas sin avisar. Con el lienzo 16:9 de la plantilla, **864×480**, un clip de 5 s reúne unos **15k** tokens y sí se dispersa, mientras que uno de 3 s ronda los **9k** y no gana nada hasta que bajes `min_tokens`. La cuenta es por pasada hacia delante, así que con las ventanas de contexto conectadas pasa a ser por ventana, y una pasada de baja resolución puede quedarse por debajo del umbral. Activa `verbose` para registrar si cada forma se ejecutó en disperso y por qué se quedó en denso.
 

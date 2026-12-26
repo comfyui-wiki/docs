@@ -2,20 +2,21 @@
 title: "MiniMax H3: ComfyUI 오픈 가중치 비디오 생성"
 description: "ComfyUI에서 오픈 가중치 MiniMax H3 사용: 텍스트 기반, 이미지 기반, 레퍼런스 기반 비디오 워크플로와 네이티브 스테레오 오디오, Sage Attention 가속."
 sidebarTitle: "개요"
-translationSourceHash: 67ba7337
+translationSourceHash: 7509323b
 translationFrom: tutorials/video/minimax/minimax-h3.mdx
 translationBlockHashes:
   "_intro": 94f54ee8
   "Key features": 8ca92280
-  "Getting started": ced94a98
-  "Choosing the checkpoint precision": 4a53fdf9
-  "Workflow index": bdc3b9f8
+  "Getting started": 7b2ce4a6
+  "Choosing the checkpoint precision": f4af439e
+  "Workflow index": c798b108
   "Setting the output resolution": 1fda252d
   "Clip length": 2d495d82
-  "Step count": d2a8a6f8
+  "Step count": aae396d1
   "Sampler and scheduler": 0e6c2466
   "Speeding up generation with Sage Attention": 24cc9a70
-  "Speeding up generation with sparse attention": 801c9acf
+  "Speeding up generation with sparse attention": fc1869e5
+  "Speeding up generation with Forecast Cache": 3fda1405
   "Commercial licensing": 201e2de5
 ---
 
@@ -48,7 +49,7 @@ H3의 오픈 가중치는 로컬에서 실행할 수 있습니다. 로컬에서 
 
 ## 시작하기
 
-1. ComfyUI 업데이트: 기본 T2V/I2V/R2V 템플릿 **0.30.0+**, 멀티프레임 레퍼런스 **0.34.0+**, Fun ControlNet Union·스파스 어텐션·Model Attention Backend **0.35.0+**, FastH3 **0.36.0+**, FastH3 OmniRef **0.43.0+**
+1. ComfyUI 업데이트: 기본 T2V/I2V/R2V 템플릿 **0.30.0+**, 멀티프레임 레퍼런스 **0.34.0+**, Fun ControlNet Union·스파스 어텐션·Model Attention Backend **0.35.0+**, FastH3 **0.36.0+**, FastH3 OmniRef **0.43.0+**, `spark-attn` **0.48.0+**, Forecast Cache **0.50.0+**
 2. **템플릿 라이브러리** > **비디오** > MiniMax H3 워크플로 선택
 3. 팝업에서 모델 다운로드(수십 GB, 시간·디스크 확보)
 
@@ -74,6 +75,8 @@ VRAM에 맞는 최소 빌드 선택. `UNETLoader` 파일만 변경; 양자화는
 
 VRAM 부족 시 한 단계 축소. CPU offload는 정밀도보다 느림. RTX 30 시리즈 INT8 행렬 약 2× FP16, FP8 경로 없어 동일 크기에서 INT8이 FP8보다 빠른 경우 많음.
 
+커뮤니티 GGUF 빌드는 가중치를 더 양자화해 [ComfyUI-GGUF](https://github.com/city96/ComfyUI-GGUF) 노드로 불러오며, 예를 들어 [unsloth/MiniMax-H3-GGUF](https://huggingface.co/unsloth/MiniMax-H3-GGUF)(비공식)가 있습니다. 각 레이어 계산 전에 가중치를 즉석에서 역양자화하므로 위의 INT8 빌드보다 스텝이 느립니다. INT8 빌드가 VRAM에 들어가지 않을 때만 사용하세요.
+
 비디오·오디오 VAE 필요: [비디오 fp16/int8_convrot](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae), [오디오 fp32](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_audio_vae_fp32.safetensors). 템플릿 int8 비디오 + fp32 오디오; int8 비디오는 ComfyUI 0.36.0+ 디코드 약 2×. `VAELoader`에서 교체.
 
 ## 워크플로 인덱스
@@ -98,7 +101,7 @@ VRAM 부족 시 한 단계 축소. CPU offload는 정밀도보다 느림. RTX 30
   </Card>
 </CardGroup>
 
-**MiniMax H3 Image to Video**는 T2V·첫/끝 프레임 I2V(`t2va`/`fl2va`), **MiniMax H3 Reference to Video**는 R2V(`ref2va`).
+**MiniMax H3 Image to Video**는 T2V·첫/끝 프레임 I2V(`t2va`/`fl2va`), **MiniMax H3 Reference to Video**는 R2V(`ref2va`). `ref2va`는 참조를 따르지만 출력이 `fl2va`보다 덜 깔끔할 수 있습니다. 참조를 유지할 필요가 없으면 T2V/I2V 템플릿을 사용하세요.
 
 <Note>
 참조 조건은 샘플러에 도달할 때만 적용. T2V/I2V 템플릿은 서브그래프에서 **Image to Video**만 샘플. 캔버스 **Reference to Video**는 오류 없이 무시. R2V 템플릿 또는 이를 기반한 워크플로 사용.
@@ -170,6 +173,8 @@ Turbo는 schedule만 단축, 스텝당 시간 동일(로드 시 병합). 4스텝
 
 오디오는 공동 디노이즈에서 영상보다 늦게 수렴. 음성·음색 **12+**; **8**에서 오디오 약함.
 
+초안은 최종적인 모습이 아니라 프롬프트와 시드를 정하기 위한 것입니다. T2V/I2V에서 turbo 패스로 저렴하게 반복하고, 선택한 프롬프트와 시드를 최종 해상도에서 turbo를 끄고 **20–25** 스텝으로 다시 렌더링하세요(고주파 디테일은 스텝을 더 늘리세요). 노이즈 형태는 latent 크기에 따라 달라지므로, 해상도를 바꾸면 같은 시드라도 다른 노이즈에서 시작합니다. Turbo는 미세한 디테일을 매끄럽게 하고 오디오를 약화시키므로 최종 패스에서 판단하세요.
+
 ## 샘플러와 스케줄러
 
 템플릿 **`res_multistep`** + **`simple`**. T2V/I2V/FastH3 서브그래프; R2V·멀티프레임·Fun ControlNet 캔버스 `KSamplerSelect`, `BasicScheduler`.
@@ -200,11 +205,13 @@ Turbo는 schedule만 단축, 스텝당 시간 동일(로드 시 병합). 4스텝
 
 ## 스파스 어텐션으로 생성 가속
 
-**Model Sparse Attention**(0.35.0+, 실험) 긴 클립 attention 비용 절감. 베이스 H3 **`sol-attn`**(`sla`/`vsa`는 대응 가중치). CUDA + `comfy-kitchen` `sol_attn`, 없으면 dense.
+**Model Sparse Attention**(0.35.0+, 실험) 긴 클립 attention 비용 절감. 베이스 H3에서는 학습이 필요 없는 **`sol-attn`**과 **`spark-attn`** 두 가지를 씁니다(`spark-attn`은 **0.48.0+** 필요, `sla`/`vsa`는 대응 가중치 필요). CUDA + `comfy-kitchen` `sol_attn`, 없으면 dense.
 
-- 기본 `start_percent` **0.2**, `end_percent` **1.0**. ~**0.4** 시작·**0.9** 종료로 처음/끝 프레임 보호.
-- H3 **`sink_conditioning`** **`exact_kv_and_rows`** 유지.
-- **`tau`**: 클수록 sparse/빠름(`1.0` ~16% 정확 블록, `1.3` 기본, `2.0` ~2.7%).
+- 0.48.0+ 기본값은 `start_percent` **0.0**, `end_percent` **1.0**(`start_percent`는 이전 **0.2**). `start_percent`를 **0.2**~**0.4**, `end_percent`를 **0.9**로 두면 처음/끝 프레임을 보호합니다.
+- H3 **`sink_conditioning`** **`exact_kv_and_rows`** 유지(묶인 텍스트·오디오·참조 행 보호; `spark-attn`에서는 모든 조건 행이 정확히 계산됩니다).
+- **`tau`** (`sol-attn`): 클수록 sparse/빠름(`1.0` ~16% 정확 블록, `1.3` 기본, `2.0` ~2.7%).
+- **`keep_percent`** (`spark-attn`, 기본 **20**): 각 쿼리 블록이 정확히 유지하는 키 블록 비율이며, 나머지 블록은 하나의 요약 키로 각 쿼리 행에 전달됩니다. 높을수록 dense에 가깝고 낮을수록 빠릅니다. `spark-attn`은 헤드별로 키가 비슷한 토큰을 묶고 `extra_tokens`는 무시합니다.
+- `spark-attn`은 전체 스텝 schedule용입니다(기본 **20**스텝). 4–8스텝 turbo schedule에서는 `keep_percent`를 올리거나 노드를 빼세요.
 - `min_tokens`(기본 **12288**) 미만 이득 작음.
 
 FastH3 **`vsa`**, `keep_percent` **10**; [FastH3 페이지](/ko/tutorials/video/minimax/minimax-h3-fastvideo).
@@ -228,6 +235,18 @@ dense로 남는 호출은 `dense (<n> tokens): <reason>` 또는 `dense (<b>, <n>
 `verbose`를 켜도 로그가 없는 경우가 세 가지 있습니다. H3 경로의 활성값이 bfloat16이 아니거나, `head_dim`이 **128**이 아니거나, rope 주파수가 없으면 조용히 dense로 돌아갑니다.
 
 `vsa`는 FastH3 체크포인트에 묶여 있습니다. 해당 가중치에만 있는 `to_gate_compress` 레이어가 주는 거친 브랜치를 읽기 때문에, 다른 H3 체크포인트에서는 노드가 `VSA: the model has no to_gate_compress layers; running the fine stage without the coarse branch`를 출력하고 세밀 단계만 실행합니다. 이 경고는 `verbose`와 무관합니다.
+
+## Forecast Cache로 생성 가속
+
+**Forecast Cache**(0.50.0+, 실험적)는 일부 모델 호출을 건너뛰고 건너뛴 단계를 최근 계산 결과에서 예측합니다. `UNETLoader`와 `BasicGuider` 사이, LoRA와 attention 노드 뒤에 추가합니다. 실행할 때마다 콘솔에 한 줄 로그가 출력됩니다(예: `ForecastCache - forecast 9/25 model calls (1.56x speedup).`). 이 가속률은 모델 호출 횟수의 비율이며 실제 소요 시간의 비율은 아닙니다.
+
+| 단계 수 | 설정 | 예측된 호출 수 | 가속률 |
+| --- | --- | --- | --- |
+| 50 | 기본값 | 24/50 | 1.92x |
+| 25 | 기본값 | 9/25 | 1.56x |
+| 25 | `reuse_threshold` **0.4**, `max_skip` **3** | 13/25 | 2.08x |
+
+8GB GPU에서 864×1184·50단계의 8초 클립은 VRAM이 6.8GB로 유지되었고, 25단계 행은 같은 길이의 960×1280 클립입니다. `reuse_threshold`를 기본값 **0.2**에서 **0.4**로, `max_skip`을 **3**으로 올리면 움직임이 번집니다(피사체의 손에서 보입니다). 움직임이 있는 장면에서는 `max_skip`을 기본값 **2**로 두세요. `start_percent`(기본 **0.15**) 이전, `end_percent`(기본 **0.9**) 이후, 그리고 처음 세 단계는 항상 실제로 계산됩니다.
 
 ## 상업적 라이선스
 

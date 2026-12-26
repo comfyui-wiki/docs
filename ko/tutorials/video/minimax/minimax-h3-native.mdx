@@ -2,15 +2,15 @@
 title: "MiniMax H3: ComfyUI 네이티브 T2V·I2V·R2V 워크플로"
 description: "ComfyUI에서 MiniMax H3 네이티브 비디오 워크플로 실행: T2V·I2V·R2V 템플릿과 가이드 고정, 잠재 노이즈 마스크."
 sidebarTitle: "네이티브 워크플로"
-translationSourceHash: 79fd2621
+translationSourceHash: d723fb3f
 translationFrom: tutorials/video/minimax/minimax-h3-native.mdx
 translationBlockHashes:
   "_intro": dde651e5
   "MiniMax H3 Text to Video (T2V)": 78f47079
   "MiniMax H3 Image to Video (I2V)": 1f81423d
-  "MiniMax H3 Reference to Video (R2V)": 45caa77a
+  "MiniMax H3 Reference to Video (R2V)": 8f4c2d0d
   "MiniMax H3 Character Swap": 4381f0b2
-  "Advanced workflows with the native nodes": b1299fd7
+  "Advanced workflows with the native nodes": 6d7c02bf
 ---
 
 
@@ -221,15 +221,16 @@ ComfyUI/
 2. **역할**: 각 참조가 정체성, 스타일, 모션, 카메라, 목소리 중 무엇을 담당하는지
 3. **한도**: 이미지 **9**, 비디오 **3**, 독립 오디오 **3**
 4. **비디오 FPS와 길이**: **24fps**로 읽고 메타데이터는 쓰지 않으므로 먼저 프레임레이트를 변환하세요. 참조 비디오는 생성 `length`에 맞춰 잘리므로, 5초 생성에 15초 참조를 넣으면 앞 5초만 쓰입니다. 대응 사운드트랙은 잘리지 않고 전체 길이로 들어갑니다
-5. **비디오 사운드**: 화면과 사운드트랙 분리; `ref_video_audio_N` ↔ `ref_video_N` 없으면 `<Audio N>` 참조로 쓰이지 않음
-6. **오디오 번호**: 비디오 사운드트랙이 먼저 `<Audio N>`, 이후 독립 클립; 화면 번호와 독립
-7. **VAE**: 비디오 사운드트랙 `vae`+`audio_vae`; 독립 오디오 `audio_vae`만
-8. **오디오 용도**: 예 `use <Audio 1> exactly as it is` / `follow the timbre of <Audio 2>`
-9. **목소리**: Audio 참조는 음색이지 대사 아님; 연기 명시; 엄격하면 화자당 1 Audio 참조
-10. **`ref_image_size`**: 기본 **`match`**. **`max`** 단변 2048·느림·작은 파일 확대 안 함; 필요 시 2048 단변·32 배수로 사전 스케일
-11. **가중치**: R2V **`ref2va`**, T2V/I2V **`fl2va`** 아님
-12. **Turbo**: 선택 **4** 스텝 Lightning(빠름, 참조 약함); 밀착 참조 **20–25** 스텝
-13. **스타일 LoRA**: 참조와 경쟁; 기본 schedule 강도 ~**0.5**
+5. **참조 비디오 샘플링**: 텍스트 인코더는 참조 비디오를 **2 fps**(24 fps 기준 12프레임마다)로 타임스탬프와 함께 샘플링합니다. `vae`를 연결하면 확산 모델은 잘린 클립을 전체 프레임의 latent로 받습니다. 짧은 동작(손이 휴대폰을 드는 모습, 입 모양)은 샘플링된 프레임 사이에 빠질 수 있으니 프롬프트에 적으세요
+6. **비디오 사운드**: 화면과 사운드트랙 분리; `ref_video_audio_N` ↔ `ref_video_N` 없으면 `<Audio N>` 참조로 쓰이지 않음
+7. **오디오 번호**: 비디오 사운드트랙이 먼저 `<Audio N>`, 이후 독립 클립; 화면 번호와 독립
+8. **VAE**: 비디오 사운드트랙 `vae`+`audio_vae`; 독립 오디오 `audio_vae`만
+9. **오디오 용도**: 예 `use <Audio 1> exactly as it is` / `follow the timbre of <Audio 2>`
+10. **목소리**: Audio 참조는 음색이지 대사 아님; 연기 명시; 엄격하면 화자당 1 Audio 참조
+11. **`ref_image_size`**: 기본 **`match`**. **`max`** 단변 2048·느림·작은 파일 확대 안 함; 필요 시 2048 단변·32 배수로 사전 스케일
+12. **가중치**: R2V **`ref2va`**, T2V/I2V **`fl2va`** 아님
+13. **Turbo**: 선택 **4** 스텝 Lightning(빠름, 참조 약함); 밀착 참조 **20–25** 스텝
+14. **스타일 LoRA**: 참조와 경쟁; 기본 schedule 강도 ~**0.5**
 
 공식 ref 가이드: [프롬프트 가이드](/ko/tutorials/video/minimax/minimax-h3-prompt-guide).
 
@@ -368,12 +369,13 @@ H3 노드 `positive`·latent를 `MiniMaxH3AddGuide`에 연결:
 | `method` | 필요한 가중치 |
 | --- | --- |
 | `sol-attn` | 없음. 어떤 H3 체크포인트에서도 동작합니다 |
+| `spark-attn` | 없음. 어떤 H3 체크포인트에서도 동작하며 ComfyUI **0.48.0+** 필요 |
 | `sla` | 이 선택 방식으로 증류된 모델. 베이스 H3 체크포인트로는 안 됩니다 |
 | `vsa` | [FastVideo 가속](/ko/tutorials/video/minimax/minimax-h3-fastvideo) 워크플로의 FastH3-VSA 체크포인트 |
 
-`start_percent`와 `end_percent`는 희소화가 적용되는 구간을 정합니다. 구간 밖은 밀집 어텐션으로 돌아갑니다. `start_percent` 기본값은 **0.2**, `end_percent`는 **1.0**이라 마지막 단계까지 희소 상태로 남습니다. 끝 지점을 **0.9**로 두면 마무리 단계가 전체 어텐션으로 디노이즈되고, 더 아끼려면 시작점을 0.2보다 앞당깁니다. 스케줄 중반은 양 끝보다 희소화를 더 잘 견딥니다.
+`start_percent`와 `end_percent`는 희소화가 적용되는 구간을 정합니다. 구간 밖은 밀집 어텐션으로 돌아갑니다. `start_percent` 기본값은 0.48.0+에서 **0.0**(이전 **0.2**), `end_percent`는 **1.0**이라 마지막 단계까지 희소 상태로 남습니다. `start_percent`를 **0.2**~**0.4**로, 끝 지점을 **0.9**로 두면 마무리 단계가 전체 어텐션으로 디노이즈됩니다. 스케줄 중반은 양 끝보다 희소화를 더 잘 견딥니다.
 
-`tau`(기본 **1.3**)는 `sol-attn`의 속도와 품질 슬라이더입니다. 높을수록 더 희소해져 **1.0**은 키 블록의 약 16%, **1.5**는 약 7%, **2.0**은 약 2.7%를 정확히 계산합니다. 최적값은 없고, 이 맞교환 위의 한 지점을 고르는 문제입니다. `sla`와 `vsa`에서는 `tau` 대신 `keep_percent`(기본 **10**)를 쓰며, 각 쿼리 블록이 정확히 유지하는 키 블록 비율입니다.
+`tau`(기본 **1.3**)는 `sol-attn`의 속도와 품질 슬라이더입니다. 높을수록 더 희소해져 **1.0**은 키 블록의 약 16%, **1.5**는 약 7%, **2.0**은 약 2.7%를 정확히 계산합니다. 최적값은 없고, 이 맞교환 위의 한 지점을 고르는 문제입니다. `sla`와 `vsa`에서는 `tau` 대신 `keep_percent`(**10**)를 쓰며, 각 쿼리 블록이 정확히 유지하는 키 블록 비율입니다. `spark-attn`도 `keep_percent`(기본 **20**)를 쓰며 헤드별로 키가 비슷한 토큰을 묶고 `extra_tokens`는 무시합니다. 전체 스텝 schedule용이라 4–8스텝 turbo에서는 `keep_percent`를 올리거나 노드를 빼세요.
 
 `min_tokens`(기본 **12288**)보다 짧은 시퀀스는 아무 표시 없이 밀집으로 실행됩니다. 16:9 템플릿 캔버스 **864×480**에서 5초 클립은 토큰이 약 **15k**라 희소로 돌고, 3초 클립은 **9k** 근처라 `min_tokens`를 낮추기 전까지 아무것도 줄지 않습니다. 이 수는 포워드 패스 한 번 기준이라 컨텍스트 윈도우를 연결하면 윈도우 단위가 되고, 해상도가 낮은 패스는 기준 아래로 내려갈 수 있습니다. `verbose`를 켜면 각 형상이 희소로 돌았는지, 밀집으로 남은 이유가 로그에 남습니다.
 

@@ -2,7 +2,7 @@
 title: "Qwen-Image-2.1：ComfyUI 文生图、图像编辑与 2K 输出"
 description: "Qwen-Image-2.1 用同一套权重完成文生图与指令式图像编辑，在 ComfyUI 中支持原生 2K 输出、Alpha 透明度通道，以及最多 16 张参考图。"
 sidebarTitle: "Qwen-Image-2.1"
-translationSourceHash: 00beffa8
+translationSourceHash: d44ed701
 translationFrom: tutorials/image/qwen/qwen-image-2-1.mdx
 translationBlockHashes:
   "_intro": 1aac4055
@@ -12,6 +12,7 @@ translationBlockHashes:
   "VAE decoding artifacts": 8c94f042
   "Faster sampling with the Turbo LoRA": 7c22e331
   "Faster sampling with the Lightning LoRA": fa73c3a1
+  "Faster sampling with the DMD2 LoRAs": 3d024304
   "Alpha channel output": d52c962c
 ---
 
@@ -293,6 +294,22 @@ Qwen-Image-2.1 自带的 VAE 会在细节丰富的写实类输出上留下细密
 该 LoRA 在 `cfg` 1 下按四步调度运行。它的模型卡给出的是 `1.0, 0.75, 0.5, 0.25` 这组网格，而这是采样调度做指数平移（exponential shift）之前的取值，不是采样器实际使用的数值。ComfyUI 的 Qwen-Image-2.1 采样设置自带同一个平移，按 1024x1024 拟合，所以在该分辨率下把 `steps` 设为 4、保留模板的 `euler` 与 `simple`，就能复现蒸馏时的调度：约 `1.0, 0.857, 0.667, 0.4`。在 Qwen Image 2.1 子图节点上把 `steps` 设为 4，调度器保持模板原样即可。
 
 `ManualSigmas` 节点标记为实验性，会把填入的数值原样传递，所以手写调度必须直接填平移之后的数值。ComfyUI 的平移按 1024x1024 拟合，输出尺寸偏离该分辨率后两者的贴合度会下降。
+
+## 用 DMD2 LoRA 加速采样
+
+[linoyts/Qwen-Image-2.1-DMD2-2steps](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-2steps) 是面向基础检查点的非官方 2 步 DMD2 蒸馏 LoRA，[linoyts/Qwen-Image-2.1-DMD2-1step](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-1step) 是包含两个适配器的 1 步预览版。两个仓库均按非商用的 Qwen Research License 发布。
+
+| 适配器 | 文件 | 调度 |
+| --- | --- | --- |
+| 2 步，V1.5 | [pytorch_lora_weights_v1_5.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-2steps/blob/main/pytorch_lora_weights_v1_5.safetensors) | 2 步，sigmas `1.0, 0.5, 0` |
+| 2 步，初版 | [pytorch_lora_weights.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-2steps/blob/main/pytorch_lora_weights.safetensors) | 2 步，sigmas `1.0, 0.5, 0` |
+| 1 步预览版 | [qwen21_1step_dual_critic.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-1step/blob/main/qwen21_1step_dual_critic.safetensors)、[qwen21_1step_dual_critic_warmstart.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-1step/blob/main/qwen21_1step_dual_critic_warmstart.safetensors) | 1 步，sigmas `1.0, 0` |
+
+把文件下载到 `ComfyUI/models/loras/`，用 `LoraLoaderModelOnly` 节点加载在通往采样器的模型连线上。
+
+两个适配器都在 `cfg` 1、`euler` 采样器下运行。模型卡使用的是固定 sigmas 且不做分辨率平移，所以基础模板的 `simple` 调度器无法复现它们的调度。使用 Turbo 模板里的自定义采样链路：`ManualSigmas` 填 `1.0, 0.5, 0` 跑 2 步或 `1.0, 0` 跑 1 步，`KSamplerSelect` 选 `euler`，把 `CFGGuider` 设为 `cfg` 1。
+
+V1.5 是较新的 2 步版本，相比初版提升了提示词遵循度和编辑保真度。2 步适配器适合小幅编辑；写实图像和大幅编辑请用 25 步基础模型。1 步预览版属于实验性质，只建议用于简单提示词。
 
 ## Alpha 通道输出
 
