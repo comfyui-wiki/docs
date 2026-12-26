@@ -180,9 +180,9 @@ Ein Anbieter lehnt eine Anfrage aus Gründen der Inhaltsrichtlinie ab, wenn Ihr 
 
   Versuchen Sie es mit einem neuen `Idempotency-Key` erneut.
 
-Wenn der Anbieter nennt, was er abgelehnt hat, geben der Header `X-Comfy-Refusal-Subject` und das Feld `refusal_subject` im Body an, welche Seite und welches Medium betroffen ist, zum Beispiel `input_text` oder `output_video`.
+Wenn der Anbieter angibt, was er abgelehnt hat, geben der Header `X-Comfy-Refusal-Subject` und das Feld `refusal_subject` im Body an, welche Seite und welches Medium betroffen ist, zum Beispiel `input_text` oder `output_video`.
 
-Sofern aktiviert und sofern der Anbieter den Ablehnungsgrund nennt, geben der Header `X-Comfy-Refusal-Category` und das Feld `refusal_category` im Body diesen als einen von `real_person`, `copyright`, `sexual`, `violence` oder `minor_safety` an, und `detail` endet üblicherweise mit einem Satz, der den Grund nennt (lesen Sie den Grund aus dem Feld, nicht aus `detail`). Beide fehlen bei einer Ablehnung, die keinen Grund nennt. Das Abrufen des Ergebnisses einer Anfrage in der Warteschlange liefert sie ebenfalls.
+Sofern aktiviert und sofern der Anbieter den Ablehnungsgrund nennt, geben der Header `X-Comfy-Refusal-Category` und das Feld `refusal_category` im Body diesen als einen von `real_person`, `copyright`, `sexual`, `violence` oder `minor_safety` an, und `detail` endet üblicherweise mit einem Satz, der den Grund nennt (lesen Sie den Grund aus dem Feld, nicht aus `detail`). Beide fehlen bei einer Ablehnung, die keinen Grund nennt. Das Ergebnis einer Anfrage in der Warteschlange liefert sie ebenfalls mit.
 
 Eine Ablehnung durch die Inhaltsrichtlinie stammt von einem Aufruf, der den Anbieter erreicht hat, daher verzeichnet Router sie unter Ihrem `Idempotency-Key`. Ein erneuter Versuch mit demselben Schlüssel liefert dieselbe Ablehnung. Senden Sie geänderte Eingaben mit einem neuen Schlüssel.
 

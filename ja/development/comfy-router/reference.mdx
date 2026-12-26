@@ -1714,15 +1714,15 @@ Router が受け付けたものの、完了できなかったリクエストに�
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Charge-State" type="RouterGenerationChargeState">
-  このレスポンスを作成した時点で請求側が回答した範囲で、実行が課金されたかどうか。
+  このレスポンスを作成した時点で請求側が回答できた範囲で、実行が課金されたかどうか。
 
-  タイプ: [`RouterGenerationChargeState`](#routergenerationchargestate)
+  型: [`RouterGenerationChargeState`](#routergenerationchargestate)
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Completion-Outcome" type="RouterGenerationCompletionOutcome">
-  この同期実行がどのように終了したか: `succeeded` または `failed`。
+  この同期実行がどのように終わったか: `succeeded` または `failed`。
 
-  タイプ: [`RouterGenerationCompletionOutcome`](#routergenerationcompletionoutcome)
+  型: [`RouterGenerationCompletionOutcome`](#routergenerationcompletionoutcome)
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Dropped-Params" type="string">
@@ -1742,17 +1742,17 @@ Router が受け付けたものの、完了できなかったリクエストに�
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Retry-New-Key-Billable" type="boolean">
-  異なる `Idempotency-Key` でこのリクエストを再送信すると、他の場合と同じように課金される新しい生成が開始されるかどうか。
+  このリクエストを別の `Idempotency-Key` で再送したときに、他の生成と同様に課金される新しい生成が開始されるかどうか。
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Retry-Same-Key-Billable" type="boolean">
-  同じ `Idempotency-Key` でこのリクエストを再送信した場合、またはキーを送信していない場合に再びキーなしで送信した場合に、他の場合と同じように課金される新しい生成が開始されるかどうか。
+  このリクエストを同じ `Idempotency-Key` で、またはキーを送っていない場合はキーなしで再送したときに、他の生成と同様に課金される新しい生成が開始されるかどうか。
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Retry-Submit" type="RouterGenerationRetrySubmit">
-  このリクエストを再送信すると何が起きるか。
+  このリクエストを再送したときに何が起きるか。
 
-  タイプ: [`RouterGenerationRetrySubmit`](#routergenerationretrysubmit)
+  型: [`RouterGenerationRetrySubmit`](#routergenerationretrysubmit)
 </ResponseField>
 
 <ResponseField name="X-Comfy-Upstream-Detail" type="string">
@@ -2330,7 +2330,7 @@ Kling 4.0 のテキストから動画への生成用リクエストボディで�
 </ResponseField>
 
 <ResponseField name="refusal_category" type="string">
-  コンテンツポリシー拒否が発生した理由を、Router レベルの閉じた語彙として示します。`real_person`、`copyright`、`sexual`、`violence`、`minor_safety` を使用します。`error_type` が `content_policy_violation` で、プロバイダーが理由を機械可読コードで指定した場合にのみ含まれます。それ以外では含まれず、理由を示さない一般的な拒否の場合も含まれません。プロバイダーのテキストは決して含まれません。現在は BytePlus（`.PrivacyInformation` は `real_person`、`.PolicyViolation` は `copyright`）と Wan（`FaceDetectionSuspect` は `real_person`、`IPInfringementSuspect` は `copyright`）の拒否で設定されています。`sexual`、`violence`、`minor_safety` は、プロバイダーのコードがそれらを指定する場合のために予約されています。同期ルートおよびキュー中のリクエストの結果読み取りによって送信され、デプロイメントで有効になっている場合に限られます。含まれる場合、`detail` は通常、理由を示す 1 文で終わりますが、より具体的な Router の文に置き換えられることがあるため、理由は `detail` ではなくこのフィールドから読み取ってください。`X-Comfy-Refusal-Category` ヘッダーに対応します。
+  コンテンツポリシー拒否が発生した理由を、Router レベルの閉じた語彙として示します。`real_person`、`copyright`、`sexual`、`violence`、`minor_safety` を使用します。`error_type` が `content_policy_violation` で、プロバイダーが理由を機械可読コードで指定した場合にのみ含まれます。それ以外では含まれず、理由を示さない一般的な拒否の場合も含まれません。プロバイダーのテキストは決して含まれません。現在は BytePlus（`.PrivacyInformation` は `real_person`、`.PolicyViolation` は `copyright`）と Wan（`FaceDetectionSuspect` は `real_person`、`IPInfringementSuspect` は `copyright`）の拒否で設定されています。`sexual`、`violence`、`minor_safety` は、プロバイダーのコードがそれらを指定する場合のために予約されています。同期ルートとキュー中のリクエストの結果読み取りで送信され、デプロイメントで有効になっている場合に限られます。含まれる場合、`detail` は通常、理由を示す 1 文で終わりますが、より具体的な Router の文に置き換えられることがあるため、理由は `detail` ではなくこのフィールドから読み取ってください。`X-Comfy-Refusal-Category` ヘッダーに対応します。
 </ResponseField>
 
 <ResponseField name="budget" type="RouterSpendBudgetDetail">

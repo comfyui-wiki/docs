@@ -182,7 +182,7 @@ Router がキーを受け入れると `200`、受け入れないと `401` を出
 
 プロバイダーが拒否した対象を明示する場合、`X-Comfy-Refusal-Subject` ヘッダーとボディの `refusal_subject` フィールドに、どちら側のどのメディアか (たとえば `input_text` や `output_video`) が示されます。
 
-有効になっている場合、プロバイダーが拒否の理由を明示すると、`X-Comfy-Refusal-Category` ヘッダーとボディの `refusal_category` フィールドに、`real_person`、`copyright`、`sexual`、`violence`、`minor_safety` のいずれかとして示され、通常 `detail` は理由を述べる文で終わります (理由は `detail` ではなくフィールドから読み取ってください)。理由を明示しない拒否の場合、どちらも存在しません。キュー中のリクエストの結果読み取りにも含まれます。
+有効になっている場合、プロバイダーが拒否の理由を明示すると、`X-Comfy-Refusal-Category` ヘッダーとボディの `refusal_category` フィールドに、`real_person`、`copyright`、`sexual`、`violence`、`minor_safety` のいずれかとして示され、通常 `detail` は理由を述べる文で終わります (理由は `detail` ではなくフィールドから読み取ってください)。理由を明示しない拒否では、どちらも存在しません。キュー中のリクエストの結果を読み取る場合も、これらは含まれます。
 
 コンテンツポリシーによる拒否は、プロバイダーに到達した呼び出しから発生するため、Router はそれを `Idempotency-Key` に対して記録します。同じキーで再試行すると同じ拒否が返されます。変更した入力は新しいキーで送信してください。
 

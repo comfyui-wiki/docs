@@ -1714,13 +1714,13 @@ Wird von Router selbst ausgelöst, vor oder während des Aufrufs des Modells.
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Charge-State" type="RouterGenerationChargeState">
-  Ob der Lauf belastet wurde, soweit die Abrechnung es beantwortet hatte, als diese Antwort geschrieben wurde.
+  Ob der Lauf abgerechnet wurde, soweit die Abrechnung beim Schreiben dieser Antwort darauf geantwortet hatte.
 
   Typ: [`RouterGenerationChargeState`](#routergenerationchargestate)
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Completion-Outcome" type="RouterGenerationCompletionOutcome">
-  Wie dieser synchrone Lauf endete: `succeeded` oder `failed`.
+  Wie dieser synchrone Lauf geendet hat: `succeeded` oder `failed`.
 
   Typ: [`RouterGenerationCompletionOutcome`](#routergenerationcompletionoutcome)
 </ResponseField>
@@ -1746,7 +1746,7 @@ Wird von Router selbst ausgelöst, vor oder während des Aufrufs des Modells.
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Retry-Same-Key-Billable" type="boolean">
-  Ob das erneute Senden dieser Anfrage mit demselben `Idempotency-Key` oder, wenn keiner gesendet wurde, erneut ohne einen solchen eine neue Generierung startet, die wie jede andere abgerechnet wird.
+  Ob das erneute Senden dieser Anfrage mit demselben `Idempotency-Key` oder, wenn keiner gesendet wurde, erneut ohne einen eine neue Generierung startet, die wie jede andere abgerechnet wird.
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Retry-Submit" type="RouterGenerationRetrySubmit">
@@ -2332,7 +2332,7 @@ Fehler-Body für Authentifizierung, Zugriff, Modellabfrage, Kontingent und Trans
 </ResponseField>
 
 <ResponseField name="refusal_category" type="string">
-  Warum eine Ablehnung wegen der Inhaltsrichtlinie ausgelöst wurde, als geschlossenes Vokabular der Router-Ebene: `real_person`, `copyright`, `sexual`, `violence`, `minor_safety`. Nur vorhanden, wenn `error_type` `content_policy_violation` ist und der Anbieter den Grund mit einem maschinenlesbaren Code benannt hat; andernfalls nicht gesetzt, auch bei einer generischen Ablehnung, die keinen Grund nennt. Niemals Anbietertext. Heute benannt für BytePlus-Ablehnungen (`.PrivacyInformation` ist `real_person`, `.PolicyViolation` ist `copyright`) und Wan-Ablehnungen (`FaceDetectionSuspect` ist `real_person`, `IPInfringementSuspect` ist `copyright`); `sexual`, `violence` und `minor_safety` sind für Anbieter reserviert, deren Codes sie benennen. Wird von der synchronen Route und vom Abrufen des Ergebnisses einer Anfrage in der Warteschlange gesendet, und nur, sofern das Deployment es aktiviert. Wenn vorhanden, endet `detail` meist mit einem Satz, der den Grund nennt, aber ein spezifischerer Router-Satz kann ihn ersetzen; lesen Sie den Grund daher aus diesem Feld und nicht aus `detail`. Es spiegelt den Header `X-Comfy-Refusal-Category`.
+  Warum eine Ablehnung wegen der Inhaltsrichtlinie ausgelöst wurde, als geschlossenes Vokabular der Router-Ebene: `real_person`, `copyright`, `sexual`, `violence`, `minor_safety`. Nur vorhanden, wenn `error_type` `content_policy_violation` ist und der Anbieter den Grund mit einem maschinenlesbaren Code benannt hat; andernfalls nicht gesetzt, auch bei einer generischen Ablehnung, die keinen Grund nennt. Niemals Anbietertext. Heute benannt für BytePlus-Ablehnungen (`.PrivacyInformation` ist `real_person`, `.PolicyViolation` ist `copyright`) und Wan-Ablehnungen (`FaceDetectionSuspect` ist `real_person`, `IPInfringementSuspect` ist `copyright`); `sexual`, `violence` und `minor_safety` sind für Anbieter reserviert, deren Codes sie benennen. Wird auf der synchronen Route und beim Abrufen des Ergebnisses einer Anfrage in der Warteschlange gesendet, und nur, sofern das Deployment es aktiviert. Wenn vorhanden, endet `detail` meist mit einem Satz, der den Grund nennt, aber ein spezifischerer Router-Satz kann ihn ersetzen; lesen Sie den Grund daher aus diesem Feld und nicht aus `detail`. Es spiegelt den Header `X-Comfy-Refusal-Category`.
 </ResponseField>
 
 <ResponseField name="budget" type="RouterSpendBudgetDetail">

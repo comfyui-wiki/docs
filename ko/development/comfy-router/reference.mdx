@@ -1714,13 +1714,13 @@ Router가 요청을 접수한 뒤 완료하지 못한 경우 발생합니다.
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Charge-State" type="RouterGenerationChargeState">
-  이 응답을 작성한 시점에 과금 측이 답한 범위에서, 실행이 과금되었는지 여부입니다.
+  이 응답이 작성되었을 때 청구 시스템이 답할 수 있었던 범위에서, 실행에 요금이 청구되었는지 여부입니다.
 
   유형: [`RouterGenerationChargeState`](#routergenerationchargestate)
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Completion-Outcome" type="RouterGenerationCompletionOutcome">
-  이 동기 실행이 어떻게 끝났는지: `succeeded` 또는 `failed`.
+  이 동기 실행이 어떻게 끝났는지입니다: `succeeded` 또는 `failed`.
 
   유형: [`RouterGenerationCompletionOutcome`](#routergenerationcompletionoutcome)
 </ResponseField>
@@ -1738,19 +1738,19 @@ Router가 요청을 접수한 뒤 완료하지 못한 경우 발생합니다.
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Request-Id" type="string">
-  동기 실행이 기록되는 ID입니다.
+  동기 실행이 기록되는 id입니다.
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Retry-New-Key-Billable" type="boolean">
-  다른 `Idempotency-Key`로 이 요청을 다시 보내면 다른 경우와 마찬가지로 청구되는 새 생성이 시작되는지 여부입니다.
+  다른 `Idempotency-Key`로 이 요청을 다시 보낼 때 다른 생성과 마찬가지로 요금이 청구되는 새 생성이 시작되는지 여부입니다.
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Retry-Same-Key-Billable" type="boolean">
-  동일한 `Idempotency-Key`로 이 요청을 다시 보내거나, 키를 보내지 않았을 때 다시 키 없이 보내는 경우 다른 경우와 마찬가지로 청구되는 새 생성이 시작되는지 여부입니다.
+  동일한 `Idempotency-Key`로, 또는 키를 보내지 않았다면 키 없이 이 요청을 다시 보낼 때 다른 생성과 마찬가지로 요금이 청구되는 새 생성이 시작되는지 여부입니다.
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Retry-Submit" type="RouterGenerationRetrySubmit">
-  이 요청을 다시 보내면 어떻게 되는지입니다.
+  이 요청을 다시 보낼 때 어떤 일이 일어나는지입니다.
 
   유형: [`RouterGenerationRetrySubmit`](#routergenerationretrysubmit)
 </ResponseField>
@@ -2331,7 +2331,7 @@ Kling 4.0 텍스트 기반 비디오 생성을 위한 요청 본문입니다. `s
 </ResponseField>
 
 <ResponseField name="refusal_category" type="string">
-  콘텐츠 정책 거부가 발생한 이유이며, Router 수준의 폐쇄형 어휘입니다: `real_person`, `copyright`, `sexual`, `violence`, `minor_safety`. `error_type`이 `content_policy_violation`이고 공급자가 이유를 기계 판독 가능한 코드로 명시한 경우에만 존재하며, 그 외에는 이유를 명시하지 않는 일반적인 거부를 포함해 존재하지 않습니다. 공급자 텍스트는 절대 아닙니다. 현재 BytePlus(`.PrivacyInformation`은 `real_person`, `.PolicyViolation`은 `copyright`) 및 Wan(`FaceDetectionSuspect`는 `real_person`, `IPInfringementSuspect`는 `copyright`) 거부에서 이 필드가 채워지며, `sexual`, `violence`, `minor_safety`는 코드에서 해당 이유를 명시하는 공급자를 위해 예약되어 있습니다. 동기 경로와 대기 중인 요청의 결과 조회에서 전송되며, 배포에서 이를 활성화한 경우에만 전송됩니다. 존재할 경우 `detail`은 보통 이유를 명시하는 한 문장으로 끝나지만, 더 구체적인 Router 문장이 이를 대체할 수 있으므로 이유는 `detail`이 아니라 이 필드에서 읽어야 합니다. `X-Comfy-Refusal-Category` 헤더를 반영합니다.
+  콘텐츠 정책 거부가 발생한 이유이며, Router 수준의 폐쇄형 어휘입니다: `real_person`, `copyright`, `sexual`, `violence`, `minor_safety`. `error_type`이 `content_policy_violation`이고 공급자가 이유를 기계 판독 가능한 코드로 명시한 경우에만 존재하며, 그 외에는 이유를 명시하지 않는 일반적인 거부를 포함해 존재하지 않습니다. 공급자 텍스트는 절대 아닙니다. 현재 BytePlus(`.PrivacyInformation`은 `real_person`, `.PolicyViolation`은 `copyright`) 및 Wan(`FaceDetectionSuspect`는 `real_person`, `IPInfringementSuspect`는 `copyright`) 거부에서 이 필드가 채워지며, `sexual`, `violence`, `minor_safety`는 코드에서 해당 이유를 명시하는 공급자를 위해 예약되어 있습니다. 동기 경로와 대기 중인 요청의 결과 조회 모두에서 전송되며, 배포에서 이를 활성화한 경우에만 전송됩니다. 존재할 경우 `detail`은 보통 이유를 명시하는 한 문장으로 끝나지만, 더 구체적인 Router 문장이 이를 대체할 수 있으므로 이유는 `detail`이 아니라 이 필드에서 읽어야 합니다. `X-Comfy-Refusal-Category` 헤더를 반영합니다.
 </ResponseField>
 
 <ResponseField name="budget" type="RouterSpendBudgetDetail">

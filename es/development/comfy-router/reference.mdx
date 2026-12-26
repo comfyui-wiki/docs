@@ -1714,7 +1714,7 @@ Las genera el propio Router, antes de la llamada al modelo o en torno a ella.
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Charge-State" type="RouterGenerationChargeState">
-  Si la ejecución se cobró, según lo que facturación hubiera respondido cuando se escribió esta respuesta.
+  Si la ejecución se cobró, en la medida en que facturación había respondido al escribir esta respuesta.
 
   Tipo: [`RouterGenerationChargeState`](#routergenerationchargestate)
 </ResponseField>
@@ -1738,19 +1738,19 @@ Las genera el propio Router, antes de la llamada al modelo o en torno a ella.
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Request-Id" type="string">
-  El id bajo el cual se registra una ejecución síncrona.
+  El id bajo el que se registra una ejecución síncrona.
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Retry-New-Key-Billable" type="boolean">
-  Si reenviar esta solicitud con un `Idempotency-Key` diferente inicia una nueva generación que se factura como cualquier otra.
+  Si reenviar esta solicitud con un `Idempotency-Key` distinto inicia una nueva generación que se cobra como cualquier otra.
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Retry-Same-Key-Billable" type="boolean">
-  Si reenviar esta solicitud con el mismo `Idempotency-Key`, o de nuevo sin ninguno cuando no se envió ninguno, inicia una nueva generación que se factura como cualquier otra.
+  Si reenviar esta solicitud con el mismo `Idempotency-Key`, o de nuevo sin ninguno cuando no se envió ninguno, inicia una nueva generación que se cobra como cualquier otra.
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Retry-Submit" type="RouterGenerationRetrySubmit">
-  Qué hace enviar esta solicitud de nuevo.
+  Qué hace reenviar esta solicitud.
 
   Tipo: [`RouterGenerationRetrySubmit`](#routergenerationretrysubmit)
 </ResponseField>

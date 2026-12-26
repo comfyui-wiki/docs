@@ -393,7 +393,7 @@ Output only MDX. Ensure no trailing separator. Let's compose.The partner model's
 </ResponseField>
 
 <ResponseField name="402" type="RouterErrorResponse">
-  Отказ уровня запроса Router для синхронного запуска.
+  Отказ Router на уровне запроса для синхронного запуска.
 
   Тело: [`RouterErrorResponse`](#routererrorresponse) -- Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 </ResponseField>
@@ -1779,13 +1779,13 @@ Output only MDX. Ensure no trailing separator. Let's compose.The partner model's
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Charge-State" type="RouterGenerationChargeState">
-  Была ли списана оплата за запуск, в той мере, в какой биллинг успел ответить на момент формирования этого ответа.
+  Была ли запуск списан, в той мере, в какой биллинг успел ответить при подготовке этого ответа.
 
   Тип: [`RouterGenerationChargeState`](#routergenerationchargestate)
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Completion-Outcome" type="RouterGenerationCompletionOutcome">
-  Чем завершился этот синхронный запуск: `succeeded` или `failed`.
+  Как завершился этот синхронный запуск: `succeeded` или `failed`.
 
   Тип: [`RouterGenerationCompletionOutcome`](#routergenerationcompletionoutcome)
 </ResponseField>
@@ -1803,19 +1803,19 @@ Output only MDX. Ensure no trailing separator. Let's compose.The partner model's
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Request-Id" type="string">
-  Идентификатор, под которым записывается синхронный запуск.
+  Идентификатор, под которым записан синхронный запуск.
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Retry-New-Key-Billable" type="boolean">
-  Запускает ли повторная отправка этого запроса с другим `Idempotency-Key` новую генерацию, которая оплачивается как любая другая.
+  Начинает ли повторная отправка этого запроса с другим `Idempotency-Key` новую генерацию, которая тарифицируется как любая другая.
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Retry-Same-Key-Billable" type="boolean">
-  Запускает ли повторная отправка этого запроса с тем же `Idempotency-Key` или, если ключ не отправлялся, снова без него новую генерацию, которая оплачивается как любая другая.
+  Начинает ли повторная отправка этого запроса с тем же `Idempotency-Key` или снова без ключа, когда ключ не отправлялся, новую генерацию, которая тарифицируется как любая другая.
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Retry-Submit" type="RouterGenerationRetrySubmit">
-  Что произойдёт при повторной отправке этого запроса.
+  Что происходит при повторной отправке этого запроса.
 
   Тип: [`RouterGenerationRetrySubmit`](#routergenerationretrysubmit)
 </ResponseField>

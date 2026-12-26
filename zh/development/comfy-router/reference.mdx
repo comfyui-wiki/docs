@@ -325,7 +325,7 @@ Comfy API 密钥也可以作为 Bearer token 发送。当同时提供两个凭�
 </ResponseField>
 
 <ResponseField name="402" type="RouterErrorResponse">
-  Router 对同步运行的请求级拒绝。
+  针对同步运行的 Router 请求级拒绝。
 
   响应体：[`RouterErrorResponse`](#routererrorresponse)；响应头：`X-Comfy-Error-Type`、`X-Comfy-Request-Id`、`X-Comfy-Router-Request-Id`、`X-Comfy-Router-Completion-Outcome`、`X-Comfy-Router-Charge-State`、`X-Comfy-Router-Retry-Submit`、`X-Comfy-Router-Retry-Same-Key-Billable`、`X-Comfy-Router-Retry-New-Key-Billable`
 </ResponseField>
@@ -1713,13 +1713,13 @@ Router 错误的机器可读类别，同时也会在 `X-Comfy-Error-Type` 响应
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Charge-State" type="RouterGenerationChargeState">
-  写出此响应时按计费系统的答复，本次运行是否已被计费。
+  在此响应写入时，按计费系统能够回答的范围，此次运行是否已扣费。
 
   类型：[`RouterGenerationChargeState`](#routergenerationchargestate)
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Completion-Outcome" type="RouterGenerationCompletionOutcome">
-  本次同步运行的结束方式：`succeeded` 或 `failed`。
+  此次同步运行的结束方式：`succeeded` 或 `failed`。
 
   类型：[`RouterGenerationCompletionOutcome`](#routergenerationcompletionoutcome)
 </ResponseField>
@@ -1737,19 +1737,19 @@ Router 错误的机器可读类别，同时也会在 `X-Comfy-Error-Type` 响应
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Request-Id" type="string">
-  同步运行记录所用的 id。
+  此次同步运行被记录到的 ID。
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Retry-New-Key-Billable" type="boolean">
-  使用不同的 `Idempotency-Key` 再次发送此请求，是否会开始一次像其他任何生成一样计费的新生成。
+  使用不同的 `Idempotency-Key` 重新发送此请求时，是否开始一次与其他生成一样计费的新生成。
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Retry-Same-Key-Billable" type="boolean">
-  使用相同的 `Idempotency-Key` 再次发送此请求，或在原本未发送 key 时再次不携带 key 发送，是否会开始一次像其他任何生成一样计费的新生成。
+  使用相同的 `Idempotency-Key`（或原本未发送密钥时再次不带密钥）重新发送此请求时，是否开始一次与其他生成一样计费的新生成。
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Retry-Submit" type="RouterGenerationRetrySubmit">
-  再次发送此请求会发生什么。
+  重新发送此请求时的行为。
 
   类型：[`RouterGenerationRetrySubmit`](#routergenerationretrysubmit)
 </ResponseField>
@@ -2330,7 +2330,7 @@ Kling 4.0 文生视频生成的请求体。`settings.duration` 和 `settings.res
 </ResponseField>
 
 <ResponseField name="refusal_category" type="string">
-  提出内容策略拒绝的原因，采用 Router 级别的封闭词表：`real_person`、`copyright`、`sexual`、`violence`、`minor_safety`。仅当 `error_type` 为 `content_policy_violation` 且提供商使用机器可读代码指明原因时出现；否则缺省，包括未指明原因的通用拒绝。绝不包含提供商文本。目前已针对 BytePlus（`.PrivacyInformation` 为 `real_person`，`.PolicyViolation` 为 `copyright`）和 Wan万相（`FaceDetectionSuspect` 为 `real_person`，`IPInfringementSuspect` 为 `copyright`）的拒绝进行命名；`sexual`、`violence` 和 `minor_safety` 保留给其代码指明这些原因的提供商。由同步路由以及排队请求的结果读取发送，且仅在部署启用时发送。存在时，`detail` 通常以一句指明原因的话结尾，但更具体的 Router 句子可能会替换它，因此请从该字段而非 `detail` 读取原因。它与 `X-Comfy-Refusal-Category` 头相对应。
+  提出内容策略拒绝的原因，采用 Router 级别的封闭词表：`real_person`、`copyright`、`sexual`、`violence`、`minor_safety`。仅当 `error_type` 为 `content_policy_violation` 且提供商使用机器可读代码指明原因时出现；否则缺省，包括未指明原因的通用拒绝。绝不包含提供商文本。目前已针对 BytePlus（`.PrivacyInformation` 为 `real_person`，`.PolicyViolation` 为 `copyright`）和 Wan万相（`FaceDetectionSuspect` 为 `real_person`，`IPInfringementSuspect` 为 `copyright`）的拒绝进行命名；`sexual`、`violence` 和 `minor_safety` 保留给其代码指明这些原因的提供商。同步路由和排队请求的结果读取都会发送该字段，且仅在部署启用时发送。存在时，`detail` 通常以一句指明原因的话结尾，但更具体的 Router 句子可能会替换它，因此请从该字段而非 `detail` 读取原因。它与 `X-Comfy-Refusal-Category` 头相对应。
 </ResponseField>
 
 <ResponseField name="budget" type="RouterSpendBudgetDetail">
