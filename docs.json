@@ -3,10 +3,15 @@
   "theme": "mint",
   "name": "ComfyUI",
   "description": "Official documentation for ComfyUI, the open source node-based app for image, video, audio and 3D generation, plus Comfy Cloud and the Comfy Router API.",
+  "metadata": {
+    "timestamp": true
+  },
   "markdown": {
     "instructions": [
+      "Use /llms.txt to find the relevant section and page. Follow .md links in the index exactly as written. For an HTML docs page URL, append .md to its path before any query or fragment. Open only the pages needed for the question instead of /llms-full.txt. For broader search, use the docs MCP server at https://docs.comfy.org/mcp.",
+      "Prefer the English source when a translation differs. Cite the page URL. State the ComfyUI or Comfy Cloud version when the page specifies one; otherwise do not assume the guidance applies to the latest version.",
       "Comfy Router is Comfy's pay-per-use API for hosted image, video, audio, 3D and text models. It is built for app builders and coding agents and does not require ComfyUI or a Comfy Cloud subscription.",
-      "For Comfy Router prices, model rankings and comparisons with other APIs, use https://router.comfy.org/. For building with the Router API, start at https://docs.comfy.org/development/comfy-router/quickstart."
+      "For Comfy Router model prices, use https://router.comfy.org/pricing/. For usage rankings, use https://router.comfy.org/rankings/. For price comparisons with other APIs, use https://router.comfy.org/. To build with the Router API, start at https://docs.comfy.org/development/comfy-router/quickstart."
     ]
   },
   "icons": {
@@ -354,6 +359,12 @@
                         ]
                       },
                       {
+                        "group": "NetaYume",
+                        "pages": [
+                          "tutorials/image/netayume/netayume-lumina"
+                        ]
+                      },
+                      {
                         "group": "ERNIE-Image",
                         "pages": [
                           "tutorials/image/ernie-image/ernie-image"
@@ -416,6 +427,9 @@
                   {
                     "group": "3D",
                     "pages": [
+                      "tutorials/3d/direct3d-v3",
+                      "tutorials/3d/comfy-tatami",
+                      "tutorials/3d/seed3d-3-0",
                       "tutorials/3d/idol",
                       "tutorials/3d/ultratex",
                       "tutorials/3d/pixal3d",
@@ -427,6 +441,7 @@
                   {
                     "group": "LLM",
                     "pages": [
+                      "tutorials/partner-nodes/google/gemini-helium",
                       "tutorials/partner-nodes/google/gemini-4-hydrogen",
                       "tutorials/llm/gemma4/gemma4",
                       "tutorials/llm/qwen/qwen3",
@@ -477,6 +492,7 @@
                           {
                             "group": "Wan2.1",
                             "pages": [
+                              "tutorials/video/wan/wan2-1-id-v2v",
                               "tutorials/video/wan/wan-video",
                               "tutorials/video/wan/wan-infinitetalk",
                               "tutorials/video/wan/wan-causal-forcing",
@@ -576,6 +592,7 @@
                         "group": "Upscale & Restore",
                         "pages": [
                           "tutorials/utility/image-upscale",
+                          "tutorials/utility/kandinsky-imagesr-2-0",
                           "tutorials/utility/video-upscale",
                           "tutorials/utility/seedvr2",
                           "tutorials/utility/relayvsr"
@@ -743,6 +760,7 @@
                           {
                             "group": "Meta",
                             "pages": [
+                              "tutorials/partner-nodes/meta/muse-image-2",
                               "tutorials/partner-nodes/meta/muse-image"
                             ]
                           },
@@ -750,6 +768,12 @@
                             "group": "MiniMax",
                             "pages": [
                               "tutorials/partner-nodes/minimax/minimax-h3-image"
+                            ]
+                          },
+                          {
+                            "group": "MOSS",
+                            "pages": [
+                              "tutorials/partner-nodes/moss/moss-image"
                             ]
                           },
                           {
@@ -765,6 +789,7 @@
                             "group": "Quiver",
                             "pages": [
                               "tutorials/partner-nodes/quiver/overview",
+                              "tutorials/partner-nodes/quiver/quiver-arrow-2-5",
                               "tutorials/partner-nodes/quiver/quiver-svg"
                             ]
                           },
@@ -846,6 +871,7 @@
                           {
                             "group": "Creatify",
                             "pages": [
+                              "tutorials/partner-nodes/creatify/boreal-h3",
                               "tutorials/partner-nodes/creatify/creatify-video"
                             ]
                           },
@@ -923,6 +949,12 @@
                             ]
                           },
                           {
+                            "group": "Meta",
+                            "pages": [
+                              "tutorials/partner-nodes/meta/muse-video-2"
+                            ]
+                          },
+                          {
                             "group": "MiniMax",
                             "pages": [
                               "tutorials/partner-nodes/minimax/overview",
@@ -941,6 +973,7 @@
                           {
                             "group": "Pika",
                             "pages": [
+                              "tutorials/partner-nodes/pika/pika-soundtrack",
                               "tutorials/partner-nodes/pika/pika-h3-flex",
                               "tutorials/partner-nodes/pika/pika-audio"
                             ]
@@ -977,6 +1010,9 @@
                             "group": "Topaz",
                             "pages": [
                               "tutorials/partner-nodes/topaz/overview",
+                              "tutorials/partner-nodes/topaz/hyperion-3",
+                              "tutorials/partner-nodes/topaz/video-enhance-starlight-fast-3",
+                              "tutorials/partner-nodes/topaz/video-enhance-starlight-2-7",
                               "tutorials/partner-nodes/topaz/video-enhance-starlight-precise-2-5",
                               "tutorials/partner-nodes/topaz/video-enhance-astra",
                               "tutorials/partner-nodes/topaz/astra-2"
@@ -1012,6 +1048,7 @@
                           {
                             "group": "Viggle",
                             "pages": [
+                              "tutorials/partner-nodes/viggle/viggle-remix",
                               "tutorials/partner-nodes/viggle/viggle-remake"
                             ]
                           },
@@ -1053,6 +1090,8 @@
                           {
                             "group": "Meshy",
                             "pages": [
+                              "tutorials/partner-nodes/meshy/meshy-video-to-motion",
+                              "tutorials/partner-nodes/meshy/meshy-edit-model",
                               "tutorials/partner-nodes/meshy/meshy-7-5",
                               "tutorials/partner-nodes/meshy/meshy-image-to-relief",
                               "tutorials/partner-nodes/meshy/meshy-t2-5",
@@ -1069,6 +1108,8 @@
                           {
                             "group": "Rodin",
                             "pages": [
+                              "tutorials/partner-nodes/rodin/polygen",
+                              "tutorials/partner-nodes/rodin/rigging",
                               "tutorials/partner-nodes/rodin/model-generation"
                             ]
                           },
@@ -1112,6 +1153,12 @@
                               "tutorials/partner-nodes/fishaudio/fish-audio",
                               "tutorials/partner-nodes/fishaudio/drama-3",
                               "tutorials/partner-nodes/fishaudio/prompt-guide"
+                            ]
+                          },
+                          {
+                            "group": "Google",
+                            "pages": [
+                              "tutorials/partner-nodes/google/gemini-3-8-flash-tts"
                             ]
                           },
                           {
@@ -1162,7 +1209,20 @@
                           {
                             "group": "Google",
                             "pages": [
+                              "tutorials/partner-nodes/google/gemini-decision",
                               "tutorials/partner-nodes/google/gemini"
+                            ]
+                          },
+                          {
+                            "group": "HeyGen",
+                            "pages": [
+                              "tutorials/partner-nodes/heygen/heygen-decision-1"
+                            ]
+                          },
+                          {
+                            "group": "TypeSafe",
+                            "pages": [
+                              "tutorials/partner-nodes/typesafe/typesafe-jev"
                             ]
                           },
                           {
@@ -1245,9 +1305,11 @@
                           "development/comfy-router/models/anthropic/claude-opus-4-7/code",
                           "development/comfy-router/models/anthropic/claude-opus-4-8/code",
                           "development/comfy-router/models/anthropic/claude-opus-5-5/code",
+                          "development/comfy-router/models/anthropic/claude-opus-5-6/code",
                           "development/comfy-router/models/anthropic/claude-opus-5/code",
                           "development/comfy-router/models/anthropic/claude-sonnet-4-6/code",
                           "development/comfy-router/models/anthropic/claude-sonnet-5-5/code",
+                          "development/comfy-router/models/anthropic/claude-sonnet-5-6/code",
                           "development/comfy-router/models/anthropic/claude-sonnet-5/code"
                         ]
                       },
@@ -1273,6 +1335,7 @@
                           "development/comfy-router/models/black-forest-labs/flux-pro-1-0-fill/code",
                           "development/comfy-router/models/black-forest-labs/flux-video-upscale/code",
                           "development/comfy-router/models/black-forest-labs/video-edit-v1/code",
+                          "development/comfy-router/models/black-forest-labs/video-upscale-v2/code",
                           "development/comfy-router/models/black-forest-labs/vto-v1/code"
                         ]
                       },
@@ -1314,6 +1377,7 @@
                           "development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code",
                           "development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code",
                           "development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code",
+                          "development/comfy-router/models/byteplus/dreamina-seedance-2-6-flash-261215/code",
                           "development/comfy-router/models/byteplus/seed-2-0-lite-260228/code",
                           "development/comfy-router/models/byteplus/seed-2-0-mini-260215/code",
                           "development/comfy-router/models/byteplus/seed-2-0-pro-260328/code",
@@ -1343,6 +1407,13 @@
                         "pages": [
                           "development/comfy-router/models/cartwheel/swing-choreo/code",
                           "development/comfy-router/models/cartwheel/swing-sketch/code"
+                        ]
+                      },
+                      {
+                        "group": "Comfy Cloud",
+                        "pages": [
+                          "development/comfy-router/models/comfy-cloud/comfy-tatami-image-to-material/code",
+                          "development/comfy-router/models/comfy-cloud/comfy-tatami-text-to-material/code"
                         ]
                       },
                       {
@@ -1453,6 +1524,7 @@
                         "group": "Ideogram",
                         "pages": [
                           "development/comfy-router/models/ideogram/ideogram-4-5/code",
+                          "development/comfy-router/models/ideogram/ideogram-4-6-layerize/code",
                           "development/comfy-router/models/ideogram/ideogram-4-6/code",
                           "development/comfy-router/models/ideogram/ideogram-v3/code",
                           "development/comfy-router/models/ideogram/ideogram-v4/code",
@@ -1582,7 +1654,6 @@
                           "development/comfy-router/models/openai/gpt-6-astra/code",
                           "development/comfy-router/models/openai/gpt-6-luna/code",
                           "development/comfy-router/models/openai/gpt-6-sol/code",
-                          "development/comfy-router/models/openai/gpt-image-1-5/code",
                           "development/comfy-router/models/openai/gpt-image-2-5-flare/code",
                           "development/comfy-router/models/openai/gpt-image-2-5-sunburst/code",
                           "development/comfy-router/models/openai/gpt-image-2-6-flare/code",
@@ -1622,7 +1693,9 @@
                         "group": "Pruna",
                         "pages": [
                           "development/comfy-router/models/pruna/p-video-2-pro-avatar/code",
+                          "development/comfy-router/models/pruna/p-video-2-pro-lipsync/code",
                           "development/comfy-router/models/pruna/p-video-2-pro-reference/code",
+                          "development/comfy-router/models/pruna/p-video-2-pro-replace/code",
                           "development/comfy-router/models/pruna/p-video-2/code",
                           "development/comfy-router/models/pruna/p-video-upscale/code"
                         ]
@@ -1734,7 +1807,8 @@
                           "development/comfy-router/models/tencent/hunyuan-3d-texture-edit/code",
                           "development/comfy-router/models/tencent/hunyuan-3d-uv/code",
                           "development/comfy-router/models/tencent/hunyuan-image-3-5/code",
-                          "development/comfy-router/models/tencent/hy-3d-3-6/code"
+                          "development/comfy-router/models/tencent/hy-3d-3-6/code",
+                          "development/comfy-router/models/tencent/hy-3d-polygen-mesh-3-0/code"
                         ]
                       },
                       {
@@ -1784,6 +1858,14 @@
                           "development/comfy-router/models/veo/veo-3-1-fast-generate-001/code",
                           "development/comfy-router/models/veo/veo-3-1-generate-001/code",
                           "development/comfy-router/models/veo/veo-3-1-lite-generate-001/code"
+                        ]
+                      },
+                      {
+                        "group": "Videorebirth",
+                        "pages": [
+                          "development/comfy-router/models/videorebirth/bach-1-0-pro-ads/code",
+                          "development/comfy-router/models/videorebirth/bach-1-0-pro-film/code",
+                          "development/comfy-router/models/videorebirth/bach-1-0-pro/code"
                         ]
                       },
                       {
@@ -2788,7 +2870,8 @@
                           "built-in-nodes/ResizeAndPadImage",
                           "built-in-nodes/ResizeImagesByLongerEdge",
                           "built-in-nodes/ResizeImagesByShorterEdge",
-                          "built-in-nodes/PadImageNode"
+                          "built-in-nodes/PadImageNode",
+                          "built-in-nodes/ImageOffset"
                         ]
                       },
                       {
@@ -3668,7 +3751,9 @@
                           "built-in-nodes/RescaleCFG",
                           "built-in-nodes/ScaleROPE",
                           "built-in-nodes/ZImageFunControlnet",
-                          "built-in-nodes/MiniMaxH3ContextWindows"
+                          "built-in-nodes/MiniMaxH3ContextWindows",
+                          "built-in-nodes/SeamlessTiling",
+                          "built-in-nodes/SeamlessTilingVAE"
                         ]
                       },
                       {
@@ -3859,7 +3944,16 @@
                           "built-in-nodes/MeshyImageToReliefNode",
                           "built-in-nodes/MeshyTextureN1Node",
                           "built-in-nodes/TencentHunyuan3D36ImageToModelNode",
-                          "built-in-nodes/TencentHunyuan3D36TextToModelNode"
+                          "built-in-nodes/TencentHunyuan3D36TextToModelNode",
+                          "built-in-nodes/ByteDanceSeed3DImageToMesh",
+                          "built-in-nodes/ByteDanceSeed3DImageToModel",
+                          "built-in-nodes/Hi3DImageToModelNode",
+                          "built-in-nodes/Hi3DImageToReliefNode",
+                          "built-in-nodes/Hi3DMultiViewToModelNode",
+                          "built-in-nodes/Hi3DMulticolorModelNode",
+                          "built-in-nodes/Hi3DSplitModelNode",
+                          "built-in-nodes/Hi3DTextureModelMultiViewNode",
+                          "built-in-nodes/Hi3DTextureModelNode"
                         ]
                       },
                       {
@@ -4177,7 +4271,8 @@
                           "built-in-nodes/MinimaxH3ImageNode",
                           "built-in-nodes/BriaUpscaleExact",
                           "built-in-nodes/Flux31ImageNode",
-                          "built-in-nodes/GeminiNanoBanana3"
+                          "built-in-nodes/GeminiNanoBanana3",
+                          "built-in-nodes/QuiverIconsNode"
                         ]
                       },
                       {
@@ -4519,7 +4614,17 @@
                           "built-in-nodes/HappyWanImageToVideoApi",
                           "built-in-nodes/HappyWanReferenceToVideoApi",
                           "built-in-nodes/HappyWanVideoEditApi",
-                          "built-in-nodes/HappyWanVideoExtendApi"
+                          "built-in-nodes/HappyWanVideoExtendApi",
+                          "built-in-nodes/Kling45DraftToFinalNode",
+                          "built-in-nodes/Kling45ImageToVideoNode",
+                          "built-in-nodes/Kling45TextToVideoNode",
+                          "built-in-nodes/LtxApiVideoLayoutToRender",
+                          "built-in-nodes/PixverseV7ImageToVideoNode",
+                          "built-in-nodes/PixverseV7ReferenceToVideoNode",
+                          "built-in-nodes/PixverseV7TextToVideoNode",
+                          "built-in-nodes/RecastProNode",
+                          "built-in-nodes/VeedFabric2Node",
+                          "built-in-nodes/ViggleRemakeNode"
                         ]
                       }
                     ]
@@ -5355,6 +5460,12 @@
                         ]
                       },
                       {
+                        "group": "NetaYume",
+                        "pages": [
+                          "zh/tutorials/image/netayume/netayume-lumina"
+                        ]
+                      },
+                      {
                         "group": "ERNIE-Image",
                         "pages": [
                           "zh/tutorials/image/ernie-image/ernie-image"
@@ -5417,6 +5528,9 @@
                   {
                     "group": "3D",
                     "pages": [
+                      "zh/tutorials/3d/direct3d-v3",
+                      "zh/tutorials/3d/comfy-tatami",
+                      "zh/tutorials/3d/seed3d-3-0",
                       "zh/tutorials/3d/idol",
                       "zh/tutorials/3d/ultratex",
                       "zh/tutorials/3d/pixal3d",
@@ -5428,6 +5542,7 @@
                   {
                     "group": "LLM",
                     "pages": [
+                      "zh/tutorials/partner-nodes/google/gemini-helium",
                       "zh/tutorials/partner-nodes/google/gemini-4-hydrogen",
                       "zh/tutorials/llm/gemma4/gemma4",
                       "zh/tutorials/llm/qwen/qwen3",
@@ -5478,6 +5593,7 @@
                           {
                             "group": "Wan2.1",
                             "pages": [
+                              "zh/tutorials/video/wan/wan2-1-id-v2v",
                               "zh/tutorials/video/wan/wan-video",
                               "zh/tutorials/video/wan/wan-infinitetalk",
                               "zh/tutorials/video/wan/wan-causal-forcing",
@@ -5577,6 +5693,7 @@
                         "group": "放大与修复",
                         "pages": [
                           "zh/tutorials/utility/image-upscale",
+                          "zh/tutorials/utility/kandinsky-imagesr-2-0",
                           "zh/tutorials/utility/video-upscale",
                           "zh/tutorials/utility/seedvr2",
                           "zh/tutorials/utility/relayvsr"
@@ -5744,6 +5861,7 @@
                           {
                             "group": "Meta",
                             "pages": [
+                              "zh/tutorials/partner-nodes/meta/muse-image-2",
                               "zh/tutorials/partner-nodes/meta/muse-image"
                             ]
                           },
@@ -5751,6 +5869,12 @@
                             "group": "MiniMax",
                             "pages": [
                               "zh/tutorials/partner-nodes/minimax/minimax-h3-image"
+                            ]
+                          },
+                          {
+                            "group": "MOSS",
+                            "pages": [
+                              "zh/tutorials/partner-nodes/moss/moss-image"
                             ]
                           },
                           {
@@ -5766,6 +5890,7 @@
                             "group": "Quiver",
                             "pages": [
                               "zh/tutorials/partner-nodes/quiver/overview",
+                              "zh/tutorials/partner-nodes/quiver/quiver-arrow-2-5",
                               "zh/tutorials/partner-nodes/quiver/quiver-svg"
                             ]
                           },
@@ -5847,6 +5972,7 @@
                           {
                             "group": "Creatify",
                             "pages": [
+                              "zh/tutorials/partner-nodes/creatify/boreal-h3",
                               "zh/tutorials/partner-nodes/creatify/creatify-video"
                             ]
                           },
@@ -5924,6 +6050,12 @@
                             ]
                           },
                           {
+                            "group": "Meta",
+                            "pages": [
+                              "zh/tutorials/partner-nodes/meta/muse-video-2"
+                            ]
+                          },
+                          {
                             "group": "MiniMax",
                             "pages": [
                               "zh/tutorials/partner-nodes/minimax/overview",
@@ -5942,6 +6074,7 @@
                           {
                             "group": "Pika",
                             "pages": [
+                              "zh/tutorials/partner-nodes/pika/pika-soundtrack",
                               "zh/tutorials/partner-nodes/pika/pika-h3-flex",
                               "zh/tutorials/partner-nodes/pika/pika-audio"
                             ]
@@ -5978,6 +6111,9 @@
                             "group": "Topaz",
                             "pages": [
                               "zh/tutorials/partner-nodes/topaz/overview",
+                              "zh/tutorials/partner-nodes/topaz/hyperion-3",
+                              "zh/tutorials/partner-nodes/topaz/video-enhance-starlight-fast-3",
+                              "zh/tutorials/partner-nodes/topaz/video-enhance-starlight-2-7",
                               "zh/tutorials/partner-nodes/topaz/video-enhance-starlight-precise-2-5",
                               "zh/tutorials/partner-nodes/topaz/video-enhance-astra",
                               "zh/tutorials/partner-nodes/topaz/astra-2"
@@ -6013,6 +6149,7 @@
                           {
                             "group": "Viggle",
                             "pages": [
+                              "zh/tutorials/partner-nodes/viggle/viggle-remix",
                               "zh/tutorials/partner-nodes/viggle/viggle-remake"
                             ]
                           },
@@ -6054,6 +6191,8 @@
                           {
                             "group": "Meshy",
                             "pages": [
+                              "zh/tutorials/partner-nodes/meshy/meshy-video-to-motion",
+                              "zh/tutorials/partner-nodes/meshy/meshy-edit-model",
                               "zh/tutorials/partner-nodes/meshy/meshy-7-5",
                               "zh/tutorials/partner-nodes/meshy/meshy-image-to-relief",
                               "zh/tutorials/partner-nodes/meshy/meshy-t2-5",
@@ -6070,6 +6209,8 @@
                           {
                             "group": "Rodin",
                             "pages": [
+                              "zh/tutorials/partner-nodes/rodin/polygen",
+                              "zh/tutorials/partner-nodes/rodin/rigging",
                               "zh/tutorials/partner-nodes/rodin/model-generation"
                             ]
                           },
@@ -6113,6 +6254,12 @@
                               "zh/tutorials/partner-nodes/fishaudio/fish-audio",
                               "zh/tutorials/partner-nodes/fishaudio/drama-3",
                               "zh/tutorials/partner-nodes/fishaudio/prompt-guide"
+                            ]
+                          },
+                          {
+                            "group": "Google",
+                            "pages": [
+                              "zh/tutorials/partner-nodes/google/gemini-3-8-flash-tts"
                             ]
                           },
                           {
@@ -6163,7 +6310,20 @@
                           {
                             "group": "Google",
                             "pages": [
+                              "zh/tutorials/partner-nodes/google/gemini-decision",
                               "zh/tutorials/partner-nodes/google/gemini"
+                            ]
+                          },
+                          {
+                            "group": "HeyGen",
+                            "pages": [
+                              "zh/tutorials/partner-nodes/heygen/heygen-decision-1"
+                            ]
+                          },
+                          {
+                            "group": "TypeSafe",
+                            "pages": [
+                              "zh/tutorials/partner-nodes/typesafe/typesafe-jev"
                             ]
                           },
                           {
@@ -6246,9 +6406,11 @@
                           "zh/development/comfy-router/models/anthropic/claude-opus-4-7/code",
                           "zh/development/comfy-router/models/anthropic/claude-opus-4-8/code",
                           "zh/development/comfy-router/models/anthropic/claude-opus-5-5/code",
+                          "zh/development/comfy-router/models/anthropic/claude-opus-5-6/code",
                           "zh/development/comfy-router/models/anthropic/claude-opus-5/code",
                           "zh/development/comfy-router/models/anthropic/claude-sonnet-4-6/code",
                           "zh/development/comfy-router/models/anthropic/claude-sonnet-5-5/code",
+                          "zh/development/comfy-router/models/anthropic/claude-sonnet-5-6/code",
                           "zh/development/comfy-router/models/anthropic/claude-sonnet-5/code"
                         ]
                       },
@@ -6274,6 +6436,7 @@
                           "zh/development/comfy-router/models/black-forest-labs/flux-pro-1-0-fill/code",
                           "zh/development/comfy-router/models/black-forest-labs/flux-video-upscale/code",
                           "zh/development/comfy-router/models/black-forest-labs/video-edit-v1/code",
+                          "zh/development/comfy-router/models/black-forest-labs/video-upscale-v2/code",
                           "zh/development/comfy-router/models/black-forest-labs/vto-v1/code"
                         ]
                       },
@@ -6315,6 +6478,7 @@
                           "zh/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code",
                           "zh/development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code",
                           "zh/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code",
+                          "zh/development/comfy-router/models/byteplus/dreamina-seedance-2-6-flash-261215/code",
                           "zh/development/comfy-router/models/byteplus/seed-2-0-lite-260228/code",
                           "zh/development/comfy-router/models/byteplus/seed-2-0-mini-260215/code",
                           "zh/development/comfy-router/models/byteplus/seed-2-0-pro-260328/code",
@@ -6344,6 +6508,13 @@
                         "pages": [
                           "zh/development/comfy-router/models/cartwheel/swing-choreo/code",
                           "zh/development/comfy-router/models/cartwheel/swing-sketch/code"
+                        ]
+                      },
+                      {
+                        "group": "Comfy Cloud",
+                        "pages": [
+                          "zh/development/comfy-router/models/comfy-cloud/comfy-tatami-image-to-material/code",
+                          "zh/development/comfy-router/models/comfy-cloud/comfy-tatami-text-to-material/code"
                         ]
                       },
                       {
@@ -6454,6 +6625,7 @@
                         "group": "Ideogram",
                         "pages": [
                           "zh/development/comfy-router/models/ideogram/ideogram-4-5/code",
+                          "zh/development/comfy-router/models/ideogram/ideogram-4-6-layerize/code",
                           "zh/development/comfy-router/models/ideogram/ideogram-4-6/code",
                           "zh/development/comfy-router/models/ideogram/ideogram-v3/code",
                           "zh/development/comfy-router/models/ideogram/ideogram-v4/code",
@@ -6583,7 +6755,6 @@
                           "zh/development/comfy-router/models/openai/gpt-6-astra/code",
                           "zh/development/comfy-router/models/openai/gpt-6-luna/code",
                           "zh/development/comfy-router/models/openai/gpt-6-sol/code",
-                          "zh/development/comfy-router/models/openai/gpt-image-1-5/code",
                           "zh/development/comfy-router/models/openai/gpt-image-2-5-flare/code",
                           "zh/development/comfy-router/models/openai/gpt-image-2-5-sunburst/code",
                           "zh/development/comfy-router/models/openai/gpt-image-2-6-flare/code",
@@ -6623,7 +6794,9 @@
                         "group": "Pruna",
                         "pages": [
                           "zh/development/comfy-router/models/pruna/p-video-2-pro-avatar/code",
+                          "zh/development/comfy-router/models/pruna/p-video-2-pro-lipsync/code",
                           "zh/development/comfy-router/models/pruna/p-video-2-pro-reference/code",
+                          "zh/development/comfy-router/models/pruna/p-video-2-pro-replace/code",
                           "zh/development/comfy-router/models/pruna/p-video-2/code",
                           "zh/development/comfy-router/models/pruna/p-video-upscale/code"
                         ]
@@ -6735,7 +6908,8 @@
                           "zh/development/comfy-router/models/tencent/hunyuan-3d-texture-edit/code",
                           "zh/development/comfy-router/models/tencent/hunyuan-3d-uv/code",
                           "zh/development/comfy-router/models/tencent/hunyuan-image-3-5/code",
-                          "zh/development/comfy-router/models/tencent/hy-3d-3-6/code"
+                          "zh/development/comfy-router/models/tencent/hy-3d-3-6/code",
+                          "zh/development/comfy-router/models/tencent/hy-3d-polygen-mesh-3-0/code"
                         ]
                       },
                       {
@@ -6785,6 +6959,14 @@
                           "zh/development/comfy-router/models/veo/veo-3-1-fast-generate-001/code",
                           "zh/development/comfy-router/models/veo/veo-3-1-generate-001/code",
                           "zh/development/comfy-router/models/veo/veo-3-1-lite-generate-001/code"
+                        ]
+                      },
+                      {
+                        "group": "Videorebirth",
+                        "pages": [
+                          "zh/development/comfy-router/models/videorebirth/bach-1-0-pro-ads/code",
+                          "zh/development/comfy-router/models/videorebirth/bach-1-0-pro-film/code",
+                          "zh/development/comfy-router/models/videorebirth/bach-1-0-pro/code"
                         ]
                       },
                       {
@@ -7462,7 +7644,8 @@
                           "zh/built-in-nodes/ResizeAndPadImage",
                           "zh/built-in-nodes/ResizeImagesByLongerEdge",
                           "zh/built-in-nodes/ResizeImagesByShorterEdge",
-                          "zh/built-in-nodes/PadImageNode"
+                          "zh/built-in-nodes/PadImageNode",
+                          "zh/built-in-nodes/ImageOffset"
                         ]
                       },
                       {
@@ -8342,7 +8525,9 @@
                           "zh/built-in-nodes/RescaleCFG",
                           "zh/built-in-nodes/ScaleROPE",
                           "zh/built-in-nodes/ZImageFunControlnet",
-                          "zh/built-in-nodes/MiniMaxH3ContextWindows"
+                          "zh/built-in-nodes/MiniMaxH3ContextWindows",
+                          "zh/built-in-nodes/SeamlessTiling",
+                          "zh/built-in-nodes/SeamlessTilingVAE"
                         ]
                       },
                       {
@@ -8533,7 +8718,16 @@
                           "zh/built-in-nodes/MeshyImageToReliefNode",
                           "zh/built-in-nodes/MeshyTextureN1Node",
                           "zh/built-in-nodes/TencentHunyuan3D36ImageToModelNode",
-                          "zh/built-in-nodes/TencentHunyuan3D36TextToModelNode"
+                          "zh/built-in-nodes/TencentHunyuan3D36TextToModelNode",
+                          "zh/built-in-nodes/ByteDanceSeed3DImageToMesh",
+                          "zh/built-in-nodes/ByteDanceSeed3DImageToModel",
+                          "zh/built-in-nodes/Hi3DImageToModelNode",
+                          "zh/built-in-nodes/Hi3DImageToReliefNode",
+                          "zh/built-in-nodes/Hi3DMultiViewToModelNode",
+                          "zh/built-in-nodes/Hi3DMulticolorModelNode",
+                          "zh/built-in-nodes/Hi3DSplitModelNode",
+                          "zh/built-in-nodes/Hi3DTextureModelMultiViewNode",
+                          "zh/built-in-nodes/Hi3DTextureModelNode"
                         ]
                       },
                       {
@@ -8851,7 +9045,8 @@
                           "zh/built-in-nodes/MinimaxH3ImageNode",
                           "zh/built-in-nodes/BriaUpscaleExact",
                           "zh/built-in-nodes/Flux31ImageNode",
-                          "zh/built-in-nodes/GeminiNanoBanana3"
+                          "zh/built-in-nodes/GeminiNanoBanana3",
+                          "zh/built-in-nodes/QuiverIconsNode"
                         ]
                       },
                       {
@@ -9193,7 +9388,17 @@
                           "zh/built-in-nodes/HappyWanImageToVideoApi",
                           "zh/built-in-nodes/HappyWanReferenceToVideoApi",
                           "zh/built-in-nodes/HappyWanVideoEditApi",
-                          "zh/built-in-nodes/HappyWanVideoExtendApi"
+                          "zh/built-in-nodes/HappyWanVideoExtendApi",
+                          "zh/built-in-nodes/Kling45DraftToFinalNode",
+                          "zh/built-in-nodes/Kling45ImageToVideoNode",
+                          "zh/built-in-nodes/Kling45TextToVideoNode",
+                          "zh/built-in-nodes/LtxApiVideoLayoutToRender",
+                          "zh/built-in-nodes/PixverseV7ImageToVideoNode",
+                          "zh/built-in-nodes/PixverseV7ReferenceToVideoNode",
+                          "zh/built-in-nodes/PixverseV7TextToVideoNode",
+                          "zh/built-in-nodes/RecastProNode",
+                          "zh/built-in-nodes/VeedFabric2Node",
+                          "zh/built-in-nodes/ViggleRemakeNode"
                         ]
                       }
                     ]
@@ -10094,6 +10299,12 @@
                         ]
                       },
                       {
+                        "group": "NetaYume",
+                        "pages": [
+                          "ja/tutorials/image/netayume/netayume-lumina"
+                        ]
+                      },
+                      {
                         "group": "ERNIE-Image",
                         "pages": [
                           "ja/tutorials/image/ernie-image/ernie-image"
@@ -10156,6 +10367,9 @@
                   {
                     "group": "3D",
                     "pages": [
+                      "ja/tutorials/3d/direct3d-v3",
+                      "ja/tutorials/3d/comfy-tatami",
+                      "ja/tutorials/3d/seed3d-3-0",
                       "ja/tutorials/3d/idol",
                       "ja/tutorials/3d/ultratex",
                       "ja/tutorials/3d/pixal3d",
@@ -10167,6 +10381,7 @@
                   {
                     "group": "LLM",
                     "pages": [
+                      "ja/tutorials/partner-nodes/google/gemini-helium",
                       "ja/tutorials/partner-nodes/google/gemini-4-hydrogen",
                       "ja/tutorials/llm/gemma4/gemma4",
                       "ja/tutorials/llm/qwen/qwen3",
@@ -10217,6 +10432,7 @@
                           {
                             "group": "Wan2.1",
                             "pages": [
+                              "ja/tutorials/video/wan/wan2-1-id-v2v",
                               "ja/tutorials/video/wan/wan-video",
                               "ja/tutorials/video/wan/wan-infinitetalk",
                               "ja/tutorials/video/wan/wan-causal-forcing",
@@ -10316,6 +10532,7 @@
                         "group": "アップスケールと修復",
                         "pages": [
                           "ja/tutorials/utility/image-upscale",
+                          "ja/tutorials/utility/kandinsky-imagesr-2-0",
                           "ja/tutorials/utility/video-upscale",
                           "ja/tutorials/utility/seedvr2",
                           "ja/tutorials/utility/relayvsr"
@@ -10483,6 +10700,7 @@
                           {
                             "group": "Meta",
                             "pages": [
+                              "ja/tutorials/partner-nodes/meta/muse-image-2",
                               "ja/tutorials/partner-nodes/meta/muse-image"
                             ]
                           },
@@ -10490,6 +10708,12 @@
                             "group": "MiniMax",
                             "pages": [
                               "ja/tutorials/partner-nodes/minimax/minimax-h3-image"
+                            ]
+                          },
+                          {
+                            "group": "MOSS",
+                            "pages": [
+                              "ja/tutorials/partner-nodes/moss/moss-image"
                             ]
                           },
                           {
@@ -10505,6 +10729,7 @@
                             "group": "Quiver",
                             "pages": [
                               "ja/tutorials/partner-nodes/quiver/overview",
+                              "ja/tutorials/partner-nodes/quiver/quiver-arrow-2-5",
                               "ja/tutorials/partner-nodes/quiver/quiver-svg"
                             ]
                           },
@@ -10586,6 +10811,7 @@
                           {
                             "group": "Creatify",
                             "pages": [
+                              "ja/tutorials/partner-nodes/creatify/boreal-h3",
                               "ja/tutorials/partner-nodes/creatify/creatify-video"
                             ]
                           },
@@ -10663,6 +10889,12 @@
                             ]
                           },
                           {
+                            "group": "Meta",
+                            "pages": [
+                              "ja/tutorials/partner-nodes/meta/muse-video-2"
+                            ]
+                          },
+                          {
                             "group": "MiniMax",
                             "pages": [
                               "ja/tutorials/partner-nodes/minimax/overview",
@@ -10681,6 +10913,7 @@
                           {
                             "group": "Pika",
                             "pages": [
+                              "ja/tutorials/partner-nodes/pika/pika-soundtrack",
                               "ja/tutorials/partner-nodes/pika/pika-h3-flex",
                               "ja/tutorials/partner-nodes/pika/pika-audio"
                             ]
@@ -10717,6 +10950,9 @@
                             "group": "Topaz",
                             "pages": [
                               "ja/tutorials/partner-nodes/topaz/overview",
+                              "ja/tutorials/partner-nodes/topaz/hyperion-3",
+                              "ja/tutorials/partner-nodes/topaz/video-enhance-starlight-fast-3",
+                              "ja/tutorials/partner-nodes/topaz/video-enhance-starlight-2-7",
                               "ja/tutorials/partner-nodes/topaz/video-enhance-starlight-precise-2-5",
                               "ja/tutorials/partner-nodes/topaz/video-enhance-astra",
                               "ja/tutorials/partner-nodes/topaz/astra-2"
@@ -10752,6 +10988,7 @@
                           {
                             "group": "Viggle",
                             "pages": [
+                              "ja/tutorials/partner-nodes/viggle/viggle-remix",
                               "ja/tutorials/partner-nodes/viggle/viggle-remake"
                             ]
                           },
@@ -10793,6 +11030,8 @@
                           {
                             "group": "Meshy",
                             "pages": [
+                              "ja/tutorials/partner-nodes/meshy/meshy-video-to-motion",
+                              "ja/tutorials/partner-nodes/meshy/meshy-edit-model",
                               "ja/tutorials/partner-nodes/meshy/meshy-7-5",
                               "ja/tutorials/partner-nodes/meshy/meshy-image-to-relief",
                               "ja/tutorials/partner-nodes/meshy/meshy-t2-5",
@@ -10809,6 +11048,8 @@
                           {
                             "group": "Rodin",
                             "pages": [
+                              "ja/tutorials/partner-nodes/rodin/polygen",
+                              "ja/tutorials/partner-nodes/rodin/rigging",
                               "ja/tutorials/partner-nodes/rodin/model-generation"
                             ]
                           },
@@ -10852,6 +11093,12 @@
                               "ja/tutorials/partner-nodes/fishaudio/fish-audio",
                               "ja/tutorials/partner-nodes/fishaudio/drama-3",
                               "ja/tutorials/partner-nodes/fishaudio/prompt-guide"
+                            ]
+                          },
+                          {
+                            "group": "Google",
+                            "pages": [
+                              "ja/tutorials/partner-nodes/google/gemini-3-8-flash-tts"
                             ]
                           },
                           {
@@ -10902,7 +11149,20 @@
                           {
                             "group": "Google",
                             "pages": [
+                              "ja/tutorials/partner-nodes/google/gemini-decision",
                               "ja/tutorials/partner-nodes/google/gemini"
+                            ]
+                          },
+                          {
+                            "group": "HeyGen",
+                            "pages": [
+                              "ja/tutorials/partner-nodes/heygen/heygen-decision-1"
+                            ]
+                          },
+                          {
+                            "group": "TypeSafe",
+                            "pages": [
+                              "ja/tutorials/partner-nodes/typesafe/typesafe-jev"
                             ]
                           },
                           {
@@ -10985,9 +11245,11 @@
                           "ja/development/comfy-router/models/anthropic/claude-opus-4-7/code",
                           "ja/development/comfy-router/models/anthropic/claude-opus-4-8/code",
                           "ja/development/comfy-router/models/anthropic/claude-opus-5-5/code",
+                          "ja/development/comfy-router/models/anthropic/claude-opus-5-6/code",
                           "ja/development/comfy-router/models/anthropic/claude-opus-5/code",
                           "ja/development/comfy-router/models/anthropic/claude-sonnet-4-6/code",
                           "ja/development/comfy-router/models/anthropic/claude-sonnet-5-5/code",
+                          "ja/development/comfy-router/models/anthropic/claude-sonnet-5-6/code",
                           "ja/development/comfy-router/models/anthropic/claude-sonnet-5/code"
                         ]
                       },
@@ -11013,6 +11275,7 @@
                           "ja/development/comfy-router/models/black-forest-labs/flux-pro-1-0-fill/code",
                           "ja/development/comfy-router/models/black-forest-labs/flux-video-upscale/code",
                           "ja/development/comfy-router/models/black-forest-labs/video-edit-v1/code",
+                          "ja/development/comfy-router/models/black-forest-labs/video-upscale-v2/code",
                           "ja/development/comfy-router/models/black-forest-labs/vto-v1/code"
                         ]
                       },
@@ -11054,6 +11317,7 @@
                           "ja/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code",
                           "ja/development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code",
                           "ja/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code",
+                          "ja/development/comfy-router/models/byteplus/dreamina-seedance-2-6-flash-261215/code",
                           "ja/development/comfy-router/models/byteplus/seed-2-0-lite-260228/code",
                           "ja/development/comfy-router/models/byteplus/seed-2-0-mini-260215/code",
                           "ja/development/comfy-router/models/byteplus/seed-2-0-pro-260328/code",
@@ -11083,6 +11347,13 @@
                         "pages": [
                           "ja/development/comfy-router/models/cartwheel/swing-choreo/code",
                           "ja/development/comfy-router/models/cartwheel/swing-sketch/code"
+                        ]
+                      },
+                      {
+                        "group": "Comfy Cloud",
+                        "pages": [
+                          "ja/development/comfy-router/models/comfy-cloud/comfy-tatami-image-to-material/code",
+                          "ja/development/comfy-router/models/comfy-cloud/comfy-tatami-text-to-material/code"
                         ]
                       },
                       {
@@ -11193,6 +11464,7 @@
                         "group": "Ideogram",
                         "pages": [
                           "ja/development/comfy-router/models/ideogram/ideogram-4-5/code",
+                          "ja/development/comfy-router/models/ideogram/ideogram-4-6-layerize/code",
                           "ja/development/comfy-router/models/ideogram/ideogram-4-6/code",
                           "ja/development/comfy-router/models/ideogram/ideogram-v3/code",
                           "ja/development/comfy-router/models/ideogram/ideogram-v4/code",
@@ -11322,7 +11594,6 @@
                           "ja/development/comfy-router/models/openai/gpt-6-astra/code",
                           "ja/development/comfy-router/models/openai/gpt-6-luna/code",
                           "ja/development/comfy-router/models/openai/gpt-6-sol/code",
-                          "ja/development/comfy-router/models/openai/gpt-image-1-5/code",
                           "ja/development/comfy-router/models/openai/gpt-image-2-5-flare/code",
                           "ja/development/comfy-router/models/openai/gpt-image-2-5-sunburst/code",
                           "ja/development/comfy-router/models/openai/gpt-image-2-6-flare/code",
@@ -11362,7 +11633,9 @@
                         "group": "Pruna",
                         "pages": [
                           "ja/development/comfy-router/models/pruna/p-video-2-pro-avatar/code",
+                          "ja/development/comfy-router/models/pruna/p-video-2-pro-lipsync/code",
                           "ja/development/comfy-router/models/pruna/p-video-2-pro-reference/code",
+                          "ja/development/comfy-router/models/pruna/p-video-2-pro-replace/code",
                           "ja/development/comfy-router/models/pruna/p-video-2/code",
                           "ja/development/comfy-router/models/pruna/p-video-upscale/code"
                         ]
@@ -11474,7 +11747,8 @@
                           "ja/development/comfy-router/models/tencent/hunyuan-3d-texture-edit/code",
                           "ja/development/comfy-router/models/tencent/hunyuan-3d-uv/code",
                           "ja/development/comfy-router/models/tencent/hunyuan-image-3-5/code",
-                          "ja/development/comfy-router/models/tencent/hy-3d-3-6/code"
+                          "ja/development/comfy-router/models/tencent/hy-3d-3-6/code",
+                          "ja/development/comfy-router/models/tencent/hy-3d-polygen-mesh-3-0/code"
                         ]
                       },
                       {
@@ -11524,6 +11798,14 @@
                           "ja/development/comfy-router/models/veo/veo-3-1-fast-generate-001/code",
                           "ja/development/comfy-router/models/veo/veo-3-1-generate-001/code",
                           "ja/development/comfy-router/models/veo/veo-3-1-lite-generate-001/code"
+                        ]
+                      },
+                      {
+                        "group": "Videorebirth",
+                        "pages": [
+                          "ja/development/comfy-router/models/videorebirth/bach-1-0-pro-ads/code",
+                          "ja/development/comfy-router/models/videorebirth/bach-1-0-pro-film/code",
+                          "ja/development/comfy-router/models/videorebirth/bach-1-0-pro/code"
                         ]
                       },
                       {
@@ -12201,7 +12483,8 @@
                           "ja/built-in-nodes/ResizeAndPadImage",
                           "ja/built-in-nodes/ResizeImagesByLongerEdge",
                           "ja/built-in-nodes/ResizeImagesByShorterEdge",
-                          "ja/built-in-nodes/PadImageNode"
+                          "ja/built-in-nodes/PadImageNode",
+                          "ja/built-in-nodes/ImageOffset"
                         ]
                       },
                       {
@@ -13081,7 +13364,9 @@
                           "ja/built-in-nodes/RescaleCFG",
                           "ja/built-in-nodes/ScaleROPE",
                           "ja/built-in-nodes/ZImageFunControlnet",
-                          "ja/built-in-nodes/MiniMaxH3ContextWindows"
+                          "ja/built-in-nodes/MiniMaxH3ContextWindows",
+                          "ja/built-in-nodes/SeamlessTiling",
+                          "ja/built-in-nodes/SeamlessTilingVAE"
                         ]
                       },
                       {
@@ -13272,7 +13557,16 @@
                           "ja/built-in-nodes/MeshyImageToReliefNode",
                           "ja/built-in-nodes/MeshyTextureN1Node",
                           "ja/built-in-nodes/TencentHunyuan3D36ImageToModelNode",
-                          "ja/built-in-nodes/TencentHunyuan3D36TextToModelNode"
+                          "ja/built-in-nodes/TencentHunyuan3D36TextToModelNode",
+                          "ja/built-in-nodes/ByteDanceSeed3DImageToMesh",
+                          "ja/built-in-nodes/ByteDanceSeed3DImageToModel",
+                          "ja/built-in-nodes/Hi3DImageToModelNode",
+                          "ja/built-in-nodes/Hi3DImageToReliefNode",
+                          "ja/built-in-nodes/Hi3DMultiViewToModelNode",
+                          "ja/built-in-nodes/Hi3DMulticolorModelNode",
+                          "ja/built-in-nodes/Hi3DSplitModelNode",
+                          "ja/built-in-nodes/Hi3DTextureModelMultiViewNode",
+                          "ja/built-in-nodes/Hi3DTextureModelNode"
                         ]
                       },
                       {
@@ -13590,7 +13884,8 @@
                           "ja/built-in-nodes/MinimaxH3ImageNode",
                           "ja/built-in-nodes/BriaUpscaleExact",
                           "ja/built-in-nodes/Flux31ImageNode",
-                          "ja/built-in-nodes/GeminiNanoBanana3"
+                          "ja/built-in-nodes/GeminiNanoBanana3",
+                          "ja/built-in-nodes/QuiverIconsNode"
                         ]
                       },
                       {
@@ -13932,7 +14227,17 @@
                           "ja/built-in-nodes/HappyWanImageToVideoApi",
                           "ja/built-in-nodes/HappyWanReferenceToVideoApi",
                           "ja/built-in-nodes/HappyWanVideoEditApi",
-                          "ja/built-in-nodes/HappyWanVideoExtendApi"
+                          "ja/built-in-nodes/HappyWanVideoExtendApi",
+                          "ja/built-in-nodes/Kling45DraftToFinalNode",
+                          "ja/built-in-nodes/Kling45ImageToVideoNode",
+                          "ja/built-in-nodes/Kling45TextToVideoNode",
+                          "ja/built-in-nodes/LtxApiVideoLayoutToRender",
+                          "ja/built-in-nodes/PixverseV7ImageToVideoNode",
+                          "ja/built-in-nodes/PixverseV7ReferenceToVideoNode",
+                          "ja/built-in-nodes/PixverseV7TextToVideoNode",
+                          "ja/built-in-nodes/RecastProNode",
+                          "ja/built-in-nodes/VeedFabric2Node",
+                          "ja/built-in-nodes/ViggleRemakeNode"
                         ]
                       }
                     ]
@@ -14850,6 +15155,12 @@
                         ]
                       },
                       {
+                        "group": "NetaYume",
+                        "pages": [
+                          "ko/tutorials/image/netayume/netayume-lumina"
+                        ]
+                      },
+                      {
                         "group": "ERNIE-Image",
                         "pages": [
                           "ko/tutorials/image/ernie-image/ernie-image"
@@ -14912,6 +15223,9 @@
                   {
                     "group": "3D",
                     "pages": [
+                      "ko/tutorials/3d/direct3d-v3",
+                      "ko/tutorials/3d/comfy-tatami",
+                      "ko/tutorials/3d/seed3d-3-0",
                       "ko/tutorials/3d/idol",
                       "ko/tutorials/3d/ultratex",
                       "ko/tutorials/3d/pixal3d",
@@ -14923,6 +15237,7 @@
                   {
                     "group": "LLM",
                     "pages": [
+                      "ko/tutorials/partner-nodes/google/gemini-helium",
                       "ko/tutorials/partner-nodes/google/gemini-4-hydrogen",
                       "ko/tutorials/llm/gemma4/gemma4",
                       "ko/tutorials/llm/qwen/qwen3",
@@ -14973,6 +15288,7 @@
                           {
                             "group": "Wan2.1",
                             "pages": [
+                              "ko/tutorials/video/wan/wan2-1-id-v2v",
                               "ko/tutorials/video/wan/wan-video",
                               "ko/tutorials/video/wan/wan-infinitetalk",
                               "ko/tutorials/video/wan/wan-causal-forcing",
@@ -15072,6 +15388,7 @@
                         "group": "업스케일 및 복원",
                         "pages": [
                           "ko/tutorials/utility/image-upscale",
+                          "ko/tutorials/utility/kandinsky-imagesr-2-0",
                           "ko/tutorials/utility/video-upscale",
                           "ko/tutorials/utility/seedvr2",
                           "ko/tutorials/utility/relayvsr"
@@ -15239,6 +15556,7 @@
                           {
                             "group": "Meta",
                             "pages": [
+                              "ko/tutorials/partner-nodes/meta/muse-image-2",
                               "ko/tutorials/partner-nodes/meta/muse-image"
                             ]
                           },
@@ -15246,6 +15564,12 @@
                             "group": "MiniMax",
                             "pages": [
                               "ko/tutorials/partner-nodes/minimax/minimax-h3-image"
+                            ]
+                          },
+                          {
+                            "group": "MOSS",
+                            "pages": [
+                              "ko/tutorials/partner-nodes/moss/moss-image"
                             ]
                           },
                           {
@@ -15261,6 +15585,7 @@
                             "group": "Quiver",
                             "pages": [
                               "ko/tutorials/partner-nodes/quiver/overview",
+                              "ko/tutorials/partner-nodes/quiver/quiver-arrow-2-5",
                               "ko/tutorials/partner-nodes/quiver/quiver-svg"
                             ]
                           },
@@ -15342,6 +15667,7 @@
                           {
                             "group": "Creatify",
                             "pages": [
+                              "ko/tutorials/partner-nodes/creatify/boreal-h3",
                               "ko/tutorials/partner-nodes/creatify/creatify-video"
                             ]
                           },
@@ -15419,6 +15745,12 @@
                             ]
                           },
                           {
+                            "group": "Meta",
+                            "pages": [
+                              "ko/tutorials/partner-nodes/meta/muse-video-2"
+                            ]
+                          },
+                          {
                             "group": "MiniMax",
                             "pages": [
                               "ko/tutorials/partner-nodes/minimax/overview",
@@ -15437,6 +15769,7 @@
                           {
                             "group": "Pika",
                             "pages": [
+                              "ko/tutorials/partner-nodes/pika/pika-soundtrack",
                               "ko/tutorials/partner-nodes/pika/pika-h3-flex",
                               "ko/tutorials/partner-nodes/pika/pika-audio"
                             ]
@@ -15473,6 +15806,9 @@
                             "group": "Topaz",
                             "pages": [
                               "ko/tutorials/partner-nodes/topaz/overview",
+                              "ko/tutorials/partner-nodes/topaz/hyperion-3",
+                              "ko/tutorials/partner-nodes/topaz/video-enhance-starlight-fast-3",
+                              "ko/tutorials/partner-nodes/topaz/video-enhance-starlight-2-7",
                               "ko/tutorials/partner-nodes/topaz/video-enhance-starlight-precise-2-5",
                               "ko/tutorials/partner-nodes/topaz/video-enhance-astra",
                               "ko/tutorials/partner-nodes/topaz/astra-2"
@@ -15508,6 +15844,7 @@
                           {
                             "group": "Viggle",
                             "pages": [
+                              "ko/tutorials/partner-nodes/viggle/viggle-remix",
                               "ko/tutorials/partner-nodes/viggle/viggle-remake"
                             ]
                           },
@@ -15549,6 +15886,8 @@
                           {
                             "group": "Meshy",
                             "pages": [
+                              "ko/tutorials/partner-nodes/meshy/meshy-video-to-motion",
+                              "ko/tutorials/partner-nodes/meshy/meshy-edit-model",
                               "ko/tutorials/partner-nodes/meshy/meshy-7-5",
                               "ko/tutorials/partner-nodes/meshy/meshy-image-to-relief",
                               "ko/tutorials/partner-nodes/meshy/meshy-t2-5",
@@ -15565,6 +15904,8 @@
                           {
                             "group": "Rodin",
                             "pages": [
+                              "ko/tutorials/partner-nodes/rodin/polygen",
+                              "ko/tutorials/partner-nodes/rodin/rigging",
                               "ko/tutorials/partner-nodes/rodin/model-generation"
                             ]
                           },
@@ -15608,6 +15949,12 @@
                               "ko/tutorials/partner-nodes/fishaudio/fish-audio",
                               "ko/tutorials/partner-nodes/fishaudio/drama-3",
                               "ko/tutorials/partner-nodes/fishaudio/prompt-guide"
+                            ]
+                          },
+                          {
+                            "group": "Google",
+                            "pages": [
+                              "ko/tutorials/partner-nodes/google/gemini-3-8-flash-tts"
                             ]
                           },
                           {
@@ -15658,7 +16005,20 @@
                           {
                             "group": "Google",
                             "pages": [
+                              "ko/tutorials/partner-nodes/google/gemini-decision",
                               "ko/tutorials/partner-nodes/google/gemini"
+                            ]
+                          },
+                          {
+                            "group": "HeyGen",
+                            "pages": [
+                              "ko/tutorials/partner-nodes/heygen/heygen-decision-1"
+                            ]
+                          },
+                          {
+                            "group": "TypeSafe",
+                            "pages": [
+                              "ko/tutorials/partner-nodes/typesafe/typesafe-jev"
                             ]
                           },
                           {
@@ -15741,9 +16101,11 @@
                           "ko/development/comfy-router/models/anthropic/claude-opus-4-7/code",
                           "ko/development/comfy-router/models/anthropic/claude-opus-4-8/code",
                           "ko/development/comfy-router/models/anthropic/claude-opus-5-5/code",
+                          "ko/development/comfy-router/models/anthropic/claude-opus-5-6/code",
                           "ko/development/comfy-router/models/anthropic/claude-opus-5/code",
                           "ko/development/comfy-router/models/anthropic/claude-sonnet-4-6/code",
                           "ko/development/comfy-router/models/anthropic/claude-sonnet-5-5/code",
+                          "ko/development/comfy-router/models/anthropic/claude-sonnet-5-6/code",
                           "ko/development/comfy-router/models/anthropic/claude-sonnet-5/code"
                         ]
                       },
@@ -15769,6 +16131,7 @@
                           "ko/development/comfy-router/models/black-forest-labs/flux-pro-1-0-fill/code",
                           "ko/development/comfy-router/models/black-forest-labs/flux-video-upscale/code",
                           "ko/development/comfy-router/models/black-forest-labs/video-edit-v1/code",
+                          "ko/development/comfy-router/models/black-forest-labs/video-upscale-v2/code",
                           "ko/development/comfy-router/models/black-forest-labs/vto-v1/code"
                         ]
                       },
@@ -15810,6 +16173,7 @@
                           "ko/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code",
                           "ko/development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code",
                           "ko/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code",
+                          "ko/development/comfy-router/models/byteplus/dreamina-seedance-2-6-flash-261215/code",
                           "ko/development/comfy-router/models/byteplus/seed-2-0-lite-260228/code",
                           "ko/development/comfy-router/models/byteplus/seed-2-0-mini-260215/code",
                           "ko/development/comfy-router/models/byteplus/seed-2-0-pro-260328/code",
@@ -15839,6 +16203,13 @@
                         "pages": [
                           "ko/development/comfy-router/models/cartwheel/swing-choreo/code",
                           "ko/development/comfy-router/models/cartwheel/swing-sketch/code"
+                        ]
+                      },
+                      {
+                        "group": "Comfy Cloud",
+                        "pages": [
+                          "ko/development/comfy-router/models/comfy-cloud/comfy-tatami-image-to-material/code",
+                          "ko/development/comfy-router/models/comfy-cloud/comfy-tatami-text-to-material/code"
                         ]
                       },
                       {
@@ -15949,6 +16320,7 @@
                         "group": "Ideogram",
                         "pages": [
                           "ko/development/comfy-router/models/ideogram/ideogram-4-5/code",
+                          "ko/development/comfy-router/models/ideogram/ideogram-4-6-layerize/code",
                           "ko/development/comfy-router/models/ideogram/ideogram-4-6/code",
                           "ko/development/comfy-router/models/ideogram/ideogram-v3/code",
                           "ko/development/comfy-router/models/ideogram/ideogram-v4/code",
@@ -16078,7 +16450,6 @@
                           "ko/development/comfy-router/models/openai/gpt-6-astra/code",
                           "ko/development/comfy-router/models/openai/gpt-6-luna/code",
                           "ko/development/comfy-router/models/openai/gpt-6-sol/code",
-                          "ko/development/comfy-router/models/openai/gpt-image-1-5/code",
                           "ko/development/comfy-router/models/openai/gpt-image-2-5-flare/code",
                           "ko/development/comfy-router/models/openai/gpt-image-2-5-sunburst/code",
                           "ko/development/comfy-router/models/openai/gpt-image-2-6-flare/code",
@@ -16118,7 +16489,9 @@
                         "group": "Pruna",
                         "pages": [
                           "ko/development/comfy-router/models/pruna/p-video-2-pro-avatar/code",
+                          "ko/development/comfy-router/models/pruna/p-video-2-pro-lipsync/code",
                           "ko/development/comfy-router/models/pruna/p-video-2-pro-reference/code",
+                          "ko/development/comfy-router/models/pruna/p-video-2-pro-replace/code",
                           "ko/development/comfy-router/models/pruna/p-video-2/code",
                           "ko/development/comfy-router/models/pruna/p-video-upscale/code"
                         ]
@@ -16230,7 +16603,8 @@
                           "ko/development/comfy-router/models/tencent/hunyuan-3d-texture-edit/code",
                           "ko/development/comfy-router/models/tencent/hunyuan-3d-uv/code",
                           "ko/development/comfy-router/models/tencent/hunyuan-image-3-5/code",
-                          "ko/development/comfy-router/models/tencent/hy-3d-3-6/code"
+                          "ko/development/comfy-router/models/tencent/hy-3d-3-6/code",
+                          "ko/development/comfy-router/models/tencent/hy-3d-polygen-mesh-3-0/code"
                         ]
                       },
                       {
@@ -16280,6 +16654,14 @@
                           "ko/development/comfy-router/models/veo/veo-3-1-fast-generate-001/code",
                           "ko/development/comfy-router/models/veo/veo-3-1-generate-001/code",
                           "ko/development/comfy-router/models/veo/veo-3-1-lite-generate-001/code"
+                        ]
+                      },
+                      {
+                        "group": "Videorebirth",
+                        "pages": [
+                          "ko/development/comfy-router/models/videorebirth/bach-1-0-pro-ads/code",
+                          "ko/development/comfy-router/models/videorebirth/bach-1-0-pro-film/code",
+                          "ko/development/comfy-router/models/videorebirth/bach-1-0-pro/code"
                         ]
                       },
                       {
@@ -16876,7 +17258,8 @@
                           "ko/built-in-nodes/ResizeAndPadImage",
                           "ko/built-in-nodes/ResizeImagesByLongerEdge",
                           "ko/built-in-nodes/ResizeImagesByShorterEdge",
-                          "ko/built-in-nodes/PadImageNode"
+                          "ko/built-in-nodes/PadImageNode",
+                          "ko/built-in-nodes/ImageOffset"
                         ]
                       },
                       {
@@ -17750,7 +18133,9 @@
                           "ko/built-in-nodes/RescaleCFG",
                           "ko/built-in-nodes/ScaleROPE",
                           "ko/built-in-nodes/ZImageFunControlnet",
-                          "ko/built-in-nodes/MiniMaxH3ContextWindows"
+                          "ko/built-in-nodes/MiniMaxH3ContextWindows",
+                          "ko/built-in-nodes/SeamlessTiling",
+                          "ko/built-in-nodes/SeamlessTilingVAE"
                         ]
                       },
                       {
@@ -17941,7 +18326,16 @@
                           "ko/built-in-nodes/MeshyImageToReliefNode",
                           "ko/built-in-nodes/MeshyTextureN1Node",
                           "ko/built-in-nodes/TencentHunyuan3D36ImageToModelNode",
-                          "ko/built-in-nodes/TencentHunyuan3D36TextToModelNode"
+                          "ko/built-in-nodes/TencentHunyuan3D36TextToModelNode",
+                          "ko/built-in-nodes/ByteDanceSeed3DImageToMesh",
+                          "ko/built-in-nodes/ByteDanceSeed3DImageToModel",
+                          "ko/built-in-nodes/Hi3DImageToModelNode",
+                          "ko/built-in-nodes/Hi3DImageToReliefNode",
+                          "ko/built-in-nodes/Hi3DMultiViewToModelNode",
+                          "ko/built-in-nodes/Hi3DMulticolorModelNode",
+                          "ko/built-in-nodes/Hi3DSplitModelNode",
+                          "ko/built-in-nodes/Hi3DTextureModelMultiViewNode",
+                          "ko/built-in-nodes/Hi3DTextureModelNode"
                         ]
                       },
                       {
@@ -18259,7 +18653,8 @@
                           "ko/built-in-nodes/MinimaxH3ImageNode",
                           "ko/built-in-nodes/BriaUpscaleExact",
                           "ko/built-in-nodes/Flux31ImageNode",
-                          "ko/built-in-nodes/GeminiNanoBanana3"
+                          "ko/built-in-nodes/GeminiNanoBanana3",
+                          "ko/built-in-nodes/QuiverIconsNode"
                         ]
                       },
                       {
@@ -18601,7 +18996,17 @@
                           "ko/built-in-nodes/HappyWanImageToVideoApi",
                           "ko/built-in-nodes/HappyWanReferenceToVideoApi",
                           "ko/built-in-nodes/HappyWanVideoEditApi",
-                          "ko/built-in-nodes/HappyWanVideoExtendApi"
+                          "ko/built-in-nodes/HappyWanVideoExtendApi",
+                          "ko/built-in-nodes/Kling45DraftToFinalNode",
+                          "ko/built-in-nodes/Kling45ImageToVideoNode",
+                          "ko/built-in-nodes/Kling45TextToVideoNode",
+                          "ko/built-in-nodes/LtxApiVideoLayoutToRender",
+                          "ko/built-in-nodes/PixverseV7ImageToVideoNode",
+                          "ko/built-in-nodes/PixverseV7ReferenceToVideoNode",
+                          "ko/built-in-nodes/PixverseV7TextToVideoNode",
+                          "ko/built-in-nodes/RecastProNode",
+                          "ko/built-in-nodes/VeedFabric2Node",
+                          "ko/built-in-nodes/ViggleRemakeNode"
                         ]
                       }
                     ]
@@ -19519,6 +19924,12 @@
                         ]
                       },
                       {
+                        "group": "NetaYume",
+                        "pages": [
+                          "es/tutorials/image/netayume/netayume-lumina"
+                        ]
+                      },
+                      {
                         "group": "ERNIE-Image",
                         "pages": [
                           "es/tutorials/image/ernie-image/ernie-image"
@@ -19581,6 +19992,9 @@
                   {
                     "group": "3D",
                     "pages": [
+                      "es/tutorials/3d/direct3d-v3",
+                      "es/tutorials/3d/comfy-tatami",
+                      "es/tutorials/3d/seed3d-3-0",
                       "es/tutorials/3d/idol",
                       "es/tutorials/3d/ultratex",
                       "es/tutorials/3d/pixal3d",
@@ -19592,6 +20006,7 @@
                   {
                     "group": "LLM",
                     "pages": [
+                      "es/tutorials/partner-nodes/google/gemini-helium",
                       "es/tutorials/partner-nodes/google/gemini-4-hydrogen",
                       "es/tutorials/llm/gemma4/gemma4",
                       "es/tutorials/llm/qwen/qwen3",
@@ -19642,6 +20057,7 @@
                           {
                             "group": "Wan2.1",
                             "pages": [
+                              "es/tutorials/video/wan/wan2-1-id-v2v",
                               "es/tutorials/video/wan/wan-video",
                               "es/tutorials/video/wan/wan-infinitetalk",
                               "es/tutorials/video/wan/wan-causal-forcing",
@@ -19741,6 +20157,7 @@
                         "group": "Upscale & Restore",
                         "pages": [
                           "es/tutorials/utility/image-upscale",
+                          "es/tutorials/utility/kandinsky-imagesr-2-0",
                           "es/tutorials/utility/video-upscale",
                           "es/tutorials/utility/seedvr2",
                           "es/tutorials/utility/relayvsr"
@@ -19908,6 +20325,7 @@
                           {
                             "group": "Meta",
                             "pages": [
+                              "es/tutorials/partner-nodes/meta/muse-image-2",
                               "es/tutorials/partner-nodes/meta/muse-image"
                             ]
                           },
@@ -19915,6 +20333,12 @@
                             "group": "MiniMax",
                             "pages": [
                               "es/tutorials/partner-nodes/minimax/minimax-h3-image"
+                            ]
+                          },
+                          {
+                            "group": "MOSS",
+                            "pages": [
+                              "es/tutorials/partner-nodes/moss/moss-image"
                             ]
                           },
                           {
@@ -19930,6 +20354,7 @@
                             "group": "Quiver",
                             "pages": [
                               "es/tutorials/partner-nodes/quiver/overview",
+                              "es/tutorials/partner-nodes/quiver/quiver-arrow-2-5",
                               "es/tutorials/partner-nodes/quiver/quiver-svg"
                             ]
                           },
@@ -20011,6 +20436,7 @@
                           {
                             "group": "Creatify",
                             "pages": [
+                              "es/tutorials/partner-nodes/creatify/boreal-h3",
                               "es/tutorials/partner-nodes/creatify/creatify-video"
                             ]
                           },
@@ -20088,6 +20514,12 @@
                             ]
                           },
                           {
+                            "group": "Meta",
+                            "pages": [
+                              "es/tutorials/partner-nodes/meta/muse-video-2"
+                            ]
+                          },
+                          {
                             "group": "MiniMax",
                             "pages": [
                               "es/tutorials/partner-nodes/minimax/overview",
@@ -20106,6 +20538,7 @@
                           {
                             "group": "Pika",
                             "pages": [
+                              "es/tutorials/partner-nodes/pika/pika-soundtrack",
                               "es/tutorials/partner-nodes/pika/pika-h3-flex",
                               "es/tutorials/partner-nodes/pika/pika-audio"
                             ]
@@ -20142,6 +20575,9 @@
                             "group": "Topaz",
                             "pages": [
                               "es/tutorials/partner-nodes/topaz/overview",
+                              "es/tutorials/partner-nodes/topaz/hyperion-3",
+                              "es/tutorials/partner-nodes/topaz/video-enhance-starlight-fast-3",
+                              "es/tutorials/partner-nodes/topaz/video-enhance-starlight-2-7",
                               "es/tutorials/partner-nodes/topaz/video-enhance-starlight-precise-2-5",
                               "es/tutorials/partner-nodes/topaz/video-enhance-astra",
                               "es/tutorials/partner-nodes/topaz/astra-2"
@@ -20177,6 +20613,7 @@
                           {
                             "group": "Viggle",
                             "pages": [
+                              "es/tutorials/partner-nodes/viggle/viggle-remix",
                               "es/tutorials/partner-nodes/viggle/viggle-remake"
                             ]
                           },
@@ -20218,6 +20655,8 @@
                           {
                             "group": "Meshy",
                             "pages": [
+                              "es/tutorials/partner-nodes/meshy/meshy-video-to-motion",
+                              "es/tutorials/partner-nodes/meshy/meshy-edit-model",
                               "es/tutorials/partner-nodes/meshy/meshy-7-5",
                               "es/tutorials/partner-nodes/meshy/meshy-image-to-relief",
                               "es/tutorials/partner-nodes/meshy/meshy-t2-5",
@@ -20234,6 +20673,8 @@
                           {
                             "group": "Rodin",
                             "pages": [
+                              "es/tutorials/partner-nodes/rodin/polygen",
+                              "es/tutorials/partner-nodes/rodin/rigging",
                               "es/tutorials/partner-nodes/rodin/model-generation"
                             ]
                           },
@@ -20277,6 +20718,12 @@
                               "es/tutorials/partner-nodes/fishaudio/fish-audio",
                               "es/tutorials/partner-nodes/fishaudio/drama-3",
                               "es/tutorials/partner-nodes/fishaudio/prompt-guide"
+                            ]
+                          },
+                          {
+                            "group": "Google",
+                            "pages": [
+                              "es/tutorials/partner-nodes/google/gemini-3-8-flash-tts"
                             ]
                           },
                           {
@@ -20327,7 +20774,20 @@
                           {
                             "group": "Google",
                             "pages": [
+                              "es/tutorials/partner-nodes/google/gemini-decision",
                               "es/tutorials/partner-nodes/google/gemini"
+                            ]
+                          },
+                          {
+                            "group": "HeyGen",
+                            "pages": [
+                              "es/tutorials/partner-nodes/heygen/heygen-decision-1"
+                            ]
+                          },
+                          {
+                            "group": "TypeSafe",
+                            "pages": [
+                              "es/tutorials/partner-nodes/typesafe/typesafe-jev"
                             ]
                           },
                           {
@@ -20410,9 +20870,11 @@
                           "es/development/comfy-router/models/anthropic/claude-opus-4-7/code",
                           "es/development/comfy-router/models/anthropic/claude-opus-4-8/code",
                           "es/development/comfy-router/models/anthropic/claude-opus-5-5/code",
+                          "es/development/comfy-router/models/anthropic/claude-opus-5-6/code",
                           "es/development/comfy-router/models/anthropic/claude-opus-5/code",
                           "es/development/comfy-router/models/anthropic/claude-sonnet-4-6/code",
                           "es/development/comfy-router/models/anthropic/claude-sonnet-5-5/code",
+                          "es/development/comfy-router/models/anthropic/claude-sonnet-5-6/code",
                           "es/development/comfy-router/models/anthropic/claude-sonnet-5/code"
                         ]
                       },
@@ -20438,6 +20900,7 @@
                           "es/development/comfy-router/models/black-forest-labs/flux-pro-1-0-fill/code",
                           "es/development/comfy-router/models/black-forest-labs/flux-video-upscale/code",
                           "es/development/comfy-router/models/black-forest-labs/video-edit-v1/code",
+                          "es/development/comfy-router/models/black-forest-labs/video-upscale-v2/code",
                           "es/development/comfy-router/models/black-forest-labs/vto-v1/code"
                         ]
                       },
@@ -20479,6 +20942,7 @@
                           "es/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code",
                           "es/development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code",
                           "es/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code",
+                          "es/development/comfy-router/models/byteplus/dreamina-seedance-2-6-flash-261215/code",
                           "es/development/comfy-router/models/byteplus/seed-2-0-lite-260228/code",
                           "es/development/comfy-router/models/byteplus/seed-2-0-mini-260215/code",
                           "es/development/comfy-router/models/byteplus/seed-2-0-pro-260328/code",
@@ -20508,6 +20972,13 @@
                         "pages": [
                           "es/development/comfy-router/models/cartwheel/swing-choreo/code",
                           "es/development/comfy-router/models/cartwheel/swing-sketch/code"
+                        ]
+                      },
+                      {
+                        "group": "Comfy Cloud",
+                        "pages": [
+                          "es/development/comfy-router/models/comfy-cloud/comfy-tatami-image-to-material/code",
+                          "es/development/comfy-router/models/comfy-cloud/comfy-tatami-text-to-material/code"
                         ]
                       },
                       {
@@ -20618,6 +21089,7 @@
                         "group": "Ideogram",
                         "pages": [
                           "es/development/comfy-router/models/ideogram/ideogram-4-5/code",
+                          "es/development/comfy-router/models/ideogram/ideogram-4-6-layerize/code",
                           "es/development/comfy-router/models/ideogram/ideogram-4-6/code",
                           "es/development/comfy-router/models/ideogram/ideogram-v3/code",
                           "es/development/comfy-router/models/ideogram/ideogram-v4/code",
@@ -20747,7 +21219,6 @@
                           "es/development/comfy-router/models/openai/gpt-6-astra/code",
                           "es/development/comfy-router/models/openai/gpt-6-luna/code",
                           "es/development/comfy-router/models/openai/gpt-6-sol/code",
-                          "es/development/comfy-router/models/openai/gpt-image-1-5/code",
                           "es/development/comfy-router/models/openai/gpt-image-2-5-flare/code",
                           "es/development/comfy-router/models/openai/gpt-image-2-5-sunburst/code",
                           "es/development/comfy-router/models/openai/gpt-image-2-6-flare/code",
@@ -20787,7 +21258,9 @@
                         "group": "Pruna",
                         "pages": [
                           "es/development/comfy-router/models/pruna/p-video-2-pro-avatar/code",
+                          "es/development/comfy-router/models/pruna/p-video-2-pro-lipsync/code",
                           "es/development/comfy-router/models/pruna/p-video-2-pro-reference/code",
+                          "es/development/comfy-router/models/pruna/p-video-2-pro-replace/code",
                           "es/development/comfy-router/models/pruna/p-video-2/code",
                           "es/development/comfy-router/models/pruna/p-video-upscale/code"
                         ]
@@ -20899,7 +21372,8 @@
                           "es/development/comfy-router/models/tencent/hunyuan-3d-texture-edit/code",
                           "es/development/comfy-router/models/tencent/hunyuan-3d-uv/code",
                           "es/development/comfy-router/models/tencent/hunyuan-image-3-5/code",
-                          "es/development/comfy-router/models/tencent/hy-3d-3-6/code"
+                          "es/development/comfy-router/models/tencent/hy-3d-3-6/code",
+                          "es/development/comfy-router/models/tencent/hy-3d-polygen-mesh-3-0/code"
                         ]
                       },
                       {
@@ -20949,6 +21423,14 @@
                           "es/development/comfy-router/models/veo/veo-3-1-fast-generate-001/code",
                           "es/development/comfy-router/models/veo/veo-3-1-generate-001/code",
                           "es/development/comfy-router/models/veo/veo-3-1-lite-generate-001/code"
+                        ]
+                      },
+                      {
+                        "group": "Videorebirth",
+                        "pages": [
+                          "es/development/comfy-router/models/videorebirth/bach-1-0-pro-ads/code",
+                          "es/development/comfy-router/models/videorebirth/bach-1-0-pro-film/code",
+                          "es/development/comfy-router/models/videorebirth/bach-1-0-pro/code"
                         ]
                       },
                       {
@@ -21451,7 +21933,8 @@
                           "es/built-in-nodes/ResizeAndPadImage",
                           "es/built-in-nodes/ResizeImagesByLongerEdge",
                           "es/built-in-nodes/ResizeImagesByShorterEdge",
-                          "es/built-in-nodes/PadImageNode"
+                          "es/built-in-nodes/PadImageNode",
+                          "es/built-in-nodes/ImageOffset"
                         ]
                       },
                       {
@@ -22325,7 +22808,9 @@
                           "es/built-in-nodes/RescaleCFG",
                           "es/built-in-nodes/ScaleROPE",
                           "es/built-in-nodes/ZImageFunControlnet",
-                          "es/built-in-nodes/MiniMaxH3ContextWindows"
+                          "es/built-in-nodes/MiniMaxH3ContextWindows",
+                          "es/built-in-nodes/SeamlessTiling",
+                          "es/built-in-nodes/SeamlessTilingVAE"
                         ]
                       },
                       {
@@ -22516,7 +23001,16 @@
                           "es/built-in-nodes/MeshyImageToReliefNode",
                           "es/built-in-nodes/MeshyTextureN1Node",
                           "es/built-in-nodes/TencentHunyuan3D36ImageToModelNode",
-                          "es/built-in-nodes/TencentHunyuan3D36TextToModelNode"
+                          "es/built-in-nodes/TencentHunyuan3D36TextToModelNode",
+                          "es/built-in-nodes/ByteDanceSeed3DImageToMesh",
+                          "es/built-in-nodes/ByteDanceSeed3DImageToModel",
+                          "es/built-in-nodes/Hi3DImageToModelNode",
+                          "es/built-in-nodes/Hi3DImageToReliefNode",
+                          "es/built-in-nodes/Hi3DMultiViewToModelNode",
+                          "es/built-in-nodes/Hi3DMulticolorModelNode",
+                          "es/built-in-nodes/Hi3DSplitModelNode",
+                          "es/built-in-nodes/Hi3DTextureModelMultiViewNode",
+                          "es/built-in-nodes/Hi3DTextureModelNode"
                         ]
                       },
                       {
@@ -22833,7 +23327,8 @@
                           "es/built-in-nodes/MinimaxH3ImageNode",
                           "es/built-in-nodes/BriaUpscaleExact",
                           "es/built-in-nodes/Flux31ImageNode",
-                          "es/built-in-nodes/GeminiNanoBanana3"
+                          "es/built-in-nodes/GeminiNanoBanana3",
+                          "es/built-in-nodes/QuiverIconsNode"
                         ]
                       },
                       {
@@ -23174,7 +23669,17 @@
                           "es/built-in-nodes/HappyWanImageToVideoApi",
                           "es/built-in-nodes/HappyWanReferenceToVideoApi",
                           "es/built-in-nodes/HappyWanVideoEditApi",
-                          "es/built-in-nodes/HappyWanVideoExtendApi"
+                          "es/built-in-nodes/HappyWanVideoExtendApi",
+                          "es/built-in-nodes/Kling45DraftToFinalNode",
+                          "es/built-in-nodes/Kling45ImageToVideoNode",
+                          "es/built-in-nodes/Kling45TextToVideoNode",
+                          "es/built-in-nodes/LtxApiVideoLayoutToRender",
+                          "es/built-in-nodes/PixverseV7ImageToVideoNode",
+                          "es/built-in-nodes/PixverseV7ReferenceToVideoNode",
+                          "es/built-in-nodes/PixverseV7TextToVideoNode",
+                          "es/built-in-nodes/RecastProNode",
+                          "es/built-in-nodes/VeedFabric2Node",
+                          "es/built-in-nodes/ViggleRemakeNode"
                         ]
                       }
                     ]
@@ -23985,6 +24490,12 @@
                         ]
                       },
                       {
+                        "group": "NetaYume",
+                        "pages": [
+                          "de/tutorials/image/netayume/netayume-lumina"
+                        ]
+                      },
+                      {
                         "group": "ERNIE-Image",
                         "pages": [
                           "de/tutorials/image/ernie-image/ernie-image"
@@ -24047,6 +24558,9 @@
                   {
                     "group": "3D",
                     "pages": [
+                      "de/tutorials/3d/direct3d-v3",
+                      "de/tutorials/3d/comfy-tatami",
+                      "de/tutorials/3d/seed3d-3-0",
                       "de/tutorials/3d/idol",
                       "de/tutorials/3d/ultratex",
                       "de/tutorials/3d/pixal3d",
@@ -24058,6 +24572,7 @@
                   {
                     "group": "LLM",
                     "pages": [
+                      "de/tutorials/partner-nodes/google/gemini-helium",
                       "de/tutorials/partner-nodes/google/gemini-4-hydrogen",
                       "de/tutorials/llm/gemma4/gemma4",
                       "de/tutorials/llm/qwen/qwen3",
@@ -24108,6 +24623,7 @@
                           {
                             "group": "Wan2.1",
                             "pages": [
+                              "de/tutorials/video/wan/wan2-1-id-v2v",
                               "de/tutorials/video/wan/wan-video",
                               "de/tutorials/video/wan/wan-infinitetalk",
                               "de/tutorials/video/wan/wan-causal-forcing",
@@ -24207,6 +24723,7 @@
                         "group": "Hochskalieren & Wiederherstellen",
                         "pages": [
                           "de/tutorials/utility/image-upscale",
+                          "de/tutorials/utility/kandinsky-imagesr-2-0",
                           "de/tutorials/utility/video-upscale",
                           "de/tutorials/utility/seedvr2",
                           "de/tutorials/utility/relayvsr"
@@ -24374,6 +24891,7 @@
                           {
                             "group": "Meta",
                             "pages": [
+                              "de/tutorials/partner-nodes/meta/muse-image-2",
                               "de/tutorials/partner-nodes/meta/muse-image"
                             ]
                           },
@@ -24381,6 +24899,12 @@
                             "group": "MiniMax",
                             "pages": [
                               "de/tutorials/partner-nodes/minimax/minimax-h3-image"
+                            ]
+                          },
+                          {
+                            "group": "MOSS",
+                            "pages": [
+                              "de/tutorials/partner-nodes/moss/moss-image"
                             ]
                           },
                           {
@@ -24396,6 +24920,7 @@
                             "group": "Quiver",
                             "pages": [
                               "de/tutorials/partner-nodes/quiver/overview",
+                              "de/tutorials/partner-nodes/quiver/quiver-arrow-2-5",
                               "de/tutorials/partner-nodes/quiver/quiver-svg"
                             ]
                           },
@@ -24477,6 +25002,7 @@
                           {
                             "group": "Creatify",
                             "pages": [
+                              "de/tutorials/partner-nodes/creatify/boreal-h3",
                               "de/tutorials/partner-nodes/creatify/creatify-video"
                             ]
                           },
@@ -24554,6 +25080,12 @@
                             ]
                           },
                           {
+                            "group": "Meta",
+                            "pages": [
+                              "de/tutorials/partner-nodes/meta/muse-video-2"
+                            ]
+                          },
+                          {
                             "group": "MiniMax",
                             "pages": [
                               "de/tutorials/partner-nodes/minimax/overview",
@@ -24572,6 +25104,7 @@
                           {
                             "group": "Pika",
                             "pages": [
+                              "de/tutorials/partner-nodes/pika/pika-soundtrack",
                               "de/tutorials/partner-nodes/pika/pika-h3-flex",
                               "de/tutorials/partner-nodes/pika/pika-audio"
                             ]
@@ -24608,6 +25141,9 @@
                             "group": "Topaz",
                             "pages": [
                               "de/tutorials/partner-nodes/topaz/overview",
+                              "de/tutorials/partner-nodes/topaz/hyperion-3",
+                              "de/tutorials/partner-nodes/topaz/video-enhance-starlight-fast-3",
+                              "de/tutorials/partner-nodes/topaz/video-enhance-starlight-2-7",
                               "de/tutorials/partner-nodes/topaz/video-enhance-starlight-precise-2-5",
                               "de/tutorials/partner-nodes/topaz/video-enhance-astra",
                               "de/tutorials/partner-nodes/topaz/astra-2"
@@ -24643,6 +25179,7 @@
                           {
                             "group": "Viggle",
                             "pages": [
+                              "de/tutorials/partner-nodes/viggle/viggle-remix",
                               "de/tutorials/partner-nodes/viggle/viggle-remake"
                             ]
                           },
@@ -24684,6 +25221,8 @@
                           {
                             "group": "Meshy",
                             "pages": [
+                              "de/tutorials/partner-nodes/meshy/meshy-video-to-motion",
+                              "de/tutorials/partner-nodes/meshy/meshy-edit-model",
                               "de/tutorials/partner-nodes/meshy/meshy-7-5",
                               "de/tutorials/partner-nodes/meshy/meshy-image-to-relief",
                               "de/tutorials/partner-nodes/meshy/meshy-t2-5",
@@ -24700,6 +25239,8 @@
                           {
                             "group": "Rodin",
                             "pages": [
+                              "de/tutorials/partner-nodes/rodin/polygen",
+                              "de/tutorials/partner-nodes/rodin/rigging",
                               "de/tutorials/partner-nodes/rodin/model-generation"
                             ]
                           },
@@ -24743,6 +25284,12 @@
                               "de/tutorials/partner-nodes/fishaudio/fish-audio",
                               "de/tutorials/partner-nodes/fishaudio/drama-3",
                               "de/tutorials/partner-nodes/fishaudio/prompt-guide"
+                            ]
+                          },
+                          {
+                            "group": "Google",
+                            "pages": [
+                              "de/tutorials/partner-nodes/google/gemini-3-8-flash-tts"
                             ]
                           },
                           {
@@ -24793,7 +25340,20 @@
                           {
                             "group": "Google",
                             "pages": [
+                              "de/tutorials/partner-nodes/google/gemini-decision",
                               "de/tutorials/partner-nodes/google/gemini"
+                            ]
+                          },
+                          {
+                            "group": "HeyGen",
+                            "pages": [
+                              "de/tutorials/partner-nodes/heygen/heygen-decision-1"
+                            ]
+                          },
+                          {
+                            "group": "TypeSafe",
+                            "pages": [
+                              "de/tutorials/partner-nodes/typesafe/typesafe-jev"
                             ]
                           },
                           {
@@ -24876,9 +25436,11 @@
                           "de/development/comfy-router/models/anthropic/claude-opus-4-7/code",
                           "de/development/comfy-router/models/anthropic/claude-opus-4-8/code",
                           "de/development/comfy-router/models/anthropic/claude-opus-5-5/code",
+                          "de/development/comfy-router/models/anthropic/claude-opus-5-6/code",
                           "de/development/comfy-router/models/anthropic/claude-opus-5/code",
                           "de/development/comfy-router/models/anthropic/claude-sonnet-4-6/code",
                           "de/development/comfy-router/models/anthropic/claude-sonnet-5-5/code",
+                          "de/development/comfy-router/models/anthropic/claude-sonnet-5-6/code",
                           "de/development/comfy-router/models/anthropic/claude-sonnet-5/code"
                         ]
                       },
@@ -24904,6 +25466,7 @@
                           "de/development/comfy-router/models/black-forest-labs/flux-pro-1-0-fill/code",
                           "de/development/comfy-router/models/black-forest-labs/flux-video-upscale/code",
                           "de/development/comfy-router/models/black-forest-labs/video-edit-v1/code",
+                          "de/development/comfy-router/models/black-forest-labs/video-upscale-v2/code",
                           "de/development/comfy-router/models/black-forest-labs/vto-v1/code"
                         ]
                       },
@@ -24945,6 +25508,7 @@
                           "de/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code",
                           "de/development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code",
                           "de/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code",
+                          "de/development/comfy-router/models/byteplus/dreamina-seedance-2-6-flash-261215/code",
                           "de/development/comfy-router/models/byteplus/seed-2-0-lite-260228/code",
                           "de/development/comfy-router/models/byteplus/seed-2-0-mini-260215/code",
                           "de/development/comfy-router/models/byteplus/seed-2-0-pro-260328/code",
@@ -24974,6 +25538,13 @@
                         "pages": [
                           "de/development/comfy-router/models/cartwheel/swing-choreo/code",
                           "de/development/comfy-router/models/cartwheel/swing-sketch/code"
+                        ]
+                      },
+                      {
+                        "group": "Comfy Cloud",
+                        "pages": [
+                          "de/development/comfy-router/models/comfy-cloud/comfy-tatami-image-to-material/code",
+                          "de/development/comfy-router/models/comfy-cloud/comfy-tatami-text-to-material/code"
                         ]
                       },
                       {
@@ -25084,6 +25655,7 @@
                         "group": "Ideogram",
                         "pages": [
                           "de/development/comfy-router/models/ideogram/ideogram-4-5/code",
+                          "de/development/comfy-router/models/ideogram/ideogram-4-6-layerize/code",
                           "de/development/comfy-router/models/ideogram/ideogram-4-6/code",
                           "de/development/comfy-router/models/ideogram/ideogram-v3/code",
                           "de/development/comfy-router/models/ideogram/ideogram-v4/code",
@@ -25213,7 +25785,6 @@
                           "de/development/comfy-router/models/openai/gpt-6-astra/code",
                           "de/development/comfy-router/models/openai/gpt-6-luna/code",
                           "de/development/comfy-router/models/openai/gpt-6-sol/code",
-                          "de/development/comfy-router/models/openai/gpt-image-1-5/code",
                           "de/development/comfy-router/models/openai/gpt-image-2-5-flare/code",
                           "de/development/comfy-router/models/openai/gpt-image-2-5-sunburst/code",
                           "de/development/comfy-router/models/openai/gpt-image-2-6-flare/code",
@@ -25253,7 +25824,9 @@
                         "group": "Pruna",
                         "pages": [
                           "de/development/comfy-router/models/pruna/p-video-2-pro-avatar/code",
+                          "de/development/comfy-router/models/pruna/p-video-2-pro-lipsync/code",
                           "de/development/comfy-router/models/pruna/p-video-2-pro-reference/code",
+                          "de/development/comfy-router/models/pruna/p-video-2-pro-replace/code",
                           "de/development/comfy-router/models/pruna/p-video-2/code",
                           "de/development/comfy-router/models/pruna/p-video-upscale/code"
                         ]
@@ -25365,7 +25938,8 @@
                           "de/development/comfy-router/models/tencent/hunyuan-3d-texture-edit/code",
                           "de/development/comfy-router/models/tencent/hunyuan-3d-uv/code",
                           "de/development/comfy-router/models/tencent/hunyuan-image-3-5/code",
-                          "de/development/comfy-router/models/tencent/hy-3d-3-6/code"
+                          "de/development/comfy-router/models/tencent/hy-3d-3-6/code",
+                          "de/development/comfy-router/models/tencent/hy-3d-polygen-mesh-3-0/code"
                         ]
                       },
                       {
@@ -25415,6 +25989,14 @@
                           "de/development/comfy-router/models/veo/veo-3-1-fast-generate-001/code",
                           "de/development/comfy-router/models/veo/veo-3-1-generate-001/code",
                           "de/development/comfy-router/models/veo/veo-3-1-lite-generate-001/code"
+                        ]
+                      },
+                      {
+                        "group": "Videorebirth",
+                        "pages": [
+                          "de/development/comfy-router/models/videorebirth/bach-1-0-pro-ads/code",
+                          "de/development/comfy-router/models/videorebirth/bach-1-0-pro-film/code",
+                          "de/development/comfy-router/models/videorebirth/bach-1-0-pro/code"
                         ]
                       },
                       {
@@ -25917,7 +26499,8 @@
                           "de/built-in-nodes/ResizeAndPadImage",
                           "de/built-in-nodes/ResizeImagesByLongerEdge",
                           "de/built-in-nodes/ResizeImagesByShorterEdge",
-                          "de/built-in-nodes/PadImageNode"
+                          "de/built-in-nodes/PadImageNode",
+                          "de/built-in-nodes/ImageOffset"
                         ]
                       },
                       {
@@ -26791,7 +27374,9 @@
                           "de/built-in-nodes/RescaleCFG",
                           "de/built-in-nodes/ScaleROPE",
                           "de/built-in-nodes/ZImageFunControlnet",
-                          "de/built-in-nodes/MiniMaxH3ContextWindows"
+                          "de/built-in-nodes/MiniMaxH3ContextWindows",
+                          "de/built-in-nodes/SeamlessTiling",
+                          "de/built-in-nodes/SeamlessTilingVAE"
                         ]
                       },
                       {
@@ -26982,7 +27567,16 @@
                           "de/built-in-nodes/MeshyImageToReliefNode",
                           "de/built-in-nodes/MeshyTextureN1Node",
                           "de/built-in-nodes/TencentHunyuan3D36ImageToModelNode",
-                          "de/built-in-nodes/TencentHunyuan3D36TextToModelNode"
+                          "de/built-in-nodes/TencentHunyuan3D36TextToModelNode",
+                          "de/built-in-nodes/ByteDanceSeed3DImageToMesh",
+                          "de/built-in-nodes/ByteDanceSeed3DImageToModel",
+                          "de/built-in-nodes/Hi3DImageToModelNode",
+                          "de/built-in-nodes/Hi3DImageToReliefNode",
+                          "de/built-in-nodes/Hi3DMultiViewToModelNode",
+                          "de/built-in-nodes/Hi3DMulticolorModelNode",
+                          "de/built-in-nodes/Hi3DSplitModelNode",
+                          "de/built-in-nodes/Hi3DTextureModelMultiViewNode",
+                          "de/built-in-nodes/Hi3DTextureModelNode"
                         ]
                       },
                       {
@@ -27298,7 +27892,8 @@
                           "de/built-in-nodes/MinimaxH3ImageNode",
                           "de/built-in-nodes/BriaUpscaleExact",
                           "de/built-in-nodes/Flux31ImageNode",
-                          "de/built-in-nodes/GeminiNanoBanana3"
+                          "de/built-in-nodes/GeminiNanoBanana3",
+                          "de/built-in-nodes/QuiverIconsNode"
                         ]
                       },
                       {
@@ -27639,7 +28234,17 @@
                           "de/built-in-nodes/HappyWanImageToVideoApi",
                           "de/built-in-nodes/HappyWanReferenceToVideoApi",
                           "de/built-in-nodes/HappyWanVideoEditApi",
-                          "de/built-in-nodes/HappyWanVideoExtendApi"
+                          "de/built-in-nodes/HappyWanVideoExtendApi",
+                          "de/built-in-nodes/Kling45DraftToFinalNode",
+                          "de/built-in-nodes/Kling45ImageToVideoNode",
+                          "de/built-in-nodes/Kling45TextToVideoNode",
+                          "de/built-in-nodes/LtxApiVideoLayoutToRender",
+                          "de/built-in-nodes/PixverseV7ImageToVideoNode",
+                          "de/built-in-nodes/PixverseV7ReferenceToVideoNode",
+                          "de/built-in-nodes/PixverseV7TextToVideoNode",
+                          "de/built-in-nodes/RecastProNode",
+                          "de/built-in-nodes/VeedFabric2Node",
+                          "de/built-in-nodes/ViggleRemakeNode"
                         ]
                       }
                     ]
@@ -28450,6 +29055,12 @@
                         ]
                       },
                       {
+                        "group": "NetaYume",
+                        "pages": [
+                          "ru/tutorials/image/netayume/netayume-lumina"
+                        ]
+                      },
+                      {
                         "group": "ERNIE-Image",
                         "pages": [
                           "ru/tutorials/image/ernie-image/ernie-image"
@@ -28512,6 +29123,9 @@
                   {
                     "group": "3D",
                     "pages": [
+                      "ru/tutorials/3d/direct3d-v3",
+                      "ru/tutorials/3d/comfy-tatami",
+                      "ru/tutorials/3d/seed3d-3-0",
                       "ru/tutorials/3d/idol",
                       "ru/tutorials/3d/ultratex",
                       "ru/tutorials/3d/pixal3d",
@@ -28523,6 +29137,7 @@
                   {
                     "group": "LLM",
                     "pages": [
+                      "ru/tutorials/partner-nodes/google/gemini-helium",
                       "ru/tutorials/partner-nodes/google/gemini-4-hydrogen",
                       "ru/tutorials/llm/gemma4/gemma4",
                       "ru/tutorials/llm/qwen/qwen3",
@@ -28573,6 +29188,7 @@
                           {
                             "group": "Wan2.1",
                             "pages": [
+                              "ru/tutorials/video/wan/wan2-1-id-v2v",
                               "ru/tutorials/video/wan/wan-video",
                               "ru/tutorials/video/wan/wan-infinitetalk",
                               "ru/tutorials/video/wan/wan-causal-forcing",
@@ -28672,6 +29288,7 @@
                         "group": "Апскейл и восстановление",
                         "pages": [
                           "ru/tutorials/utility/image-upscale",
+                          "ru/tutorials/utility/kandinsky-imagesr-2-0",
                           "ru/tutorials/utility/video-upscale",
                           "ru/tutorials/utility/seedvr2",
                           "ru/tutorials/utility/relayvsr"
@@ -28839,6 +29456,7 @@
                           {
                             "group": "Meta",
                             "pages": [
+                              "ru/tutorials/partner-nodes/meta/muse-image-2",
                               "ru/tutorials/partner-nodes/meta/muse-image"
                             ]
                           },
@@ -28846,6 +29464,12 @@
                             "group": "MiniMax",
                             "pages": [
                               "ru/tutorials/partner-nodes/minimax/minimax-h3-image"
+                            ]
+                          },
+                          {
+                            "group": "MOSS",
+                            "pages": [
+                              "ru/tutorials/partner-nodes/moss/moss-image"
                             ]
                           },
                           {
@@ -28861,6 +29485,7 @@
                             "group": "Quiver",
                             "pages": [
                               "ru/tutorials/partner-nodes/quiver/overview",
+                              "ru/tutorials/partner-nodes/quiver/quiver-arrow-2-5",
                               "ru/tutorials/partner-nodes/quiver/quiver-svg"
                             ]
                           },
@@ -28942,6 +29567,7 @@
                           {
                             "group": "Creatify",
                             "pages": [
+                              "ru/tutorials/partner-nodes/creatify/boreal-h3",
                               "ru/tutorials/partner-nodes/creatify/creatify-video"
                             ]
                           },
@@ -29019,6 +29645,12 @@
                             ]
                           },
                           {
+                            "group": "Meta",
+                            "pages": [
+                              "ru/tutorials/partner-nodes/meta/muse-video-2"
+                            ]
+                          },
+                          {
                             "group": "MiniMax",
                             "pages": [
                               "ru/tutorials/partner-nodes/minimax/overview",
@@ -29037,6 +29669,7 @@
                           {
                             "group": "Pika",
                             "pages": [
+                              "ru/tutorials/partner-nodes/pika/pika-soundtrack",
                               "ru/tutorials/partner-nodes/pika/pika-h3-flex",
                               "ru/tutorials/partner-nodes/pika/pika-audio"
                             ]
@@ -29073,6 +29706,9 @@
                             "group": "Topaz",
                             "pages": [
                               "ru/tutorials/partner-nodes/topaz/overview",
+                              "ru/tutorials/partner-nodes/topaz/hyperion-3",
+                              "ru/tutorials/partner-nodes/topaz/video-enhance-starlight-fast-3",
+                              "ru/tutorials/partner-nodes/topaz/video-enhance-starlight-2-7",
                               "ru/tutorials/partner-nodes/topaz/video-enhance-starlight-precise-2-5",
                               "ru/tutorials/partner-nodes/topaz/video-enhance-astra",
                               "ru/tutorials/partner-nodes/topaz/astra-2"
@@ -29108,6 +29744,7 @@
                           {
                             "group": "Viggle",
                             "pages": [
+                              "ru/tutorials/partner-nodes/viggle/viggle-remix",
                               "ru/tutorials/partner-nodes/viggle/viggle-remake"
                             ]
                           },
@@ -29149,6 +29786,8 @@
                           {
                             "group": "Meshy",
                             "pages": [
+                              "ru/tutorials/partner-nodes/meshy/meshy-video-to-motion",
+                              "ru/tutorials/partner-nodes/meshy/meshy-edit-model",
                               "ru/tutorials/partner-nodes/meshy/meshy-7-5",
                               "ru/tutorials/partner-nodes/meshy/meshy-image-to-relief",
                               "ru/tutorials/partner-nodes/meshy/meshy-t2-5",
@@ -29165,6 +29804,8 @@
                           {
                             "group": "Rodin",
                             "pages": [
+                              "ru/tutorials/partner-nodes/rodin/polygen",
+                              "ru/tutorials/partner-nodes/rodin/rigging",
                               "ru/tutorials/partner-nodes/rodin/model-generation"
                             ]
                           },
@@ -29208,6 +29849,12 @@
                               "ru/tutorials/partner-nodes/fishaudio/fish-audio",
                               "ru/tutorials/partner-nodes/fishaudio/drama-3",
                               "ru/tutorials/partner-nodes/fishaudio/prompt-guide"
+                            ]
+                          },
+                          {
+                            "group": "Google",
+                            "pages": [
+                              "ru/tutorials/partner-nodes/google/gemini-3-8-flash-tts"
                             ]
                           },
                           {
@@ -29258,7 +29905,20 @@
                           {
                             "group": "Google",
                             "pages": [
+                              "ru/tutorials/partner-nodes/google/gemini-decision",
                               "ru/tutorials/partner-nodes/google/gemini"
+                            ]
+                          },
+                          {
+                            "group": "HeyGen",
+                            "pages": [
+                              "ru/tutorials/partner-nodes/heygen/heygen-decision-1"
+                            ]
+                          },
+                          {
+                            "group": "TypeSafe",
+                            "pages": [
+                              "ru/tutorials/partner-nodes/typesafe/typesafe-jev"
                             ]
                           },
                           {
@@ -29341,9 +30001,11 @@
                           "ru/development/comfy-router/models/anthropic/claude-opus-4-7/code",
                           "ru/development/comfy-router/models/anthropic/claude-opus-4-8/code",
                           "ru/development/comfy-router/models/anthropic/claude-opus-5-5/code",
+                          "ru/development/comfy-router/models/anthropic/claude-opus-5-6/code",
                           "ru/development/comfy-router/models/anthropic/claude-opus-5/code",
                           "ru/development/comfy-router/models/anthropic/claude-sonnet-4-6/code",
                           "ru/development/comfy-router/models/anthropic/claude-sonnet-5-5/code",
+                          "ru/development/comfy-router/models/anthropic/claude-sonnet-5-6/code",
                           "ru/development/comfy-router/models/anthropic/claude-sonnet-5/code"
                         ]
                       },
@@ -29369,6 +30031,7 @@
                           "ru/development/comfy-router/models/black-forest-labs/flux-pro-1-0-fill/code",
                           "ru/development/comfy-router/models/black-forest-labs/flux-video-upscale/code",
                           "ru/development/comfy-router/models/black-forest-labs/video-edit-v1/code",
+                          "ru/development/comfy-router/models/black-forest-labs/video-upscale-v2/code",
                           "ru/development/comfy-router/models/black-forest-labs/vto-v1/code"
                         ]
                       },
@@ -29410,6 +30073,7 @@
                           "ru/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code",
                           "ru/development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code",
                           "ru/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code",
+                          "ru/development/comfy-router/models/byteplus/dreamina-seedance-2-6-flash-261215/code",
                           "ru/development/comfy-router/models/byteplus/seed-2-0-lite-260228/code",
                           "ru/development/comfy-router/models/byteplus/seed-2-0-mini-260215/code",
                           "ru/development/comfy-router/models/byteplus/seed-2-0-pro-260328/code",
@@ -29439,6 +30103,13 @@
                         "pages": [
                           "ru/development/comfy-router/models/cartwheel/swing-choreo/code",
                           "ru/development/comfy-router/models/cartwheel/swing-sketch/code"
+                        ]
+                      },
+                      {
+                        "group": "Comfy Cloud",
+                        "pages": [
+                          "ru/development/comfy-router/models/comfy-cloud/comfy-tatami-image-to-material/code",
+                          "ru/development/comfy-router/models/comfy-cloud/comfy-tatami-text-to-material/code"
                         ]
                       },
                       {
@@ -29549,6 +30220,7 @@
                         "group": "Ideogram",
                         "pages": [
                           "ru/development/comfy-router/models/ideogram/ideogram-4-5/code",
+                          "ru/development/comfy-router/models/ideogram/ideogram-4-6-layerize/code",
                           "ru/development/comfy-router/models/ideogram/ideogram-4-6/code",
                           "ru/development/comfy-router/models/ideogram/ideogram-v3/code",
                           "ru/development/comfy-router/models/ideogram/ideogram-v4/code",
@@ -29678,7 +30350,6 @@
                           "ru/development/comfy-router/models/openai/gpt-6-astra/code",
                           "ru/development/comfy-router/models/openai/gpt-6-luna/code",
                           "ru/development/comfy-router/models/openai/gpt-6-sol/code",
-                          "ru/development/comfy-router/models/openai/gpt-image-1-5/code",
                           "ru/development/comfy-router/models/openai/gpt-image-2-5-flare/code",
                           "ru/development/comfy-router/models/openai/gpt-image-2-5-sunburst/code",
                           "ru/development/comfy-router/models/openai/gpt-image-2-6-flare/code",
@@ -29718,7 +30389,9 @@
                         "group": "Pruna",
                         "pages": [
                           "ru/development/comfy-router/models/pruna/p-video-2-pro-avatar/code",
+                          "ru/development/comfy-router/models/pruna/p-video-2-pro-lipsync/code",
                           "ru/development/comfy-router/models/pruna/p-video-2-pro-reference/code",
+                          "ru/development/comfy-router/models/pruna/p-video-2-pro-replace/code",
                           "ru/development/comfy-router/models/pruna/p-video-2/code",
                           "ru/development/comfy-router/models/pruna/p-video-upscale/code"
                         ]
@@ -29830,7 +30503,8 @@
                           "ru/development/comfy-router/models/tencent/hunyuan-3d-texture-edit/code",
                           "ru/development/comfy-router/models/tencent/hunyuan-3d-uv/code",
                           "ru/development/comfy-router/models/tencent/hunyuan-image-3-5/code",
-                          "ru/development/comfy-router/models/tencent/hy-3d-3-6/code"
+                          "ru/development/comfy-router/models/tencent/hy-3d-3-6/code",
+                          "ru/development/comfy-router/models/tencent/hy-3d-polygen-mesh-3-0/code"
                         ]
                       },
                       {
@@ -29880,6 +30554,14 @@
                           "ru/development/comfy-router/models/veo/veo-3-1-fast-generate-001/code",
                           "ru/development/comfy-router/models/veo/veo-3-1-generate-001/code",
                           "ru/development/comfy-router/models/veo/veo-3-1-lite-generate-001/code"
+                        ]
+                      },
+                      {
+                        "group": "Videorebirth",
+                        "pages": [
+                          "ru/development/comfy-router/models/videorebirth/bach-1-0-pro-ads/code",
+                          "ru/development/comfy-router/models/videorebirth/bach-1-0-pro-film/code",
+                          "ru/development/comfy-router/models/videorebirth/bach-1-0-pro/code"
                         ]
                       },
                       {
@@ -30382,7 +31064,8 @@
                           "ru/built-in-nodes/ResizeAndPadImage",
                           "ru/built-in-nodes/ResizeImagesByLongerEdge",
                           "ru/built-in-nodes/ResizeImagesByShorterEdge",
-                          "ru/built-in-nodes/PadImageNode"
+                          "ru/built-in-nodes/PadImageNode",
+                          "ru/built-in-nodes/ImageOffset"
                         ]
                       },
                       {
@@ -31256,7 +31939,9 @@
                           "ru/built-in-nodes/RescaleCFG",
                           "ru/built-in-nodes/ScaleROPE",
                           "ru/built-in-nodes/ZImageFunControlnet",
-                          "ru/built-in-nodes/MiniMaxH3ContextWindows"
+                          "ru/built-in-nodes/MiniMaxH3ContextWindows",
+                          "ru/built-in-nodes/SeamlessTiling",
+                          "ru/built-in-nodes/SeamlessTilingVAE"
                         ]
                       },
                       {
@@ -31447,7 +32132,16 @@
                           "ru/built-in-nodes/MeshyImageToReliefNode",
                           "ru/built-in-nodes/MeshyTextureN1Node",
                           "ru/built-in-nodes/TencentHunyuan3D36ImageToModelNode",
-                          "ru/built-in-nodes/TencentHunyuan3D36TextToModelNode"
+                          "ru/built-in-nodes/TencentHunyuan3D36TextToModelNode",
+                          "ru/built-in-nodes/ByteDanceSeed3DImageToMesh",
+                          "ru/built-in-nodes/ByteDanceSeed3DImageToModel",
+                          "ru/built-in-nodes/Hi3DImageToModelNode",
+                          "ru/built-in-nodes/Hi3DImageToReliefNode",
+                          "ru/built-in-nodes/Hi3DMultiViewToModelNode",
+                          "ru/built-in-nodes/Hi3DMulticolorModelNode",
+                          "ru/built-in-nodes/Hi3DSplitModelNode",
+                          "ru/built-in-nodes/Hi3DTextureModelMultiViewNode",
+                          "ru/built-in-nodes/Hi3DTextureModelNode"
                         ]
                       },
                       {
@@ -31763,7 +32457,8 @@
                           "ru/built-in-nodes/MinimaxH3ImageNode",
                           "ru/built-in-nodes/BriaUpscaleExact",
                           "ru/built-in-nodes/Flux31ImageNode",
-                          "ru/built-in-nodes/GeminiNanoBanana3"
+                          "ru/built-in-nodes/GeminiNanoBanana3",
+                          "ru/built-in-nodes/QuiverIconsNode"
                         ]
                       },
                       {
@@ -32104,7 +32799,17 @@
                           "ru/built-in-nodes/HappyWanImageToVideoApi",
                           "ru/built-in-nodes/HappyWanReferenceToVideoApi",
                           "ru/built-in-nodes/HappyWanVideoEditApi",
-                          "ru/built-in-nodes/HappyWanVideoExtendApi"
+                          "ru/built-in-nodes/HappyWanVideoExtendApi",
+                          "ru/built-in-nodes/Kling45DraftToFinalNode",
+                          "ru/built-in-nodes/Kling45ImageToVideoNode",
+                          "ru/built-in-nodes/Kling45TextToVideoNode",
+                          "ru/built-in-nodes/LtxApiVideoLayoutToRender",
+                          "ru/built-in-nodes/PixverseV7ImageToVideoNode",
+                          "ru/built-in-nodes/PixverseV7ReferenceToVideoNode",
+                          "ru/built-in-nodes/PixverseV7TextToVideoNode",
+                          "ru/built-in-nodes/RecastProNode",
+                          "ru/built-in-nodes/VeedFabric2Node",
+                          "ru/built-in-nodes/ViggleRemakeNode"
                         ]
                       }
                     ]
@@ -34953,6 +35658,34 @@
     {
       "source": "/ru/cloud-nodes/overview",
       "destination": "/ru/tutorials/partner-nodes/overview"
+    },
+    {
+      "source": "/development/comfy-router/models/openai/gpt-image-1-5/code",
+      "destination": "/development/comfy-router/models"
+    },
+    {
+      "source": "/zh/development/comfy-router/models/openai/gpt-image-1-5/code",
+      "destination": "/zh/development/comfy-router/models"
+    },
+    {
+      "source": "/ja/development/comfy-router/models/openai/gpt-image-1-5/code",
+      "destination": "/ja/development/comfy-router/models"
+    },
+    {
+      "source": "/ko/development/comfy-router/models/openai/gpt-image-1-5/code",
+      "destination": "/ko/development/comfy-router/models"
+    },
+    {
+      "source": "/es/development/comfy-router/models/openai/gpt-image-1-5/code",
+      "destination": "/es/development/comfy-router/models"
+    },
+    {
+      "source": "/de/development/comfy-router/models/openai/gpt-image-1-5/code",
+      "destination": "/de/development/comfy-router/models"
+    },
+    {
+      "source": "/ru/development/comfy-router/models/openai/gpt-image-1-5/code",
+      "destination": "/ru/development/comfy-router/models"
     }
   ],
   "search": {
