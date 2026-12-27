@@ -2,13 +2,13 @@
 title: "MiniMax H3：ComfyUI 原生文生视频、图生视频与参考生视频工作流"
 description: "在 ComfyUI 中运行 MiniMax H3 原生视频工作流：文生视频、图生视频与参考生视频三个模板，含帧锚定与潜在噪声蒙版。"
 sidebarTitle: "原生工作流"
-translationSourceHash: d723fb3f
+translationSourceHash: d9046926
 translationFrom: tutorials/video/minimax/minimax-h3-native.mdx
 translationBlockHashes:
   "_intro": dde651e5
   "MiniMax H3 Text to Video (T2V)": 78f47079
   "MiniMax H3 Image to Video (I2V)": 1f81423d
-  "MiniMax H3 Reference to Video (R2V)": 8f4c2d0d
+  "MiniMax H3 Reference to Video (R2V)": f42ec682
   "MiniMax H3 Character Swap": 4381f0b2
   "Advanced workflows with the native nodes": 6d7c02bf
 ---
@@ -230,6 +230,7 @@ ComfyUI/
 12. **权重**：R2V 用 **`ref2va`**，非 T2V/I2V 的 **`fl2va`**
 13. **Turbo**：可选 **4** 步 Lightning（更快、参考更弱）；要紧贴参考用 **20–25** 步
 14. **风格 LoRA**：与参考竞争；基础 schedule 上强度约 **0.5**
+15. **画面里的小细节**：标志、徽章和小字只占几个像素时可能不清晰。把该细节的高清特写作为单独的 `<Picture N>` 参考图，并在对应镜头的提示词里引用这个 `<Picture N>`
 
 官方参考指南：[提示词指南](/zh/tutorials/video/minimax/minimax-h3-prompt-guide)。
 

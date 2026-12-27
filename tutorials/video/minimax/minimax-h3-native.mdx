@@ -221,6 +221,7 @@ ComfyUI/
 12. **Weights**: R2V uses **`ref2va`**, not the T2V/I2V **`fl2va`** model
 13. **Turbo**: Optional **4**-step Lightning LoRA (faster, weaker reference/audio). Prefer **20–25** steps when references must hold
 14. **Style LoRAs**: Compete with references; use low strength (~**0.5**) on base schedule when adherence matters
+15. **Small in-frame details**: Logos, badges, and small labels can come out poorly defined when they occupy only a few pixels. Add a high-resolution close-up of the detail as its own `<Picture N>` and reference that `<Picture N>` in the prompt for that shot
 
 Official ref guide: [prompt guide](/tutorials/video/minimax/minimax-h3-prompt-guide).
 

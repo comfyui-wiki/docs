@@ -2,13 +2,13 @@
 title: "MiniMax H3: ComfyUI 네이티브 T2V·I2V·R2V 워크플로"
 description: "ComfyUI에서 MiniMax H3 네이티브 비디오 워크플로 실행: T2V·I2V·R2V 템플릿과 가이드 고정, 잠재 노이즈 마스크."
 sidebarTitle: "네이티브 워크플로"
-translationSourceHash: d723fb3f
+translationSourceHash: d9046926
 translationFrom: tutorials/video/minimax/minimax-h3-native.mdx
 translationBlockHashes:
   "_intro": dde651e5
   "MiniMax H3 Text to Video (T2V)": 78f47079
   "MiniMax H3 Image to Video (I2V)": 1f81423d
-  "MiniMax H3 Reference to Video (R2V)": 8f4c2d0d
+  "MiniMax H3 Reference to Video (R2V)": f42ec682
   "MiniMax H3 Character Swap": 4381f0b2
   "Advanced workflows with the native nodes": 6d7c02bf
 ---
@@ -231,6 +231,7 @@ ComfyUI/
 12. **가중치**: R2V **`ref2va`**, T2V/I2V **`fl2va`** 아님
 13. **Turbo**: 선택 **4** 스텝 Lightning(빠름, 참조 약함); 밀착 참조 **20–25** 스텝
 14. **스타일 LoRA**: 참조와 경쟁; 기본 schedule 강도 ~**0.5**
+15. **프레임 내 작은 디테일**: 로고·배지·작은 글자가 몇 픽셀만 차지하면 흐릿하게 나올 수 있음; 해당 디테일의 고해상도 클로즈업을 별도 `<Picture N>`으로 추가하고 해당 샷 프롬프트에서 그 `<Picture N>`을 지정
 
 공식 ref 가이드: [프롬프트 가이드](/ko/tutorials/video/minimax/minimax-h3-prompt-guide).
 

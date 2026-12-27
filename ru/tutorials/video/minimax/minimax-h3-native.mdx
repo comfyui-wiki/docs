@@ -2,13 +2,13 @@
 title: "MiniMax H3 в ComfyUI: нативные процессы T2V, I2V и R2V"
 description: "Запускайте в ComfyUI нативные процессы MiniMax H3 для видео: шаблоны T2V, I2V и R2V, привязка к ориентирам и шумовые маски."
 sidebarTitle: "Нативные рабочие процессы"
-translationSourceHash: d723fb3f
+translationSourceHash: d9046926
 translationFrom: tutorials/video/minimax/minimax-h3-native.mdx
 translationBlockHashes:
   "_intro": dde651e5
   "MiniMax H3 Text to Video (T2V)": 78f47079
   "MiniMax H3 Image to Video (I2V)": 1f81423d
-  "MiniMax H3 Reference to Video (R2V)": 8f4c2d0d
+  "MiniMax H3 Reference to Video (R2V)": f42ec682
   "MiniMax H3 Character Swap": 4381f0b2
   "Advanced workflows with the native nodes": 6d7c02bf
 ---
@@ -232,6 +232,7 @@ ComfyUI/
 12. **Веса**: R2V использует **`ref2va`**, а не модель **`fl2va`** для T2V/I2V
 13. **Turbo**: необязательная Lightning LoRA на **4** шага (быстрее, но слабее референс и аудио). Предпочитайте **20–25** шагов, когда референсы должны сохраняться
 14. **LoRA стиля**: конкурируют с референсами; используйте низкую силу (~**0.5**) на базовом расписании, когда важна точность следования референсу
+15. **Мелкие детали в кадре**: Логотипы, значки и мелкие подписи могут получаться нечёткими, если занимают всего несколько пикселей. Добавьте крупный план детали в высоком разрешении как отдельный `<Picture N>` и сошлитесь на этот `<Picture N>` в промпте для этого кадра
 
 Официальное руководство по референсам: [руководство по промптам](/ru/tutorials/video/minimax/minimax-h3-prompt-guide).
 
