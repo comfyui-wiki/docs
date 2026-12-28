@@ -2,13 +2,13 @@
 title: "MiniMax H3 en ComfyUI: flujos nativos T2V, I2V y R2V"
 description: "Ejecuta en ComfyUI los flujos nativos de video de MiniMax H3: plantillas T2V, I2V y R2V, con anclaje de guías y máscaras de ruido."
 sidebarTitle: "Flujos nativos"
-translationSourceHash: d9046926
+translationSourceHash: ade9030b
 translationFrom: tutorials/video/minimax/minimax-h3-native.mdx
 translationBlockHashes:
   "_intro": dde651e5
   "MiniMax H3 Text to Video (T2V)": 78f47079
   "MiniMax H3 Image to Video (I2V)": 1f81423d
-  "MiniMax H3 Reference to Video (R2V)": f42ec682
+  "MiniMax H3 Reference to Video (R2V)": bedc3cc7
   "MiniMax H3 Character Swap": 4381f0b2
   "Advanced workflows with the native nodes": 6d7c02bf
 ---
@@ -231,6 +231,7 @@ ComfyUI/
 13. **Turbo**: LoRA Lightning opcional de **4** pasos (más rápido, con referencias y audio más débiles). Prefiere **20–25** pasos cuando las referencias deban mantenerse
 14. **LoRA de estilo**: Compiten con las referencias; usa una fuerza baja (~**0.5**) con el scheduler base cuando importe la fidelidad
 15. **Detalles pequeños en el encuadre**: Los logotipos, insignias y etiquetas pequeñas pueden verse poco definidos cuando ocupan solo unos pocos píxeles. Añade un primer plano de alta resolución del detalle como su propio `<Picture N>` y haz referencia a ese `<Picture N>` en el prompt de esa toma
+16. **Video de previsualización 3D**: Un blockout 3D (un layout de bajo poligonaje sin texturas) sirve como `<Video 1>` para la cámara y el bloqueo, pero H3 también puede adoptar el aspecto de las figuras. Los personajes detallados pueden salir rígidos y parecidos a los modelos 3D, así que construye el blockout con formas básicas y describe el aspecto en el prompt
 
 Guía oficial de referencias: [guía de prompt](/es/tutorials/video/minimax/minimax-h3-prompt-guide).
 

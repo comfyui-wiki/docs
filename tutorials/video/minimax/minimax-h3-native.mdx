@@ -222,6 +222,7 @@ ComfyUI/
 13. **Turbo**: Optional **4**-step Lightning LoRA (faster, weaker reference/audio). Prefer **20–25** steps when references must hold
 14. **Style LoRAs**: Compete with references; use low strength (~**0.5**) on base schedule when adherence matters
 15. **Small in-frame details**: Logos, badges, and small labels can come out poorly defined when they occupy only a few pixels. Add a high-resolution close-up of the detail as its own `<Picture N>` and reference that `<Picture N>` in the prompt for that shot
+16. **3D blockout video**: A 3D blockout (an untextured low-poly layout) works as `<Video 1>` for camera and blocking, but H3 can also pick up the figures' look. Detailed characters can come out stiff and look like the 3D models, so build the blockout from basic shapes and describe appearance in the prompt
 
 Official ref guide: [prompt guide](/tutorials/video/minimax/minimax-h3-prompt-guide).
 

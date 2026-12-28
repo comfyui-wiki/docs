@@ -2,13 +2,13 @@
 title: "MiniMax H3 in ComfyUI: Text zu Video, Bild zu Video und Referenz zu Video"
 description: "MiniMax-H3-Workflows nativ in ComfyUI: Text zu Video, Bild zu Video und Referenz zu Video als Templates, mit Guide-Verankerung und Masken."
 sidebarTitle: "Native Workflows"
-translationSourceHash: d9046926
+translationSourceHash: ade9030b
 translationFrom: tutorials/video/minimax/minimax-h3-native.mdx
 translationBlockHashes:
   "_intro": dde651e5
   "MiniMax H3 Text to Video (T2V)": 78f47079
   "MiniMax H3 Image to Video (I2V)": 1f81423d
-  "MiniMax H3 Reference to Video (R2V)": f42ec682
+  "MiniMax H3 Reference to Video (R2V)": bedc3cc7
   "MiniMax H3 Character Swap": 4381f0b2
   "Advanced workflows with the native nodes": 6d7c02bf
 ---
@@ -232,6 +232,7 @@ ComfyUI/
 13. **Turbo**: Optionales **4**-Step-Lightning-LoRA (schneller, schwächere Referenz-/Audio-Treue). Bevorzugen Sie **20–25** Schritte, wenn die Referenzen halten müssen
 14. **Style-LoRAs**: Konkurrieren mit Referenzen; verwenden Sie eine niedrige Stärke (~**0.5**) im Basis-Schedule, wenn die Treue wichtig ist
 15. **Kleine Details im Bild**: Logos, Abzeichen und kleine Beschriftungen können unscharf wirken, wenn sie nur wenige Pixel einnehmen. Fügen Sie eine hochauflösende Nahaufnahme des Details als eigenes `<Picture N>` hinzu und nennen Sie dieses `<Picture N>` im Prompt für diese Aufnahme
+16. **3D-Blockout-Video**: Ein 3D-Blockout (ein texturloses Low-Poly-Layout) eignet sich als `<Video 1>` für Kamera und Blocking, aber H3 kann auch das Aussehen der Figuren übernehmen. Detaillierte Figuren wirken dann leicht steif und behalten das Aussehen der 3D-Modelle, daher bauen Sie das Blockout aus einfachen Grundformen und beschreiben das Aussehen im Prompt
 
 Offizieller Referenz-Leitfaden: [Prompt-Leitfaden](/de/tutorials/video/minimax/minimax-h3-prompt-guide).
 
