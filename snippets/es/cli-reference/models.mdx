@@ -1,4 +1,4 @@
-{/* translationSourceHash: 2d75febf */}
+{/* translationSourceHash: 21d57e04 */}
 **Uso**:
 
 ```console
@@ -43,7 +43,9 @@ $ comfy model download [OPTIONS]
 
 * `--url TEXT`: La URL desde la que se descarga el modelo.  [requerido]
 * `--where TEXT`: `local` (predeterminado) descarga en la carpeta local de modelos de ComfyUI; `cloud` importa el modelo a tu biblioteca de modelos de Comfy Cloud, en el lado del servidor. Solo esta opción selecciona la nube: `COMFY_WHERE` y el valor predeterminado guardado no lo hacen.
-* `--type TEXT`: Con `--where cloud`: la carpeta de modelos en la que importar (por ejemplo `loras`, `checkpoints`, `vae`); `comfy model list-folders --where cloud` las enumera.
+* `--type TEXT`: La carpeta de modelos (por ejemplo `loras`, `checkpoints`, `vae`). Con `--where cloud`: la carpeta en la que importar; `comfy model list-folders --where cloud` las enumera. En local: se guarda en la carpeta que el ComfyUI en ejecución escanea para ese tipo (la biblioteca de Comfy Desktop, `extra_model_paths`); si no, en `<workspace>/models/<type>`. No se combina con `--relative-path`.
+* `--host TEXT`: Solo descarga local: el ComfyUI al que se pregunta dónde guarda `--type` (o una descarga tipada de CivitAI o Hugging Face), como `host` o `host:port`. Por defecto usa `COMFY_LOCAL_URL`, el servidor en segundo plano y luego `127.0.0.1:8188`.
+* `--port INT`: Solo descarga local: el puerto de ese ComfyUI.
 * `--relative-path TEXT`: La ruta relativa desde el espacio de trabajo actual donde instalar el modelo.
 * `--filename TEXT`: El nombre de archivo con el que se guarda el modelo.
 * `--set-civitai-api-token TEXT`: Establece el token de API de CivitAI que se usa para descargar modelos.

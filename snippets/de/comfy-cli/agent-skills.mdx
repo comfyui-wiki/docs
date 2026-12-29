@@ -1,11 +1,13 @@
-{/* translationSourceHash: c7cf8a57 */}
+{/* translationSourceHash: 3a7d9056 */}
 Installieren Sie die mitgelieferten Comfy-Agent-Skills in Claude Code, Cursor und jedes Tool, das AGENTS.md unterstützt, damit Ihr Coding-Agent die CLI direkt steuern kann:
 
 ```bash
 comfy skills install
-comfy skills list      # comfy, comfy-fragments, comfy-debug, comfy-relay, comfy-director
+comfy skills list      # comfy, comfy-debug, comfy-relay, comfy-director, comfy-build, comfy-deploy, comfy-custom-nodes, comfy-run-on-cloud
 comfy skills status    # was wo installiert ist
 ```
+
+In einer `AGENTS.md`-Datei schreibt `comfy skills install` nur den Skill `comfy`; Claude Code und Cursor erhalten den vollständigen Satz.
 
 <Note>
   Dabei handelt es sich um **mitgelieferte CLI-Skills**, die durch `comfy skills install` installiert werden. Sie sind getrennt vom [Comfy Skills](https://github.com/Comfy-Org/comfy-skills/)-Repository, das das **comfy-cloud**-Plugin für Claude Code für [Comfy Cloud MCP](/de/agent-tools/mcp) beherbergt.

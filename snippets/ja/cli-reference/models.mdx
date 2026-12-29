@@ -1,4 +1,4 @@
-{/* translationSourceHash: 2d75febf */}
+{/* translationSourceHash: 21d57e04 */}
 **使用方法**:
 
 ```console
@@ -43,7 +43,9 @@ $ comfy model download [OPTIONS]
 
 * `--url TEXT`: モデルのダウンロード元 URL。  [必須]
 * `--where TEXT`: `local`（既定）はローカルの ComfyUI モデルフォルダーにダウンロードします。`cloud` はサーバー側でモデルを Comfy Cloud のモデルライブラリにインポートします。クラウドが選ばれるのはこのフラグのみで、`COMFY_WHERE` や保存済みのデフォルトでは選ばれません。
-* `--type TEXT`: `--where cloud` と併用：インポート先のモデルフォルダー（例：`loras`、`checkpoints`、`vae`）。一覧は `comfy model list-folders --where cloud` で確認できます。
+* `--type TEXT`: モデルフォルダー（例：`loras`、`checkpoints`、`vae`）。`--where cloud` と併用：インポート先のフォルダー。一覧は `comfy model list-folders --where cloud` で確認できます。ローカル：実行中の ComfyUI がそのタイプにスキャンするフォルダー（Comfy Desktop のライブラリ、`extra_model_paths`）、なければ `<workspace>/models/<type>` に保存します。`--relative-path` とは併用できません。
+* `--host TEXT`: ローカルダウンロードのみ：`--type`（またはタイプ指定された CivitAI / Hugging Face ダウンロード）の保存先を尋ねる ComfyUI。`host` または `host:port` で指定します。既定では `COMFY_LOCAL_URL`、バックグラウンドサーバー、`127.0.0.1:8188` の順に使用します。
+* `--port INT`: ローカルダウンロードのみ：その ComfyUI のポート。
 * `--relative-path TEXT`: モデルをインストールする、現在のワークスペースからの相対パス。
 * `--filename TEXT`: モデルの保存に使用するファイル名。
 * `--set-civitai-api-token TEXT`: モデルのダウンロードに使用する CivitAI API トークンを設定します。

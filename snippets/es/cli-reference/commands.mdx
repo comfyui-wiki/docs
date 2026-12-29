@@ -1,4 +1,4 @@
-{/* translationSourceHash: 235cc17b */}
+{/* translationSourceHash: 10be4504 */}
 **Uso**:
 
 ```console
@@ -65,6 +65,7 @@ Comandos de nivel superior. `comfy generate`, `comfy node` y `comfy model` tiene
 * `jobs`: Listar, inspeccionar y observar en vivo los prompts de ComfyUI.
 * `build`: Empaquetar un entorno local de ComfyUI en una compilación sin servidor.
 * `deploy`: Crear y gestionar implementaciones sin servidor.
+* `storage`: Almacenamiento de Comfy: credenciales de demonios, ubicaciones de almacenamiento y sus concesiones.
 * `project`: Convenciones del proyecto: inicialización y estado.
 * `assets`: Enviar los recursos del proyecto al destino de ejecución (local o cloud) y rastrearlos en el archivo de bloqueo.
 * `agent`: El agente local de comfy: a qué puede acceder y cómo permitirle acceder a más.
@@ -542,7 +543,7 @@ $ comfy nodes [OPTIONS] COMMAND [ARGS]...
 
 * `ls`: Lista las clases de nodos.
 * `show`: Muestra el esquema completo de una clase de nodo: entradas, salidas, valores predeterminados, restricciones.
-* `search`: Busca clases de nodos por nombre, nombre para mostrar, categoría o descripción (sin distinguir mayúsculas y minúsculas, sin depender del orden de las palabras; si no hay coincidencias, recurre a nombres parecidos).
+* `search`: Busca clases de nodos por nombre, nombre para mostrar, categoría o descripción (sin distinguir mayúsculas y minúsculas, sin depender del orden de las palabras; recurre primero a coincidencias parciales y luego a nombres parecidos).
 * `upstream`: Lista los nodos cuyas salidas pueden alimentar las entradas de conexión de `<name>`.
 * `downstream`: Lista los nodos que aceptan cualquiera de los tipos de salida de `<name>`.
 * `path`: Rutas enrutadas de un tipo a otro (p. ej. MODEL -> IMAGE).
@@ -908,6 +909,48 @@ $ comfy deploy [OPTIONS] COMMAND [ARGS]...
 * `history`: Listar las releases que ejecutó un despliegue, más recientes primero, con lo que las movió.
 * `refs`: Inspeccionar los catálogos de referencia de despliegues.
 * `models`: Agregar archivos de modelos directamente a un despliegue, listarlos y quitarlos.
+
+### `storage` {#cli-storage}
+Almacenamiento de Comfy: credenciales de demonios, ubicaciones de almacenamiento y sus concesiones.
+
+**Uso**:
+
+```console
+$ comfy storage [OPTIONS] COMMAND [ARGS]...
+```
+
+**Opciones**:
+
+* `--help`: Muestra este mensaje y sale.
+
+**Comandos**:
+
+* `daemon-credential`: Emite, enumera y revoca las credenciales con las que los demonios de almacenamiento de Comfy consultan Asset Manager.
+* `location`: Enumera, muestra, prueba, registra y elimina las ubicaciones de almacenamiento que sirven los demonios de almacenamiento de Comfy.
+* `grant`: Ofrece una ubicación de almacenamiento a un espacio de trabajo o a una persona, acepta una oferta, muestra una concesión y la revoca.
+
+Estos comandos gestionan el propio almacenamiento de Comfy en Asset Manager y se autentican con `comfy cloud login` o `COMFY_CLOUD_AUTH_TOKEN`. Hasta que producción sirva Asset Manager, apunta `COMFY_ASSET_MANAGER_URL` al punto de acceso de Asset Manager.
+
+Subcomandos de `daemon-credential`:
+
+* `issue`: Emite una credencial. Su secreto se muestra una sola vez; `--secret-file PATH` lo escribe en un archivo nuevo legible solo por ti en lugar de imprimirlo. Se rechaza un archivo existente.
+* `ls`: Enumera las credenciales, de la más reciente a la más antigua, incluidas las revocadas.
+* `revoke CREDENTIAL_ID`: Revoca una credencial. Se detienen todos los demonios de almacenamiento que la usan. `--yes` / `-y` omite la confirmación.
+
+Subcomandos de `location`:
+
+* `ls`: Enumera las ubicaciones de almacenamiento, de la más reciente a la más antigua, en todos los estados.
+* `show LOCATION_ID`: Muestra una ubicación de almacenamiento, en cualquier estado.
+* `test LOCATION_ID`: Pide a un demonio de almacenamiento que escriba, lea y elimine un objeto allí. Espera hasta 30 segundos; sale con código 1 si la prueba no tiene éxito.
+* `register LOCATION_ID --bucket BUCKET`: Registra un bucket de Google Cloud Storage como ubicación de almacenamiento, pendiente hasta que pase una prueba. Imprime el comando `gcloud` que añade el enlace de IAM; nunca lo ejecuta.
+* `remove LOCATION_ID`: Elimina una ubicación que nada usa. La eliminación es definitiva. `--yes` / `-y` omite la confirmación.
+
+Subcomandos de `grant`:
+
+* `offer LOCATION_ID --scope SCOPE`: Ofrece una ubicación de almacenamiento a un espacio de trabajo o a una persona. `SCOPE` es `workspace:<id>` o `user:<id>@workspace:<id>`.
+* `accept GRANT_ID`: Acepta una concesión como la persona a la que va dirigida.
+* `show GRANT_ID`: Muestra una concesión, en cualquier estado.
+* `revoke GRANT_ID`: Revoca una concesión. Lee primero la concesión y nombra la ubicación y el alcance que termina. `--yes` / `-y` omite la confirmación.
 
 ### `project` {#cli-project}
 Convenciones de proyecto: init y status.

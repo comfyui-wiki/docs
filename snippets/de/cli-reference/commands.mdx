@@ -1,4 +1,4 @@
-{/* translationSourceHash: 235cc17b */}
+{/* translationSourceHash: 10be4504 */}
 **Verwendung**:
 
 ```console
@@ -65,6 +65,7 @@ Befehle auf oberster Ebene. `comfy generate`, `comfy node` und `comfy model` hab
 * `jobs`: ComfyUI-Prompts auflisten, prüfen und live verfolgen.
 * `build`: Eine lokale ComfyUI-Umgebung in einen serverlosen Build verpacken.
 * `deploy`: Serverlose Deployments erstellen und verwalten.
+* `storage`: Der Speicher von Comfy: Daemon-Anmeldedaten, Speicherorte und ihre Grants.
 * `project`: Projektkonventionen: init und status.
 * `assets`: Projekt-Assets an das Ausführungsziel (lokal oder Cloud) übertragen und im Lock verfolgen.
 * `agent`: Der lokale comfy-Agent: worauf er zugreifen darf und wie Sie ihm mehr Zugriff geben.
@@ -542,7 +543,7 @@ $ comfy nodes [OPTIONS] COMMAND [ARGS]...
 
 * `ls`: Node-Klassen auflisten.
 * `show`: Das vollständige Schema für eine Node-Klasse anzeigen: Eingänge, Ausgänge, Standardwerte, Einschränkungen.
-* `search`: Node-Klassen nach Name, Anzeigename, Kategorie oder Beschreibung durchsuchen (Groß-/Kleinschreibung egal, unabhängig von der Wortreihenfolge; greift ersatzweise auf ähnliche Namen zurück).
+* `search`: Node-Klassen nach Name, Anzeigename, Kategorie oder Beschreibung durchsuchen (Groß-/Kleinschreibung egal, unabhängig von der Wortreihenfolge; greift zuerst auf Teilübereinstimmungen, dann auf ähnliche Namen zurück).
 * `upstream`: Nodes auflisten, deren Ausgänge in die Verbindungseingänge von `<name>` fließen können.
 * `downstream`: Nodes auflisten, die einen der Ausgabetypen von `<name>` akzeptieren.
 * `path`: Geroutete Pfade von einem Typ zu einem anderen (z. B. MODEL -> IMAGE).
@@ -908,6 +909,48 @@ $ comfy deploy [OPTIONS] COMMAND [ARGS]...
 * `history`: Die Releases auflisten, die ein Deployment ausgeführt hat, neueste zuerst, samt dem, was es jeweils bewegt hat.
 * `refs`: Deployment-Referenzkataloge prüfen.
 * `models`: Modelldateien direkt zu einem Deployment hinzufügen, auflisten und entfernen.
+
+### `storage` {#cli-storage}
+Der Speicher von Comfy: Daemon-Anmeldedaten, Speicherorte und ihre Grants.
+
+**Verwendung**:
+
+```console
+$ comfy storage [OPTIONS] COMMAND [ARGS]...
+```
+
+**Optionen**:
+
+* `--help`: Diese Meldung anzeigen und beenden.
+
+**Befehle**:
+
+* `daemon-credential`: Anmeldedaten ausstellen, auflisten und widerrufen, mit denen Comfys Speicher-Daemons Asset Manager abfragen.
+* `location`: Speicherorte, die Comfys Speicher-Daemons bedienen, auflisten, anzeigen, testen, registrieren und entfernen.
+* `grant`: Einen Speicherort einem Workspace oder einer Person anbieten, ein Angebot annehmen, einen Grant anzeigen und widerrufen.
+
+Diese Befehle verwalten Comfys eigenen Asset-Manager-Speicher und melden sich mit `comfy cloud login` oder `COMFY_CLOUD_AUTH_TOKEN` an. Solange die Produktion Asset Manager nicht bedient, richten Sie `COMFY_ASSET_MANAGER_URL` auf den Asset-Manager-Endpunkt.
+
+Unterbefehle von `daemon-credential`:
+
+* `issue`: Stellt Anmeldedaten aus. Das Geheimnis wird einmal angezeigt; `--secret-file PATH` schreibt es in eine neue, nur für Sie lesbare Datei, statt es auszugeben. Eine bestehende Datei wird abgelehnt.
+* `ls`: Listet Anmeldedaten auf, neueste zuerst, widerrufene eingeschlossen.
+* `revoke CREDENTIAL_ID`: Widerruft Anmeldedaten. Jeder Speicher-Daemon, der sie hält, stoppt. `--yes` / `-y` überspringt die Rückfrage.
+
+Unterbefehle von `location`:
+
+* `ls`: Listet Speicherorte auf, neueste zuerst, in jedem Zustand.
+* `show LOCATION_ID`: Zeigt einen Speicherort, in jedem Zustand.
+* `test LOCATION_ID`: Lässt einen Speicher-Daemon dort ein Objekt schreiben, lesen und löschen. Wartet bis zu 30 Sekunden; beendet mit Code 1, wenn der Test nicht erfolgreich ist.
+* `register LOCATION_ID --bucket BUCKET`: Registriert einen Google-Cloud-Storage-Bucket als Speicherort, ausstehend bis ein Test besteht. Gibt den `gcloud`-Befehl aus, der die IAM-Bindung hinzufügt; führt ihn nie aus.
+* `remove LOCATION_ID`: Entfernt einen Ort, den nichts nutzt. Die Entfernung ist endgültig. `--yes` / `-y` überspringt die Rückfrage.
+
+Unterbefehle von `grant`:
+
+* `offer LOCATION_ID --scope SCOPE`: Bietet einen Speicherort einem Workspace oder einer Person an. `SCOPE` ist `workspace:<id>` oder `user:<id>@workspace:<id>`.
+* `accept GRANT_ID`: Nimmt einen Grant als die Person an, für die er bestimmt ist.
+* `show GRANT_ID`: Zeigt einen Grant, in jedem Zustand.
+* `revoke GRANT_ID`: Widerruft einen Grant. Liest zuerst den Grant und nennt den Ort und den Scope, den er beendet. `--yes` / `-y` überspringt die Rückfrage.
 
 ### `project` {#cli-project}
 Projektkonventionen: init und status.

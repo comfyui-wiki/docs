@@ -64,6 +64,7 @@ Top-level commands. `comfy generate`, `comfy node` and `comfy model` have their 
 * `jobs`: List, inspect, and live-watch ComfyUI prompts.
 * `build`: Package a local ComfyUI environment into a serverless build.
 * `deploy`: Create and manage serverless deployments.
+* `storage`: Comfy's storage: daemon credentials, storage locations and their grants.
 * `project`: Project conventions: init and status.
 * `assets`: Push project assets to the run target (local or cloud) and track them in the lock.
 * `agent`: The local comfy agent: what it may reach, and how to let it reach more.
@@ -541,7 +542,7 @@ $ comfy nodes [OPTIONS] COMMAND [ARGS]...
 
 * `ls`: List node classes.
 * `show`: Show the full schema for one node class: inputs, outputs, defaults, constraints.
-* `search`: Search node classes by name, display name, category, or description (case-insensitive, word-order-independent; falls back to close-name matches).
+* `search`: Search node classes by name, display name, category, or description (case-insensitive, word-order-independent; falls back to partial, then close-name matches).
 * `upstream`: List nodes whose outputs can feed into `<name>`'s link inputs.
 * `downstream`: List nodes that accept any of `<name>`'s output types.
 * `path`: Routed paths from one type to another (e.g. MODEL -> IMAGE).
@@ -907,6 +908,48 @@ $ comfy deploy [OPTIONS] COMMAND [ARGS]...
 * `history`: List the releases a deployment ran, newest first, with what moved it.
 * `refs`: Inspect deployment reference catalogs.
 * `models`: Add model files straight to a deployment, list them, remove them.
+
+### `storage` {#cli-storage}
+Comfy's storage: daemon credentials, storage locations and their grants.
+
+**Usage**:
+
+```console
+$ comfy storage [OPTIONS] COMMAND [ARGS]...
+```
+
+**Options**:
+
+* `--help`: Show this message and exit.
+
+**Commands**:
+
+* `daemon-credential`: Issue, list and revoke the credentials Comfy's storage daemons poll Asset Manager with.
+* `location`: List, show, test, register and remove the storage locations Comfy's storage daemons serve.
+* `grant`: Offer a storage location to a workspace or a person, accept an offer, show a grant and revoke it.
+
+These commands manage Comfy's own Asset Manager storage and sign in with `comfy cloud login` or `COMFY_CLOUD_AUTH_TOKEN`. Until production serves Asset Manager, point `COMFY_ASSET_MANAGER_URL` at the Asset Manager endpoint.
+
+`daemon-credential` subcommands:
+
+* `issue`: Issue a credential. Its secret is shown once; `--secret-file PATH` writes it to a new file readable only by you instead of printing it. An existing file is refused.
+* `ls`: List credentials, newest first, revoked ones included.
+* `revoke CREDENTIAL_ID`: Revoke a credential. Every storage daemon holding it stops. `--yes` / `-y` skips the confirmation prompt.
+
+`location` subcommands:
+
+* `ls`: List storage locations, newest first, in every state.
+* `show LOCATION_ID`: Show one storage location, in any state.
+* `test LOCATION_ID`: Have a storage daemon write, read and delete one object there. Waits up to 30 seconds; exits 1 unless the test succeeded.
+* `register LOCATION_ID --bucket BUCKET`: Register a Google Cloud Storage bucket as a storage location, pending until a test passes. Prints the `gcloud` command that adds the IAM binding; it never runs it.
+* `remove LOCATION_ID`: Remove a location nothing uses. Removal is final. `--yes` / `-y` skips the confirmation prompt.
+
+`grant` subcommands:
+
+* `offer LOCATION_ID --scope SCOPE`: Offer a storage location to a workspace or a person. `SCOPE` is `workspace:<id>` or `user:<id>@workspace:<id>`.
+* `accept GRANT_ID`: Accept a grant as the person it is for.
+* `show GRANT_ID`: Show one grant, in any state.
+* `revoke GRANT_ID`: Revoke a grant. Reads the grant first and names the location and scope it ends. `--yes` / `-y` skips the confirmation prompt.
 
 ### `project` {#cli-project}
 Project conventions: init and status.
