@@ -2,7 +2,7 @@
 title: "Hy3D 3.6: ComfyUI でテキスト・画像・マルチビューから 3D を生成"
 description: "ComfyUI の Tencent Hy3D 3.6 パートナーノードを使って、テキスト、1枚の画像、または最大4つのビューから、PBR マップと 8K テクスチャを備えたテクスチャ付き 3D モデルを生成します。"
 sidebarTitle: "Hy3D 3.6"
-translationSourceHash: 846579db
+translationSourceHash: 3ea2a4cb
 translationFrom: tutorials/partner-nodes/hy3d/hy3d-3-6.mdx
 translationBlockHashes:
   "_intro": 7687c20b
@@ -10,6 +10,7 @@ translationBlockHashes:
   "Hy3D 3.6: Image to Model {#api_hunyuan3d_3_6_image_to_model}": 74b64936
   "Hy3D 3.6: Multiview to Model {#api_hunyuan3d_3_6_multiview_to_model}": ee5522e3
   "What to know": eca88870
+  "Hy3D Polygen Mesh 3.0 {#hy3d-polygen-mesh-3-0}": 00f960f1
 ---
 import ReqHint from "/snippets/ja/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/ja/tutorials/update-reminder.mdx";
@@ -94,3 +95,13 @@ Hy3D 3.6 は Tencent の 3D 生成モデルで、ComfyUI ではパートナー�
 - **テクスチャあり/なし**: `generate_type` を `Normal` に設定すると、テクスチャ付きのメッシュが返ります。`Geometry` はテクスチャなしの GLB を返し、実行が速くなります。
 - **テクスチャオプション**: `Normal` の場合、`texture_resolution` で 2k、4k、8k を指定します。`pbr` を有効にすると、メタル、ラフネス、ノーマルマップも返ります。`bake_lighting` はシェーディングをテクスチャに焼き込みます。別の 3D アプリでモデルに正しくライティングが当たるよう、オフのままにしてください。
 - **面数**: `face_count` は 1000 から 2,000,000 までのおおよその目標値です。結果は指定した数と異なる場合があります。
+
+## Hy3D Polygen Mesh 3.0 {#hy3d-polygen-mesh-3-0}
+
+**Hy3D Polygen Mesh 3.0** は、指定したポリゴン数でクリーンなトポロジーの 3D モデルを再構築します。2027-01-04 に停止する Smart Topology の後継です。ワークフローテンプレートはありません。`partner/3d/Tencent` カテゴリからノードを追加してください。
+
+- **入力**: GLB、OBJ、または FBX（最大 2,000,000 面、150 MB）
+- **出力**: GLB、OBJ、FBX。テクスチャ、UV、リグは保持されません
+- **`polygon_type`**: `triangle` または `quadrilateral`。四角形を含むのは OBJ と FBX の出力のみで、GLB 出力は常に三角形です
+- **`face_count`**: 100 から 60,000 三角形までの近似目標値。四角形は 2 三角形として数えます
+- **`keep_size`**（既定でオン）: 入力モデルのサイズと位置を保持します。オフにすると約 1 単位に拡大縮小して地面に置きます。オンにすると FBX ファイルの単位は無視されるため、センチメートル単位のモデルは 100 倍の大きさになります

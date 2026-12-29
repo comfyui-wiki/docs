@@ -2,7 +2,7 @@
 title: "Hy3D 3.6 in ComfyUI: Text, Bild und Multiview zu 3D"
 description: "3D-Modelle mit PBR-Maps und 8K-Texturen aus Text, einem Bild oder bis zu vier Ansichten erzeugen, mit den Tencent Hy3D 3.6 Partner-Nodes in ComfyUI."
 sidebarTitle: "Hy3D 3.6"
-translationSourceHash: 846579db
+translationSourceHash: 3ea2a4cb
 translationFrom: tutorials/partner-nodes/hy3d/hy3d-3-6.mdx
 translationBlockHashes:
   "_intro": 7687c20b
@@ -10,6 +10,7 @@ translationBlockHashes:
   "Hy3D 3.6: Image to Model {#api_hunyuan3d_3_6_image_to_model}": 74b64936
   "Hy3D 3.6: Multiview to Model {#api_hunyuan3d_3_6_multiview_to_model}": ee5522e3
   "What to know": eca88870
+  "Hy3D Polygen Mesh 3.0 {#hy3d-polygen-mesh-3-0}": 00f960f1
 ---
 import ReqHint from "/snippets/de/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/de/tutorials/update-reminder.mdx";
@@ -94,3 +95,13 @@ Vier Ansichten desselben Objekts ergeben die vollständigste Form, einschließli
 - **Mit Textur oder ohne**: `generate_type` auf `Normal` liefert ein texturiertes Mesh. `Geometry` liefert ein untexturiertes GLB und läuft schneller.
 - **Texturoptionen**: Mit `Normal` legt `texture_resolution` 2k, 4k oder 8k fest. `pbr` liefert zusätzlich Metal-, Rauheits- und Normal-Maps. `bake_lighting` brennt die Beleuchtung in die Textur ein; lassen Sie es deaktiviert, damit das Modell in einer anderen 3D-App korrekt neu beleuchtet wird.
 - **Flächenanzahl**: `face_count` ist ein ungefähres Ziel von 1000 bis 2.000.000. Das Ergebnis kann von der eingestellten Zahl abweichen.
+
+## Hy3D Polygen Mesh 3.0 {#hy3d-polygen-mesh-3-0}
+
+**Hy3D Polygen Mesh 3.0** baut ein 3D-Modell mit sauberer Topologie und einer Polygonzahl Ihrer Wahl neu auf. Es ersetzt Smart Topology, das am 2027-01-04 abgeschaltet wird. Es gibt keine Workflow-Vorlage; fügen Sie den Node aus der Kategorie `partner/3d/Tencent` hinzu.
+
+- **Eingabe**: GLB, OBJ oder FBX, bis zu 2.000.000 Flächen und 150 MB
+- **Ausgaben**: GLB, OBJ und FBX. Texturen, UVs und Rigging bleiben nicht erhalten
+- **`polygon_type`**: `triangle` oder `quadrilateral`. Nur die Ausgaben OBJ und FBX enthalten Quads; die GLB-Ausgabe besteht immer aus Dreiecken
+- **`face_count`**: ein ungefähres Ziel von 100 bis 60.000 Dreiecken. Ein Quad zählt als zwei
+- **`keep_size`** (standardmäßig an): behält Größe und Position des Eingabemodells. Ausgeschaltet wird das Modell auf etwa 1 Einheit skaliert und auf den Boden gesetzt. Eingeschaltet wird die Einheit einer FBX-Datei ignoriert, ein Modell in Zentimetern kommt also 100-mal größer heraus
