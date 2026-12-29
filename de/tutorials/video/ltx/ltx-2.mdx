@@ -2,7 +2,7 @@
 title: "LTX-2 in ComfyUI: Synchronisierte Audio-Video-Workflows"
 sidebarTitle: "LTX-2.0"
 description: "Mit LTX-2 in ComfyUI synchron Video und Audio erzeugen: Text zu Video, Bild zu Video, Video-zu-Video, Keyframe-Interpolation und 2x-Upscaler."
-translationSourceHash: 47d47f7b
+translationSourceHash: 0200fb70
 translationFrom: tutorials/video/ltx/ltx-2.mdx
 translationBlockHashes:
   "_intro": 200008b9
@@ -10,7 +10,7 @@ translationBlockHashes:
   "Model checkpoints": 5ebb1371
   "Getting started": f4d654f6
   "Workflows": 39f6cbc1
-  "Temporal upscaling": f527c644
+  "Temporal upscaling": 642f3300
   "Prompting tips": fd6195b0
   "Resources": a5eb906f
 ---
@@ -207,7 +207,7 @@ Laden Sie [ltx-2-temporal-upscaler-x2-1.0.safetensors](https://huggingface.co/Li
 
 Der zeitliche Pass läuft mit der doppelten Bildrate des Clips. Fügen Sie einen `LTXVConditioning`-Node mit 48 fps für einen 24-fps-Clip an die positive und negative Konditionierung des zeitlichen Passes hinzu und stellen Sie die Videoausgabe auf 48 fps. Dann decken die verdoppelten Bilder die gleiche Dauer ab, und das Audio aus dem ersten Pass behält seine Länge.
 
-Führen Sie den Pass auf dem fertigen Clip nach der Generierung aus: doppelt so viele Bilder direkt zu sampeln dauert viel länger. Lassen Sie jedes zweite Bild weg, um zur ursprünglichen Bildrate zurückzukehren. Für 4x wiederholen Sie den ganzen Pass; zwei zeitliche Upscaler in einer Stufe hintereinander liefern schlechtere Ergebnisse als getrennte Pässe.
+Führen Sie den Pass auf dem fertigen Clip nach der Generierung aus: doppelt so viele Bilder direkt zu sampeln dauert viel länger. Lassen Sie jedes zweite Bild weg und stellen Sie die Videoausgabe wieder auf die ursprüngliche Bildrate ein. Für 4x wiederholen Sie den ganzen Pass; zwei zeitliche Upscaler in einer Stufe hintereinander liefern schlechtere Ergebnisse als getrennte Pässe.
 
 ## Prompting-Tipps
 

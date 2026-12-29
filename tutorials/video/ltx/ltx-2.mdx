@@ -197,7 +197,7 @@ Download [ltx-2-temporal-upscaler-x2-1.0.safetensors](https://huggingface.co/Lig
 
 The temporal pass runs at twice the clip's frame rate. Add an `LTXVConditioning` node at 48 fps for a 24 fps clip on the positive and negative conditioning of the temporal pass, and set the video output to 48 fps. The doubled frames then cover the same duration, and the audio from the first pass keeps its length.
 
-Run the pass on the finished clip, after generation: sampling twice the frames directly takes much longer. Drop every other frame to return to the original frame rate. For 4x, repeat the whole pass; two temporal upsamplers chained in one stage give worse results than separate passes.
+Run the pass on the finished clip, after generation: sampling twice the frames directly takes much longer. Drop every other frame and set the video output fps back to the original frame rate. For 4x, repeat the whole pass; two temporal upsamplers chained in one stage give worse results than separate passes.
 
 ## Prompting tips
 

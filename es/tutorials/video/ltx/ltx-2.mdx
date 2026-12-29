@@ -2,7 +2,7 @@
 title: "LTX-2 en ComfyUI: flujos de trabajo de audio y video sincronizados"
 sidebarTitle: "LTX-2.0"
 description: "Genera video y audio sincronizados en ComfyUI con LTX-2: texto a video, imagen a video, control video a video, interpolación de keyframes y upscalers 2x."
-translationSourceHash: 47d47f7b
+translationSourceHash: 0200fb70
 translationFrom: tutorials/video/ltx/ltx-2.mdx
 translationBlockHashes:
   "_intro": 200008b9
@@ -10,7 +10,7 @@ translationBlockHashes:
   "Model checkpoints": 5ebb1371
   "Getting started": f4d654f6
   "Workflows": 39f6cbc1
-  "Temporal upscaling": f527c644
+  "Temporal upscaling": 642f3300
   "Prompting tips": fd6195b0
   "Resources": a5eb906f
 ---
@@ -207,7 +207,7 @@ Descarga [ltx-2-temporal-upscaler-x2-1.0.safetensors](https://huggingface.co/Lig
 
 La pasada temporal se ejecuta al doble de la tasa de fotogramas del clip. Añade un nodo `LTXVConditioning` a 48 fps para un clip de 24 fps en el condicionamiento positivo y negativo de la pasada temporal, y ajusta la salida de vídeo a 48 fps. Así los fotogramas duplicados cubren la misma duración y el audio de la primera pasada conserva su longitud.
 
-Ejecuta la pasada sobre el clip terminado, después de la generación: muestrear el doble de fotogramas directamente tarda mucho más. Descarta un fotograma de cada dos para volver a la tasa original. Para 4x, repite la pasada completa; encadenar dos upscalers temporales en una misma etapa da peores resultados que mantener las pasadas separadas.
+Ejecuta la pasada sobre el clip terminado, después de la generación: muestrear el doble de fotogramas directamente tarda mucho más. Descarta un fotograma de cada dos y vuelve a ajustar la salida de vídeo a la tasa de fotogramas original. Para 4x, repite la pasada completa; encadenar dos upscalers temporales en una misma etapa da peores resultados que mantener las pasadas separadas.
 
 ## Consejos para escribir prompts
 

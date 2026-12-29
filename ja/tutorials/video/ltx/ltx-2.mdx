@@ -2,7 +2,7 @@
 title: "LTX-2: ComfyUI での音声・映像同時生成ワークフロー"
 sidebarTitle: "LTX-2.0"
 description: "ComfyUI で LTX-2 を使い、テキスト・画像・動画から音声と映像を同時に生成するワークフローを解説します。キーフレーム補間と 2 倍アップスケーラーにも対応。"
-translationSourceHash: 47d47f7b
+translationSourceHash: 0200fb70
 translationFrom: tutorials/video/ltx/ltx-2.mdx
 translationBlockHashes:
   "_intro": 200008b9
@@ -10,7 +10,7 @@ translationBlockHashes:
   "Model checkpoints": 5ebb1371
   "Getting started": f4d654f6
   "Workflows": 39f6cbc1
-  "Temporal upscaling": f527c644
+  "Temporal upscaling": 642f3300
   "Prompting tips": fd6195b0
   "Resources": a5eb906f
 ---
@@ -208,7 +208,7 @@ LTX-2 テンプレートは最後に出力解像度を 2 倍にする空間ア�
 
 時間パスはクリップのフレームレートの 2 倍で実行します。24 fps のクリップなら 48 fps にした `LTXVConditioning` ノードを時間パスのポジティブとネガティブのコンディショニングに追加し、ビデオ出力も 48 fps に設定します。これで 2 倍になったフレームが同じ長さをカバーし、最初のパスで生成したオーディオの長さも変わりません。
 
-このパスは生成後の完成したクリップに対して実行します。2 倍のフレーム数を直接サンプリングするよりはるかに速いです。1 フレームおきに間引くと元のフレームレートに戻せます。4 倍にするにはパス全体を繰り返します。1 つのステージ内で時間アップスケーラーを 2 つ連結すると、別々のパスに分けるより結果が悪くなります。
+このパスは生成後の完成したクリップに対して実行します。2 倍のフレーム数を直接サンプリングするよりはるかに速いです。1 フレームおきに間引いたうえで、ビデオ出力も元のフレームレートに戻します。4 倍にするにはパス全体を繰り返します。1 つのステージ内で時間アップスケーラーを 2 つ連結すると、別々のパスに分けるより結果が悪くなります。
 
 ## プロンプトのヒント
 
