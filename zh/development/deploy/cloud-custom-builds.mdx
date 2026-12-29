@@ -3,12 +3,12 @@ title: "向 Comfy Cloud 添加自定义构建"
 sidebarTitle: "自定义构建"
 description: "在 Comfy Cloud 上使用你自己的自定义节点运行工作流：创建构建、从编辑器中运行其部署、上传 LoRA，并删除部署。"
 icon: "puzzle-piece"
-translationSourceHash: 32a72ce2
+translationSourceHash: a3495009
 translationFrom: development/deploy/cloud-custom-builds.mdx
 translationBlockHashes:
   "_intro": e3391d5a
-  "Create a Build from your Workflow": b1e881b7
-  "Add your own LoRA or model": a02d3811
+  "Create a Build from your Workflow": 6f7b1d4f
+  "Add your own LoRA or model": 94b3f557
   "Stop or delete your deployment": c6996c1e
   "Next steps": 8e7e9a10
 ---
@@ -47,10 +47,10 @@ translationBlockHashes:
     <Tip>
       如需不通过对话框创建 Build，请点击 **运行** 左侧的云端菜单。默认情况下，它被设为 **Comfy Cloud**。
 
-      - 如果你的工作区还没有任何部署，选择 **创建自定义部署**，然后点击 **在平台上创建**。
-      - 如果已有部署，选择 **管理部署**。
+      - 如果你的工作区还没有任何部署，选择 **创建自定义构建**，然后点击 **在平台上创建**。
+      - 如果已有部署，选择 **管理构建版本**。
 
-    ![运行按钮旁打开的运行菜单，其中已勾选 Comfy Cloud，显示消息“此工作区还没有任何部署”，下方是创建自定义部署](/images/development/deploy/run-on.png)
+    ![运行按钮旁打开的运行菜单，其中已勾选 Comfy Cloud，显示消息“此工作区还没有任何部署”，下方是创建自定义构建](/images/development/deploy/run-on.png)
     </Tip>
   </Step>
   <Step title="开始一个新的 Build">
@@ -148,7 +148,7 @@ translationBlockHashes:
 
 <Tabs>
   <Tab title="云编辑器">
-    1. 在**左侧边栏**中，点击**模型库**。
+    1. 在**左侧边栏**中，点击**模型**。
        - 在 **Comfy Cloud** 上，点击**导入**。
        - 在部署上，点击 **+**（向此部署添加模型）。对话框默认写入该部署；切换到工作区库可得到 Comfy Cloud 也能运行的副本。
     2. 点击**选择文件**，或将 `.safetensors` 文件拖入对话框。
@@ -201,7 +201,7 @@ translationBlockHashes:
 
 ### 更改或删除模型库中的模型
 
-当在**运行于**下选择部署时，**模型库**只列出构建中的模型以及添加到该部署的模型。要更改或删除你上传的模型，请先[切换回 Comfy Cloud](#部署并运行你的工作流)，然后在**左侧边栏**中点击**模型库**。
+当在**运行于**下选择部署时，**模型库**只列出构建中的模型以及添加到该部署的模型。要更改或删除你上传的模型，请先[切换回 Comfy Cloud](#部署并运行你的工作流)，然后在**左侧边栏**中点击**模型**。
 
 要更改模型类型：
 

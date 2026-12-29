@@ -3,12 +3,12 @@ title: "Benutzerdefinierte Builds zu Comfy Cloud hinzufügen"
 sidebarTitle: "Benutzerdefinierte Builds"
 description: "Führen Sie einen Workflow mit eigenen Custom Nodes auf Comfy Cloud aus: Build erstellen, Deployment im Editor ausführen, LoRA hochladen und Deployment löschen."
 icon: "puzzle-piece"
-translationSourceHash: 32a72ce2
+translationSourceHash: a3495009
 translationFrom: development/deploy/cloud-custom-builds.mdx
 translationBlockHashes:
   "_intro": e3391d5a
-  "Create a Build from your Workflow": b1e881b7
-  "Add your own LoRA or model": a02d3811
+  "Create a Build from your Workflow": 6f7b1d4f
+  "Add your own LoRA or model": 94b3f557
   "Stop or delete your deployment": c6996c1e
   "Next steps": 8e7e9a10
 ---
@@ -48,10 +48,10 @@ Wenn Ihr Workflow Custom Nodes verwendet, die Comfy Cloud nicht unterstützt, ze
     <Tip>
       Um einen Build ohne den Dialog zu erstellen, klicken Sie auf das Cloud-Menü links von **Run**. Standardmäßig ist es auf **Comfy Cloud** eingestellt.
 
-      - Wenn Ihr Workspace noch keine Deployments hat, wählen Sie **Benutzerdefiniertes Deployment erstellen** und klicken Sie dann auf **Auf der Platform erstellen**.
-      - Wenn bereits Deployments vorhanden sind, wählen Sie **Deployments verwalten**.
+      - Wenn Ihr Workspace noch keine Deployments hat, wählen Sie **Eigenen Build erstellen** und klicken Sie dann auf **Auf der Platform erstellen**.
+      - Wenn bereits Deployments vorhanden sind, wählen Sie **Builds verwalten**.
 
-      ![Das Menü Run on geöffnet neben der Schaltfläche Run, mit aktiviertem Comfy Cloud, der Meldung This workspace has no deployments yet und Create a custom deployment darunter](/images/development/deploy/run-on.png)
+      ![Das Menü Run on geöffnet neben der Schaltfläche Run, mit aktiviertem Comfy Cloud, der Meldung This workspace has no deployments yet und Create a custom build darunter](/images/development/deploy/run-on.png)
     </Tip>
   </Step>
   <Step title="Neuen Build starten">
@@ -149,7 +149,7 @@ Sie können im Comfy Cloud Editor oder auf der Developer Platform hochladen. Wä
 
 <Tabs>
   <Tab title="Cloud-Editor">
-    1. Klicken Sie in der **linken Seitenleiste** auf **Modellbibliothek**.
+    1. Klicken Sie in der **linken Seitenleiste** auf **Modelle**.
        - Auf **Comfy Cloud** klicken Sie auf **Importieren**.
        - Bei einem Deployment klicken Sie auf **+** (Tooltip **Add models to this deployment**). Der Dialog schreibt standardmäßig in dieses Deployment; wechseln Sie zu **Workspace library**, wenn Sie eine Kopie möchten, die auch Comfy Cloud ausführt.
     2. Klicken Sie auf **Datei auswählen**, oder ziehen Sie eine `.safetensors`-Datei in den Dialog.
@@ -202,7 +202,7 @@ Beachten Sie diese Regeln, damit ein Job Ihr Modell findet:
 
 ### Bibliotheksmodell ändern oder löschen
 
-Wenn unter **Run on** ein Deployment ausgewählt ist, listet die **Modellbibliothek** nur die Modelle des Builds und die dem Deployment hinzugefügten Modelle auf. Um ein von Ihnen hochgeladenes Modell zu ändern oder zu löschen, [wechseln Sie zuerst zurück zu Comfy Cloud](#deploy-and-run-your-workflow) und klicken Sie dann in der **linken Seitenleiste** auf **Modellbibliothek**.
+Wenn unter **Run on** ein Deployment ausgewählt ist, listet die **Modellbibliothek** nur die Modelle des Builds und die dem Deployment hinzugefügten Modelle auf. Um ein von Ihnen hochgeladenes Modell zu ändern oder zu löschen, [wechseln Sie zuerst zurück zu Comfy Cloud](#deploy-and-run-your-workflow) und klicken Sie dann in der **linken Seitenleiste** auf **Modelle**.
 
 So ändern Sie den Modelltyp:
 

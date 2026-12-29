@@ -3,12 +3,12 @@ title: "Comfy Cloud에 커스텀 빌드 추가하기"
 sidebarTitle: "커스텀 빌드"
 description: "Comfy Cloud에서 자체 커스텀 노드로 워크플로 실행하기: 빌드를 생성하고, 에디터에서 배포를 실행하고, LoRA를 업로드하고, 배포를 삭제합니다."
 icon: "puzzle-piece"
-translationSourceHash: 32a72ce2
+translationSourceHash: a3495009
 translationFrom: development/deploy/cloud-custom-builds.mdx
 translationBlockHashes:
   "_intro": e3391d5a
-  "Create a Build from your Workflow": b1e881b7
-  "Add your own LoRA or model": a02d3811
+  "Create a Build from your Workflow": 6f7b1d4f
+  "Add your own LoRA or model": 94b3f557
   "Stop or delete your deployment": c6996c1e
   "Next steps": 8e7e9a10
 ---
@@ -47,10 +47,10 @@ translationBlockHashes:
     <Tip>
       대화상자 없이 빌드를 만들려면 **실행** 왼쪽의 클라우드 메뉴를 클릭합니다. 기본적으로 **Comfy Cloud**로 설정되어 있습니다.
 
-      - 워크스페이스에 아직 배포가 없으면 **커스텀 배포 생성**을 선택한 다음 **플랫폼에서 생성**을 클릭합니다.
-      - 이미 배포가 있으면 **배포 관리**를 선택합니다.
+      - 워크스페이스에 아직 배포가 없으면 **사용자 지정 빌드 만들기**를 선택한 다음 **플랫폼에서 생성**을 클릭합니다.
+      - 이미 배포가 있으면 **빌드 관리**를 선택합니다.
 
-    ![실행 버튼 옆에 열린 실행 위치 메뉴. Comfy Cloud가 선택되어 있고, '이 워크스페이스에는 아직 배포가 없습니다'라는 메시지와 그 아래에 커스텀 배포 생성이 표시됩니다](/images/development/deploy/run-on.png)
+    ![실행 버튼 옆에 열린 실행 위치 메뉴. Comfy Cloud가 선택되어 있고, '이 워크스페이스에는 아직 배포가 없습니다'라는 메시지와 그 아래에 사용자 지정 빌드 만들기가 표시됩니다](/images/development/deploy/run-on.png)
     </Tip>
   </Step>
   <Step title="새 빌드 시작">
@@ -148,7 +148,7 @@ Comfy Cloud 편집기 또는 개발자 플랫폼에서 업로드할 수 있습�
 
 <Tabs>
   <Tab title="클라우드 편집기">
-    1. **왼쪽 사이드바**에서 **모델 라이브러리**를 클릭하세요.
+    1. **왼쪽 사이드바**에서 **모델**을 클릭하세요.
        - **Comfy Cloud**에서는 **가져오기**를 클릭하세요.
        - 배포에서는 **+**(이 배포에 모델 추가)를 클릭하세요. 대화상자는 기본적으로 해당 배포에 씁니다. Comfy Cloud에서도 실행할 복사본이 필요하면 워크스페이스 라이브러리로 전환하세요.
     2. **파일 선택**을 클릭하거나 `.safetensors` 파일을 대화상자로 끌어다 놓으세요.
@@ -201,7 +201,7 @@ Comfy Cloud 편집기 또는 개발자 플랫폼에서 업로드할 수 있습�
 
 ### 라이브러리 모델 변경 또는 삭제
 
-**실행 위치**에서 배포가 선택되어 있으면 **모델 라이브러리**에는 빌드의 모델과 해당 배포에 추가된 모델만 나열됩니다. 업로드한 모델을 변경하거나 삭제하려면 먼저 [Comfy Cloud로 다시 전환](#워크플로-배포-및-실행)한 다음, **왼쪽 사이드바**에서 **모델 라이브러리**를 클릭하세요.
+**실행 위치**에서 배포가 선택되어 있으면 **모델 라이브러리**에는 빌드의 모델과 해당 배포에 추가된 모델만 나열됩니다. 업로드한 모델을 변경하거나 삭제하려면 먼저 [Comfy Cloud로 다시 전환](#워크플로-배포-및-실행)한 다음, **왼쪽 사이드바**에서 **모델**을 클릭하세요.
 
 모델 유형을 변경하려면:
 

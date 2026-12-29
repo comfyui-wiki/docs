@@ -39,10 +39,10 @@ If your Workflow uses Custom Nodes Comfy Cloud doesn't support, Comfy Cloud show
     <Tip>
       To create a Build without the dialog, click the cloud menu to the left of **Run**. By default, it's set to **Comfy Cloud**.
 
-      - If your workspace has no deployments yet, select **Create a custom deployment**, and then click **Create on Platform**.
-      - If it already has deployments, select **Manage deployments**.
+      - If your workspace has no deployments yet, select **Create a custom build**, and then click **Create on Platform**.
+      - If it already has deployments, select **Manage builds**.
 
-      ![Run on menu open next to the Run button, with Comfy Cloud checked, the message This workspace has no deployments yet, and Create a custom deployment below it](/images/development/deploy/run-on.png)
+      ![Run on menu open next to the Run button, with Comfy Cloud checked, the message This workspace has no deployments yet, and Create a custom build below it](/images/development/deploy/run-on.png)
     </Tip>
   </Step>
   <Step title="Start a new Build">
@@ -140,7 +140,7 @@ You can upload in the Comfy Cloud editor or on the Developer Platform. Pick the 
 
 <Tabs>
   <Tab title="Cloud editor">
-    1. In the **Left sidebar**, click **Model Library**.
+    1. In the **Left sidebar**, click **Models**.
        - On **Comfy Cloud**, click **Import**.
        - On a deployment, click **+** (tooltip **Add models to this deployment**). The dialog writes to that deployment by default; switch to **Workspace library** if you want a copy that Comfy Cloud also runs.
     2. Click **Choose a file**, or drag a `.safetensors` file into the dialog.
@@ -193,7 +193,7 @@ Follow these rules so a job finds your model:
 
 ### Change or delete a library model
 
-When a deployment is selected under **Run on**, the **Model Library** lists only the Build's models and the models added to that deployment. To change or delete a model you uploaded, [switch back to Comfy Cloud](#deploy-and-run-your-workflow) first, and then in the **Left sidebar**, click **Model Library**.
+When a deployment is selected under **Run on**, the **Model Library** lists only the Build's models and the models added to that deployment. To change or delete a model you uploaded, [switch back to Comfy Cloud](#deploy-and-run-your-workflow) first, and then in the **Left sidebar**, click **Models**.
 
 To change the model type:
 
