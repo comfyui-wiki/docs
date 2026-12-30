@@ -542,7 +542,7 @@ $ comfy nodes [OPTIONS] COMMAND [ARGS]...
 
 * `ls`: List node classes.
 * `show`: Show the full schema for one node class: inputs, outputs, defaults, constraints.
-* `search`: Search node classes by name, display name, category, or description (case-insensitive, word-order-independent; falls back to partial, then close-name matches).
+* `search`: Search node classes by name, display name, category, or description (case-insensitive, word-order-independent; falls back to partial matches, then close-name matches; a misspelled multi-word name that closely matches one class skips the partial pass).
 * `upstream`: List nodes whose outputs can feed into `<name>`'s link inputs.
 * `downstream`: List nodes that accept any of `<name>`'s output types.
 * `path`: Routed paths from one type to another (e.g. MODEL -> IMAGE).

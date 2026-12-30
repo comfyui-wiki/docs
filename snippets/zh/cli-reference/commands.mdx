@@ -1,4 +1,4 @@
-{/* translationSourceHash: c371557a */}
+{/* translationSourceHash: 23c6d66e */}
 **用法**：
 
 ```console
@@ -543,7 +543,7 @@ $ comfy nodes [OPTIONS] COMMAND [ARGS]...
 
 * `ls`: 列出节点类。
 * `show`: 显示某个节点类的完整 schema：输入、输出、默认值、约束。
-* `search`: 按名称、显示名称、分类或描述搜索节点类（不区分大小写、与词序无关；先回退到部分匹配，再回退到相近名称匹配）。
+* `search`: 按名称、显示名称、分类或描述搜索节点类（不区分大小写、与词序无关；先回退到部分匹配，再回退到相近名称匹配；拼写有误但接近某个类的多词名称会跳过部分匹配）。
 * `upstream`: 列出输出可以连接到 `<name>` 的连线输入的节点。
 * `downstream`: 列出可以接受 `<name>` 任一输出类型的节点。
 * `path`: 从一种类型到另一种类型的路由路径（例如 MODEL -> IMAGE）。

@@ -1,4 +1,4 @@
-{/* translationSourceHash: c371557a */}
+{/* translationSourceHash: 23c6d66e */}
 **Verwendung**:
 
 ```console
@@ -543,7 +543,7 @@ $ comfy nodes [OPTIONS] COMMAND [ARGS]...
 
 * `ls`: Node-Klassen auflisten.
 * `show`: Das vollständige Schema für eine Node-Klasse anzeigen: Eingänge, Ausgänge, Standardwerte, Einschränkungen.
-* `search`: Node-Klassen nach Name, Anzeigename, Kategorie oder Beschreibung durchsuchen (Groß-/Kleinschreibung egal, unabhängig von der Wortreihenfolge; greift zuerst auf Teilübereinstimmungen, dann auf ähnliche Namen zurück).
+* `search`: Node-Klassen nach Name, Anzeigename, Kategorie oder Beschreibung durchsuchen (Groß-/Kleinschreibung egal, unabhängig von der Wortreihenfolge; greift zuerst auf Teilübereinstimmungen, dann auf ähnliche Namen zurück; ein falsch geschriebener Name aus mehreren Wörtern, der einer Klasse sehr nahekommt, überspringt die Teilübereinstimmungen).
 * `upstream`: Nodes auflisten, deren Ausgänge in die Verbindungseingänge von `<name>` fließen können.
 * `downstream`: Nodes auflisten, die einen der Ausgabetypen von `<name>` akzeptieren.
 * `path`: Geroutete Pfade von einem Typ zu einem anderen (z. B. MODEL -> IMAGE).
