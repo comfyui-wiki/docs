@@ -1,13 +1,13 @@
 ---
 title: "클라우드 API 개요"
 description: "Comfy Cloud API 레퍼런스: Comfy Cloud 인프라에서 ComfyUI 워크플로우를 프로그래밍 방식으로 실행합니다."
-translationSourceHash: f3017a29
+translationSourceHash: 395434ea
 translationFrom: api-reference/cloud/overview.mdx
 translationBlockHashes:
   "_intro": a08d2499
   "What you can do": 168107a0
   "Endpoint categories": 2f334e21
-  "Authentication": 45c5e695
+  "Authentication": 85e5e55b
   "Next steps": fe45a165
 ---
 
@@ -62,7 +62,7 @@ curl -X GET "https://cloud.comfy.org/api/user" \
   -H "X-API-Key: $COMFY_API_KEY"
 ```
 
-키는 [platform.comfy.org](https://platform.comfy.org)에서 만듭니다. **API Keys**를 열고 **+ New**를 클릭해 이름을 지정한 뒤 생성하세요. 키는 한 번만 표시되므로 즉시 저장해야 합니다. 자세한 절차는 [API Key 발급](/ko/development/api-development/getting-an-api-key)을 참고하세요.
+키는 [platform.comfy.org](https://platform.comfy.org)에서 만듭니다. **API Keys**를 열고 **새 API 키**를 클릭해 이름을 지정한 뒤 **키 생성**을 클릭하세요. 키는 한 번만 표시되므로 즉시 저장해야 합니다. 자세한 절차는 [API Key 발급](/ko/development/api-development/getting-an-api-key)을 참고하세요.
 
 키가 없거나 잘못된 경우 `401`, 구독이 비활성인 키는 `429`를 반환합니다. 일부 엔드포인트는 키 없이 공개되어 있습니다(예: `GET /api/system_stats`, 워크플로 템플릿 목록, 전역 서브그래프 목록).
 

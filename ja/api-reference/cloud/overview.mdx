@@ -1,13 +1,13 @@
 ---
 title: "Cloud API 概要"
 description: "Comfy Cloud API リファレンス：Comfy Cloud インフラ上で ComfyUI ワークフローをプログラムから実行します。"
-translationSourceHash: f3017a29
+translationSourceHash: 395434ea
 translationFrom: api-reference/cloud/overview.mdx
 translationBlockHashes:
   "_intro": a08d2499
   "What you can do": 168107a0
   "Endpoint categories": 2f334e21
-  "Authentication": 45c5e695
+  "Authentication": 85e5e55b
   "Next steps": fe45a165
 ---
 
@@ -62,7 +62,7 @@ curl -X GET "https://cloud.comfy.org/api/user" \
   -H "X-API-Key: $COMFY_API_KEY"
 ```
 
-キーは [platform.comfy.org](https://platform.comfy.org) で作成します。**API Keys** を開き、**+ New** をクリックして名前を付け、生成します。キーは一度しか表示されないため、すぐに保存してください。詳しい手順は[API Key の取得](/ja/development/api-development/getting-an-api-key)をご覧ください。
+キーは [platform.comfy.org](https://platform.comfy.org) で作成します。**API Keys** を開き、**新しいAPIキー** をクリックして名前を付け、**キーを生成** をクリックします。キーは一度しか表示されないため、すぐに保存してください。詳しい手順は[API Key の取得](/ja/development/api-development/getting-an-api-key)をご覧ください。
 
 キーがない、または無効な場合は `401`、サブスクリプションが無効なキーは `429` を返します。一部のエンドポイントはキー不要で公開されています（例：`GET /api/system_stats`、ワークフローテンプレート一覧、グローバルサブグラフ一覧）。
 
