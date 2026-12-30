@@ -28,7 +28,7 @@ Manage models: local files on disk plus backend/cloud discovery.
 
 Download a model file from a URL.
 
-When `--relative-path` is omitted, a CivitAI or Hugging Face link is filed under `models/<type>/<base model>`, or in the folder a running local ComfyUI reports for that model type. The CLI asks for whichever of the two it cannot work out itself, which for a Hugging Face link means both. Any other URL is saved to `models`.
+When `--relative-path` is omitted, a CivitAI or Hugging Face link is filed under `models/<type>/<base model>`, or in the folder a running local ComfyUI reports for that model type. The CLI asks for whichever of the two it cannot work out itself, which for a Hugging Face link means both. Any other URL is saved to `models`, unless you pass `--type`, which saves it in the folder for that type.
 
 With `--where cloud`, the file is imported into your Comfy Cloud model library instead, which needs `--type` to name the destination folder. Only the flag itself selects Cloud: `COMFY_WHERE` and the saved default do not. Cloud imports need a workspace whose plan allows model imports.
 
@@ -42,8 +42,8 @@ $ comfy model download [OPTIONS]
 
 * `--url TEXT`: The URL from which to download the model.  [required]
 * `--where TEXT`: `local` (default) downloads into the local ComfyUI models folder; `cloud` imports the model into your Comfy Cloud model library, server side. Only this flag selects cloud: `COMFY_WHERE` and the saved default do not.
-* `--type TEXT`: The model folder (e.g. `loras`, `checkpoints`, `vae`). With `--where cloud`: the folder to import into; `comfy model list-folders --where cloud` lists them. Locally: save into the folder the running ComfyUI scans for that type (Comfy Desktop's library, `extra_model_paths`), else `<workspace>/models/<type>`. Not with `--relative-path`.
-* `--host TEXT`: Local download only: the ComfyUI asked where `--type` (or a typed CivitAI or Hugging Face download) saves, as `host` or `host:port`. Defaults to `COMFY_LOCAL_URL`, the background server, then `127.0.0.1:8188`.
+* `--type TEXT`: The model folder (e.g. `loras`, `checkpoints`, `vae`). With `--where cloud`: the folder to import into; `comfy model list-folders --where cloud` lists them. Locally: save into the folder the running ComfyUI scans for that type (Comfy Desktop's library, `extra_model_paths`), else `<workspace>/models/<type>`. Not with `--relative-path`. If you pass the global `--workspace` option, the CLI does not ask the running ComfyUI and saves under that workspace.
+* `--host TEXT`: Local download only: the ComfyUI asked where `--type` (or a typed CivitAI or Hugging Face download) saves, as `host` or `host:port`. Defaults to `COMFY_LOCAL_URL`, the background server, then `127.0.0.1:8188`. Only a loopback host is queried; a non-loopback host is not asked, and the download falls back to the workspace folder.
 * `--port INT`: Local download only: that ComfyUI's port.
 * `--relative-path TEXT`: The relative path from the current workspace to install the model.
 * `--filename TEXT`: The filename to save the model.
