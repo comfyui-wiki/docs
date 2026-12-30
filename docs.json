@@ -1257,7 +1257,9 @@
                   "development/comfy-router/native-passthrough",
                   "development/comfy-router/discover-models",
                   "development/comfy-router/schemas",
+                  "development/comfy-router/seedance-video-inputs",
                   "development/comfy-router/queue",
+                  "development/comfy-router/save-outputs",
                   "development/comfy-router/errors"
                 ]
               },
@@ -6359,7 +6361,9 @@
                   "zh/development/comfy-router/native-passthrough",
                   "zh/development/comfy-router/discover-models",
                   "zh/development/comfy-router/schemas",
+                  "zh/development/comfy-router/seedance-video-inputs",
                   "zh/development/comfy-router/queue",
+                  "zh/development/comfy-router/save-outputs",
                   "zh/development/comfy-router/errors"
                 ]
               },
@@ -11199,7 +11203,9 @@
                   "ja/development/comfy-router/native-passthrough",
                   "ja/development/comfy-router/discover-models",
                   "ja/development/comfy-router/schemas",
+                  "ja/development/comfy-router/seedance-video-inputs",
                   "ja/development/comfy-router/queue",
+                  "ja/development/comfy-router/save-outputs",
                   "ja/development/comfy-router/errors"
                 ]
               },
@@ -16056,7 +16062,9 @@
                   "ko/development/comfy-router/native-passthrough",
                   "ko/development/comfy-router/discover-models",
                   "ko/development/comfy-router/schemas",
+                  "ko/development/comfy-router/seedance-video-inputs",
                   "ko/development/comfy-router/queue",
+                  "ko/development/comfy-router/save-outputs",
                   "ko/development/comfy-router/errors"
                 ]
               },
@@ -20826,7 +20834,9 @@
                   "es/development/comfy-router/native-passthrough",
                   "es/development/comfy-router/discover-models",
                   "es/development/comfy-router/schemas",
+                  "es/development/comfy-router/seedance-video-inputs",
                   "es/development/comfy-router/queue",
+                  "es/development/comfy-router/save-outputs",
                   "es/development/comfy-router/errors"
                 ]
               },
@@ -25393,7 +25403,9 @@
                   "de/development/comfy-router/native-passthrough",
                   "de/development/comfy-router/discover-models",
                   "de/development/comfy-router/schemas",
+                  "de/development/comfy-router/seedance-video-inputs",
                   "de/development/comfy-router/queue",
+                  "de/development/comfy-router/save-outputs",
                   "de/development/comfy-router/errors"
                 ]
               },
@@ -29959,7 +29971,9 @@
                   "ru/development/comfy-router/native-passthrough",
                   "ru/development/comfy-router/discover-models",
                   "ru/development/comfy-router/schemas",
+                  "ru/development/comfy-router/seedance-video-inputs",
                   "ru/development/comfy-router/queue",
+                  "ru/development/comfy-router/save-outputs",
                   "ru/development/comfy-router/errors"
                 ]
               },
