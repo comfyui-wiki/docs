@@ -3,19 +3,19 @@ title: "Comfy Desktop の使い方"
 description: "初回起動後の Comfy Desktop の画面を案内します：Home、サイドバー、ガイド付きツアー、タイトルバーのメニュー、ワークスペース、クレジット。"
 icon: "book-open"
 sidebarTitle: "概要"
-translationSourceHash: 0517dbdb
+translationSourceHash: dace2a2a
 translationFrom: installation/desktop/usage/overview.mdx
 translationBlockHashes:
   "_intro": 398e3dae
-  "Start from Home": 909c5092
+  "Start from Home": 64902a9d
   "Take the guided tour": 2f67e06a
-  "Find your way around the sidebar": 0bf8e203
+  "Find your way around the sidebar": 47f5d495
   "See your recent work": fb521c6a
-  "Use the title bar": 5a6be332
-  "Use your workspace menu": 0b9b3e70
-  "Check your Credits": acae0254
+  "Use the title bar": 78974109
+  "Use your workspace menu": f7585ef1
+  "Check your Credits": aecd6368
   "Go further": 8e735cf8
-  "Troubleshoot": 15a09f26
+  "Troubleshoot": c329ef50
 ---
 
 
@@ -23,27 +23,27 @@ translationBlockHashes:
 
 ## ホームから始める
 
-**ホーム**は、Comfyデスクトップが起動時に開くページです。**ホーム**からComfyUIを開くには、**サイドバー**上部の**Create**をクリックします。ツールチップに表示されたビルドでComfyUIが開きます。ビルドが複数ある場合は、横の矢印（**Choose the build to open**）で別のビルドを選べます。
+**ホーム**は、Comfyデスクトップが起動時に開くページです。**ホーム**からComfyUIを開くには、**サイドバー**上部の**Open ComfyUI**をクリックします。最後に使ったビルドでComfyUIが開きます。ビルドが複数ある場合は、横の矢印（**Choose the build to open**）で別のビルドを選べます。
+
+ビルドが2つ以上あるときに **Open ComfyUI** を初めてクリックすると、**Where should ComfyUI open?** ダイアログでビルドを選びます。選んだビルドは以降も使われ、変更するにはボタンの横の矢印を使います。
 
 **ホーム**には上から順に次のものが表示されます。
 
-- **最近使用した項目**: 最近使ったワークフローと、それぞれを開くビルドです。選択中のワークスペースでワークフローを使うと、この行が表示されます。
-- **テンプレート**: Comfyのテンプレートカタログにあるサンプルワークフローです。カードをクリックするとテンプレートが開き、**See all**で**テンプレート**ページが開きます。**Uses credits**バッジが付いたテンプレートは、このコンピューターではなくパートナーのサーバーで実行されます。
-- **[アプリ](/ja/installation/desktop/usage/apps)**: すぐに使えるツールの行です。**すべてのアプリを表示**をクリックすると、**アプリ**ページが開きます。
-- **[ビルド](/ja/installation/desktop/usage/instance-management)**: 最大3つのビルドが、それぞれカードとして表示されます。カードをクリックするとビルドを起動するか、実行中の場合はそのビルドを開きます。**すべてのビルド**をクリックすると、すべてのビルドが表示されます。ローカルビルドがまだない場合、行の末尾に**新規ビルド**タイルが表示されます。クリックするとビルドを開始できます。
+- 開くたびに変わる見出し。時間帯によっては、例えば **Good morning. What will you make?** のように表示されます。
+- テンプレート、アプリ、最近使った項目、ビルドを検索できる検索ボックス。
+- **Launch ComfyUI**: ビルドがカードとして並びます。カードをクリックするとビルドを起動するか、実行中の場合はそのビルドを開きます。行の末尾には **New build** タイルがあります。クリックすると新しいビルドを作成できます。
+- **Discover**: Comfyのテンプレートカタログにあるサンプルワークフローの **Templates** 行（**Browse templates** 付き）と、すぐに使えるツールの **[アプリ](/ja/installation/desktop/usage/apps)** 行（**Browse apps** 付き）。
 
-Comfy Cloudのカードは、[ログイン](/ja/installation/desktop/install#ログインしてcomfy-cloudを開く)するまで**ログインして使用**と表示されます。
+Comfy Cloudのカードは、[ログイン](/ja/installation/desktop/install#ログインしてcomfy-cloudを開く)するまで **Log in to use** と表示されます。テンプレートカードにポインタを合わせると、このコンピューターではなくパートナーのサーバーで実行される場合は **Uses credits** と表示されます。
 
-![ComfyデスクトップのHome。番号付き: 1 サイドバー上部のCreateボタン、2 TEMPLATESの行、3 APPSの行、4 BUILDSの行、5 ComfyUIビルドカード、6 サイドバー下部の設定](/images/desktop/installation/comfy-desktop-landing-page.png)
+![ComfyデスクトップのHome。番号付き: 1 サイドバー上部のOpen ComfyUIボタン、2 検索ボックス、3 Launch ComfyUIの行、4 テンプレートの行、5 アプリの行、6 サイドバー下部の設定](/images/desktop/installation/comfy-desktop-landing-page.png)
 
-1. **Create**: ツールチップに表示されたビルドでComfyUIを開きます。横の矢印で別のビルドを選べます。
-2. **Templates**: Comfyのテンプレートカタログにあるサンプルワークフローです。**See all**でテンプレートページが開きます。
-3. **APPS**: ワークフローなしで結果を出せるアプリの行です。
-4. **BUILDS**: ビルドのカードです。カードをクリックすると、そのビルドを起動または開きます。
-5. **ComfyUI**: このコンピューターにインストールしたローカルビルドです。
+1. **Open ComfyUI**: 最後に使ったビルドでComfyUIを開きます。横の矢印で別のビルドを選べます。
+2. **検索**: テンプレート、アプリ、最近使った項目、ビルドを検索します。
+3. **Launch ComfyUI**: ビルドのカードです。カードをクリックすると、そのビルドを起動または開きます。
+4. **Templates**: Comfyのテンプレートカタログにあるサンプルワークフローです。**Browse templates** でテンプレートページが開きます。
+5. **アプリ**: ワークフローなしで結果を出せるすぐに使えるツールです。**Browse apps** で**アプリ**ページが開きます。
 6. **設定**: アプリ全体に適用される設定です。
-
-ページタイトルが**Welcome. Let's create!**と表示されていれば、**ホーム**にいます。
 
 ## ガイドツアーを開始する
 
@@ -61,11 +61,11 @@ Comfy Cloudのカードは、[ログイン](/ja/installation/desktop/install#ロ
 
 ## サイドバーの使い方
 
-**サイドバー**はウィンドウの左側にあり、ページ間の移動に使います。上部の**Create**でビルドのComfyUIが開き、その下の項目で各ページが開きます。
+**サイドバー**はウィンドウの左側にあり、ページ間の移動に使います。上部の**Open ComfyUI**でビルドのComfyUIが開き、その下の項目で各ページが開きます。
 
-![Comfyデスクトップのビルドページ、番号付き：1 Create、2 ホーム、3 テンプレート、4 アプリ、5 MY WORK 見出しの下の Recents、6 アセット、7 ビルド、8 ComfyUI ビルド、9 Comfy Cloud。右側に ComfyUI と Comfy Cloud のビルドカード](/images/desktop/installation/comfy-desktop-builds-sidebar.png)
+![Comfyデスクトップのビルドページ、番号付き：1 Open ComfyUI、2 ホーム、3 テンプレート、4 アプリ、5 MY WORK 見出しの下の Recents、6 アセット、7 ビルド、8 ComfyUI ビルド、9 Comfy Cloud。右側に ComfyUI と Comfy Cloud のビルドカード](/images/desktop/installation/comfy-desktop-builds-sidebar.png)
 
-1. **Create**：ツールチップに表示されたビルドでComfyUIを開きます。横の矢印で別のビルドを選べます。
+1. **Open ComfyUI**：最後に使ったビルドでComfyUIを開きます。横の矢印で別のビルドを選べます。
 2. **ホーム**：Comfyデスクトップを起動したときに開くページ。
 3. **テンプレート**：Comfyのテンプレートカタログ。検索、絞り込み、並べ替えができます。
 4. **アプリ**：すぐに使えるツール。
@@ -86,7 +86,7 @@ Comfy Cloudのカードは、[ログイン](/ja/installation/desktop/install#ロ
 | **アセット** | [**アセット**](/ja/installation/desktop/usage/assets)。ビルドやComfy Cloudが生成したものをブラウズできます。 |
 | **ビルド** | すべてのビルド。 |
 
-**ビルド**の下に、**サイドバー**が各ビルドを一覧表示します:
+**ビルド**の下に、**サイドバー**が各ビルドを **This computer** と **Cloud** のグループ見出しの下に一覧表示します:
 
 - ビルドをクリックすると、そのビルドページが開きます。
 - ビルドを右クリックすると、アクションのメニューが表示されます。
@@ -99,7 +99,8 @@ Comfy Cloudのカードは、[ログイン](/ja/installation/desktop/install#ロ
 ![ログイン時のComfyデスクトップのサイドバー下部: デスクトップ設定、クレジット残高、メニューボタン付きの個人ワークスペース](/images/desktop/installation/comfy-desktop-signed-in-sidebar.png)
 
 - **デスクトップを更新** または **再起動して更新**: 更新でユーザーの操作が必要になると、サイドバーの下部に表示されます。更新が利用可能で**デスクトップの更新を自動的にインストールする**がオフのときに **デスクトップを更新** が表示されるので、クリックしてから**ダウンロード**をクリックします。更新のダウンロードが完了すると **再起動して更新** が表示されるので、クリックしてから**更新して再起動**をクリックします。詳しくは[サイドバーから更新する](/ja/installation/desktop/usage/settings#サイドバーから更新する)を参照してください。
-- **設定**: Comfyデスクトップの設定を開きます。詳しくは[Comfyデスクトップの設定](/ja/installation/desktop/usage/settings)を参照してください。
+- **What's new**: **Take the tour** を開きます。ログインするとワークスペースメニューに移動します。
+- **設定**: Comfyデスクトップの設定を開きます。詳しくは[Comfyデスクトップの設定](/ja/installation/desktop/usage/settings)を参照してください。ログインするとワークスペースメニューに **Desktop settings** として移動します。
 - **クレジット**: ログイン後の残高。詳しくは[クレジットを確認する](#クレジットを確認する)を参照してください。
 - **Comfyにログイン**: ログインに使用するカード。ログインすると、その場所にワークスペースが表示されます。詳しくは[ログインしてComfy Cloudを開く](/ja/installation/desktop/install#ログインしてcomfy-cloudを開く)を参照してください。
 
@@ -134,7 +135,7 @@ Comfy Cloudのカードは、[ログイン](/ja/installation/desktop/install#ロ
 - **デスクトップ設定**: Comfyデスクトップの設定を開きます。
 - **ズームをリセット (N%)**: ComfyUIを拡大または縮小したときに表示されます。選択すると100%に戻ります。
 - **ウィンドウを閉じる**: このウィンドウを閉じます。
-- **Quit Comfy Desktop**: Comfyデスクトップを終了します。
+- **Quit Comfy**: Comfyデスクトップを終了します。
 
 ComfyUIを実行しているウィンドウでは、**タイトルバー**の左側に**ホーム**ボタンも表示されます。クリックすると**ホーム**に戻ります。
 
@@ -147,14 +148,18 @@ ComfyUIを実行しているウィンドウでは、**タイトルバー**の左
 ログインすると、**サイドバー**の下部にある **Log in to Comfy** カードがワークスペースに置き換わります。クリックするとメニューが表示されます:
 
 - 上部のワークスペース名をクリックすると、別のワークスペースに切り替えられます。**Home** と**サイドバー**には、そのワークスペースのビルドが一覧表示されます。
-- **ワークスペース設定**と**プランとクレジットを管理**はブラウザで開きます。
+- クレジットの行には残高が表示され、クリックするとブラウザで請求ページが開きます。
+- **ワークスペース設定**、**Comfy Console**、**API keys** はブラウザで開きます。
+- **Desktop settings** はComfyデスクトップの設定を開き、**What's new** には **Take the tour** があります。
+- **Comfy MCP** は **Comfy MCP** ダイアログを開き、Comfy を Claude、Claude Code、ChatGPT、Codex など MCP 対応アプリに接続します。詳しくは [Comfy MCP](/ja/agent-tools/mcp) を参照してください。
 - メニューにはメールアドレスと**ログアウト**も表示されます。
 
 ## クレジットを確認する
 
-**サイドバー**の下部、ワークスペースの上にある**クレジット**は、残高を表示します。**クレジット**にポインタを合わせると、残高が更新されます。
+**サイドバー**の下部、ワークスペースの上にある**クレジット**は、残高を表示します。
 
-- クレジットを追加するかプランを変更するには、**クレジット**をクリックします。ブラウザでワークスペースの**プランとクレジットの管理**ページが開きます。
+- **クレジット**をクリックすると、プランと残高のカードが開き、残高も更新されます。
+- カードの **Billing settings** をクリックすると、ブラウザでワークスペースの請求ページが開きます。
 
 ## さらに進む
 
@@ -184,7 +189,7 @@ ComfyUIを実行しているウィンドウでは、**タイトルバー**の左
     **ホーム**に**アプリを読み込めませんでした。接続を確認して再試行してください。**と表示されます。インターネット接続を確認してから、**再試行**をクリックしてください。
   </Accordion>
   <Accordion title="クレジットに「残高を読み込めません」と表示される">
-    Comfyデスクトップが残高を読み取れません。**クレジット**にポインタを合わせると再読み込みされます。
+    Comfyデスクトップが残高を読み取れません。**クレジット**をクリックしてから **Try again** をクリックします。
   </Accordion>
 </AccordionGroup>
 
