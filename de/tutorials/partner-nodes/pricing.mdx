@@ -3,7 +3,7 @@ title: "Preise für Partner-Nodes"
 description: "Preise für Partner-Nodes in Credits: alle Anbieter wie Anthropic, OpenAI, Kling und Luma, aufgeschlüsselt nach Modell, Token-Typ und Generierungstyp."
 sidebarTitle: "Preise"
 mode: "wide"
-translationSourceHash: 63083a7d
+translationSourceHash: 9153098e
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -40,8 +40,8 @@ translationBlockHashes:
   "Pika": 66ba8620
   "Pixverse": 958df384
   "Pruna": 768455d2
-  "Quiver": 91a5c859
-  "Qwen": 22dbe478
+  "Quiver": 1513fe24
+  "Qwen": e96c00df
   "Recast": 08972adb
   "Recraft": 73791cd5
   "Reve": 02eb39a9
@@ -1900,7 +1900,7 @@ Seit dem 30. November 2026 (17:00 UTC) rechnet `turbo` einen eigenen niedrigeren
 | arrow-2.5       |                    1206.92 |                     6034.6 |
 | arrow-2.5-telos |                    1810.38 |                     9051.9 |
 
-Credits = (Eingabe-Token × Eingabe-Rate + Ausgabe-Token × Ausgabe-Rate) ÷ 1.000.000. Eingabe-Token umfassen den Prompt-Text und bei **Image to SVG** zusätzlich das Eingabebild; Ausgabe-Token umfassen das generierte SVG. **arrow-2.5** berechnet dieselben Raten wie **arrow-2**, **arrow-2.5-telos** dieselben wie **arrow-2-telos**. Die Nodes Quiver Text to SVG und Quiver Image to SVG bieten alle vier Modelle; die Legacy-Nodes führen nur `arrow-2` und `arrow-2-telos` auf. Das Badge am Node schätzt anhand typischer Token-Zahlen eine Kostenspanne; die endgültige Abbuchung richtet sich nach der gemessenen Nutzung.
+Credits = (Eingabe-Token × Eingabe-Rate + Ausgabe-Token × Ausgabe-Rate) ÷ 1.000.000. Eingabe-Token umfassen den Prompt-Text und bei **Image to SVG** zusätzlich das Eingabebild; Ausgabe-Token umfassen das generierte SVG. **arrow-2.5** berechnet dieselben Raten wie **arrow-2**, **arrow-2.5-telos** dieselben wie **arrow-2-telos**. Die Nodes Quiver Text to SVG und Quiver Image to SVG bieten die beiden arrow-2.5-Modelle. Die gleichnamigen Legacy-Nodes bieten alle vier Modelle oder in der ältesten Version nur `arrow-2` und `arrow-2-telos`. Das Badge am Node schätzt anhand typischer Token-Zahlen eine Kostenspanne; die endgültige Abbuchung richtet sich nach der gemessenen Nutzung.
 
 `reasoning_effort` bestimmt, wie viele Token das Modell vor dem Zeichnen aufwendet: Höhere Stufen überlegen länger, verbrauchen dadurch mehr Ausgabe-Token und kosten mehr.
 
@@ -1917,7 +1917,7 @@ Die Spanne reicht von 1 Motiv (unteres Ende) bis zu 9 Motiven (oberes Ende). Das
 
 ### Bild
 
-Pro Bild. Die Ausgabe wird pro generiertem Bild abgerechnet; Qwen Image 3 Edit rechnet zusätzlich **0.91 Credits** pro Eingabe-Referenzbild ab (bis zu 3). Nodes mit **`n`** rechnen **(Credits / Bild) × `n`** ab.
+Pro Bild. Die Ausgabe wird pro generiertem Bild abgerechnet; Qwen Image 3 Edit rechnet bei `qwen-image-3.0` und `qwen-image-3.0-pro` zusätzlich **0.91 Credits** pro Eingabe-Referenzbild ab (bis zu 3) und bei `qwen-image-3.5` **2.41 Credits** (bis zu 10). Nodes mit **`n`** rechnen **(Credits / Bild) × `n`** ab.
 
 | Modell             | Node                       | Auflösung  | Eingabe-Credits / Bild | Ausgabe-Credits / Bild |
 | :----------------- | :------------------------- | :--------- | :--------------------- | :--------------------- |
@@ -1927,8 +1927,12 @@ Pro Bild. Die Ausgabe wird pro generiertem Bild abgerechnet; Qwen Image 3 Edit r
 | qwen-image-3.0     | Qwen Image 3 Edit          | 1K, 2K     | 0.91                   | 9.05 (× `n`)           |
 | qwen-image-3.0-pro | Qwen Image 3 Edit          | 1K         | 0.91                   | 12.07 (× `n`)          |
 | qwen-image-3.0-pro | Qwen Image 3 Edit          | 2K         | 0.91                   | 22.63 (× `n`)          |
+| qwen-image-3.5     | Qwen Image 3 Text to Image | 1K         | —                      | 3.62 (× `n`)           |
+| qwen-image-3.5     | Qwen Image 3 Text to Image | 2K         | —                      | 7.24 (× `n`)           |
+| qwen-image-3.5     | Qwen Image 3 Edit          | 1K         | 2.41                   | 3.62 (× `n`)           |
+| qwen-image-3.5     | Qwen Image 3 Edit          | 2K         | 2.41                   | 7.24 (× `n`)           |
 
-`qwen-image-3.0-pro` verwendet eine auflösungsbasierte Abrechnung der Ausgabe: **1K** (≤2.25 MP) kostet **12.07 Credits**, **2K** (>2.25 MP) kostet **22.63 Credits**. Bei den Größenmodi „auto“ oder „match input“ des Edit-Nodes wird der Pro-Ausgabepreis als Bereich (12.07–22.63) angezeigt; eine benutzerdefinierte Größe wird zum festen Satz für diese Fläche abgerechnet.
+`qwen-image-3.0-pro` und `qwen-image-3.5` verwenden eine auflösungsbasierte Abrechnung der Ausgabe: **1K** (≤2.25 MP) kostet bei Pro **12.07 Credits** und bei 3.5 **3.62 Credits**, **2K** (>2.25 MP) bei Pro **22.63 Credits** und bei 3.5 **7.24 Credits**. Bei den Größenmodi „auto“ oder „match input“ des Edit-Nodes wird der Ausgabepreis beider als Bereich angezeigt (12.07–22.63 bei Pro, 3.62–7.24 bei 3.5); eine benutzerdefinierte Größe wird zum festen Satz für diese Fläche abgerechnet.
 
 ## Recast
 

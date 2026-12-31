@@ -1840,7 +1840,7 @@ Since November 30, 2026 (17:00 UTC), `turbo` bills its own lower rate, and outpu
 | arrow-2.5       |                   1206.92 |                     6034.6 |
 | arrow-2.5-telos |                   1810.38 |                     9051.9 |
 
-Credits = (input tokens × input rate + output tokens × output rate) ÷ 1,000,000. Input tokens cover the prompt text and, for **Image to SVG**, the input image; output tokens cover the generated SVG. **arrow-2.5** bills the same rates as **arrow-2**, and **arrow-2.5-telos** bills the same rates as **arrow-2-telos**. Quiver Text to SVG and Quiver Image to SVG offer all four models; the legacy nodes list only `arrow-2` and `arrow-2-telos`. The node badge estimates a cost range from typical token counts; the final charge follows measured usage.
+Credits = (input tokens × input rate + output tokens × output rate) ÷ 1,000,000. Input tokens cover the prompt text and, for **Image to SVG**, the input image; output tokens cover the generated SVG. **arrow-2.5** bills the same rates as **arrow-2**, and **arrow-2.5-telos** bills the same rates as **arrow-2-telos**. Quiver Text to SVG and Quiver Image to SVG offer the two arrow-2.5 models. The same-named legacy nodes (marked Legacy) offer all four models, or only `arrow-2` and `arrow-2-telos` on the oldest version. The node badge estimates a cost range from typical token counts; the final charge follows measured usage.
 
 `reasoning_effort` changes how many tokens the model spends before drawing: higher levels reason for longer, so they use more output tokens and cost more.
 
@@ -1857,7 +1857,7 @@ Each range runs from 1 subject (low end) to 9 subjects (high end). The badge est
 
 ### Image
 
-Per image. Output is billed per generated image; Qwen Image 3 Edit also bills **0.91 credits** per input reference image (up to 3). Nodes with **`n`** bill **(credits / image) × `n`**.
+Per image. Output is billed per generated image; Qwen Image 3 Edit also bills **0.91 credits** per input reference image on `qwen-image-3.0` and `qwen-image-3.0-pro` (up to 3) and **2.41 credits** on `qwen-image-3.5` (up to 10). Nodes with **`n`** bill **(credits / image) × `n`**.
 
 | model              | Node                       | Resolution | Input credits / image | Output credits / image |
 | :----------------- | :------------------------- | :--------- | :-------------------- | :--------------------- |
@@ -1867,8 +1867,12 @@ Per image. Output is billed per generated image; Qwen Image 3 Edit also bills **
 | qwen-image-3.0     | Qwen Image 3 Edit          | 1K, 2K     | 0.91                   | 9.05 (× `n`)           |
 | qwen-image-3.0-pro | Qwen Image 3 Edit          | 1K         | 0.91                   | 12.07 (× `n`)          |
 | qwen-image-3.0-pro | Qwen Image 3 Edit          | 2K         | 0.91                   | 22.63 (× `n`)          |
+| qwen-image-3.5     | Qwen Image 3 Text to Image | 1K         | —                     | 3.62 (× `n`)           |
+| qwen-image-3.5     | Qwen Image 3 Text to Image | 2K         | —                     | 7.24 (× `n`)           |
+| qwen-image-3.5     | Qwen Image 3 Edit          | 1K         | 2.41                  | 3.62 (× `n`)           |
+| qwen-image-3.5     | Qwen Image 3 Edit          | 2K         | 2.41                  | 7.24 (× `n`)           |
 
-`qwen-image-3.0-pro` uses resolution-based output billing: **1K** (≤2.25 MP) is **12.07 credits**, **2K** (>2.25 MP) is **22.63 credits**. With the Edit node's "auto" or "match input" size modes, Pro output pricing shows as a range (12.07–22.63); a custom size resolves to the fixed rate for that area.
+`qwen-image-3.0-pro` and `qwen-image-3.5` use resolution-based output billing: **1K** (≤2.25 MP) is **12.07 credits** for Pro and **3.62** for 3.5, **2K** (>2.25 MP) is **22.63 credits** for Pro and **7.24** for 3.5. With the Edit node's "auto" or "match input" size modes, their output pricing shows as a range (12.07–22.63 for Pro, 3.62–7.24 for 3.5); a custom size resolves to the fixed rate for that area.
 
 ## Recast
 

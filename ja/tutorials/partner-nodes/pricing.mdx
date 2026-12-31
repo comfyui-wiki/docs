@@ -3,7 +3,7 @@ title: "Partner Node 価格"
 description: "Anthropic、OpenAI、Kling、Luma など全プロバイダーの Partner Node クレジット価格。モデル、トークン種別、生成種別ごとに分類。"
 sidebarTitle: "料金"
 mode: "wide"
-translationSourceHash: 63083a7d
+translationSourceHash: 9153098e
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -40,8 +40,8 @@ translationBlockHashes:
   "Pika": 66ba8620
   "Pixverse": 958df384
   "Pruna": 768455d2
-  "Quiver": 91a5c859
-  "Qwen": 22dbe478
+  "Quiver": 1513fe24
+  "Qwen": e96c00df
   "Recast": 08972adb
   "Recraft": 73791cd5
   "Reve": 02eb39a9
@@ -1901,7 +1901,7 @@ Pruna P-Video Upscale は出力ビデオの秒単位で課金されます。合�
 | arrow-2.5       |                        1206.92 |                         6034.6 |
 | arrow-2.5-telos |                        1810.38 |                         9051.9 |
 
-クレジット =（入力トークン × 入力レート + 出力トークン × 出力レート）÷ 1,000,000。入力トークンはプロンプトのテキスト、および **Image to SVG** では入力画像を含みます。出力トークンは生成された SVG です。**arrow-2.5** は **arrow-2** と同じレート、**arrow-2.5-telos** は **arrow-2-telos** と同じレートで課金されます。Quiver Text to SVG と Quiver Image to SVG は 4 つのモデルすべてを提供し、旧ノードは `arrow-2` と `arrow-2-telos` のみを表示します。ノードバッジは一般的なトークン数から費用の範囲を見積もります。最終的な請求額は実測の使用量に従います。
+クレジット =（入力トークン × 入力レート + 出力トークン × 出力レート）÷ 1,000,000。入力トークンはプロンプトのテキスト、および **Image to SVG** では入力画像を含みます。出力トークンは生成された SVG です。**arrow-2.5** は **arrow-2** と同じレート、**arrow-2.5-telos** は **arrow-2-telos** と同じレートで課金されます。Quiver Text to SVG と Quiver Image to SVG は arrow-2.5 の 2 モデルを提供します。同名の旧ノード（Legacy）は 4 つのモデルすべて、または最も古いバージョンでは `arrow-2` と `arrow-2-telos` のみを提供します。ノードバッジは一般的なトークン数から費用の範囲を見積もります。最終的な請求額は実測の使用量に従います。
 
 `reasoning_effort` はモデルが描画前に消費するトークン量を決定します。レベルが高いほど思考が長くなり、出力トークンと費用が増えます。
 
@@ -1918,7 +1918,7 @@ Pruna P-Video Upscale は出力ビデオの秒単位で課金されます。合�
 
 ### 画像
 
-画像 1 枚ごとに課金されます。出力は生成された画像 1 枚ごとに課金され、Qwen Image 3 編集ノードは入力の参照画像 1 枚(最大 3 枚)につき **0.91 クレジット** が加算されます。**`n`** を持つノードは **(クレジット / 枚) × `n`** で課金されます。
+画像 1 枚ごとに課金されます。出力は生成された画像 1 枚ごとに課金され、Qwen Image 3 編集ノードは `qwen-image-3.0` と `qwen-image-3.0-pro` では入力の参照画像 1 枚(最大 3 枚)につき **0.91 クレジット**、`qwen-image-3.5` では 1 枚(最大 10 枚)につき **2.41 クレジット** が加算されます。**`n`** を持つノードは **(クレジット / 枚) × `n`** で課金されます。
 
 | モデル            | ノード                    | 解像度 | 入力クレジット / 枚 | 出力クレジット / 枚 |
 | :---------------- | :------------------------ | :----- | :------------------ | :------------------ |
@@ -1928,8 +1928,12 @@ Pruna P-Video Upscale は出力ビデオの秒単位で課金されます。合�
 | qwen-image-3.0    | Qwen Image 3 編集         | 1K, 2K | 0.91               | 9.05 (× `n`)        |
 | qwen-image-3.0-pro | Qwen Image 3 編集        | 1K     | 0.91               | 12.07 (× `n`)       |
 | qwen-image-3.0-pro | Qwen Image 3 編集        | 2K     | 0.91               | 22.63 (× `n`)       |
+| qwen-image-3.5     | Qwen Image 3 テキストから画像 | 1K    | —                 | 3.62 (× `n`)        |
+| qwen-image-3.5     | Qwen Image 3 テキストから画像 | 2K    | —                 | 7.24 (× `n`)        |
+| qwen-image-3.5     | Qwen Image 3 編集             | 1K    | 2.41              | 3.62 (× `n`)        |
+| qwen-image-3.5     | Qwen Image 3 編集             | 2K    | 2.41              | 7.24 (× `n`)        |
 
-`qwen-image-3.0-pro` は解像度に応じた出力課金です:**1K**(≤2.25 MP)は **12.07 クレジット**、**2K**(>2.25 MP)は **22.63 クレジット** です。編集ノードの "auto" または "match input" サイズモードでは Pro 出力価格は範囲(12.07–22.63)で表示され、カスタムサイズはその面積の固定レートになります。
+`qwen-image-3.0-pro` と `qwen-image-3.5` は解像度に応じた出力課金です:**1K**(≤2.25 MP)は Pro が **12.07 クレジット**、3.5 が **3.62 クレジット**、**2K**(>2.25 MP)は Pro が **22.63 クレジット**、3.5 が **7.24 クレジット** です。編集ノードの "auto" または "match input" サイズモードでは、両方とも出力価格は範囲(Pro は 12.07–22.63、3.5 は 3.62–7.24)で表示され、カスタムサイズはその面積の固定レートになります。
 
 ## Recast
 

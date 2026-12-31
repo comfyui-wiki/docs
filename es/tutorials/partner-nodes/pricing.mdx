@@ -3,7 +3,7 @@ title: "Precios de los Nodos asociados"
 description: "Precios en créditos de los Nodos asociados de cada proveedor (Anthropic, OpenAI, Kling, Luma), por modelo, tipo de token y tipo de generación."
 sidebarTitle: "Precios"
 mode: "wide"
-translationSourceHash: 63083a7d
+translationSourceHash: 9153098e
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -40,8 +40,8 @@ translationBlockHashes:
   "Pika": 66ba8620
   "Pixverse": 958df384
   "Pruna": 768455d2
-  "Quiver": 91a5c859
-  "Qwen": 22dbe478
+  "Quiver": 1513fe24
+  "Qwen": e96c00df
   "Recast": 08972adb
   "Recraft": 73791cd5
   "Reve": 02eb39a9
@@ -1900,7 +1900,7 @@ Desde el 30 de noviembre de 2026 (17:00 UTC), `turbo` se factura a su propia tar
 | arrow-2.5       |                         1206.92 |                         6034.6 |
 | arrow-2.5-telos |                         1810.38 |                         9051.9 |
 
-Créditos = (tokens de entrada × tarifa de entrada + tokens de salida × tarifa de salida) ÷ 1,000,000. Los tokens de entrada cubren el texto del prompt y, en **Image to SVG**, la imagen de entrada; los tokens de salida cubren el SVG generado. **arrow-2.5** aplica las mismas tarifas que **arrow-2**, y **arrow-2.5-telos** las mismas que **arrow-2-telos**. Quiver Text to SVG y Quiver Image to SVG ofrecen los cuatro modelos; los nodos heredados solo listan `arrow-2` y `arrow-2-telos`. La insignia del nodo estima un rango de costo a partir de recuentos de tokens típicos; el cargo final sigue el uso medido.
+Créditos = (tokens de entrada × tarifa de entrada + tokens de salida × tarifa de salida) ÷ 1,000,000. Los tokens de entrada cubren el texto del prompt y, en **Image to SVG**, la imagen de entrada; los tokens de salida cubren el SVG generado. **arrow-2.5** aplica las mismas tarifas que **arrow-2**, y **arrow-2.5-telos** las mismas que **arrow-2-telos**. Quiver Text to SVG y Quiver Image to SVG ofrecen los dos modelos arrow-2.5. Los nodos heredados del mismo nombre (Legacy) ofrecen los cuatro modelos o, en la versión más antigua, solo `arrow-2` y `arrow-2-telos`. La insignia del nodo estima un rango de costo a partir de recuentos de tokens típicos; el cargo final sigue el uso medido.
 
 `reasoning_effort` cambia cuántos tokens gasta el modelo antes de dibujar: los niveles más altos razonan durante más tiempo, así que usan más tokens de salida y cuestan más.
 
@@ -1917,7 +1917,7 @@ Cada rango va de 1 tema (extremo inferior) a 9 temas (extremo superior). La insi
 
 ### Imagen
 
-Por imagen. La salida se factura por cada imagen generada; Qwen Image 3 Edit también factura **0.91 créditos** por cada imagen de referencia de entrada (hasta 3). Los nodos con **`n`** facturan **(créditos / imagen) × `n`**.
+Por imagen. La salida se factura por cada imagen generada; Qwen Image 3 Edit también factura **0.91 créditos** por cada imagen de referencia de entrada en `qwen-image-3.0` y `qwen-image-3.0-pro` (hasta 3) y **2.41 créditos** en `qwen-image-3.5` (hasta 10). Los nodos con **`n`** facturan **(créditos / imagen) × `n`**.
 
 | modelo             | Nodo                       | Resolución | Créditos de entrada / imagen | Créditos de salida / imagen |
 | :----------------- | :------------------------- | :--------- | :--------------------------- | :-------------------------- |
@@ -1927,8 +1927,12 @@ Por imagen. La salida se factura por cada imagen generada; Qwen Image 3 Edit tam
 | qwen-image-3.0     | Qwen Image 3 Edit          | 1K, 2K     | 0.91                         | 9.05 (× `n`)                |
 | qwen-image-3.0-pro | Qwen Image 3 Edit          | 1K         | 0.91                         | 12.07 (× `n`)               |
 | qwen-image-3.0-pro | Qwen Image 3 Edit          | 2K         | 0.91                         | 22.63 (× `n`)               |
+| qwen-image-3.5     | Qwen Image 3 Text to Image | 1K         | N/A                          | 3.62 (× `n`)                |
+| qwen-image-3.5     | Qwen Image 3 Text to Image | 2K         | N/A                          | 7.24 (× `n`)                |
+| qwen-image-3.5     | Qwen Image 3 Edit          | 1K         | 2.41                         | 3.62 (× `n`)                |
+| qwen-image-3.5     | Qwen Image 3 Edit          | 2K         | 2.41                         | 7.24 (× `n`)                |
 
-`qwen-image-3.0-pro` usa facturación de salida según la resolución: **1K** (≤2.25 MP) tiene un costo de **12.07 créditos**; **2K** (>2.25 MP), de **22.63 créditos**. Con los modos de tamaño "auto" o "match input" del nodo Edit, el precio de salida de Pro se muestra como un rango (12.07–22.63); un tamaño personalizado se cobra a la tarifa fija de esa área.
+`qwen-image-3.0-pro` y `qwen-image-3.5` usan facturación de salida según la resolución: **1K** (≤2.25 MP) cuesta **12.07 créditos** en Pro y **3.62** en 3.5; **2K** (>2.25 MP), **22.63 créditos** en Pro y **7.24** en 3.5. Con los modos de tamaño "auto" o "match input" del nodo Edit, el precio de salida de ambos se muestra como un rango (12.07–22.63 en Pro, 3.62–7.24 en 3.5); un tamaño personalizado se cobra a la tarifa fija de esa área.
 
 ## Recast
 
