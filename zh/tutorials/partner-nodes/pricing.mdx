@@ -3,7 +3,7 @@ title: "Partner Node 定价"
 description: "各提供商（包括 Anthropic、OpenAI、Kling 和 Luma）的 Partner Node 积分定价，按模型、Token 类型和生成类型细分。"
 sidebarTitle: "定价"
 mode: "wide"
-translationSourceHash: 9153098e
+translationSourceHash: 8e0e5ca8
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -16,7 +16,7 @@ translationBlockHashes:
   "Clarity AI": 3d568b52
   "Creatify": be26edaf
   "ElevenLabs": ec04b00a
-  "FishAudio": 05988504
+  "FishAudio": 7c7c308d
   "Google": 04a5fece
   "HappyHorse": bceb584a
   "HeyGen": 2ecabef6
@@ -50,7 +50,7 @@ translationBlockHashes:
   "Sandbase": fa5364de
   "Sonilo": 66cc2806
   "sync.so": 590402a9
-  "Tencent": 932c16ff
+  "Tencent": f7cc7998
   "Topaz": a50e8db3
   "Tripo": 0f44565f
   "TypeSafe": 414b3128
@@ -591,9 +591,9 @@ Text to Sound Effects 按每分钟费率计费，并按所填 `duration`（0.5 �
 <Note>
 Drama 3 在 2026 年 10 月 13 日至 11 月 12 日期间按上线费率约 **3.02** 积分 / 1K 字节计费。表格中 `drama-3` 一行为标准价格，自 2026 年 11 月 13 日起适用。
 
-Fish Audio 将于 2026 年 12 月 31 日停用 `s1`。下表列出了 `s1`、`s2.1-pro` 和 `s3-pro` 相同的 Comfy 文本转语音费率。关于直接发送到 Fish Audio 的传统请求会如何处理，请参阅[其 S1 迁移指南](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1)。
+Fish Audio 已于 2026 年 12 月 31 日停用 `s1`。下表列出了 `s1`、`s2.1-pro` 和 `s3-pro` 相同的 Comfy 文本转语音费率。关于直接发送到 Fish Audio 的传统请求会如何处理，请参阅[其 S1 迁移指南](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1)。
 
-`transcribe-2-pro` 在 2027 年 1 月 1 日 08:00（UTC）之前按上线费率约 **0.30** 积分 / 分钟计费。表格中该行列出的是标准费率，自该日期起适用。
+`transcribe-2-pro` 曾按上线费率约 **0.30** 积分 / 分钟计费，直至 2027 年 1 月 1 日 08:00（UTC）。表格中该行列出的是标准费率，自该日期起适用。
 </Note>
 
 | 节点                            | 模型             | 积分             |
@@ -2137,8 +2137,9 @@ Gen4 Turbo：**5s** 或 **10s**。总积分 = **(积分/秒) × `duration`**。
 | Hunyuan3D: 模型转 UV     | 42.2 / 次   |
 | Hunyuan3D: Smart Topology  | 211 / 次    |
 | Hunyuan3D Polygen Mesh 3.0  | 60.35 / 次  |
+| Hy3D UV 4.0                | 90.52 / 次  |
 
-**Hunyuan3D: 3D 纹理编辑** 和 **Hunyuan3D: 3D 部件** 各收费 **126.6 / 次**。**Hunyuan3D Polygen Mesh 3.0** 每次运行收取固定费用，`face_count` 和 `polygon_type` 不影响价格。
+**Hunyuan3D: 3D 纹理编辑** 和 **Hunyuan3D: 3D 部件** 各收费 **126.6 / 次**。**Hunyuan3D Polygen Mesh 3.0** 每次运行收取固定费用，`face_count` 和 `polygon_type` 不影响价格。**Hy3D UV 4.0** 同样每次运行收取固定费用，`auto_smoothing` 和 `seed` 不影响价格。
 
 ## Topaz
 
