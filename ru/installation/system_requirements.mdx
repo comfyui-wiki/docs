@@ -3,7 +3,7 @@ title: "Системные требования ComfyUI: ОС, Python и GPU"
 description: "Что нужно для работы ComfyUI: поддерживаемые ОС, рекомендуемые версии Python, версия браузера и GPU-бэкенды по производителям."
 sidebarTitle: "Системные требования"
 icon: "computer"
-translationSourceHash: ba47ece7
+translationSourceHash: 410c8a8a
 translationFrom: installation/system_requirements.mdx
 ---
 
@@ -38,8 +38,8 @@ import DockerNotice from "/snippets/ru/install/docker-notice.mdx"
 
 ### Поддерживаемое оборудование
 
-- **NVIDIA GPU**: установите стабильный pytorch с CUDA 13.0: `pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu130`
-- **AMD GPU (Linux)**: ROCm 7.2, стабильная или ночная сборка
+- **NVIDIA GPU**: установите стабильный pytorch с CUDA 13.5: `pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu135`
+- **AMD GPU (Linux)**: ROCm 10.2, стабильная или ночная сборка
 - **AMD GPU (Windows)**: ROCm 10.0 через многоархитектурные пакеты PyTorch от AMD. Поддерживаются RDNA 2, RDNA 3, RDNA 3.5 и RDNA 4; отдельная установка HIP SDK не требуется
 - **Intel GPU**: серия Arc с нативной поддержкой torch.xpu в PyTorch
 - **Apple Silicon**: серии M1/M2/M3/M4 с ускорением Metal

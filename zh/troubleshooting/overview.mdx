@@ -3,15 +3,15 @@ title: "如何排查和解决 ComfyUI 中出现的错误"
 description: "ComfyUI 故障排除指南：先排除自定义节点，修复常见核心问题，并提交包含正确细节的错误报告。"
 icon: "lightbulb"
 sidebarTitle: "概述"
-translationSourceHash: 5074fad2
+translationSourceHash: 10250944
 translationFrom: troubleshooting/overview.mdx
 translationBlockHashes:
   "_intro": d5cccf02
   "Common Issues & Quick Fixes": 46db49b1
-  "Installation-Specific Issues": 41835e37
+  "Installation-Specific Issues": 56343c66
   "Model-Related Issues": 1fececea
   "Network & API Issues": 995f7fb7
-  "Hardware-Specific Issues": 9fff24fb
+  "Hardware-Specific Issues": 07523fd5
   "Frequently Asked Questions": fd33d2d3
   "Getting Help & Reporting Bugs": fcd87672
   "Community Resources": 1f81eee3
@@ -142,11 +142,11 @@ python -m pip install --upgrade pip
 # 安装依赖项
 pip install -r requirements.txt
 
-# 对于 NVIDIA GPU（CUDA 13.0）
-pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu130
+# 对于 NVIDIA GPU（CUDA 13.5）
+pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu135
 
-# 对于 AMD GPU（仅限 Linux - ROCm 7.2）
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm7.2
+# 对于 AMD GPU（仅限 Linux - ROCm 10.2）
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm10.2
 ```
 
 ### Linux 特定问题
@@ -274,11 +274,11 @@ pip install -r requirements.txt
 # 先卸载 torch
 pip uninstall torch
 
-# 安装带 CUDA 13.0 的稳定版 PyTorch
-pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu130
+# 安装带 CUDA 13.5 的稳定版 PyTorch
+pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu135
 
 # 对于 nightly 版本（可能有性能改进）
-pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/cu132
+pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/cu135
 
 # 验证 CUDA 支持
 python -c "import torch; print(torch.cuda.is_available())"
@@ -323,11 +323,11 @@ python main.py --use-split-cross-attention
 
 **ROCm 支持（仅限 Linux）：**
 ```bash
-# 安装稳定的 ROCm PyTorch（撰写时为 7.2）
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm7.2
+# 安装稳定的 ROCm PyTorch（撰写时为 10.2）
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm10.2
 
-# 对于 nightly 版本（撰写时为 ROCm 7.2，可能有性能改进）
-pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/rocm7.2
+# 对于 nightly 版本（撰写时为 ROCm 10.2，可能有性能改进）
+pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/rocm10.2
 ```
 
 **不支持的 AMD GPU：**

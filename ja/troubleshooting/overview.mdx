@@ -3,15 +3,15 @@ title: "ComfyUI の問題のトラブルシューティングと解決方法"
 description: "ComfyUI トラブルシューティングガイド：まずカスタムノードを切り分け、一般的なコア問題を修正し、適切な詳細を添えてバグレポートを提出します。"
 icon: "lightbulb"
 sidebarTitle: "概要"
-translationSourceHash: 5074fad2
+translationSourceHash: 10250944
 translationFrom: troubleshooting/overview.mdx
 translationBlockHashes:
   "_intro": d5cccf02
   "Common Issues & Quick Fixes": 46db49b1
-  "Installation-Specific Issues": 41835e37
+  "Installation-Specific Issues": 56343c66
   "Model-Related Issues": 1fececea
   "Network & API Issues": 995f7fb7
-  "Hardware-Specific Issues": 9fff24fb
+  "Hardware-Specific Issues": 07523fd5
   "Frequently Asked Questions": fd33d2d3
   "Getting Help & Reporting Bugs": fcd87672
   "Community Resources": 1f81eee3
@@ -142,11 +142,11 @@ python -m pip install --upgrade pip
 # 依存関係をインストール
 pip install -r requirements.txt
 
-# NVIDIA GPU 用（CUDA 13.0）
-pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu130
+# NVIDIA GPU 用（CUDA 13.5）
+pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu135
 
-# AMD GPU 用（Linux のみ - ROCm 7.2）
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm7.2
+# AMD GPU 用（Linux のみ - ROCm 10.2）
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm10.2
 ```
 
 ### Linux 固有の問題
@@ -274,11 +274,11 @@ pip install -r requirements.txt
 # まず torch をアンインストール
 pip uninstall torch
 
-# CUDA 13.0 で安定版 PyTorch をインストール
-pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu130
+# CUDA 13.5 で安定版 PyTorch をインストール
+pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu135
 
 # ナイトリービルド用（パフォーマンスの改善がある場合があります）
-pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/cu132
+pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/cu135
 
 # CUDA サポートを検証
 python -c "import torch; print(torch.cuda.is_available())"
@@ -323,11 +323,11 @@ python main.py --use-split-cross-attention
 
 **ROCm サポート（Linux のみ）:**
 ```bash
-# 安定版 ROCm PyTorch をインストール（執筆時点では 7.2）
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm7.2
+# 安定版 ROCm PyTorch をインストール（執筆時点では 10.2）
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm10.2
 
-# ナイトリービルド用（執筆時点では ROCm 7.2）、パフォーマンスの改善がある場合があります
-pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/rocm7.2
+# ナイトリービルド用（執筆時点では ROCm 10.2）、パフォーマンスの改善がある場合があります
+pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/rocm10.2
 ```
 
 **サポートされていない AMD GPU:**
