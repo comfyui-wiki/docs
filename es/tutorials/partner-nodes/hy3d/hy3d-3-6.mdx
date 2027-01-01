@@ -2,7 +2,7 @@
 title: "Hy3D 3.6 en ComfyUI: texto, imagen y multivista a 3D"
 description: "Genera modelos 3D texturizados con los nodos asociados Hy3D 3.6 de Tencent en ComfyUI desde texto, una imagen o hasta 4 vistas, con mapas PBR y texturas 8K."
 sidebarTitle: "Hy3D 3.6"
-translationSourceHash: 3ea2a4cb
+translationSourceHash: 92e664a6
 translationFrom: tutorials/partner-nodes/hy3d/hy3d-3-6.mdx
 translationBlockHashes:
   "_intro": 7687c20b
@@ -11,6 +11,7 @@ translationBlockHashes:
   "Hy3D 3.6: Multiview to Model {#api_hunyuan3d_3_6_multiview_to_model}": ee5522e3
   "What to know": eca88870
   "Hy3D Polygen Mesh 3.0 {#hy3d-polygen-mesh-3-0}": 00f960f1
+  "Hy3D UV 4.0 {#hy3d-uv-4-0}": 4d41e5dd
 ---
 import ReqHint from "/snippets/es/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/es/tutorials/update-reminder.mdx";
@@ -105,3 +106,12 @@ Cuatro vistas del mismo objeto dan la forma más completa, incluidas las zonas h
 - **`polygon_type`**: `triangle` o `quadrilateral`. Solo las salidas OBJ y FBX contienen quads; la salida GLB siempre son triángulos
 - **`face_count`**: un objetivo aproximado de 100 a 60,000 triángulos. Un quad cuenta como dos
 - **`keep_size`** (activado por defecto): conserva el tamaño y la posición del modelo de entrada. Desactivado, el modelo se escala a aproximadamente 1 unidad y se coloca en el suelo. Activado, se ignora la unidad del archivo FBX, así que un modelo en centímetros sale 100 veces más grande
+
+
+## Hy3D UV 4.0 {#hy3d-uv-4-0}
+
+**Hy3D UV 4.0** despliega un modelo 3D en una nueva distribución UV. Sustituye a Model to UV, que deja de funcionar el 2027-01-04. No tiene plantilla de flujo de trabajo; añade el nodo desde la categoría `partner/3d/Tencent`.
+
+- **Entrada**: GLB, OBJ o FBX, hasta 30,000 triángulos, menos de 100 piezas separadas y 60 MB
+- **Salidas**: OBJ, FBX y la distribución UV como imagen. No se conservan texturas, materiales, colores de vértice ni rigging
+- **`auto_smoothing`** (desactivado por defecto): activado, las aristas con más de 30 grados se sombrean duras; desactivado, se sombrea todo el modelo suave

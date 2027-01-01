@@ -2,7 +2,7 @@
 title: "Hy3D 3.6: ComfyUI でテキスト・画像・マルチビューから 3D を生成"
 description: "ComfyUI の Tencent Hy3D 3.6 パートナーノードを使って、テキスト、1枚の画像、または最大4つのビューから、PBR マップと 8K テクスチャを備えたテクスチャ付き 3D モデルを生成します。"
 sidebarTitle: "Hy3D 3.6"
-translationSourceHash: 3ea2a4cb
+translationSourceHash: 92e664a6
 translationFrom: tutorials/partner-nodes/hy3d/hy3d-3-6.mdx
 translationBlockHashes:
   "_intro": 7687c20b
@@ -11,6 +11,7 @@ translationBlockHashes:
   "Hy3D 3.6: Multiview to Model {#api_hunyuan3d_3_6_multiview_to_model}": ee5522e3
   "What to know": eca88870
   "Hy3D Polygen Mesh 3.0 {#hy3d-polygen-mesh-3-0}": 00f960f1
+  "Hy3D UV 4.0 {#hy3d-uv-4-0}": 4d41e5dd
 ---
 import ReqHint from "/snippets/ja/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/ja/tutorials/update-reminder.mdx";
@@ -105,3 +106,12 @@ Hy3D 3.6 は Tencent の 3D 生成モデルで、ComfyUI ではパートナー�
 - **`polygon_type`**: `triangle` または `quadrilateral`。四角形を含むのは OBJ と FBX の出力のみで、GLB 出力は常に三角形です
 - **`face_count`**: 100 から 60,000 三角形までの近似目標値。四角形は 2 三角形として数えます
 - **`keep_size`**（既定でオン）: 入力モデルのサイズと位置を保持します。オフにすると約 1 単位に拡大縮小して地面に置きます。オンにすると FBX ファイルの単位は無視されるため、センチメートル単位のモデルは 100 倍の大きさになります
+
+
+## Hy3D UV 4.0 {#hy3d-uv-4-0}
+
+**Hy3D UV 4.0** は、3D モデルを新しい UV レイアウトに展開します。2027-01-04 に停止する Model to UV の後継です。ワークフローテンプレートはありません。`partner/3d/Tencent` カテゴリからノードを追加してください。
+
+- **入力**: GLB、OBJ、または FBX（最大 30,000 三角形、独立パーツ 100 個未満、60 MB まで）
+- **出力**: OBJ、FBX、および画像としての UV レイアウト。テクスチャ、マテリアル、頂点カラー、リグは保持されません
+- **`auto_smoothing`**（既定でオフ）: オンにすると 30 度より急な辺をハードシェーディングします。オフではモデル全体をスムーズシェーディングします

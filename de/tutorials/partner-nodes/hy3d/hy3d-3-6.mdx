@@ -2,7 +2,7 @@
 title: "Hy3D 3.6 in ComfyUI: Text, Bild und Multiview zu 3D"
 description: "3D-Modelle mit PBR-Maps und 8K-Texturen aus Text, einem Bild oder bis zu vier Ansichten erzeugen, mit den Tencent Hy3D 3.6 Partner-Nodes in ComfyUI."
 sidebarTitle: "Hy3D 3.6"
-translationSourceHash: 3ea2a4cb
+translationSourceHash: 92e664a6
 translationFrom: tutorials/partner-nodes/hy3d/hy3d-3-6.mdx
 translationBlockHashes:
   "_intro": 7687c20b
@@ -11,6 +11,7 @@ translationBlockHashes:
   "Hy3D 3.6: Multiview to Model {#api_hunyuan3d_3_6_multiview_to_model}": ee5522e3
   "What to know": eca88870
   "Hy3D Polygen Mesh 3.0 {#hy3d-polygen-mesh-3-0}": 00f960f1
+  "Hy3D UV 4.0 {#hy3d-uv-4-0}": 4d41e5dd
 ---
 import ReqHint from "/snippets/de/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/de/tutorials/update-reminder.mdx";
@@ -105,3 +106,12 @@ Vier Ansichten desselben Objekts ergeben die vollständigste Form, einschließli
 - **`polygon_type`**: `triangle` oder `quadrilateral`. Nur die Ausgaben OBJ und FBX enthalten Quads; die GLB-Ausgabe besteht immer aus Dreiecken
 - **`face_count`**: ein ungefähres Ziel von 100 bis 60.000 Dreiecken. Ein Quad zählt als zwei
 - **`keep_size`** (standardmäßig an): behält Größe und Position des Eingabemodells. Ausgeschaltet wird das Modell auf etwa 1 Einheit skaliert und auf den Boden gesetzt. Eingeschaltet wird die Einheit einer FBX-Datei ignoriert, ein Modell in Zentimetern kommt also 100-mal größer heraus
+
+
+## Hy3D UV 4.0 {#hy3d-uv-4-0}
+
+**Hy3D UV 4.0** entfaltet ein 3D-Modell in ein neues UV-Layout. Es ersetzt Model to UV, das am 2027-01-04 abgeschaltet wird. Es gibt keine Workflow-Vorlage; fügen Sie den Node aus der Kategorie `partner/3d/Tencent` hinzu.
+
+- **Eingabe**: GLB, OBJ oder FBX, bis zu 30.000 Dreiecke, weniger als 100 separate Teile und 60 MB
+- **Ausgaben**: OBJ, FBX und das UV-Layout als Bild. Texturen, Materialien, Vertexfarben und Rigging bleiben nicht erhalten
+- **`auto_smoothing`** (standardmäßig aus): eingeschaltet werden Kanten schärfer als 30 Grad hart schattiert; ausgeschaltet wird das ganze Modell glatt schattiert
