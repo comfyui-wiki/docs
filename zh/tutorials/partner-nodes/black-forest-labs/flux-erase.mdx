@@ -1,0 +1,100 @@
+---
+title: "FLUX Erase：ComfyUI 中基于遮罩的对象移除"
+description: "使用 FLUX Erase 合作伙伴节点在 ComfyUI 中移除照片中的物体：在要删除的内容上涂抹遮罩，模型即可重建背景。"
+sidebarTitle: "FLUX Erase"
+translationSourceHash: db875cab
+translationFrom: tutorials/partner-nodes/black-forest-labs/flux-erase.mdx
+translationBlockHashes:
+  "_intro": 0235276c
+  "What FLUX Erase is good at": 5d93dcc1
+  "Example output": db4d5351
+  "Use it": ec2635b3
+  "FLUX Erase workflow {#api_flux_erase_image}": 322ba0e4
+---
+import ReqHint from "/snippets/zh/tutorials/partner-nodes/req-hint.mdx";
+import UpdateReminder from "/snippets/zh/tutorials/update-reminder.mdx";
+
+FLUX Erase 是 Black Forest Labs 的对象移除模型，在 ComfyUI 中以合作伙伴节点形式提供。你只需在想要移除的区域上绘制遮罩，模型便会将其删除并重建其后的背景。无需提示词：图像及其遮罩就是全部输入。
+
+## FLUX Erase 擅长什么
+
+- **无需提示词**：由遮罩决定移除的内容，因此没有需要描述的东西
+- **背景重建**：用匹配的纹理、光照和透视填充被擦除的区域
+- **干净的边缘**：`dilate_pixels` 会稍微扩大遮罩，使头发、阴影和柔和的边界被完全覆盖
+- **日常照片编辑**：照片中的人物、文字、线缆、标识和阴影，最高约 1 兆像素
+
+## 输出示例
+
+之前：一张年轻男子站在城市街道上的照片。
+
+![之前：一位站在城市街道上的年轻男子](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-2.webp)
+
+之后：FLUX Erase 将他移除，并重建他身后的街道。
+
+![之后：同一条城市街道，男子已被移除](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp)
+
+## 使用
+
+<Card title="通过代码调用" icon="code" href="/zh/development/comfy-router/models/black-forest-labs/erase-v1/code">
+  通过 Comfy Router 使用 HTTP 调用，附带可直接复制粘贴的 Python、TypeScript 和 cURL 代码片段
+</Card>
+
+它与下方在 ComfyUI 中运行使用相同的 Comfy 账户，并以相同的积分计费。有关每个模型的费率，请参阅[合作伙伴节点积分](/zh/tutorials/partner-nodes/pricing)；有关可同时进行的请求数量，请参阅[并发限制](/zh/tutorials/partner-nodes/concurrency-limits)。
+
+<ReqHint/>
+<UpdateReminder/>
+
+## FLUX 擦除工作流 {#api_flux_erase_image}
+
+加载一张照片，在要移除的物体上涂抹遮罩，然后运行。该模板会把图像和遮罩传递给 **Flux 擦除图像** 节点，并用 **保存图像** 写出结果。
+
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp" alt="FLUX 擦除工作流预览" />
+
+<CardGroup cols={2}>
+  <Card title="在 Comfy Cloud 上运行" icon="cloud" href="https://cloud.comfy.org/?template=api_flux_erase_image&utm_source=docs&utm_medium=referral&utm_campaign=flux-erase">
+    在 Comfy Cloud 中打开
+  </Card>
+  <Card title="下载工作流" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_flux_erase_image.json">
+    下载 JSON，或在模板库中搜索“Object Removal: Flux”
+  </Card>
+</CardGroup>
+
+<details className="prose" style={{marginBottom:"1rem"}}>
+<summary>输入素材</summary>
+
+从模板库打开该模板时会自动加载这张照片。如果改为导入下载的 JSON，请下载该图像并在 **加载图像** 节点中选择它。
+
+<CardGroup cols={1}>
+  <Card title="输入图像：city_street_young_man.png" icon="image" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/city_street_young_man.png">
+    模板使用的示例街景照片。
+  </Card>
+</CardGroup>
+</details>
+
+### 遮罩技巧
+
+- 涂满整个物体，包括它的阴影或倒影，这样就不会残留边缘。
+- 白色表示移除，黑色表示保留。遮罩会自动调整到图像尺寸。
+- 贴合过紧的遮罩可能会在移除区域周围留下光晕。可提高 `dilate_pixels` 直到边缘干净。
+
+### 节点选项
+
+| 选项 | 值 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `image` | 照片 | 必填 | 至少 256x256 像素；发送前会移除透明度通道 |
+| `mask` | 遮罩 | 必填 | 白色移除，黑色保留 |
+| `dilate_pixels` | 0 到 25 | 10 | 扩大遮罩边缘；15 到 20 有助于处理模糊边缘 |
+| `seed` | 0 到 2147483647 | 0 | 可选种子，用于获得可重复的结果 |
+
+### 限制
+
+- 输入图像必须至少为 256x256 像素。
+- 最佳效果在 1 百万像素左右，宽高比在 1:2 到 2:1 之间。非常规尺寸的效果可能较差。
+- 计费为每次运行的基础费用，加上超出首个百万像素后的每百万像素费用。参见[合作伙伴节点定价](/zh/tutorials/partner-nodes/pricing)。
+
+### 开始使用
+
+1. 将 ComfyUI 更新到最新版本
+2. 前往模板库并搜索 `Object Removal: Flux`
+3. 加载照片，然后右键点击 **加载图像** 节点并选择 **用遮罩编辑器打开** 来绘制遮罩
+4. 点击 **Run**，在 **资产** 面板中查看结果

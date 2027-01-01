@@ -2,15 +2,16 @@
 title: "이미지 모델: ComfyUI 텍스트-이미지, 편집, 업스케일"
 description: "ComfyUI의 호스팅 이미지 모델 비교: Google, OpenAI, Qwen, ByteDance, Ideogram, Bria의 텍스트-이미지, 편집, 업스케일, 배경 제거."
 sidebarTitle: "개요"
-translationSourceHash: 9aa683af
+translationSourceHash: 31eb8806
 translationFrom: tutorials/partner-nodes/image/overview.mdx
 translationBlockHashes:
   "_intro": adfd5245
-  "Browse image models": 0daa3f0c
+  "Browse image models": 8c2ade46
   "What you can do with image models": bea54d96
-  "Choosing a model by task": cd587591
+  "Choosing a model by task": de20cd2d
   "All image partners": 24129d32
 ---
+
 
 ComfyUI 파트너 노드를 사용하면 Black Forest Labs, ByteDance, Google, Ideogram, OpenAI, Qwen, Recraft, Topaz 등 제공업체의 호스팅 이미지 모델을 로컬 GPU 없이 사용할 수 있습니다. 이 페이지는 텍스트 기반 이미지 생성, 이미지 편집, 업스케일링, 배경 제거에 맞는 모델을 선택하는 데 도움이 됩니다.
 
@@ -22,6 +23,9 @@ ComfyUI 파트너 노드를 사용하면 Black Forest Labs, ByteDance, Google, I
   </Card>
   <Card title="FLUX.1 Kontext" icon="image" href="/ko/tutorials/partner-nodes/black-forest-labs/flux-1-kontext">
     강력한 프롬프트 준수와 다중 이미지 컨텍스트를 갖춘 최첨단 생성
+  </Card>
+  <Card title="FLUX Erase" icon="image" href="/ko/tutorials/partner-nodes/black-forest-labs/flux-erase">
+    페인트로 칠한 마스크로 사진에서 객체 제거
   </Card>
   <Card title="Beeble SwitchX" icon="image" href="/ko/tutorials/partner-nodes/beeble/beeble-switchx">
     Beeble의 SwitchX 노드를 사용한 이미지 생성
@@ -139,6 +143,7 @@ ComfyUI 파트너 노드를 사용하면 Black Forest Labs, ByteDance, Google, I
 
 ### 배경 제거 및 유틸리티
 
+- **FLUX Erase** (Black Forest Labs): 페인팅한 마스크로 사진에서 객체와 그림자를 제거합니다.
 - **Bria 배경 제거** (Bria): 이미지 배경을 깔끔하게 제거합니다.
 - **Bria Fibo / Bria 이미지 편집** (Bria): 편집 및 복원 유틸리티입니다.
 - **Topaz 이미지 향상 Wonder 3.5 / Bloom 2** (Topaz): 이미지 품질을 업스케일하고 복원합니다.

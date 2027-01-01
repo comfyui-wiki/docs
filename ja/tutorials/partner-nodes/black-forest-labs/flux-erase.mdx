@@ -1,0 +1,100 @@
+---
+title: "FLUX Erase: ComfyUI でのマスクベースのオブジェクト削除"
+description: "ComfyUI の FLUX Erase パートナーノードで写真からオブジェクトを削除します。削除したい部分にマスクを塗ると、モデルが背景を再構築します。"
+sidebarTitle: "FLUX Erase"
+translationSourceHash: db875cab
+translationFrom: tutorials/partner-nodes/black-forest-labs/flux-erase.mdx
+translationBlockHashes:
+  "_intro": 0235276c
+  "What FLUX Erase is good at": 5d93dcc1
+  "Example output": db4d5351
+  "Use it": ec2635b3
+  "FLUX Erase workflow {#api_flux_erase_image}": 322ba0e4
+---
+import ReqHint from "/snippets/ja/tutorials/partner-nodes/req-hint.mdx";
+import UpdateReminder from "/snippets/ja/tutorials/update-reminder.mdx";
+
+FLUX Eraseは、Black Forest Labsのオブジェクト除去モデルで、ComfyUIではパートナーノードとして利用できます。消したい部分にマスクを塗ると、モデルがその部分を削除し、後ろの背景を再構築します。プロンプトは不要で、画像とそのマスクが入力のすべてです。
+
+## FLUX Erase が得意なこと
+
+- **プロンプト不要**: マスクが削除対象を決めるため、記述する必要はありません
+- **背景の再構築**: 消去した領域を、一致するテクスチャ、照明、パースペクティブで埋めます
+- **きれいなエッジ**: `dilate_pixels` でマスクを少し広げ、髪や影、柔らかい境界まで完全に覆います
+- **日常的な写真編集**: 約1メガピクセルまでの写真に写る人物、文字、ケーブル、ロゴ、影
+
+## 出力例
+
+前: 街の通りに立つ若い男性の写真。
+
+![前: 街の通りに立つ若い男性](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-2.webp)
+
+後: FLUX Erase が彼を消し去り、背後の通りを再構築します。
+
+![後: 男性が消された同じ街の通り](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp)
+
+## 使い方
+
+<Card title="コードから呼び出す" icon="code" href="/ja/development/comfy-router/models/black-forest-labs/erase-v1/code">
+  Comfy Router を通じて HTTP で呼び出せます。コピーしてそのまま使える Python、TypeScript、cURL のスニペット付きです
+</Card>
+
+これは下記の ComfyUI で実行する場合と同じ Comfy アカウント上で動作し、同じクレジットで課金されます。モデルごとの料金は[パートナーノードクレジット](/ja/tutorials/partner-nodes/pricing)、同時に実行できるリクエスト数については[同時実行数の上限](/ja/tutorials/partner-nodes/concurrency-limits)をご覧ください。
+
+<ReqHint/>
+<UpdateReminder/>
+
+## FLUX Erase ワークフロー {#api_flux_erase_image}
+
+写真を読み込み、削除したいオブジェクトの上にマスクを塗り、実行します。テンプレートは画像とマスクを **Flux 消去画像** ノードに渡し、**画像を保存** で結果を書き出します。
+
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp" alt="FLUX Erase ワークフローのプレビュー" />
+
+<CardGroup cols={2}>
+  <Card title="Comfy Cloud で実行" icon="cloud" href="https://cloud.comfy.org/?template=api_flux_erase_image&utm_source=docs&utm_medium=referral&utm_campaign=flux-erase">
+    Comfy Cloud で開く
+  </Card>
+  <Card title="ワークフローをダウンロード" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_flux_erase_image.json">
+    JSON をダウンロードするか、テンプレートライブラリで「Object Removal: Flux」を検索
+  </Card>
+</CardGroup>
+
+<details className="prose" style={{marginBottom:"1rem"}}>
+<summary>入力素材</summary>
+
+テンプレートライブラリからテンプレートを開くと、この写真が自動的に読み込まれます。ダウンロードした JSON をインポートする場合は、画像をダウンロードして **画像を読み込む** ノードで選択してください。
+
+<CardGroup cols={1}>
+  <Card title="入力画像: city_street_young_man.png" icon="image" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/city_street_young_man.png">
+    テンプレートで使用されている街のサンプル写真。
+  </Card>
+</CardGroup>
+</details>
+
+### マスキングのヒント
+
+- 影や映り込みも含めてオブジェクト全体を塗り、縁が残らないようにします。
+- 白は削除、黒は保持を意味します。マスクは自動的に画像のサイズに合わせてリサイズされます。
+- マスクがきつすぎると、削除した領域の周囲にハローが残ることがあります。縁がきれいになるまで `dilate_pixels` を上げてください。
+
+### ノードのオプション
+
+| オプション | 値 | デフォルト | 備考 |
+| --- | --- | --- | --- |
+| `image` | 写真 | 必須 | 256x256 ピクセル以上。送信前にアルファチャンネルが削除されます |
+| `mask` | マスク | 必須 | 白は削除、黒は保持 |
+| `dilate_pixels` | 0～25 | 10 | マスクの縁を広げます。15～20 でぼやけた縁に効果的 |
+| `seed` | 0～2147483647 | 0 | 再現可能な結果を得るための任意のシード |
+
+### 制限
+
+- 入力画像は 256x256 ピクセル以上である必要があります。
+- 最良の結果は約 1 メガピクセル、アスペクト比 1:2～2:1 です。一般的でないサイズでは見劣りする場合があります。
+- 課金は実行ごと、さらに最初の 1 メガピクセルを超える分は 1 メガピクセルごとの料金です。詳しくは[パートナーノードクレジット](/ja/tutorials/partner-nodes/pricing)をご覧ください。
+
+### はじめる
+
+1. ComfyUI を最新バージョンにアップデートする
+2. テンプレートライブラリに移動し、`Object Removal: Flux` を検索する
+3. 写真を読み込み、次に **画像を読み込む** ノードを右クリックして **マスクエディタで開く** を選択し、マスクを塗る
+4. **実行** をクリックし、**アセット** パネルで結果を確認する

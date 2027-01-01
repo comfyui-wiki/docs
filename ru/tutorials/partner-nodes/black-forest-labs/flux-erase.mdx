@@ -1,0 +1,100 @@
+---
+title: "FLUX Erase в ComfyUI: удаление объектов по маске"
+description: "Удаляйте объекты с фото в ComfyUI с помощью партнёрского узла FLUX Erase: нарисуйте маску и модель восстановит фон."
+sidebarTitle: "FLUX Erase"
+translationSourceHash: db875cab
+translationFrom: tutorials/partner-nodes/black-forest-labs/flux-erase.mdx
+translationBlockHashes:
+  "_intro": 0235276c
+  "What FLUX Erase is good at": 5d93dcc1
+  "Example output": db4d5351
+  "Use it": ec2635b3
+  "FLUX Erase workflow {#api_flux_erase_image}": 322ba0e4
+---
+import ReqHint from "/snippets/ru/tutorials/partner-nodes/req-hint.mdx";
+import UpdateReminder from "/snippets/ru/tutorials/update-reminder.mdx";
+
+FLUX Erase является моделью удаления объектов от Black Forest Labs и доступна в ComfyUI как партнёрский узел. Вы наносите маску на то, что хотите удалить, и модель удаляет это, восстанавливая фон позади. Промпт не требуется: изображение и его маска составляют весь вход.
+
+## Что умеет FLUX Erase
+
+- **Без промпта**: что удалить, определяет маска, поэтому описывать ничего не нужно
+- **Восстановление фона**: заполняет стёртую область подходящей текстурой, освещением и перспективой
+- **Чистые края**: `dilate_pixels` немного расширяет маску, чтобы волосы, тени и мягкие границы были полностью охвачены
+- **Повседневная обработка фото**: люди, текст, провода, логотипы и тени на фотографиях размером примерно до 1 мегапикселя
+
+## Пример результата
+
+ДО: фотография молодого человека на городской улице.
+
+![ДО: молодой человек стоит на городской улице](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-2.webp)
+
+ПОСЛЕ: FLUX Erase удаляет его и восстанавливает улицу позади него.
+
+![ПОСЛЕ: та же городская улица, но без мужчины](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp)
+
+## Использование
+
+<Card title="Вызвать из кода" icon="code" href="/ru/development/comfy-router/models/black-forest-labs/erase-v1/code">
+  Вызывайте его по HTTP через Comfy Router с помощью готовых фрагментов кода на Python, TypeScript и cURL, которые можно скопировать и вставить
+</Card>
+
+Этот способ работает в той же учётной записи Comfy и оплачивается теми же кредитами, что и запуск в ComfyUI ниже. См. [Кредиты партнёрских узлов](/ru/tutorials/partner-nodes/pricing), чтобы узнать тарифы для каждой модели, и [Лимиты параллельных запросов](/ru/tutorials/partner-nodes/concurrency-limits), чтобы узнать, сколько запросов может выполняться одновременно.
+
+<ReqHint/>
+<UpdateReminder/>
+
+## Рабочий процесс FLUX Erase {#api_flux_erase_image}
+
+Загрузите фото, нарисуйте маску поверх объекта, который хотите удалить, и запустите рабочий процесс. Шаблон передаёт изображение и маску в узел **Flux Erase Image** и сохраняет результат с помощью **Save Image**.
+
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp" alt="FLUX Erase workflow preview" />
+
+<CardGroup cols={2}>
+  <Card title="Запустить в Comfy Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_flux_erase_image&utm_source=docs&utm_medium=referral&utm_campaign=flux-erase">
+    Открыть в Comfy Cloud
+  </Card>
+  <Card title="Скачать рабочий процесс" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_flux_erase_image.json">
+    Скачать JSON или найти «Object Removal: Flux» в Библиотеке шаблонов
+  </Card>
+</CardGroup>
+
+<details className="prose" style={{marginBottom:"1rem"}}>
+<summary>Входные материалы</summary>
+
+При открытии шаблона из Библиотеки шаблонов это фото загружается автоматически. Если вы импортируете скачанный JSON, скачайте изображение и выберите его в узле **Load Image**.
+
+<CardGroup cols={1}>
+  <Card title="Входное изображение: city_street_young_man.png" icon="image" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/city_street_young_man.png">
+    Пример уличной фотографии, используемой в шаблоне.
+  </Card>
+</CardGroup>
+</details>
+
+### Советы по маскированию
+
+- Закрасьте весь объект, включая его тень или отражение, чтобы не осталось ни одного его края.
+- Белый цвет удаляет, чёрный сохраняет. Маска автоматически масштабируется под изображение.
+- Слишком плотная маска может оставить ореол вокруг удалённой области. Увеличьте `dilate_pixels`, пока край не станет чистым.
+
+### Параметры узла
+
+| Параметр | Значения | По умолчанию | Примечания |
+| --- | --- | --- | --- |
+| `image` | фото | обязательно | Не менее 256x256 пикселей; альфа-канал удаляется перед отправкой |
+| `mask` | маска | обязательно | Белый удаляет, чёрный сохраняет |
+| `dilate_pixels` | от 0 до 25 | 10 | Расширяет край маски; значения 15–20 помогают при размытых краях |
+| `seed` | от 0 до 2147483647 | 0 | Необязательный seed для воспроизводимых результатов |
+
+### Ограничения
+
+- Входное изображение должно быть размером не менее 256x256 пикселей.
+- Лучшие результаты получаются при размере около 1 мегапикселя и соотношении сторон от 1:2 до 2:1. Необычные размеры могут ухудшить качество.
+- Оплата взимается за каждый запуск плюс за каждый мегапиксель сверх первого. См. [Кредиты партнёрских узлов](/ru/tutorials/partner-nodes/pricing).
+
+### Начать
+
+1. Обновите ComfyUI до последней версии
+2. Перейдите в Библиотеку шаблонов и найдите `Object Removal: Flux`
+3. Загрузите фото, затем щёлкните правой кнопкой мыши по узлу **Load Image** и выберите **Open in Mask Editor**, чтобы нарисовать маску
+4. Нажмите **Run** и найдите результат на панели **Assets**

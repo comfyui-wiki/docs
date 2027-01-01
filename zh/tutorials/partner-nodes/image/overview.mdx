@@ -2,15 +2,16 @@
 title: "图像模型：ComfyUI 文生图、编辑与放大"
 description: "对比 ComfyUI 中的托管图像模型：Google、OpenAI、Qwen、ByteDance、Ideogram 和 Bria，覆盖文生图、图像编辑、放大与背景移除。"
 sidebarTitle: "总览"
-translationSourceHash: 9aa683af
+translationSourceHash: 31eb8806
 translationFrom: tutorials/partner-nodes/image/overview.mdx
 translationBlockHashes:
   "_intro": adfd5245
-  "Browse image models": 0daa3f0c
+  "Browse image models": 8c2ade46
   "What you can do with image models": bea54d96
-  "Choosing a model by task": cd587591
+  "Choosing a model by task": de20cd2d
   "All image partners": 24129d32
 ---
+
 ComfyUI 合作节点让你无需本地 GPU，即可调用来自 Black Forest Labs、ByteDance、Google、Ideogram、OpenAI、Qwen、Recraft、Topaz 等提供商的托管图像模型。本页帮助你为文生图、图像编辑、图像放大或背景移除挑选合适的模型。
 
 ## 浏览图像模型
@@ -21,6 +22,9 @@ ComfyUI 合作节点让你无需本地 GPU，即可调用来自 Black Forest Lab
   </Card>
   <Card title="FLUX.1 Kontext" icon="image" href="/zh/tutorials/partner-nodes/black-forest-labs/flux-1-kontext">
     具备强大提示词遵循能力和多图像上下文的最先进生成
+  </Card>
+  <Card title="FLUX Erase" icon="image" href="/zh/tutorials/partner-nodes/black-forest-labs/flux-erase">
+    使用绘制的遮罩移除照片中的对象
   </Card>
   <Card title="Beeble SwitchX" icon="image" href="/zh/tutorials/partner-nodes/beeble/beeble-switchx">
     使用 Beeble 的 SwitchX 节点进行图像生成
@@ -138,6 +142,7 @@ ComfyUI 合作节点让你无需本地 GPU，即可调用来自 Black Forest Lab
 
 ### 背景移除与实用工具
 
+- **FLUX Erase**（Black Forest Labs）：使用绘制的遮罩移除照片中的物体及其阴影
 - **Bria Background Removal**（Bria）：干净地移除图像背景
 - **Bria Fibo / Bria Image Editing**（Bria）：编辑与修复实用工具
 - **Topaz Image Enhance Wonder 3.5 / Bloom 2**（Topaz）：支持 upscale 与图像质量恢复

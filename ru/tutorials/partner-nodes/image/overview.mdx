@@ -2,15 +2,16 @@
 title: "Модели изображений в ComfyUI: текст в изображение, редактирование и увеличение разрешения"
 description: "Хостинговые модели изображений в ComfyUI от Google, OpenAI, Qwen, ByteDance, Ideogram и Bria: текст в изображение, правка, апскейл и удаление фона."
 sidebarTitle: "Обзор"
-translationSourceHash: 9aa683af
+translationSourceHash: 31eb8806
 translationFrom: tutorials/partner-nodes/image/overview.mdx
 translationBlockHashes:
   "_intro": adfd5245
-  "Browse image models": 0daa3f0c
+  "Browse image models": 8c2ade46
   "What you can do with image models": bea54d96
-  "Choosing a model by task": cd587591
+  "Choosing a model by task": de20cd2d
   "All image partners": 24129d32
 ---
+
 Партнёрские узлы ComfyUI дают доступ к облачным моделям изображений от таких провайдеров, как Black Forest Labs, ByteDance, Google, Ideogram, OpenAI, Qwen, Recraft и Topaz, поэтому вы можете генерировать и редактировать изображения без локального GPU. Эта страница поможет выбрать подходящую модель для задач «текст в изображение», редактирования изображений, увеличения разрешения или удаления фона.
 
 ## Просмотреть модели изображений
@@ -21,6 +22,9 @@ translationBlockHashes:
   </Card>
   <Card title="FLUX.1 Kontext" icon="image" href="/ru/tutorials/partner-nodes/black-forest-labs/flux-1-kontext">
     Генерация на уровне лучших решений: точное следование промпту и контекст из нескольких изображений
+  </Card>
+  <Card title="FLUX Erase" icon="image" href="/ru/tutorials/partner-nodes/black-forest-labs/flux-erase">
+    Удалить объекты с фотографий с помощью нарисованной маски
   </Card>
   <Card title="Beeble SwitchX" icon="image" href="/ru/tutorials/partner-nodes/beeble/beeble-switchx">
     Генерация изображений с помощью узла SwitchX от Beeble
@@ -138,6 +142,7 @@ translationBlockHashes:
 
 ### Удаление фона и утилиты
 
+- **FLUX Erase** (Black Forest Labs): удаление объектов и их теней с фотографии с помощью нарисованной маски
 - **Bria Background Removal** (Bria): чистое удаление фона на изображениях
 - **Bria Fibo / Bria Image Editing** (Bria): утилиты редактирования и восстановления
 - **Topaz Image Enhance Wonder 3.5 / Bloom 2** (Topaz): upscale и восстановление качества изображения
