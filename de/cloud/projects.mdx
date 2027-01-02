@@ -3,7 +3,7 @@ title: "Comfy Cloud Projects: Projekte im Editor wechseln und verwalten"
 sidebarTitle: "Projekte"
 description: "Projekte in Comfy Cloud wechseln, erstellen und verwalten: Workflows, Läufe und Assets, Rollen, Limits und Grenzen."
 icon: "folder"
-translationSourceHash: 79064a90
+translationSourceHash: d0b97421
 translationFrom: cloud/projects.mdx
 translationBlockHashes:
   "_intro": 63072e6f
@@ -12,6 +12,7 @@ translationBlockHashes:
   "Create a project": eda2ba4e
   "Manage a project": 45871888
   "What happens inside a project": a3faf3a9
+  "Restrict runs in the default project": e0642877
   "FAQ": 497e9f1a
 ---
 import CloudFeature from "/snippets/de/cloud-feature.mdx"
@@ -63,6 +64,14 @@ Fahren Sie mit der Maus über ein Projekt im Projektwechsler und klicken Sie auf
 - Ein Projekt ist schreibgeschützt, wenn es eingefroren ist und wenn der Workspace-Plan keine Projekte mehr umfasst. Sie können die Arbeit öffnen, aber nicht bearbeiten oder ausführen.
 
 ![Der Dialog zum Löschen eines Workflows in einem Projekt mit dem Hinweis zur Wiederherstellung innerhalb von 30 Tagen](/images/cloud/projects/delete-workflow.png)
+
+## Runs im Standardprojekt einschränken
+
+Standardmäßig kann jedes Workspace-Mitglied Workflows im Standardprojekt ausführen. Wenn Projects aktiviert ist, können Inhaber und Workspace-Admins **Members can run in the default project** für den Workspace deaktivieren. Mitglieder, die weder Inhaber noch Workspace-Admins sind, können dann keine Workflows im Standardprojekt ausführen, während Inhaber und Workspace-Admins dies weiterhin können.
+
+- Ein eingeschränktes Mitglied startet im ersten Projekt, in dem es Runs in die Warteschlange stellen kann. Ist es noch in keinem solchen Projekt, bleibt es im Standardprojekt, und die Schaltfläche Run zeigt einen Hinweis, dass ein Workspace-Admin es zu einem Projekt hinzufügen muss.
+- Im Standardprojekt ist die Schaltfläche Run mit demselben Hinweis ausgegraut. Wird ein Run trotzdem abgelehnt, zeigt Comfy Cloud eine Warnung mit der Schaltfläche **Switch project**.
+- Die Einstellung ändert nicht, wer die Workflows, Runs oder Assets des Standardprojekts ansehen kann, und sie beeinträchtigt das Ausführen in anderen Projekten nicht.
 
 ## FAQ
 

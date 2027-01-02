@@ -3,7 +3,7 @@ title: "Comfy Cloud 프로젝트: 에디터에서 프로젝트 전환 및 관리
 sidebarTitle: "프로젝트"
 description: "Comfy Cloud에서 프로젝트를 전환, 생성, 관리하세요. 각 프로젝트가 보유하는 워크플로, 실행, 에셋과 멤버 역할, 제한 사항, 그리고 프로젝트로 할 수 없는 일을 설명합니다."
 icon: "folder"
-translationSourceHash: 79064a90
+translationSourceHash: d0b97421
 translationFrom: cloud/projects.mdx
 translationBlockHashes:
   "_intro": 63072e6f
@@ -12,6 +12,7 @@ translationBlockHashes:
   "Create a project": eda2ba4e
   "Manage a project": 45871888
   "What happens inside a project": a3faf3a9
+  "Restrict runs in the default project": e0642877
   "FAQ": 497e9f1a
 ---
 import CloudFeature from "/snippets/ko/cloud-feature.mdx"
@@ -63,6 +64,14 @@ import CloudFeature from "/snippets/ko/cloud-feature.mdx"
 - 프로젝트는 동결되었을 때, 그리고 워크스페이스 플랜에 더 이상 프로젝트가 포함되지 않을 때 읽기 전용이 됩니다. 작업을 열 수는 있지만 편집하거나 실행할 수는 없습니다.
 
 ![30일 복원 안내가 표시된 프로젝트의 워크플로 삭제 대화상자](/images/cloud/projects/delete-workflow.png)
+
+## 기본 프로젝트에서 실행 제한
+
+기본적으로 모든 워크스페이스 멤버는 기본 프로젝트에서 워크플로를 실행할 수 있습니다. 프로젝트가 켜져 있으면 소유자와 워크스페이스 관리자는 워크스페이스에 대해 **Members can run in the default project**을 끌 수 있습니다. 그러면 소유자나 워크스페이스 관리자가 아닌 멤버는 기본 프로젝트에서 워크플로를 실행할 수 없지만, 소유자와 워크스페이스 관리자는 계속 실행할 수 있습니다.
+
+- 제한된 멤버는 실행을 대기열에 넣을 수 있는 첫 번째 프로젝트에서 시작합니다. 아직 그러한 프로젝트에 속해 있지 않다면 기본 프로젝트에 남아 있으며, 실행 버튼은 워크스페이스 관리자가 해당 멤버를 프로젝트에 추가해야 한다고 설명합니다.
+- 기본 프로젝트에서 실행 버튼은 같은 설명과 함께 흐리게 표시됩니다. 그래도 실행이 거부되면 Comfy Cloud는 **Switch project** 버튼이 있는 경고를 표시합니다.
+- 이 설정은 기본 프로젝트의 워크플로, 실행 또는 에셋을 볼 수 있는 사람을 변경하지 않으며, 다른 프로젝트에서 실행하는 데에도 영향을 주지 않습니다.
 
 ## FAQ
 
