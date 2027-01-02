@@ -3,27 +3,27 @@ title: "Preise für Partner-Nodes"
 description: "Preise für Partner-Nodes in Credits: alle Anbieter wie Anthropic, OpenAI, Kling und Luma, aufgeschlüsselt nach Modell, Token-Typ und Generierungstyp."
 sidebarTitle: "Preise"
 mode: "wide"
-translationSourceHash: c83045f0
+translationSourceHash: 54950f89
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
-  "Anthropic": 76466de9
+  "Anthropic": a6d78113
   "Beeble": d1b19f61
-  "BFL": e16ba33d
-  "Bria": fdc972a8
+  "BFL": 8331b204
+  "Bria": f33ff78e
   "Breeze": f55a4832
-  "ByteDance": e464649a
+  "ByteDance": fac529de
   "Clarity AI": 3d568b52
   "Creatify": be26edaf
   "ElevenLabs": ec04b00a
-  "FishAudio": 05988504
+  "FishAudio": 7c7c308d
   "Google": 04a5fece
   "HappyHorse": bceb584a
   "HeyGen": 2ecabef6
   "Hi3D": 2bd7f647
   "Higgsfield": eed76dcb
   "Hitpaw": 320c0537
-  "Ideogram": 32233375
+  "Ideogram": cfaf1f8e
   "Krea": 5cd8e461
   "Kling": 7415c0b0
   "Lightricks": 576c4fd2
@@ -33,24 +33,25 @@ translationBlockHashes:
   "Meta": 51fcac51
   "Mirelo": 2d5811ca
   "Minimax": 730b6d8b
-  "OpenAI": d1b4410c
+  "MOSS": 2c2ae7d4
+  "OpenAI": dedef0ca
   "OpenRouter": 3de75ece
   "Patina": d489c37e
   "Pika": 66ba8620
   "Pixverse": 958df384
-  "Pruna": 0fb74380
-  "Quiver": 91a5c859
-  "Qwen": 22dbe478
+  "Pruna": 768455d2
+  "Quiver": 1513fe24
+  "Qwen": e96c00df
   "Recast": 08972adb
   "Recraft": 73791cd5
   "Reve": 02eb39a9
   "Rodin 3D": 6db2ae40
   "Runway": bd14d7ff
-  "Sandbase": fa5364de
+  "Sandbase": e34d7f9f
   "Sonilo": 66cc2806
   "sync.so": 590402a9
-  "Tencent": 1b8145ac
-  "Topaz": 304ef71a
+  "Tencent": f7cc7998
+  "Topaz": a50e8db3
   "Tripo": 0f44565f
   "TypeSafe": 414b3128
   "VEED": ddf83ffd
@@ -86,11 +87,11 @@ Partner-Nodes werden pro Aufruf in Credits abgerechnet. Die GPU-Zeit der Comfy A
 
 | Modell      | Eingabe-Credits / 1K | Cache-Schreib-Credits (5m) / 1K | Cache-Schreib-Credits (1h) / 1K | Cache-Treffer-Credits / 1K | Ausgabe-Credits / 1K |
 | :--------- | -------------------: | ------------------------------: | ------------------------------: | -------------------------: | :------------------- |
-| Opus 5.5         |              1.207 |                     1.509 |                       2.414 |                 0.121 | 6.035               |
+| Opus 5.6, Opus 5.5 |              1.207 |                     1.509 |                       2.414 |                 0.121 | 6.035               |
 | Opus 5, Opus 4.8 |              1.509 |                     1.886 |                       3.017 |                 0.151 | 7.543               |
 | Fable 5.2        |              2.414 |                     3.017 |                       4.828 |                 0.241 | 12.069              |
 | Fable 5.1, Fable 5 |              3.017 |                     3.772 |                       6.035 |                 0.302 | 15.087              |
-| Sonnet 5.5, Sonnet 5 |              0.603 |                     0.754 |                       1.207 |                 0.060 | 3.017               |
+| Sonnet 5.6, Sonnet 5.5, Sonnet 5 |              0.603 |                     0.754 |                       1.207 |                 0.060 | 3.017               |
 | Opus 4.7, Opus 4.6 |              1.055 |                     1.319 |                       2.110 |                 0.106 | 5.275               |
 | Sonnet 4.6       |              0.633 |                     0.791 |                       1.266 |                 0.063 | 3.165               |
 | Haiku 4.5        |              0.211 |                     0.264 |                       0.422 |                 0.021 | 1.055               |
@@ -175,7 +176,7 @@ Credits insgesamt = **(Credits / Sek.) × `duration`** (`duration` beträgt 5–
 
 ### Video: FLUX 3.1
 
-Credits insgesamt = **(Credits / Sek.) × `duration`** (`duration` beträgt 5–20 Sekunden). Der Startpreis beträgt die Hälfte dieser Sätze bis 23. Dezember 2026 (00:00 UTC) und drei Viertel davon bis 6. Januar 2027 (00:00 UTC). Die folgenden Zeilen zeigen die Standardpreise, die ab diesem Datum gelten.
+Credits insgesamt = **(Credits / Sek.) × `duration`** (`duration` beträgt 5–20 Sekunden). Der Startpreis betrug die Hälfte dieser Sätze bis 23. Dezember 2026 (00:00 UTC). Drei Viertel davon gelten bis 6. Januar 2027 (00:00 UTC). Die folgenden Zeilen zeigen die Standardpreise, die ab dem 6. Januar 2027 gelten.
 
 | Node                       | Modus   | 720p  | 1080p | 1440p | 2160p  |
 | :------------------------- | :------ | ----: | ----: | ----: | -----: |
@@ -209,7 +210,7 @@ Credits insgesamt = **(Credits / Sek.) × `duration`**. Quellclips von 0.7 bis 1
 
 ### Video: Flux Video Upscale
 
-Die Tarife gelten **pro Ausgabe-Megapixel pro Sekunde**. Credits insgesamt = **Credits / MP / Sek. × Ausgabe-Megapixel × `duration`**. `target_resolution` legt die Ausgabegröße fest: `1080p`, `2K` und `4K` passen die Quelle in diese Größe ein, und `by factor` skaliert die Quelle mit `upscale_factor` (1.5 bis 3). Die Ausgabe ist auf etwa 14.4 MP pro Frame begrenzt.
+Die Tarife gelten **pro Ausgabe-Megapixel pro Sekunde**. Credits insgesamt = **Credits / MP / Sek. × Ausgabe-Megapixel × `duration`**. **Flux Video Upscale V2** legt die Ausgabegröße mit `target_resolution` fest: `1080p`, `2K` und `4K` passen die Quelle in diese Größe ein, und `by factor` skaliert sie mit `upscale_factor`, bis zu 5× im Modus `creative` und 3× im Modus `precise`. Der Legacy-Node **Flux Video Upscale (Legacy)** bietet nur `upscale_factor` von 1.5 bis 3. Beide Nodes berechnen dieselben Tarife. Quellclips laufen bis zu 60 Sekunden, und die Ausgabe ist auf etwa 14.4 MP pro Frame begrenzt.
 
 | Node               | Modus     | Credits / MP / Sek. |
 | :----------------- | :-------- | :------------------ |
@@ -225,9 +226,9 @@ Eine 1080p-Ausgabe (2.07 MP) kostet 29.83 Credits pro Sekunde im Modus `creative
 | Node                         | Credits    |
 | :--------------------------- | :--------- |
 | Bria Generatives Füllen      | 9.05 / Durchlauf |
-| Bria-Radierer                | 6.03 / Durchlauf |
-| Bria Bild erweitern          | 6.03 / Durchlauf |
-| Bria Auflösung erhöhen       | 6.03 / Durchlauf |
+| Bria-Radierer                | 12.07 / Durchlauf |
+| Bria Bild erweitern          | 12.07 / Durchlauf |
+| Bria Auflösung erhöhen       | 12.07 / Durchlauf |
 | Bria FIBO 2.0 Image Edit     | 12.07 / Durchlauf |
 | Bria FIBO 2.0 Image Generate | 12.07 / Durchlauf |
 | Bria Bildhintergrund entfernen | 5.43 / Durchlauf |
@@ -330,6 +331,12 @@ Tokenbasierte Abrechnung. Das Live-Preis-Badge von ComfyUI schätzt die Tokens a
 | Seedance 2.6       | 1080p      | Ja           |               2.323 |
 | Seedance 2.6       | 4k         | Nein         |               1.569 |
 | Seedance 2.6       | 4k         | Ja           |               0.966 |
+| Seedance 2.6 Flash | 480p       | Nein         |               1.569 |
+| Seedance 2.6 Flash | 480p       | Ja           |               0.966 |
+| Seedance 2.6 Flash | 720p       | Nein         |               1.418 |
+| Seedance 2.6 Flash | 720p       | Ja           |               0.845 |
+| Seedance 2.6 Flash | 1080p      | Nein         |               1.267 |
+| Seedance 2.6 Flash | 1080p      | Ja           |               0.754 |
 | Seedance 2.5       | 480p, 720p | Nein         |               3.229 |
 | Seedance 2.5       | 480p, 720p | Ja           |               1.931 |
 | Seedance 2.5       | 1080p      | Nein         |               3.530 |
@@ -342,6 +349,8 @@ Tokenbasierte Abrechnung. Das Live-Preis-Badge von ComfyUI schätzt die Tokens a
 **Videoeingabe** bedeutet, dass ein Referenzvideo verbunden ist. Text-, Bild- und Audioreferenzen zählen nicht als Videoeingabe. Das Live-Badge wendet über die obige Formel hinaus keine separate Mindest-Token-Untergrenze an.
 
 **Seedance 2.5 Flash** erzeugt nur 480p und 720p, bis zu 30 Sekunden, und berechnet für beide denselben Satz. Ein 5-Sekunden-720p-Flash-Clip ohne Videoeingabe kostet etwa 230 Credits.
+
+**Seedance 2.6 Flash** erzeugt 480p, 720p und 1080p, bis zu 30 Sekunden, und jede Auflösung hat ihren eigenen Satz; 1080p ist je 1K Tokens am niedrigsten. Ein 5-Sekunden-720p-Clip von Seedance 2.6 Flash ohne Videoeingabe kostet etwa 154 Credits.
 
 Ein 4k-Frame enthält bei gleicher Dauer etwa viermal so viele Tokens wie ein 1080p-Frame, daher ist der Satz pro 1K-Token niedriger, während die Gesamtabbuchung höher ist.
 
@@ -581,9 +590,9 @@ Text zu Soundeffekten rechnet den Minutensatz anteilig nach der angeforderten `d
 <Note>
 Für Drama 3 wurde vom 13. Oktober bis 12. November 2026 ein Einführungstarif von etwa **3.02** Credits pro 1K Bytes angewendet. Die Zeile `drama-3` in der Tabelle nennt den Standardpreis, der ab dem 13. November 2026 gilt.
 
-Fish Audio stellt `s1` am 31. Dezember 2026 ein. Die folgende Tabelle nennt für `s1`, `s2.1-pro` und `s3-pro` denselben Comfy-Tarif für Text zu Sprache. Informationen dazu, was mit Legacy-Anfragen geschieht, die direkt an Fish Audio gesendet werden, finden Sie im [S1-Migrationsleitfaden](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).
+Fish Audio hat `s1` am 31. Dezember 2026 eingestellt. Die folgende Tabelle nennt für `s1`, `s2.1-pro` und `s3-pro` denselben Comfy-Tarif für Text zu Sprache. Informationen dazu, was mit Legacy-Anfragen geschieht, die direkt an Fish Audio gesendet werden, finden Sie im [S1-Migrationsleitfaden](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).
 
-`transcribe-2-pro` berechnet bis zum 1. Januar 2027 (08:00 UTC) einen Einführungstarif von etwa **0.30** Credits pro Minute. Die Zeile nennt den Standardtarif, der ab diesem Datum gilt.
+`transcribe-2-pro` berechnete bis zum 1. Januar 2027 (08:00 UTC) einen Einführungstarif von etwa **0.30** Credits pro Minute. Die Zeile nennt den Standardtarif, der ab diesem Datum gilt.
 </Note>
 
 | Node                           | Modell           | Credits          |
@@ -944,13 +953,13 @@ Credits insgesamt = **(Credits / Sek.) × Videodauer**. Die Sätze hängen von d
 
 | Node                                         | Qualität | Credits / Bild |
 | :------------------------------------------- | :------- | :-------------: |
-| Ideogram 4.5 Text to Image                   | very_low | 2.41            |
 | Ideogram 4.5 Text to Image                   | low      | 9.05            |
 | Ideogram 4.5 Text to Image                   | medium   | 18.1            |
-| Ideogram 4.5 Text to Image                   | high     | 60.35           |
+| Ideogram 4.5 Text to Image                   | high     | 30.17           |
+| Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | very_low | 2.41            |
 | Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | low      | 9.05            |
 | Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | medium   | 18.1            |
-| Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | high     | 60.35           |
+| Ideogram 4.5 Edit, Ideogram 4.5 Precise Edit | high     | 66.38           |
 
 **Ideogram 4.6** rechnet Text zu Bild nach Qualität und Ausgabeformat ab: Die Presets 1K und 2K haben denselben Satz, 4K kostet mehr.
 
@@ -985,6 +994,12 @@ Edit und Precise Edit verwenden dieselben Sätze. Eine Ausgabe mit höchstens 4.
 | Ideogram Vector Generate SVG | high     | No             | 60.35         |
 | Ideogram Vector Generate SVG | high     | Yes            | 96.55         |
 | Ideogram Vector Image to SVG | –        | –              | 30.17         |
+
+| Node              | Credits / Ebene |
+| :----------------- | :---------------: |
+| Ideogram Layerize | 9.05            |
+
+**Ideogram Layerize** rechnet jede Ebene einer Ausführung ab. Mit `at most 10 layers` im Prompt lässt sich die Ebenenzahl begrenzen.
 
 ## Krea
 
@@ -1482,6 +1497,17 @@ Pro generiertem Bild. Die Abbuchung kombiniert die Ausgabegröße mit dem Prompt
 
 Die Tabelle zeigt den Ausschnitt dieser Formel für reine Text-Prompts mit aktiviertem `enhance_prompt`. Ausgabe-Credits = `max(pixels, 4,194,304) / 1,024 × 0.00114657` (bei Highspeed `0.00229315` verwenden): **4.70 Credits** bei 2K (4 MP) und etwa **18.79 Credits** bei 4K, bzw. **9.39** / **37.57** bei Highspeed. Prompt-Tokens werden mit **0.000694 Credits** pro Token berechnet: **0–300** ohne Referenzen und ohne Enhancement, **900–5.000** ohne Referenzen und mit Enhancement, oder **2.000 + 300 × (n − 1)** bis **6.500 + 800 × (n − 1)** mit `n` Referenzbildern. Jedes Referenzbild fügt außerdem **2.050–8.194** Bild-Tokens zu je **0.000453 Credits** hinzu (**0.000905** bei Highspeed), also etwa **0.93 bis 3.71 Credits** (**1.86 bis 7.42** bei Highspeed). Ein 2K-Bild ohne Enhancement kostet etwa **4.70 Credits**. Eine benutzerdefinierte Größe wird nach ihrer eigenen Fläche mit einem Mindestwert von 4 MP berechnet.
 
+## MOSS
+
+| Node       | Auflösung | prompt_enhance | Credits / Bild |
+| :----------- | :---------- | :--------------- | ---------------: |
+| MOSS Image | 1K        | aus            |          10.86 |
+| MOSS Image | 1K        | an             |          13.88 |
+| MOSS Image | 2K        | aus            |          16.29 |
+| MOSS Image | 2K        | an             |          19.31 |
+
+**MOSS Image** rechnet eine Pauschale pro erzeugtem Bild ab. `MOSS-Image-SFT-1.0` und `MOSS-Image-Base-1.0` kosten dasselbe. Mit aktiviertem `prompt_enhance` gilt der höhere Satz; sind Begrenzungsrahmen verbunden, wird die Verbesserung nicht angewendet und der niedrigere Satz berechnet.
+
 ## OpenAI
 
 DALL·E und Sora verwenden feste Tarife pro Bild oder pro Sekunde. **OpenAI GPT Image 2** und **OpenAI ChatGPT** werden anhand der API-Token-Nutzung abgerechnet.
@@ -1591,9 +1617,8 @@ Die Abrechnung erfolgt tokenbasiert. Die Badge-Tarife gelten **pro 1K Tokens**; 
 | gpt-5-nano   |              10.55 | 84.4                |
 | gpt-4.1      |                422 | 1688                |
 | gpt-4.1-mini |               84.4 | 337.6               |
-| o3           |               2110 | 8440                |
 
-`o1`, `o1-pro`, `o4-mini` und `gpt-4.1-nano` sind im Node OpenAI Chat nicht mehr verfügbar.
+`o1`, `o1-pro`, `o4-mini`, `gpt-4.1-nano` und `o3` sind im Node OpenAI Chat nicht mehr verfügbar.
 
 Optionale Bilder und Dateien fügen Eingabe-Tokens zu denselben Modelltarifen hinzu.
 
@@ -1813,6 +1838,26 @@ P-Video-2 Pro Avatar rechnet pro Sekunde der Sprache ab, die es lippensynchron m
 | 2k         | 24.14          |
 | 4k         | 36.21          |
 
+### Video: P-Video-2 Pro Replace
+
+P-Video-2 Pro Replace ersetzt eine oder zwei Personen in einem Video durch die Personen auf deinen Fotos und behält Bewegung, Kamera und Ton des Originals bei. Es rechnet pro Sekunde des Ausgabevideos ab, das die Länge des Eingabevideos übernimmt: 1 bis 120 Sekunden mit einem Seitenverhältnis von 1:4 bis 4:1. Die Ausgabe läuft mit 24 fps.
+
+| Auflösung | Credits / Sek. |
+| :-------- | :------------- |
+| 480p      | 15.09          |
+| 768p      | 30.17          |
+| 1080p     | 36.21          |
+| 2k        | 42.24          |
+| 4k        | 54.31          |
+
+### Video: P-Video-2 Pro Lipsync
+
+P-Video-2 Pro Lipsync synchronisiert die Lippen einer Person in einem Video mit neuer Sprache, die zur Tonspur wird. Es rechnet pro Sekunde der Ausgabe ab, die so lang ist wie das Kürzere von Video und Audio; mindestens eines von beiden muss 60 Sekunden oder kürzer sein. Das Video muss mindestens 1 Sekunde lang und höchstens 200 MB groß sein, das Audio mindestens 1 Sekunde, und die Ausgabe läuft mit 24 fps bis 1080p.
+
+| Node                  | Credits / Sek. |
+| :-------------------- | :------------- |
+| P-Video-2 Pro Lipsync | 7.54           |
+
 ### Video: P-Video Upscale
 
 Pruna P-Video Upscale wird pro Sekunde des Ausgabevideos berechnet. Credits insgesamt = **(Credits / Sek.) × Ausgabelänge**. Der Tarif richtet sich nach `target`; eine Ausgabe über 30 fps kostet das Doppelte des Tarifs, und eine Quelle, die größer als das Ziel ist, behält ihre Größe.
@@ -1854,7 +1899,7 @@ Seit dem 30. November 2026 (17:00 UTC) rechnet `turbo` einen eigenen niedrigeren
 | arrow-2.5       |                    1206.92 |                     6034.6 |
 | arrow-2.5-telos |                    1810.38 |                     9051.9 |
 
-Credits = (Eingabe-Token × Eingabe-Rate + Ausgabe-Token × Ausgabe-Rate) ÷ 1.000.000. Eingabe-Token umfassen den Prompt-Text und bei **Image to SVG** zusätzlich das Eingabebild; Ausgabe-Token umfassen das generierte SVG. **arrow-2.5** berechnet dieselben Raten wie **arrow-2**, **arrow-2.5-telos** dieselben wie **arrow-2-telos**. Die Nodes Quiver Text to SVG und Quiver Image to SVG bieten alle vier Modelle; die Legacy-Nodes führen nur `arrow-2` und `arrow-2-telos` auf. Das Badge am Node schätzt anhand typischer Token-Zahlen eine Kostenspanne; die endgültige Abbuchung richtet sich nach der gemessenen Nutzung.
+Credits = (Eingabe-Token × Eingabe-Rate + Ausgabe-Token × Ausgabe-Rate) ÷ 1.000.000. Eingabe-Token umfassen den Prompt-Text und bei **Image to SVG** zusätzlich das Eingabebild; Ausgabe-Token umfassen das generierte SVG. **arrow-2.5** berechnet dieselben Raten wie **arrow-2**, **arrow-2.5-telos** dieselben wie **arrow-2-telos**. Die Nodes Quiver Text to SVG und Quiver Image to SVG bieten die beiden arrow-2.5-Modelle. Die gleichnamigen Legacy-Nodes bieten alle vier Modelle oder in der ältesten Version nur `arrow-2` und `arrow-2-telos`. Das Badge am Node schätzt anhand typischer Token-Zahlen eine Kostenspanne; die endgültige Abbuchung richtet sich nach der gemessenen Nutzung.
 
 `reasoning_effort` bestimmt, wie viele Token das Modell vor dem Zeichnen aufwendet: Höhere Stufen überlegen länger, verbrauchen dadurch mehr Ausgabe-Token und kosten mehr.
 
@@ -1871,7 +1916,7 @@ Die Spanne reicht von 1 Motiv (unteres Ende) bis zu 9 Motiven (oberes Ende). Das
 
 ### Bild
 
-Pro Bild. Die Ausgabe wird pro generiertem Bild abgerechnet; Qwen Image 3 Edit rechnet zusätzlich **0.91 Credits** pro Eingabe-Referenzbild ab (bis zu 3). Nodes mit **`n`** rechnen **(Credits / Bild) × `n`** ab.
+Pro Bild. Die Ausgabe wird pro generiertem Bild abgerechnet; Qwen Image 3 Edit rechnet bei `qwen-image-3.0` und `qwen-image-3.0-pro` zusätzlich **0.91 Credits** pro Eingabe-Referenzbild ab (bis zu 3) und bei `qwen-image-3.5` **2.41 Credits** (bis zu 10). Nodes mit **`n`** rechnen **(Credits / Bild) × `n`** ab.
 
 | Modell             | Node                       | Auflösung  | Eingabe-Credits / Bild | Ausgabe-Credits / Bild |
 | :----------------- | :------------------------- | :--------- | :--------------------- | :--------------------- |
@@ -1881,8 +1926,12 @@ Pro Bild. Die Ausgabe wird pro generiertem Bild abgerechnet; Qwen Image 3 Edit r
 | qwen-image-3.0     | Qwen Image 3 Edit          | 1K, 2K     | 0.91                   | 9.05 (× `n`)           |
 | qwen-image-3.0-pro | Qwen Image 3 Edit          | 1K         | 0.91                   | 12.07 (× `n`)          |
 | qwen-image-3.0-pro | Qwen Image 3 Edit          | 2K         | 0.91                   | 22.63 (× `n`)          |
+| qwen-image-3.5     | Qwen Image 3 Text to Image | 1K         | —                      | 3.62 (× `n`)           |
+| qwen-image-3.5     | Qwen Image 3 Text to Image | 2K         | —                      | 7.24 (× `n`)           |
+| qwen-image-3.5     | Qwen Image 3 Edit          | 1K         | 2.41                   | 3.62 (× `n`)           |
+| qwen-image-3.5     | Qwen Image 3 Edit          | 2K         | 2.41                   | 7.24 (× `n`)           |
 
-`qwen-image-3.0-pro` verwendet eine auflösungsbasierte Abrechnung der Ausgabe: **1K** (≤2.25 MP) kostet **12.07 Credits**, **2K** (>2.25 MP) kostet **22.63 Credits**. Bei den Größenmodi „auto“ oder „match input“ des Edit-Nodes wird der Pro-Ausgabepreis als Bereich (12.07–22.63) angezeigt; eine benutzerdefinierte Größe wird zum festen Satz für diese Fläche abgerechnet.
+`qwen-image-3.0-pro` und `qwen-image-3.5` verwenden eine auflösungsbasierte Abrechnung der Ausgabe: **1K** (≤2.25 MP) kostet bei Pro **12.07 Credits** und bei 3.5 **3.62 Credits**, **2K** (>2.25 MP) bei Pro **22.63 Credits** und bei 3.5 **7.24 Credits**. Bei den Größenmodi „auto“ oder „match input“ des Edit-Nodes wird der Ausgabepreis beider als Bereich angezeigt (12.07–22.63 bei Pro, 3.62–7.24 bei 3.5); eine benutzerdefinierte Größe wird zum festen Satz für diese Fläche abgerechnet.
 
 ## Recast
 
@@ -1898,7 +1947,7 @@ Gesamtcredits = **(Credits / Sek.) × Länge des Eingabevideos**. Der Quellclip 
 
 ### Bild
 
-Pauschalpreis pro Ausführung, sofern nicht anders angegeben. Nodes mit **`n`** berechnen **(Credits / Bild) × `n`**. Generierungs-Nodes der v3 senden das Modell **recraftv3** in der API-Anfrage (im Node nicht auswählbar). Die Modelle `recraftv4_styles` erfordern immer eine `style_id` oder Stil-Referenzbilder.
+Pauschalpreis pro Ausführung, sofern nicht anders angegeben. Nodes mit **`n`** berechnen **(Credits / Bild) × `n`**. Generierungs-Nodes der v3 senden das Modell **recraftv3** in der API-Anfrage (im Node nicht auswählbar). Die Modelle `recraftv4_styles` erfordern immer eine `style_id` oder Stil-Referenzbilder. **Recraft Vectorize Image** wird nach `version` abgerechnet (`v1` oder `v1_pro`). `shape_stacking` ändert den Preis nicht.
 
 | Modell        | Node                                                                    | Credits               |
 | :------------ | :---------------------------------------------------------------------- | :-------------------- |
@@ -2001,6 +2050,19 @@ Alle drei MAGI-2-Nodes rechnen pro Sekunde Ausgabe zum selben Satz ab. `duration
 
 Ein 5-Sekunden-Lauf kostet 120.69 Credits und ein 30-Sekunden-Lauf 724.15, beide aus dem ungerundeten Satz berechnet.
 
+### Video: MAGI-2.5
+
+Alle drei MAGI-2.5-Nodes rechnen pro Sekunde Ausgabe zum selben Satz ab. `duration` reicht von 4 bis 30 Sekunden, die Ausgabe ist 1080p, und `generate_audio`, Referenzbilder sowie Referenzaudio ändern den Preis nicht.
+
+| Node                        | Bedingung                  | Credits / Sek. |
+| :-------------------------- | :------------------------- | :------------- |
+| MAGI-2.5 Text to Video      | N/A                        | 24.14          |
+| MAGI-2.5 Image to Video     | N/A                        | 24.14          |
+| MAGI-2.5 Reference to Video | Ausgabe                    | 24.14          |
+| MAGI-2.5 Reference to Video | Jede Sekunde Referenzvideo | 14.48          |
+
+**MAGI-2.5 Reference to Video** rechnet den Referenzvideo-Posten zusätzlich zur Ausgabe ab. Jeder Clip ist 2 bis 30 Sekunden lang, bis zu 10 Clips, und alle Clips zusammen bleiben innerhalb von 30 Sekunden, sodass Referenzvideos 28.97 bis 434.49 Credits hinzufügen. Ein 5-Sekunden-Lauf mit 10 Sekunden Referenzvideo kostet 265.52 Credits, berechnet aus den ungerundeten Sätzen.
+
 ## Sonilo
 
 Sonilo Video zu Musik rechnet pro Sekunde eingegebenen Videos ab, bis zu 6 Minuten. Sonilo Text zu Musik und Sonilo Music 1.5 rechnen pro Sekunde Audio ab: Credits insgesamt = **(Credits / Sek.) × `duration`**.
@@ -2086,8 +2148,10 @@ Multiview gilt, wenn `image_left`, `image_right` oder `image_back` verbunden ist
 | :------------------------- | :----------- |
 | Hunyuan3D: Model to UV     | 42.2 / Durchlauf   |
 | Hunyuan3D: Smart Topology  | 211 / Durchlauf    |
+| Hunyuan3D Polygen Mesh 3.0  | 60.35 / Durchlauf  |
+| Hy3D UV 4.0                | 90.52 / Durchlauf  |
 
-**Hunyuan3D: 3D Texture Edit** und **Hunyuan3D: 3D Part** kosten jeweils **126.6 / Durchlauf**.
+**Hunyuan3D: 3D Texture Edit** und **Hunyuan3D: 3D Part** kosten jeweils **126.6 / Durchlauf**. **Hunyuan3D Polygen Mesh 3.0** wird mit einem pauschalen Tarif pro Durchlauf abgerechnet; `face_count` und `polygon_type` ändern den Preis nicht. **Hy3D UV 4.0** wird ebenfalls mit einem pauschalen Tarif pro Durchlauf abgerechnet; `auto_smoothing` und `seed` ändern den Preis nicht.
 
 ## Topaz
 
@@ -2112,18 +2176,18 @@ Multiview gilt, wenn `image_left`, `image_right` oder `image_back` verbunden ist
 
 ### Video
 
-Die im Node angezeigten ungefähren Sätze gelten **pro Quellframe** (nicht pro Sekunde). Credits insgesamt ≈ **(Credits / Quellframe) × Anzahl der Eingabeframes**. Bei aktivierter **apo-8**-Interpolation addieren Sie **~0.14** (1080p) oder **~0.28** (4K) pro Quellframe auf den Upscale-Satz.
+Die im Node angezeigten ungefähren Sätze gelten **pro Quellframe** (nicht pro Sekunde). Credits insgesamt ≈ **(Credits / Quellframe) × Anzahl der Eingabeframes**. Bei aktivierter **apo-8**-Interpolation addieren Sie **~0.05** (1080p) oder **~0.19** (4K) pro Quellframe auf den Upscale-Satz.
 
 | upscaler_model             | upscaler_resolution | Credits / Quellframe |
 | :------------------------- | :------------------ | :------------------ |
-| Starlight (Astra) Fast     | FullHD (1080p)      | ~0.43               |
-|                            | 4K (2160p)          | ~0.85               |
-| Starlight Precise 2.5      | FullHD (1080p)      | ~0.70               |
-|                            | 4K (2160p)          | ~1.54               |
-| Astra 2                    | FullHD (1080p)      | ~1.72               |
-|                            | 4K (2160p)          | ~2.85               |
-| Starlight (Astra) Creative | FullHD (1080p)      | ~2.25               |
-|                            | 4K (2160p)          | ~3.99               |
+| Starlight (Astra) Fast     | FullHD (1080p)      | ~0.46               |
+|                            | 4K (2160p)          | ~1.01               |
+| Starlight Precise 2.5      | FullHD (1080p)      | ~0.93               |
+|                            | 4K (2160p)          | ~2.03               |
+| Astra 2                    | FullHD (1080p)      | ~2.41               |
+|                            | 4K (2160p)          | ~4.02               |
+| Starlight (Astra) Creative | FullHD (1080p)      | ~3.14               |
+|                            | 4K (2160p)          | ~5.61               |
 | Starlight 2.7              | FullHD (1080p)      | ~0.93               |
 |                            | 4K (2160p)          | ~2.03               |
 | Starlight Fast 3           | FullHD (1080p)      | ~0.93               |
