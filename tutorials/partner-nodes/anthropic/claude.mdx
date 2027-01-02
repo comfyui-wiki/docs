@@ -20,12 +20,14 @@ Anthropic Claude is a family of powerful AI models known for strong reasoning, s
 
 | Model | Strengths |
 |-------|-----------|
-| **Opus 5.5** | Anthropic's newest flagship and the successor to Opus 5. Built for demanding reasoning, coding, and long-horizon agentic work, and priced below Opus 5. Thinking is always enabled, and `temperature` is unavailable. |
-| **Opus 5** | Anthropic's previous flagship, released July 24, 2026. Priced at half the rate of Claude Fable 5.1 while offering comparable performance on coding and knowledge work tasks. |
+| **Opus 5.6** | Anthropic's newest flagship, added to the node in December 2026. Thinking is always enabled, and `temperature` is unavailable. |
+| **Sonnet 5.6** | Anthropic's newest mid-tier model, added to the node in December 2026. Thinking is always enabled, and `temperature` is unavailable. |
+| **Opus 5.5** | Anthropic's previous flagship and the successor to Opus 5. Built for demanding reasoning, coding, and long-horizon agentic work, and priced below Opus 5. Thinking is always enabled, and `temperature` is unavailable. |
+| **Opus 5** | Anthropic's earlier flagship, released July 24, 2026. Priced at half the rate of Claude Fable 5.1 while offering comparable performance on coding and knowledge work tasks. |
 | **Fable 5.2** | Anthropic's newest Fable model, released November 9, 2026. Improves on Fable 5.1 in coding, reasoning, and vision, generates output up to 30% faster, and costs less per token. Thinking is always enabled, and `temperature` is unavailable. |
 | **Fable 5.1** | Anthropic's advanced reasoning model, released September 1, 2026. An update to Fable 5 with lower agentic workload costs and fewer false positives. Thinking is always enabled, and `temperature` is unavailable. |
 | **Fable 5** | Earlier Fable release, billed at the same rate as Fable 5.1. Thinking is always enabled, and `temperature` is unavailable. |
-| **Sonnet 5.5** | Anthropic's newest mid-tier model and the second release in the Claude 5.5 family. An upgrade over Sonnet 5 at the same price, with a 1M context window. Thinking is adaptive, and `temperature` is unavailable. |
+| **Sonnet 5.5** | Anthropic's previous mid-tier model and the second release in the Claude 5.5 family. An upgrade over Sonnet 5 at the same price, with a 1M context window. Thinking is adaptive, and `temperature` is unavailable. |
 | **Sonnet 5** | Anthropic's mid-tier model, released June 30, 2026. Designed for autonomous, agentic tasks at a lower price point than the Opus line. `temperature` is unavailable. |
 | **Opus 4.8** | Previous generation flagship with strong all-around performance. |
 | **Opus 4.7** | Anthropic's most capable model. Step-change improvement in agentic coding, complex reasoning, and nuanced analysis. 1M context window. Knowledge cutoff: Jan 2026. |
@@ -38,36 +40,43 @@ All models support both text-only and multimodal (text + image) inputs with up t
 <ReqHint/>
 <UpdateReminder/>
 
-## Anthropic Claude Chat Workflow
+## Claude Opus 5.6 Image Analysis Workflow {#api_anthropic_claude}
 
-<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_anthropic_claude-1.webp" alt="Anthropic Claude Chat workflow preview" />
+Analyze an image with Claude Opus 5.6 and read the result in `Preview Any`.
+
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_anthropic_claude-1.webp" alt="Claude Opus 5.6 image analysis workflow preview" />
 
 <CardGroup cols={2}>
   <Card title="Run on Comfy Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_anthropic_claude&utm_source=comfy_docs&utm_medium=product&utm_campaign=claude">
     Open in Comfy Cloud
   </Card>
   <Card title="Download Workflow" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_anthropic_claude.json">
-    Download JSON or search "Anthropic Claude" in Template Library
+    Download JSON or search "Claude Opus 5.6: Image Analysis" in Template Library
+  </Card>
+</CardGroup>
+
+<CardGroup cols={1}>
+  <Card title="Input Image: llm_atrium.png" icon="image" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/llm_atrium.png">
+    Image for the workflow, or use your own image.
   </Card>
 </CardGroup>
 
 <Note>
-In the corresponding template, we have built a prompt for analyzing and generating role prompts, used to interpret your images into corresponding drawing prompts.
+The template ships a prompt that describes the attached photo's composition, lighting and color in under 150 words. Edit `prompt` to ask for a different read.
 </Note>
 
-Refer to the numbered steps in the workflow image to complete the basic workflow execution:
 1. In the `Load Image` node, load the image you need AI to interpret (optional: skip for text-only queries)
-2. In the `Anthropic Claude` node, modify `prompt` to set your conversation prompt, or change `model` to select a different Claude model
+2. In the `Anthropic Claude` node, edit `prompt` or change `model` to select a different Claude model. The template starts on `Opus 5.6` with a 4096 `max_tokens` limit
 3. (Optional) Set the `system_prompt` to define the model's behavioral instructions
 4. Click `Run` or press `Ctrl(cmd) + Enter` to execute the conversation
 5. After the API returns results, view the AI response in the `Preview Any` node
 
 ### Additional Notes
 
-- Adjust `max_tokens` (up to 32768) and `temperature` (0.0 to 1.0) in the node's advanced options. `temperature` is unavailable when thinking is enabled, or on `Opus 4.7`
+- Adjust `max_tokens` (up to 64000) and `temperature` (0.0 to 1.0) in the node's advanced options. `temperature` is not offered on Opus 5.6, Opus 5.5, Opus 5, Opus 4.8, Fable 5.2, Fable 5.1, Fable 5, Sonnet 5.6, Sonnet 5.5 and Sonnet 5, and is ignored on Opus 4.7 or when `reasoning_effort` is set
 - The `seed` parameter controls whether the node re-runs: results are non-deterministic regardless of seed value
 
-## Claude Fable 5.1 Workflow
+## Claude Fable 5.1 Workflow {#api_anthropic_claude_fable5_1}
 
 Run Claude Fable 5.1, Anthropic's advanced reasoning model, directly in your workflow for long-running, multi-step problems. Fable 5.1 always runs with thinking enabled and does not expose a `temperature` control.
 
@@ -95,3 +104,28 @@ Refer to the numbered steps in the workflow image:
 3. Click `Run` or press `Ctrl(cmd) + Enter` to execute the conversation
 4. After the API returns results, view the AI response in the `Preview Any` node
 
+## Claude Sonnet 5.6 Image to Prompt Workflow {#api_anthropic_claude_sonnet5}
+
+Turn a reference image into a self-contained image generation prompt with Claude Sonnet 5.6. The response is saved to a TXT file.
+
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_anthropic_claude_sonnet5-1.webp" alt="Claude Sonnet 5.6 image to prompt workflow preview" />
+
+<CardGroup cols={2}>
+  <Card title="Run on Comfy Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_anthropic_claude_sonnet5&utm_source=comfy_docs&utm_medium=product&utm_campaign=claude">
+    Open in Comfy Cloud
+  </Card>
+  <Card title="Download Workflow" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_anthropic_claude_sonnet5.json">
+    Download JSON or search "Claude Sonnet 5.6: Image to Prompt" in Template Library
+  </Card>
+</CardGroup>
+
+<CardGroup cols={1}>
+  <Card title="Input Image: llm_sail.png" icon="image" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/llm_sail.png">
+    Image for the workflow, or use your own image.
+  </Card>
+</CardGroup>
+
+1. In the `Load Image` node, load the image you want Claude to read
+2. The `Text (User Prompt)` node holds the instruction: describe the subject, materials, layout, color, lighting and camera angle in 60 to 90 words and return the prompt alone. Edit it to change the output
+3. In the `Anthropic Claude` node, the model is preset to `Sonnet 5.6` with a 4096 `max_tokens` limit
+4. Click `Run` or press `Ctrl(cmd) + Enter`. `Preview Any` shows the response and `Save Text` writes it to a TXT file

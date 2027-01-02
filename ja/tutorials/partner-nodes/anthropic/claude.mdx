@@ -2,15 +2,17 @@
 title: "ComfyUIでAnthropic Claude: チャットと画像分析ワークフロー"
 description: "ComfyUIのAnthropic Claudeパートナーノードでチャットと画像分析: Opus、Sonnet、Haiku、Fableの各モデルファミリーに対応"
 sidebarTitle: "Anthropic Claude"
-translationSourceHash: c6ef30b4
+translationSourceHash: b7d99cc9
 translationFrom: tutorials/partner-nodes/anthropic/claude.mdx
 translationBlockHashes:
   "_intro": 7cf219b3
   "What Anthropic Claude is good at": c5015b51
-  "Supported Models": 38e5be02
-  "Anthropic Claude Chat Workflow": 69379704
-  "Claude Fable 5.1 Workflow": aa93c397
+  "Supported Models": 1e60d337
+  "Claude Opus 5.6 Image Analysis Workflow {#api_anthropic_claude}": 27d8ff48
+  "Claude Fable 5.1 Workflow {#api_anthropic_claude_fable5_1}": 3a8ad25e
+  "Claude Sonnet 5.6 Image to Prompt Workflow {#api_anthropic_claude_sonnet5}": 5dedc540
 ---
+
 
 import ReqHint from "/snippets/ja/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/ja/tutorials/update-reminder.mdx";
@@ -29,12 +31,14 @@ Anthropic Claudeは、優れた推論能力、安全性、長いコンテキス�
 
 | モデル | 特長 |
 |-------|-----------|
-| **Opus 5.5** | Anthropicの最新フラッグシップモデルで、Opus 5の後継版です。高度な推論、コーディング、長期的なエージェント型タスク向けで、Opus 5より低価格です。thinking は常に有効で、`temperature` は利用できません。 |
-| **Opus 5** | Anthropicの前世代フラッグシップモデルで、2026年7月24日にリリース。Claude Fable 5.1の半分のレートで、コーディングとナレッジワークのタスクで同等のパフォーマンスを提供。 |
+| **Opus 5.6** | Anthropicの最新フラッグシップモデルで、2026年12月にこのノードに追加されました。thinking は常に有効で、`temperature` は利用できません。 |
+| **Sonnet 5.6** | Anthropicの最新ミッドティアモデルで、2026年12月にこのノードに追加されました。thinking は常に有効で、`temperature` は利用できません。 |
+| **Opus 5.5** | Anthropicの前のフラッグシップモデルで、Opus 5の後継版です。高度な推論、コーディング、長期的なエージェント型タスク向けに設計され、Opus 5より低価格です。thinking は常に有効で、`temperature` は利用できません。 |
+| **Opus 5** | Anthropicの以前のフラッグシップモデルで、2026年7月24日にリリース。Claude Fable 5.1の半分のレートで、コーディングとナレッジワークのタスクで同等のパフォーマンスを提供します。 |
 | **Fable 5.2** | Anthropicの最新Fableモデルで、2026年11月9日にリリース。コーディング、推論、ビジョンでFable 5.1を上回り、出力は最大30%高速化され、トークン単価も低くなっています。thinkingは常に有効で、`temperature` は利用できません。 |
 | **Fable 5.1** | Anthropicの高度な推論モデルで、2026年9月1日にリリース。Fable 5のアップデート版で、エージェント型ワークロードのコストが下がり、誤検出が減少。thinking は常に有効で、`temperature` は利用できません。 |
 | **Fable 5** | Fable 5.1 より前のFableモデルで、料金はFable 5.1と同じです。thinking は常に有効で、`temperature` は利用できません。 |
-| **Sonnet 5.5** | Anthropic の最新ミッドティアモデルで、Claude 5.5 ファミリーの2番目のリリースです。Sonnet 5 と同じ価格で強化され、1M のコンテキストウィンドウを備えます。thinking はアダプティブで、`temperature` は利用できません。 |
+| **Sonnet 5.5** | Anthropic の前のミッドティアモデルで、Claude 5.5 ファミリーの2番目のリリースです。Sonnet 5 のアップグレード版で価格は同じ、1M のコンテキストウィンドウを備えます。thinking はアダプティブで、`temperature` は利用できません。 |
 | **Sonnet 5** | Anthropicのミッドティアモデルで、2026年6月30日にリリース。Opus シリーズより低価格で、自律的なエージェント型タスク向け。`temperature` は利用できません。 |
 | **Opus 4.8** | 総合的に高い性能を持つ前世代のフラッグシップモデル。 |
 | **Opus 4.7** | Anthropicで最も高性能なモデル。エージェンティックコーディング、複雑な推論、繊細な分析において飛躍的な改善を実現。1Mコンテキストウィンドウ。ナレッジカットオフ:2026年1月。 |
@@ -47,39 +51,45 @@ Anthropic Claudeは、優れた推論能力、安全性、長いコンテキス�
 <ReqHint/>
 <UpdateReminder/>
 
-## Anthropic Claude チャットワークフロー
+## Claude Opus 5.6: 画像分析ワークフロー {#api_anthropic_claude}
 
-<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_anthropic_claude-1.webp" alt="Anthropic Claude チャットワークフローのプレビュー" />
+Claude Opus 5.6 で画像を分析し、結果を `Preview Any` で確認します。
+
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_anthropic_claude-1.webp" alt="Claude Opus 5.6 画像分析ワークフローのプレビュー" />
 
 <CardGroup cols={2}>
   <Card title="Comfy Cloud で実行" icon="cloud" href="https://cloud.comfy.org/?template=api_anthropic_claude&utm_source=comfy_docs&utm_medium=product&utm_campaign=claude">
     Comfy Cloud で開く
   </Card>
   <Card title="ワークフローをダウンロード" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_anthropic_claude.json">
-    JSON をダウンロードするか、テンプレートライブラリで「Anthropic Claude」を検索
+    JSON をダウンロードするか、テンプレートライブラリで "Claude Opus 5.6: Image Analysis" を検索
+  </Card>
+</CardGroup>
+
+<CardGroup cols={1}>
+  <Card title="入力画像: llm_atrium.png" icon="image" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/llm_atrium.png">
+    ワークフロー用の画像、またはご自身の画像を使用してください。
   </Card>
 </CardGroup>
 
 <Note>
-対応するテンプレートでは、画像を解釈して対応する作画プロンプトに変換するための、ロールプロンプトの分析と生成を行うプロンプトを用意しています。
+テンプレートには、添付写真の構図、ライティング、色を 150 語以内で説明するプロンプトが含まれています。別の内容を読み取りたい場合は `prompt` を編集してください。
 </Note>
 
-ワークフロー画像の番号付きの手順を参照して、基本的なワークフローの実行を完了してください。
+1. `Load Image` ノードで、AI に解釈させたい画像を読み込みます（オプション: テキストのみのクエリではスキップしてください）
+2. `Anthropic Claude` ノードで `prompt` を編集するか、`model` を変更して別の Claude モデルを選択します。テンプレートは `Opus 5.6`、`max_tokens` の上限 4096 で開始します
+3. （オプション）`system_prompt` を設定してモデルの動作指示を定義します
+4. `Run` をクリックするか `Ctrl(cmd) + Enter` を押して会話を実行します
+5. API が結果を返した後、`Preview Any` ノードで AI の応答を確認します
 
-1. `Load Image` ノードで、AI に解釈させたい画像を読み込みます（任意: テキストのみのクエリの場合はスキップしてください）
-2. `Anthropic Claude` ノードで、`prompt` を変更して会話プロンプトを設定するか、`model` を変更して別の Claude モデルを選択します
-3. （任意）`system_prompt` を設定して、モデルの行動指示を定義します
-4. `Run` をクリックするか、`Ctrl(cmd) + Enter` を押して会話を実行します
-5. API が結果を返した後、`Preview Any` ノードで AI の応答を表示します
+### 補足
 
-### 追加の注意事項
+- ノードの高度な機能で `max_tokens`（最大 64000）と `temperature`（0.0〜1.0）を調整できます。`temperature` は Opus 5.6、Opus 5.5、Opus 5、Opus 4.8、Fable 5.2、Fable 5.1、Fable 5、Sonnet 5.6、Sonnet 5.5、Sonnet 5 では提供されず、Opus 4.7 や `reasoning_effort` を設定した場合は無視されます
+- `seed` パラメータはノードを再実行するかどうかを制御します。シード値に関係なく、結果は非決定的です
 
-- ノードの高度なオプションで、`max_tokens`（最大 32768）と `temperature`（0.0 〜 1.0）を調整します。thinking が有効な場合、または `Opus 4.7` を選択した場合は、`temperature` は利用できません。
-- `seed` パラメータはノードを再実行するかどうかを制御します。シード値に関係なく、結果は非決定的です。
+## Claude Fable 5.1 ワークフロー {#api_anthropic_claude_fable5_1}
 
-## Claude Fable 5.1 ワークフロー
-
-長時間実行される複数ステップの問題には、Anthropic の高度な推論モデルである Claude Fable 5.1 をワークフロー内で直接実行できます。Fable 5.1 は常に thinking を有効にして実行され、`temperature` コントロールは公開されません。
+Anthropic の高度な推論モデルである Claude Fable 5.1 をワークフロー内で直接実行し、長時間にわたる複数ステップの問題に取り組みます。Fable 5.1 は常に思考を有効にして動作し、`temperature` を調整する項目は提供されていません。
 
 ![Claude Fable 5.1 ワークフローのプレビュー](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_anthropic_claude_fable5_1-1.webp)
 
@@ -88,19 +98,45 @@ Anthropic Claudeは、優れた推論能力、安全性、長いコンテキス�
     Comfy Cloud で開く
   </Card>
   <Card title="ワークフローをダウンロード" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_anthropic_claude_fable5_1.json">
-    JSON をダウンロードするか、テンプレートライブラリで「Claude: Fable 5.1」を検索してください
+    JSON をダウンロードするか、テンプレートライブラリで「Claude: Fable 5.1」を検索
   </Card>
 </CardGroup>
 
 <CardGroup cols={1}>
   <Card title="入力画像: blue_poppies_field.png" icon="image" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/blue_poppies_field.png">
-    ワークフローで使用する画像です。または、ご自身の画像を使用してください。
+    ワークフロー用の画像です。ご自身の画像でも代用できます。
   </Card>
 </CardGroup>
 
-ワークフロー画像内の番号付きステップを参照してください:
+ワークフロー画像の番号付きステップを参照してください。
 
-1. `Load Image` ノードで、AI に解釈させたい画像を読み込みます（オプション: テキストのみのクエリの場合はスキップしてください）
-2. `Anthropic Claude` ノードで、`prompt` を変更して会話プロンプトを設定します。モデルは `Fable 5.1` にプリセットされており、`max_tokens` の上限は 32768 です
+1. `Load Image` ノードで、AI に解釈させたい画像を読み込みます（テキストのみのクエリでは省略できます）
+2. `Anthropic Claude` ノードで `prompt` を編集し、会話のプロンプトを設定します。モデルは `Fable 5.1` にプリセットされており、`max_tokens` は 32768 に制限されています
 3. `Run` をクリックするか、`Ctrl(cmd) + Enter` を押して会話を実行します
-4. API が結果を返した後、`Preview Any` ノードで AI の応答を表示します
+4. API から結果が返ったら、`Preview Any` ノードで AI の応答を確認します
+
+## Claude Sonnet 5.6 画像からプロンプトへのワークフロー {#api_anthropic_claude_sonnet5}
+
+Claude Sonnet 5.6 を使用して、参照画像を自己完結型の画像生成プロンプトに変換します。応答は TXT ファイルに保存されます。
+
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_anthropic_claude_sonnet5-1.webp" alt="Claude Sonnet 5.6 画像からプロンプトへのワークフローのプレビュー" />
+
+<CardGroup cols={2}>
+  <Card title="Comfy Cloud で実行" icon="cloud" href="https://cloud.comfy.org/?template=api_anthropic_claude_sonnet5&utm_source=comfy_docs&utm_medium=product&utm_campaign=claude">
+    Comfy Cloud で開く
+  </Card>
+  <Card title="ワークフローをダウンロード" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_anthropic_claude_sonnet5.json">
+    JSON をダウンロードするか、テンプレートライブラリで「Claude Sonnet 5.6: Image to Prompt」を検索
+  </Card>
+</CardGroup>
+
+<CardGroup cols={1}>
+  <Card title="入力画像: llm_sail.png" icon="image" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/llm_sail.png">
+    ワークフロー用の画像です。独自の画像を使用することもできます。
+  </Card>
+</CardGroup>
+
+1. `Load Image` ノードで、Claude に読み取らせたい画像を読み込みます
+2. `Text (User Prompt)` ノードには、被写体、素材、レイアウト、色、照明、カメラアングルを 60 から 90 語で説明し、プロンプトのみを返すという指示が含まれています。出力を変更するには、この指示を編集します
+3. `Anthropic Claude` ノードでは、モデルが `Sonnet 5.6` にプリセットされており、`max_tokens` の上限は 4096 です
+4. `Run` をクリックするか、`Ctrl(cmd) + Enter` を押します。`Preview Any` に応答が表示され、`Save Text` が応答を TXT ファイルに書き込みます
