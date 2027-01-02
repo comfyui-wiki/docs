@@ -2,12 +2,12 @@
 title: "配合 Comfy Router 使用 HappyHorse 1.0 Video Edit"
 description: "用于通过 Comfy Router 调用 wan/happyhorse-1.0-video-edit 的 Python、TypeScript 和 cURL 代码片段，以及请求字段和结果形状"
 sidebarTitle: "HappyHorse 1.0 Video Edit"
-translationSourceHash: 52d6368a
+translationSourceHash: 8d37389a
 translationFrom: development/comfy-router/models/wan/happyhorse-1-0-video-edit/code.mdx
 translationBlockHashes:
   "_intro": 3a4cf59c
   "Quick start": 140976d2
-  "Schema": 27412242
+  "Schema": 51f92a03
   "Examples": a41df668
 ---
 
@@ -266,7 +266,7 @@ curl https://api.comfy.org/v2/models/wan/happyhorse-1.0-video-edit/requests/$REQ
 </ParamField>
 
 <ParamField body="parameters" type="object">
-  视频处理参数。happywan 和 happywan-prime 则改用 Comfy Router 上的 `HappyWanGenerationRequestParameters`。在这条代理路由上，它们还可以发送 reference_task_type、return_last_frame、output_format 和 ratio 21:9，本代理会将这些内容原样转发。
+  视频处理参数。happywan 和 happywan-prime 则改用 Comfy Router 上的 `HappyWanGenerationRequestParameters`。在这条代理路由上，它们还可以发送 reference_task_type、return_last_frame、output_format 和 ratio 21:9，本代理会将这些内容原样转发。happyhorse-1.1-t2v 和 happyhorse-1.1-r2v 在 Comfy Router 上使用 `HappyHorse11GenerationRequestParameters`。在这条代理路由上，它们还可以发送 ratio 21:9、9:21、5:4 和 4:5，本代理会将这些内容原样转发。
 </ParamField>
 
 <ParamField body="parameters.audio" type="boolean" default="true">
@@ -307,10 +307,10 @@ curl https://api.comfy.org/v2/models/wan/happyhorse-1.0-video-edit/requests/$REQ
 </ParamField>
 
 <ParamField body="parameters.ratio" type="string">
-  已生成视频的宽高比。仅适用于 wan2.7 和 wan3.0 模型。
+  生成视频的宽高比。仅适用于 wan2.7 和 wan3.0 模型，以及 HappyHorse 文生视频和参考生视频模型。
 对于 wan2.7 模型，如果未提供，则根据分辨率档位使用默认值。
-对于 wan3.0-video，adaptive（默认值）会根据输入媒体的比例和意图自动推荐
-合适的宽高比。
+对于 HappyHorse 模型，提供商的默认值为 16:9。
+对于 wan3.0-video，adaptive（默认值）会根据输入媒体的比例和意图自动推荐合适的宽高比。
 
   可能的值： `adaptive`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`
 </ParamField>
