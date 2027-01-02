@@ -2,14 +2,15 @@
 title: "Anthropic Claude in ComfyUI: Chat- und Bildanalyse-Workflows"
 description: "Nutzen Sie den Anthropic-Claude-Partner-Node in ComfyUI für Chat und Bildanalyse mit den Modellfamilien Opus, Sonnet, Haiku und Fable."
 sidebarTitle: "Claude"
-translationSourceHash: c6ef30b4
+translationSourceHash: 8fa79f91
 translationFrom: tutorials/partner-nodes/anthropic/claude.mdx
 translationBlockHashes:
   "_intro": 7cf219b3
   "What Anthropic Claude is good at": c5015b51
-  "Supported Models": 38e5be02
-  "Anthropic Claude Chat Workflow": 69379704
-  "Claude Fable 5.1 Workflow": aa93c397
+  "Supported Models": 7b9e0464
+  "Claude Opus 5.6 Image Analysis Workflow {#api_anthropic_claude}": a275c308
+  "Claude Fable 5.1 Workflow {#api_anthropic_claude_fable5_1}": 267d236b
+  "Claude Sonnet 5.6 Image to Prompt Workflow {#api_anthropic_claude_sonnet5}": 5dedc540
 ---
 import ReqHint from "/snippets/de/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/de/tutorials/update-reminder.mdx";
@@ -28,12 +29,14 @@ Anthropic Claude ist eine Familie leistungsstarker KI-Modelle, die für starkes 
 
 | Modell | Stärken |
 |-------|-----------|
-| **Opus 5.5** | Anthropics neuestes Flaggschiff und der Nachfolger von Opus 5. Entwickelt für anspruchsvolles Reasoning, Coding und langfristige agentische Arbeit, und günstiger bepreist als Opus 5. Thinking ist immer aktiviert, und `temperature` ist nicht verfügbar. |
+| **Opus 5.6** | Anthropics neuestes Flaggschiff. Thinking ist immer aktiviert, und `temperature` ist nicht verfügbar. |
+| **Opus 5.5** | Das Flaggschiff vor Opus 5.6 und der Nachfolger von Opus 5. Entwickelt für anspruchsvolles Reasoning, Coding und langfristige agentische Arbeit, und günstiger bepreist als Opus 5. Thinking ist immer aktiviert, und `temperature` ist nicht verfügbar. |
 | **Opus 5** | Anthropics vorheriges Flaggschiff, veröffentlicht am 24. Juli 2026. Zum halben Preis von Claude Fable 5.1, mit vergleichbarer Leistung bei Coding- und Wissensarbeits-Aufgaben. |
 | **Fable 5.2** | Anthropics neuestes Fable-Modell, veröffentlicht am 9. November 2026. Verbessert Fable 5.1 bei Coding, Reasoning und Vision, erzeugt Ausgaben bis zu 30 % schneller und kostet weniger pro Token. Thinking ist immer aktiviert, und `temperature` ist nicht verfügbar. |
 | **Fable 5.1** | Anthropics erweitertes Reasoning-Modell, veröffentlicht am 1. September 2026. Ein Update für Fable 5 mit geringeren Kosten für agentische Workloads und weniger False Positives. Thinking ist immer aktiviert, und `temperature` ist nicht verfügbar. |
 | **Fable 5** | Frühere Fable-Version, zum gleichen Preis wie Fable 5.1 abgerechnet. Thinking ist immer aktiviert, und `temperature` ist nicht verfügbar. |
-| **Sonnet 5.5** | Anthropics neuestes Modell der Mittelklasse und die zweite Veröffentlichung der Claude 5.5-Familie. Ein Upgrade gegenüber Sonnet 5 zum gleichen Preis, mit einem 1M-Kontextfenster. Thinking ist adaptiv, und `temperature` ist nicht verfügbar. |
+| **Sonnet 5.6** | Anthropics neuestes Modell der Mittelklasse. Thinking ist immer aktiviert, und `temperature` ist nicht verfügbar. |
+| **Sonnet 5.5** | Das Modell der Mittelklasse vor Sonnet 5.6 und die zweite Veröffentlichung der Claude 5.5-Familie. Ein Upgrade gegenüber Sonnet 5 zum gleichen Preis, mit einem 1M-Kontextfenster. Thinking ist adaptiv, und `temperature` ist nicht verfügbar. |
 | **Sonnet 5** | Anthropics Modell der Mittelklasse, veröffentlicht am 30. Juni 2026. Entwickelt für autonome, agentische Aufgaben zu einem niedrigeren Preis als die Opus-Reihe. `temperature` ist nicht verfügbar. |
 | **Opus 4.8** | Flaggschiff der vorherigen Generation mit starker Allround-Leistung. |
 | **Opus 4.7** | Anthropics leistungsfähigstes Modell. Sprunghafte Verbesserung bei agentischem Coding, komplexem Reasoning und nuancierter Analyse. 1M-Kontextfenster. Wissensstand: Jan. 2026. |
@@ -46,59 +49,92 @@ Alle Modelle unterstützen sowohl reine Text- als auch multimodale Eingänge (Te
 <ReqHint/>
 <UpdateReminder/>
 
-## Anthropic Claude Chat-Workflow
+## Claude Opus 5.6: Workflow zur Bildanalyse {#api_anthropic_claude}
 
-<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_anthropic_claude-1.webp" alt="Vorschau des Anthropic Claude Chat-Workflows" />
+Analysieren Sie ein Bild mit Claude Opus 5.6 und lesen Sie das Ergebnis in `Preview Any`.
+
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_anthropic_claude-1.webp" alt="Vorschau des Workflows zur Bildanalyse mit Claude Opus 5.6" />
 
 <CardGroup cols={2}>
   <Card title="Auf Comfy Cloud ausführen" icon="cloud" href="https://cloud.comfy.org/?template=api_anthropic_claude&utm_source=comfy_docs&utm_medium=product&utm_campaign=claude">
     In Comfy Cloud öffnen
   </Card>
   <Card title="Workflow herunterladen" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_anthropic_claude.json">
-    JSON herunterladen oder in der Vorlagenbibliothek nach „Anthropic Claude“ suchen
+    JSON herunterladen oder in der Vorlagenbibliothek nach „Claude Opus 5.6: Image Analysis“ suchen
+  </Card>
+</CardGroup>
+
+<CardGroup cols={1}>
+  <Card title="Eingabebild: llm_atrium.png" icon="image" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/llm_atrium.png">
+    Bild für den Workflow oder verwenden Sie Ihr eigenes Bild.
   </Card>
 </CardGroup>
 
 <Note>
-In der entsprechenden Vorlage ist ein Prompt zum Analysieren und Erzeugen von Rollen-Prompts enthalten, mit dem Ihre Bilder in entsprechende Zeichen-Prompts interpretiert werden.
+Die Vorlage enthält einen Prompt, der Komposition, Beleuchtung und Farbe des angehängten Fotos in weniger als 150 Wörtern beschreibt. Bearbeiten Sie `prompt`, um eine andere Auswertung anzufordern.
 </Note>
 
-Folgen Sie den nummerierten Schritten im Workflow-Bild, um die grundlegende Ausführung des Workflows abzuschließen:
-1. Laden Sie im Node `Load Image` das Bild, das die KI interpretieren soll (optional: bei reinen Textanfragen überspringen)
-2. Ändern Sie im Node `Anthropic Claude` den `prompt`, um Ihren Konversations-Prompt festzulegen, oder ändern Sie `model`, um ein anderes Claude-Modell auszuwählen
-3. (Optional) Legen Sie den `system_prompt` fest, um die Verhaltensanweisungen des Modells zu definieren
+1. Laden Sie im Node `Load Image` das Bild, das die KI interpretieren soll (optional: für reine Textabfragen überspringen)
+2. Bearbeiten Sie im Node `Anthropic Claude` `prompt` oder ändern Sie `model`, um ein anderes Claude-Modell auszuwählen. Die Vorlage startet mit `Opus 5.6` und einem `max_tokens`-Limit von 4096
+3. (Optional) Legen Sie `system_prompt` fest, um die Verhaltensanweisungen des Modells zu definieren
 4. Klicken Sie auf `Run` oder drücken Sie `Ctrl(cmd) + Enter`, um die Konversation auszuführen
-5. Nachdem die API Ergebnisse zurückgegeben hat, sehen Sie die Antwort der KI im Node `Preview Any`
+5. Nachdem die API Ergebnisse zurückgegeben hat, sehen Sie sich die KI-Antwort im Node `Preview Any` an
 
-### Weitere Hinweise
+### Zusätzliche Hinweise
 
-- Passen Sie `max_tokens` (bis zu 32768) und `temperature` (0.0 bis 1.0) in den erweiterten Optionen des Nodes an. `temperature` ist nicht verfügbar, wenn Thinking aktiviert ist, oder bei `Opus 4.7`
+- Passen Sie `max_tokens` (bis zu 64000, Standardwert 32768) und `temperature` (0.0 bis 1.0) in den erweiterten Optionen des Nodes an. `temperature` wird bei den Modellen Opus 5.x, Fable, Sonnet 5.x und Opus 4.8 nicht angeboten; `Opus 4.7` ignoriert sie, ebenso jedes Modell bei aktiviertem Thinking
 - Der Parameter `seed` steuert, ob der Node erneut ausgeführt wird: Die Ergebnisse sind unabhängig vom Seed-Wert nicht deterministisch
 
-## Claude Fable 5.1 Workflow
+## Claude Fable 5.1 Workflow {#api_anthropic_claude_fable5_1}
 
-Führen Sie Claude Fable 5.1, das fortschrittliche Reasoning-Modell von Anthropic, direkt in Ihrem Workflow aus, um lang laufende, mehrstufige Probleme zu bearbeiten. Fable 5.1 läuft immer mit aktiviertem Thinking und bietet keine `temperature`-Steuerung.
+Führen Sie Claude Fable 5.1, Anthropics fortschrittliches Reasoning-Modell, direkt in Ihrem Workflow aus, um lang laufende, mehrstufige Aufgaben zu lösen. Fable 5.1 läuft immer mit aktiviertem Thinking und bietet keine Steuerung für `temperature`.
 
-![Vorschau des Workflows Claude Fable 5.1](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_anthropic_claude_fable5_1-1.webp)
+![Vorschau des Claude Fable 5.1 Workflows](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_anthropic_claude_fable5_1-1.webp)
 
 <CardGroup cols={2}>
   <Card title="Auf Comfy Cloud ausführen" icon="cloud" href="https://cloud.comfy.org/?template=api_anthropic_claude_fable5_1&utm_source=comfy_docs&utm_medium=product&utm_campaign=claude">
     In Comfy Cloud öffnen
   </Card>
   <Card title="Workflow herunterladen" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_anthropic_claude_fable5_1.json">
-    JSON herunterladen oder in der Vorlagenbibliothek nach „Claude: Fable 5.1“ suchen
+    JSON herunterladen oder in der Vorlagen-Bibliothek nach „Claude: Fable 5.1“ suchen
   </Card>
 </CardGroup>
 
 <CardGroup cols={1}>
   <Card title="Eingabebild: blue_poppies_field.png" icon="image" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/blue_poppies_field.png">
-    Bild für den Workflow, oder verwenden Sie Ihr eigenes Bild.
+    Bild für den Workflow oder verwenden Sie Ihr eigenes Bild.
   </Card>
 </CardGroup>
 
 Beachten Sie die nummerierten Schritte in der Workflow-Abbildung:
 
-1. Laden Sie im Node `Load Image` das Bild, das die KI interpretieren soll (optional: überspringen Sie diesen Schritt bei reinen Textanfragen)
-2. Ändern Sie im Node `Anthropic Claude` den `prompt`, um Ihren Konversations-Prompt festzulegen. Das Modell ist auf `Fable 5.1` mit einem `max_tokens`-Limit von 32768 voreingestellt
+1. Laden Sie im Node `Load Image` das Bild, das die KI interpretieren soll (optional: überspringen bei reinen Textanfragen)
+2. Ändern Sie im Node `Anthropic Claude` den `prompt`, um Ihren Konversations-Prompt festzulegen. Das Modell ist auf `Fable 5.1` mit einem `max_tokens`-Standardwert von 32768 voreingestellt
 3. Klicken Sie auf `Run` oder drücken Sie `Ctrl(cmd) + Enter`, um die Konversation auszuführen
-4. Nachdem die API Ergebnisse zurückgegeben hat, sehen Sie die Antwort der KI im Node `Preview Any` an
+4. Nachdem die API Ergebnisse zurückgegeben hat, sehen Sie sich die KI-Antwort im Node `Preview Any` an
+
+## Claude Sonnet 5.6: Bild-zu-Prompt-Workflow {#api_anthropic_claude_sonnet5}
+
+Verwandeln Sie ein Referenzbild mit Claude Sonnet 5.6 in einen eigenständigen Prompt zur Bildgenerierung. Die Antwort wird in einer TXT-Datei gespeichert.
+
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_anthropic_claude_sonnet5-1.webp" alt="Vorschau des Claude Sonnet 5.6 Bild-zu-Prompt-Workflows" />
+
+<CardGroup cols={2}>
+  <Card title="Auf Comfy Cloud ausführen" icon="cloud" href="https://cloud.comfy.org/?template=api_anthropic_claude_sonnet5&utm_source=comfy_docs&utm_medium=product&utm_campaign=claude">
+    In Comfy Cloud öffnen
+  </Card>
+  <Card title="Workflow herunterladen" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_anthropic_claude_sonnet5.json">
+    JSON herunterladen oder in der Vorlagenbibliothek nach „Claude Sonnet 5.6: Image to Prompt“ suchen
+  </Card>
+</CardGroup>
+
+<CardGroup cols={1}>
+  <Card title="Eingabebild: llm_sail.png" icon="image" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/llm_sail.png">
+    Bild für den Workflow oder verwenden Sie Ihr eigenes Bild.
+  </Card>
+</CardGroup>
+
+1. Laden Sie im Node `Load Image` das Bild, das Claude lesen soll
+2. Der Node `Text (User Prompt)` enthält die Anweisung: Beschreiben Sie Motiv, Materialien, Layout, Farbe, Beleuchtung und Kamerawinkel in 60 bis 90 Wörtern und geben Sie nur den Prompt zurück. Bearbeiten Sie sie, um die Ausgabe zu ändern
+3. Im Node `Anthropic Claude` ist das Modell auf `Sonnet 5.6` mit einem Limit von 4096 `max_tokens` voreingestellt
+4. Klicken Sie auf `Run` oder drücken Sie `Ctrl(cmd) + Enter`. `Preview Any` zeigt die Antwort an und `Save Text` schreibt sie in eine TXT-Datei
