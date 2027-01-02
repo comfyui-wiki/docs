@@ -42,16 +42,25 @@ GITHUB_LINK_RE = re.compile(
     r"(blob|tree)/([^/]+)/(.+)$"
 )
 MD_LINK_RE = re.compile(r"\]\(([^)\n]+)\)")
+# [text](url "title") carries an optional title after the destination.
+LINK_TITLE_RE = re.compile(r"""\s+(?:"[^"]*"|'[^']*')\s*$""")
 
 
 def iter_links(path):
-    """Yield (line_number, destination) for markdown links in the file."""
+    """Yield (line_number, destination) for markdown links in the file.
+
+    Fenced code blocks are deliberately NOT skipped: translated pages can carry
+    a stray lone fence that would otherwise hide every later link (two zh
+    built-in-node pages do exactly that before their Edit-on-GitHub link).
+    """
     with open(path, encoding="utf-8") as fh:
         for lineno, line in enumerate(fh, 1):
             for match in MD_LINK_RE.finditer(line):
                 dest = match.group(1).strip()
-                if dest.startswith("<") and dest.endswith(">"):
-                    dest = dest[1:-1]
+                if dest.startswith("<"):
+                    dest = dest[1:].split(">", 1)[0]
+                else:
+                    dest = LINK_TITLE_RE.sub("", dest)
                 dest = dest.split("#", 1)[0].split("?", 1)[0].strip()
                 if dest:
                     yield lineno, dest
