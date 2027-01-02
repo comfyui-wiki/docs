@@ -2,12 +2,12 @@
 title: "Использовать HappyHorse 1.1 R2V с Comfy Router"
 description: "Фрагменты кода на Python, TypeScript и cURL для вызова wan/happyhorse-1.1-r2v по HTTP через Comfy Router, а также поля запроса и форма результата."
 sidebarTitle: "HappyHorse 1.1 R2V"
-translationSourceHash: 39822e92
+translationSourceHash: fe094cf7
 translationFrom: development/comfy-router/models/wan/happyhorse-1-1-r2v/code.mdx
 translationBlockHashes:
   "_intro": 320590bd
   "Quick start": 8eb3cc23
-  "Schema": 98828a21
+  "Schema": daa4f480
   "Examples": a91cb6b1
 ---
 
@@ -264,15 +264,15 @@ curl https://api.comfy.org/v2/models/wan/happyhorse-1.1-r2v/requests/$REQUEST_ID
 </ParamField>
 
 <ParamField body="input.template" type="string">
-  Название шаблона видеоэффекта. Необязательно. Сейчас поддерживаются: squish, flying, карусель. При использовании параметр промпта игнорируется.
+  Название шаблона видеоэффекта. Необязательно. Сейчас поддерживаются: squish, flying, carousel. При использовании параметр промпта игнорируется.
 </ParamField>
 
 <ParamField body="model" type="string">
-  ID модели, которую нужно вызвать. НЕ ограничивается в этом компоненте: Comfy Router заполняет его из сегмента пути `{model}` запроса `POST /v2/models/wan/{model}`, поэтому вызывающая сторона Router его опускает. Прямой вызов v1 по адресу `POST /proxy/wan/api/v1/services/aigc/video-generation/video-synthesis` ДОЛЖЕН его передавать, а перечень допустимых вариантов написания находится в собственном компоненте этой операции, `WanVideoGenerationRequest`.
+  Идентификатор модели, которую нужно вызвать. На этом компоненте НЕ ограничен: Comfy Router заполняет его из сегмента пути `{model}` в `POST /v2/models/wan/{model}`, поэтому вызывающая сторона Router его опускает.
 </ParamField>
 
 <ParamField body="parameters" type="object">
-  Параметры обработки видео. happywan и happywan-prime вместо этого используют `HappyWanGenerationRequestParameters` в Comfy Router. На этом маршруте прокси они также могут отправить reference_task_type, return_last_frame, output_format и соотношение 21:9, которые этот прокси пересылает без изменений.
+  Параметры генерации видео для happyhorse-1.1-t2v и happyhorse-1.1-r2v: параметры `WanVideoGenerationRequestParameters` и четыре дополнительных соотношения сторон, которые принимают эти две модели.
 </ParamField>
 
 <ParamField body="parameters.audio" type="boolean" default="true">
@@ -316,12 +316,9 @@ happywan-prime также для длительности, отличной от
 </ParamField>
 
 <ParamField body="parameters.ratio" type="string">
-  Соотношение сторон сгенерированного видео. Только для моделей wan2.7 и wan3.0.
-Для моделей wan2.7 значение по умолчанию определяется уровнем разрешения, если соотношение сторон не задано.
-Для wan3.0-video режим adaptive (по умолчанию) автоматически рекомендует подходящее
-соотношение сторон с учётом пропорций входного медиа и цели.
+  Соотношение сторон сгенерированного видео. Значение по умолчанию у провайдера: 16:9. Для этих двух моделей провайдер документирует все приведённые здесь значения, кроме adaptive.
 
-  Возможные значения: `adaptive`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`
+  Возможные значения: `adaptive`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `21:9`, `9:21`, `5:4`, `4:5`
 </ParamField>
 
 <ParamField body="parameters.resolution" type="string">
