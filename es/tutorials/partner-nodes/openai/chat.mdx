@@ -2,14 +2,14 @@
 title: "OpenAI Chat en ComfyUI: conversaciones y comprensión de imágenes"
 description: "Usa el nodo asociado OpenAI Chat en ComfyUI para conversaciones, interpretación de imágenes y generación de prompts desde imágenes con modelos seleccionables."
 sidebarTitle: "Chat"
-translationSourceHash: ab659410
+translationSourceHash: 3035914b
 translationFrom: tutorials/partner-nodes/openai/chat.mdx
 translationBlockHashes:
   "_intro": c4bb9717
-  "What OpenAI Chat is good at": dc9efec1
-  "Models and node versions": 008c1c25
+  "What OpenAI Chat is good at": 23f439f7
+  "Models and node versions": 3d7de92a
   "OpenAI: ChatGPT {#api_openai_chat}": e01d987b
-  "Complete the workflow execution step by step": 752378f6
+  "Complete the workflow execution step by step": 1080d015
   "Additional Notes": e4a48088
 ---
 import ReqHint from "/snippets/es/tutorials/partner-nodes/req-hint.mdx";
@@ -22,7 +22,7 @@ OpenAI es una empresa enfocada en la IA generativa que ofrece potentes capacidad
 
 - **Conversaciones inteligentes**: interactúa con los modelos de lenguaje avanzados de OpenAI directamente dentro de ComfyUI
 - **Comprensión de imágenes**: carga una imagen para que la IA la interprete y responda
-- **Control de tareas**: ajusta `OpenAI Chat Advanced Options` para que la IA ejecute tareas específicas, como analizar una imagen y generar un prompt
+- **Control de tareas**: ajusta `reasoning_effort`, `max_output_tokens` y `system_prompt` en el nodo `OpenAI ChatGPT` para que la IA ejecute tareas específicas, como analizar una imagen y generar un prompt
 - **Elección de modelo**: selecciona distintos modelos de OpenAI desde el nodo `OpenAI Chat`
 - **Entrada de varias imágenes**: agrupa varias imágenes en un lote cuando necesites que la IA interprete más de una
 
@@ -31,9 +31,9 @@ OpenAI es una empresa enfocada en la IA generativa que ofrece potentes capacidad
 
 ## Modelos y versiones de nodo
 
-El modelo predeterminado es `gpt-6.2-sol`. El desplegable `model` también incluye `gpt-6.2-astra` y los modelos GPT-6.x y GPT-5.5/5.6. Opciones anteriores como `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-4.1` y `o3` solo siguen disponibles en el nodo anterior.
+El modelo predeterminado es `gpt-6.2-sol`. El desplegable `model` también incluye `gpt-6.2-astra` y los modelos GPT-6.x y GPT-5.5/5.6. Opciones anteriores como `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-4.1` y `o3` solo siguen disponibles en el nodo anterior, pero `o3` dejó de funcionar el 11 de diciembre de 2026 y `gpt-4.1` y `gpt-4.1-mini` dejan de funcionar el 14 de enero de 2027.
 
-La plantilla sigue usando el nodo ChatGPT anterior junto con un nodo `OpenAI ChatGPT Advanced Options` aparte. Ese par está obsoleto: los flujos guardados siguen funcionando, pero los flujos nuevos reciben un único nodo **OpenAI ChatGPT** con `prompt`, hasta 16 imágenes, archivos de texto o PDF opcionales, `reasoning_effort`, `max_output_tokens`, `seed` y `system_prompt` en el propio nodo.
+La plantilla `api_openai_chat` ya usa el nodo **OpenAI ChatGPT** actual con `gpt-6.3-astra`. El par anterior, el nodo ChatGPT junto con un nodo `OpenAI ChatGPT Advanced Options` aparte, está obsoleto: los flujos guardados siguen funcionando, pero los flujos nuevos reciben un único nodo **OpenAI ChatGPT** con `prompt`, hasta 16 imágenes, archivos de texto o PDF opcionales, `reasoning_effort`, `max_output_tokens`, `seed` y `system_prompt` en el propio nodo.
 
 ## OpenAI: ChatGPT {#api_openai_chat}
 
@@ -74,7 +74,7 @@ En la plantilla correspondiente, hemos creado una configuración de rol para ana
 
 Puedes guiarte por los números de la imagen para completar la ejecución básica del flujo de trabajo de texto a imagen:
 1. En el nodo `Load Image`, carga la imagen que necesitas que la IA interprete
-2. (Opcional) Si es necesario, puedes modificar las configuraciones en `OpenAI Chat Advanced Options` para que la IA ejecute tareas específicas
+2. (Opcional) Si es necesario, puedes modificar `reasoning_effort`, `max_output_tokens` o `system_prompt` en el nodo `OpenAI ChatGPT` para que la IA ejecute tareas específicas
 3. En el nodo `OpenAI Chat`, puedes modificar `Prompt` para establecer el prompt de la conversación, o modificar `model` para seleccionar modelos diferentes
 4. Haz clic en el botón `Run`, o usa el atajo `Ctrl(cmd) + Enter` para ejecutar la conversación.
 5. Después de esperar a que la API devuelva los resultados, puedes ver el contenido correspondiente devuelto por la IA en el nodo `Preview Any`.

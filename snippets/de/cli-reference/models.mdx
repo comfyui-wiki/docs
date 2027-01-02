@@ -1,4 +1,4 @@
-{/* translationSourceHash: 2d75febf */}
+{/* translationSourceHash: e99e7062 */}
 **Nutzung**:
 
 ```console
@@ -29,7 +29,7 @@ Modelle verwalten: lokale Dateien auf der Festplatte sowie Backend- und Cloud-Er
 
 Lädt eine Modelldatei von einer URL herunter.
 
-Ohne `--relative-path` wird ein CivitAI- oder Hugging-Face-Link unter `models/<Typ>/<Basismodell>` abgelegt oder in dem Ordner, den ein laufendes lokales ComfyUI für diesen Modelltyp meldet. Was die CLI nicht selbst ermitteln kann, fragt sie ab; bei einem Hugging-Face-Link sind das beide Angaben. Jede andere URL wird unter `models` gespeichert.
+Ohne `--relative-path` wird ein CivitAI- oder Hugging-Face-Link unter `models/<Typ>/<Basismodell>` abgelegt oder in dem Ordner, den ein laufendes lokales ComfyUI für diesen Modelltyp meldet. Was die CLI nicht selbst ermitteln kann, fragt sie ab; bei einem Hugging-Face-Link sind das beide Angaben. Jede andere URL wird unter `models` gespeichert, außer Sie geben `--type` an; dann wird sie im Ordner dieses Typs gespeichert.
 
 Mit `--where cloud` wird die Datei stattdessen in Ihre Comfy-Cloud-Modellbibliothek importiert, wofür `--type` den Zielordner benennen muss. Nur dieses Flag selbst wählt Cloud aus: `COMFY_WHERE` und der gespeicherte Standard tun das nicht. Cloud-Importe benötigen einen Workspace, dessen Tarif Modellimporte erlaubt.
 
@@ -43,7 +43,9 @@ $ comfy model download [OPTIONS]
 
 * `--url TEXT`: Die URL, von der das Modell heruntergeladen wird.  [erforderlich]
 * `--where TEXT`: `local` (Standard) lädt in den lokalen ComfyUI-Modellordner herunter; `cloud` importiert das Modell serverseitig in Ihre Comfy-Cloud-Modellbibliothek. Nur dieses Flag wählt Cloud aus: `COMFY_WHERE` und der gespeicherte Standard tun das nicht.
-* `--type TEXT`: Mit `--where cloud`: der Modellordner, in den importiert wird (z. B. `loras`, `checkpoints`, `vae`); `comfy model list-folders --where cloud` listet sie auf.
+* `--type TEXT`: Der Modellordner (z. B. `loras`, `checkpoints`, `vae`). Mit `--where cloud`: der Ordner, in den importiert wird; `comfy model list-folders --where cloud` listet sie auf. Lokal: Speichert in dem Ordner, den die laufende ComfyUI für diesen Typ scannt (Comfy-Desktop-Bibliothek, `extra_model_paths`), sonst in `<workspace>/models/<type>`. Nicht zusammen mit `--relative-path`. Wenn Sie die globale Option `--workspace` angeben, fragt die CLI das laufende ComfyUI nicht ab und speichert die Datei in diesem Workspace.
+* `--host TEXT`: Nur lokaler Download: die ComfyUI, bei der nach dem Speicherort für `--type` (oder einen typisierten CivitAI- oder Hugging-Face-Download) gefragt wird, als `host` oder `host:port`. Standard: `COMFY_LOCAL_URL`, der Hintergrundserver, dann `127.0.0.1:8188`. Abgefragt wird nur ein Loopback-Host. Ein Host außerhalb von Loopback wird nicht abgefragt, und der Download fällt auf den Workspace-Ordner zurück.
+* `--port INT`: Nur lokaler Download: der Port dieser ComfyUI.
 * `--relative-path TEXT`: Der relative Pfad vom aktuellen Workspace, in dem das Modell installiert wird.
 * `--filename TEXT`: Der Dateiname, unter dem das Modell gespeichert wird.
 * `--set-civitai-api-token TEXT`: Setzt das CivitAI-API-Token für den Modelldownload.

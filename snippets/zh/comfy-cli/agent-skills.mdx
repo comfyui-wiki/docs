@@ -1,11 +1,13 @@
-{/* translationSourceHash: c7cf8a57 */}
+{/* translationSourceHash: 3a7d9056 */}
 将捆绑的Comfy代理技能安装到Claude Code、Cursor以及任何支持`AGENTS.md`的工具中，让你的编码代理可以直接驱动CLI：
 
 ```bash
 comfy skills install
-comfy skills list      # comfy, comfy-fragments, comfy-debug, comfy-relay, comfy-director
+comfy skills list      # comfy, comfy-debug, comfy-relay, comfy-director, comfy-build, comfy-deploy, comfy-custom-nodes, comfy-run-on-cloud
 comfy skills status    # 查看各工具中已安装的技能
 ```
+
+在 `AGENTS.md` 文件中，`comfy skills install` 只写入 `comfy` 技能；Claude Code 和 Cursor 会收到完整技能集。
 
 <Note>
   这些是通过 `comfy skills install` 安装的**捆绑版CLI技能**。它们与 [Comfy Skills](https://github.com/Comfy-Org/comfy-skills/) 仓库是分开的，后者托管了 **comfy-cloud** Claude Code 插件，用于 [Comfy Cloud MCP](/zh/agent-tools/mcp)。

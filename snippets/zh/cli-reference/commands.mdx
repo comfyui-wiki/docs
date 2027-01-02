@@ -1,4 +1,4 @@
-{/* translationSourceHash: 235cc17b */}
+{/* translationSourceHash: 23c6d66e */}
 **用法**：
 
 ```console
@@ -65,6 +65,7 @@ $ comfy [OPTIONS] COMMAND [ARGS]...
 * `jobs`: 列出、检查并实时监视 ComfyUI 提示。
 * `build`: 将本地 ComfyUI 环境打包为无服务器构建。
 * `deploy`: 创建并管理无服务器部署。
+* `storage`: Comfy 的存储：守护进程凭据、存储位置及其授权。
 * `project`: 项目约定：初始化与状态。
 * `assets`: 将项目资产推送到运行目标（本地或云端），并在锁文件中跟踪它们。
 * `agent`: 本地 comfy agent：它可以访问什么，以及如何让它访问更多。
@@ -542,7 +543,7 @@ $ comfy nodes [OPTIONS] COMMAND [ARGS]...
 
 * `ls`: 列出节点类。
 * `show`: 显示某个节点类的完整 schema：输入、输出、默认值、约束。
-* `search`: 按名称、显示名称、分类或描述搜索节点类（不区分大小写、与词序无关；无匹配时回退到近似名称匹配）。
+* `search`: 按名称、显示名称、分类或描述搜索节点类（不区分大小写、与词序无关；先回退到部分匹配，再回退到相近名称匹配；拼写有误但接近某个类的多词名称会跳过部分匹配）。
 * `upstream`: 列出输出可以连接到 `<name>` 的连线输入的节点。
 * `downstream`: 列出可以接受 `<name>` 任一输出类型的节点。
 * `path`: 从一种类型到另一种类型的路由路径（例如 MODEL -> IMAGE）。
@@ -872,8 +873,8 @@ $ comfy build [OPTIONS] COMMAND [ARGS]...
 * `show`: 显示某个构建及其完整定义。
 * `validate`: 在不联系构建器的情况下校验本地 comfy-build 规范。
 * `delete`: 删除构建（软删除）。
-* `release`: 检查并创建构建发布。
-* `refs`: 检查构建器的参考目录。
+* `release`: 检查并创建构建发布（`create`、`ls`、`show`、`logs`、`manifest`、`delete`）。
+* `refs`: 检查构建器的参考目录（`resolve`、`base-images`、`build-targets`、`model-dirs`）。
 
 ### `deploy` {#cli-deploy}
 创建并管理无服务器部署。
@@ -908,6 +909,48 @@ $ comfy deploy [OPTIONS] COMMAND [ARGS]...
 * `history`: 列出部署运行过的发布，最新的在前，并说明是什么操作带来了变更。
 * `refs`: 检查部署参考目录。
 * `models`: 直接将模型文件添加到部署、列出它们，或移除它们。
+
+### `storage` {#cli-storage}
+Comfy 的存储：守护进程凭据、存储位置及其授权。
+
+**用法**：
+
+```console
+$ comfy storage [OPTIONS] COMMAND [ARGS]...
+```
+
+**选项**：
+
+* `--help`: 显示此消息并退出。
+
+**命令**：
+
+* `daemon-credential`: 签发、列出和吊销 Comfy 存储守护进程用来轮询 Asset Manager 的凭据。
+* `location`: 列出、查看、测试、注册和移除 Comfy 存储守护进程提供的存储位置。
+* `grant`: 向工作区或个人授予存储位置、接受授权，并查看和吊销授权。
+
+这些命令管理 Comfy 自己的 Asset Manager 存储，使用 `comfy cloud login` 或 `COMFY_CLOUD_AUTH_TOKEN` 登录。在正式环境提供 Asset Manager 之前，请将 `COMFY_ASSET_MANAGER_URL` 指向 Asset Manager 端点。
+
+`daemon-credential` 子命令：
+
+* `issue`: 签发凭据。密钥只显示一次；`--secret-file PATH` 会将其写入只有你能读取的新文件，而不是打印出来。已存在的文件会被拒绝。
+* `ls`: 列出凭据，最新的在前，包含已吊销的凭据。
+* `revoke CREDENTIAL_ID`: 吊销凭据。持有该凭据的存储守护进程都会停止。`--yes` / `-y` 跳过确认提示。
+
+`location` 子命令：
+
+* `ls`: 列出存储位置，最新的在前，包含所有状态。
+* `show LOCATION_ID`: 查看一个存储位置，任何状态均可。
+* `test LOCATION_ID`: 让存储守护进程写入、读取并删除其中一个对象。最多等待 30 秒；测试未成功则退出码为 1。
+* `register LOCATION_ID --bucket BUCKET`: 将一个 Google Cloud Storage 存储桶注册为存储位置，在测试通过前处于待定状态。会打印添加 IAM 绑定的 `gcloud` 命令，但不会执行它。
+* `remove LOCATION_ID`: 移除没有任何对象使用的存储位置。移除不可撤销。`--yes` / `-y` 跳过确认提示。
+
+`grant` 子命令：
+
+* `offer LOCATION_ID --scope SCOPE`: 将一个存储位置授予工作区或个人。`SCOPE` 为 `workspace:<id>` 或 `user:<id>@workspace:<id>`。
+* `accept GRANT_ID`: 以被授权人的身份接受授权。
+* `show GRANT_ID`: 查看一个授权，任何状态均可。
+* `revoke GRANT_ID`: 吊销授权。会先读取授权，并说明它将终止的存储位置和范围。`--yes` / `-y` 跳过确认提示。
 
 ### `project` {#cli-project}
 项目约定：初始化与状态。
