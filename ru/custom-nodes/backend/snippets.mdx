@@ -2,11 +2,11 @@
 title: "Фрагменты кода Python для пользовательских узлов ComfyUI"
 description: "Разобранные примеры кода для пользовательских узлов ComfyUI: загрузка и сохранение изображений, инверсия масок, маски как слой прозрачности и шум."
 sidebarTitle: "Фрагменты Python"
-translationSourceHash: 749fff13
+translationSourceHash: 608747e5
 translationFrom: custom-nodes/backend/snippets.mdx
 translationBlockHashes:
   "_intro": 55d773e9
-  "Images and Masks": 0b8c5381
+  "Images and Masks": 5c45f666
   "Noise": 3ff82f0c
 ---
 
@@ -42,6 +42,8 @@ for (batch_number, image) in enumerate(images):
 
 IMAGE — это пакет RGB-изображений со значениями с плавающей запятой от 0 до 1. При переборе вы получаете по одному тензору `[H,W,C]` на изображение.
 
+В примерах для PIL и OpenCV значения RGB преобразуются в 8 бит на канал. После умножения на 255 при приведении к `uint8` дробная часть отбрасывается, поэтому `0.5` превращается в `127`, а после обратного преобразования получается `127/255` (около `0.498`). Обе функции обратного преобразования возвращают тензор `torch.float32` на CPU.
+
 ```python
 import numpy as np
 import torch
@@ -68,7 +70,7 @@ def pil_to_tensor(pil_images):
 
 ### Преобразовать пакет изображений в OpenCV и обратно {#convert-an-image-batch-to-and-from-opencv}
 
-OpenCV использует порядок каналов BGR, поэтому меняйте каналы местами при преобразовании в обоих направлениях.
+В этом примере порядок каналов RGB и BGR меняется в обоих направлениях. Чтобы сохранить точность значений с плавающей запятой, применяйте `cv2.cvtColor` непосредственно к массивам `float32` без масштабирования и преобразования в `uint8`.
 
 ```python
 import cv2

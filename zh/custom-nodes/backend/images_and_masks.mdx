@@ -2,11 +2,11 @@
 title: "图像、潜变量和蒙版"
 description: "掌握 ComfyUI 自定义节点后端中图像与蒙版的数据处理。学习 PyTorch 张量形状、PIL 转换和潜变量。"
 sidebarTitle: "图像、潜变量和蒙版"
-translationSourceHash: b1938f90
+translationSourceHash: e8b177a6
 translationFrom: custom-nodes/backend/images_and_masks.mdx
 translationBlockHashes:
   "_intro": a35694e3
-  "Images": b9d91693
+  "Images": 4bc15031
   "Masks": 635973b1
   "Latents": 453f987a
 ---
@@ -20,9 +20,9 @@ translationBlockHashes:
 
 ## 图像（Images）
 
-IMAGE 是一个形状为 `[B,H,W,C]` 的 `torch.Tensor`，其中 `C=3`。如果你需要保存或加载图像，需要在 `PIL.Image` 格式和张量之间进行转换——请参见下方代码片段！注意，有些 `pytorch` 操作提供（或期望）`[B,C,H,W]`，即“通道优先”，这样做是为了计算效率。请务必小心区分。
+IMAGE 是一个通道维度在最后的 `torch.Tensor`，形状为 `[B,H,W,C]`。某些 PyTorch 操作要求通道维度在前，形状为 `[B,C,H,W]`。以下示例使用 RGB 图像（`C=3`），像素值为 0 到 1 之间的浮点数。部分节点也会输出 RGBA 图像（`C=4`）。使用这些 RGB 示例往返转换时，透明度通道会丢失。
 
-像素值是 0 到 1 之间的浮点数，而不是 0 到 255 的整数，通道顺序为 RGB。数据类型通常是 `torch.float32`；当 ComfyUI 使用 `--fp16-intermediates` 运行时，则为 `torch.float16`。
+`LoadImage` 默认返回 `torch.float32`，启用 `--fp16-intermediates` 后返回 `torch.float16`。其他节点可以自行选择数据类型。
 
 ### 使用 PIL.Image
 
@@ -35,9 +35,12 @@ from PIL import Image, ImageOps
 
 ### 使用 OpenCV
 
-OpenCV（`cv2`）使用通道顺序为 BGR 的 `uint8` 数组，因此数值范围和通道顺序都需要转换。请参见[图像批量与 OpenCV 相互转换](./snippets#convert-an-image-batch-to-and-from-opencv)。
+OpenCV（`cv2`）示例将 RGB 浮点值转换为 `uint8` 类型的 BGR 数组。OpenCV 也支持浮点图像。如果所用操作支持浮点输入，就可以跳过 8 位转换。
+请参见[图像批量与 OpenCV 相互转换](./snippets#convert-an-image-batch-to-and-from-opencv)。
 
-<Note>ComfyUI 不会安装 OpenCV。如果你的节点用到它，请将 `opencv-python-headless` 添加到节点的 `requirements.txt` 中。</Note>
+<Note>
+  ComfyUI 的核心依赖不包含 OpenCV。如果节点需要 OpenCV，但不需要图形界面功能，请将 `opencv-python-headless` 添加到节点的 `requirements.txt` 中。各个 OpenCV 软件包都提供 `cv2`，同一环境中只安装其中一个。
+</Note>
 
 ## 蒙版（Masks）
 

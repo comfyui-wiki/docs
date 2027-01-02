@@ -2,11 +2,11 @@
 title: "ComfyUI 自定义节点 Python 代码片段"
 description: "ComfyUI 自定义节点代码示例：加载和保存图像、反转蒙版、转换蒙版形状、将蒙版用作透明层，以及创建噪声。"
 sidebarTitle: "Python 代码片段"
-translationSourceHash: 749fff13
+translationSourceHash: 608747e5
 translationFrom: custom-nodes/backend/snippets.mdx
 translationBlockHashes:
   "_intro": 55d773e9
-  "Images and Masks": 0b8c5381
+  "Images and Masks": 5c45f666
   "Noise": 3ff82f0c
 ---
 
@@ -42,6 +42,8 @@ for (batch_number, image) in enumerate(images):
 
 IMAGE 是一批 RGB 图像，其值为 0 到 1 之间的浮点数。对其进行迭代时，每张图像对应一个 `[H,W,C]` 张量。
 
+PIL 和 OpenCV 示例都将 RGB 值转换为每通道 8 位。乘以 255 后再转换为 `uint8` 时会截去小数部分，因此 `0.5` 会变成 `127`，再转回来就是 `127/255`（约 `0.498`）。两个反向转换函数都返回 CPU 上的 `torch.float32` 张量。
+
 ```python
 import numpy as np
 import torch
@@ -68,7 +70,7 @@ def pil_to_tensor(pil_images):
 
 ### 图像批量与 OpenCV 相互转换 {#convert-an-image-batch-to-and-from-opencv}
 
-OpenCV 使用 BGR 通道顺序，因此两个方向的转换都需要交换通道。
+此示例在两个方向上都交换 RGB 和 BGR 通道顺序。要保留浮点精度，请直接对 `float32` 数组使用 `cv2.cvtColor`，省略数值缩放和 `uint8` 类型转换。
 
 ```python
 import cv2

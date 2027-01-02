@@ -2,11 +2,11 @@
 title: "画像、潜在変数、およびマスク"
 description: "ComfyUI カスタムノードのバックエンドにおける画像とマスクのデータ処理。PyTorch テンソル形状、PIL 変換、潜在変数（latents）を学べます。"
 sidebarTitle: "画像、潜在変数、およびマスク"
-translationSourceHash: b1938f90
+translationSourceHash: e8b177a6
 translationFrom: custom-nodes/backend/images_and_masks.mdx
 translationBlockHashes:
   "_intro": a35694e3
-  "Images": b9d91693
+  "Images": 4bc15031
   "Masks": 635973b1
   "Latents": 453f987a
 ---
@@ -20,9 +20,9 @@ translationBlockHashes:
 
 ## 画像（Images）
 
-IMAGE は形状 `[B,H,W,C]` の `torch.Tensor` であり、`C=3` です。画像を保存または読み込む場合は、`PIL.Image` 形式との変換が必要です。以下のコードスニペットを参照してください！なお、計算効率の理由から、一部の `pytorch` 操作は `[B,C,H,W]`（「チャンネル優先」と呼ばれる）を提供（または期待）します。取り扱いには注意してください。
+IMAGE はチャンネルを最後に配置した `[B,H,W,C]` 形式の `torch.Tensor` です。一部の PyTorch 演算では、チャンネルを先に配置した `[B,C,H,W]` 形式が必要です。以下の例では、値が 0 から 1 の浮動小数点数である RGB 画像（`C=3`）を使います。RGBA 画像（`C=4`）を出力するノードもあります。これらの RGB の例では、往復変換でアルファチャンネルが失われます。
 
-ピクセル値は 0 から 255 の整数ではなく、0 から 1 の範囲の浮動小数点数で、チャンネルは RGB 順です。データ型は通常 `torch.float32` ですが、ComfyUI を `--fp16-intermediates` 付きで実行している場合は `torch.float16` になります。
+`LoadImage` はデフォルトで `torch.float32` を返し、`--fp16-intermediates` を有効にすると `torch.float16` を返します。他のノードでは異なるデータ型を選択できます。
 
 ### PIL.Image の使用
 
@@ -35,9 +35,12 @@ from PIL import Image, ImageOps
 
 ### OpenCV の使用
 
-OpenCV（`cv2`）は BGR チャンネル順の `uint8` 配列を使用するため、値の範囲とチャンネル順の両方を変換する必要があります。[画像バッチと OpenCV の相互変換](./snippets#convert-an-image-batch-to-and-from-opencv)を参照してください。
+OpenCV（`cv2`）の例では、RGB の浮動小数点値を `uint8` の BGR 配列に変換します。OpenCV は浮動小数点画像も扱えるため、使用する演算が対応していれば 8 ビットへの変換は省略できます。
+[画像バッチと OpenCV の相互変換](./snippets#convert-an-image-batch-to-and-from-opencv)を参照してください。
 
-<Note>ComfyUI は OpenCV をインストールしません。ノードで使用する場合は、ノードの `requirements.txt` に `opencv-python-headless` を追加してください。</Note>
+<Note>
+  ComfyUI のコア依存パッケージに OpenCV は含まれていません。ノードで OpenCV を使い、GUI 機能が不要な場合は、ノードの `requirements.txt` に `opencv-python-headless` を追加してください。どの OpenCV パッケージも `cv2` を提供するため、同じ環境には 1 つだけインストールしてください。
+</Note>
 
 ## マスク（Masks）
 

@@ -2,11 +2,11 @@
 title: "ComfyUI 커스텀 노드 Python 스니펫"
 description: "ComfyUI 커스텀 노드 코드 예제: 이미지 로드/저장, 마스크 반전, 마스크 형태 변환, 투명도 레이어로 마스크 사용, 노이즈 생성."
 sidebarTitle: "Python 스니펫"
-translationSourceHash: 749fff13
+translationSourceHash: 608747e5
 translationFrom: custom-nodes/backend/snippets.mdx
 translationBlockHashes:
   "_intro": 55d773e9
-  "Images and Masks": 0b8c5381
+  "Images and Masks": 5c45f666
   "Noise": 3ff82f0c
 ---
 
@@ -42,6 +42,8 @@ for (batch_number, image) in enumerate(images):
 
 IMAGE는 0에서 1 사이의 부동소수점 값을 가진 RGB 이미지의 배치입니다. 반복하면 이미지마다 `[H,W,C]` 텐서를 하나씩 얻습니다.
 
+PIL과 OpenCV 예제는 모두 RGB 값을 채널당 8비트로 변환합니다. 255를 곱한 뒤 `uint8`로 변환하면 소수점 이하가 잘리므로 `0.5`는 `127`이 되고 다시 변환하면 `127/255`(약 `0.498`)가 됩니다. 두 역변환 함수 모두 CPU의 `torch.float32` 텐서를 반환합니다.
+
 ```python
 import numpy as np
 import torch
@@ -68,7 +70,7 @@ def pil_to_tensor(pil_images):
 
 ### 이미지 배치와 OpenCV 간 변환하기 {#convert-an-image-batch-to-and-from-opencv}
 
-OpenCV는 BGR 채널 순서를 사용하므로 양방향 모두 채널을 서로 바꿔야 합니다.
+이 예제에서는 양방향 변환 시 RGB와 BGR의 채널 순서를 바꿉니다. 부동소수점 정밀도를 유지하려면 `float32` 배열에 `cv2.cvtColor`를 직접 적용하고 값의 스케일 조정과 `uint8` 변환을 생략하세요.
 
 ```python
 import cv2

@@ -2,11 +2,11 @@
 title: "Python-Snippets für ComfyUI Custom Nodes"
 description: "Kommentierte Codebeispiele für ComfyUI Custom Nodes: Bilder laden und speichern, Masken invertieren, Maskenformen umwandeln und Rauschen erzeugen."
 sidebarTitle: "Python-Snippets"
-translationSourceHash: 749fff13
+translationSourceHash: 608747e5
 translationFrom: custom-nodes/backend/snippets.mdx
 translationBlockHashes:
   "_intro": 55d773e9
-  "Images and Masks": 0b8c5381
+  "Images and Masks": 5c45f666
   "Noise": 3ff82f0c
 ---
 
@@ -42,6 +42,8 @@ for (batch_number, image) in enumerate(images):
 
 Ein IMAGE ist ein Batch von RGB-Bildern mit Gleitkommawerten von 0 bis 1. Beim Iterieren erhalten Sie einen `[H,W,C]`-Tensor pro Bild.
 
+Die Beispiele für PIL und OpenCV wandeln RGB-Werte in 8 Bit pro Kanal um. Nach der Multiplikation mit 255 schneidet die Konvertierung in `uint8` die Nachkommastellen ab. So wird aus `0.5` zunächst `127` und nach der Rückkonvertierung `127/255` (etwa `0.498`). Beide Rückkonvertierungen liefern einen `torch.float32`-Tensor auf der CPU.
+
 ```python
 import numpy as np
 import torch
@@ -68,7 +70,7 @@ Für `torch.stack` müssen alle Bilder dieselbe Höhe und Breite haben. Falls si
 
 ### Einen Bild-Batch in OpenCV und zurück konvertieren {#convert-an-image-batch-to-and-from-opencv}
 
-OpenCV verwendet die BGR-Kanalreihenfolge. Tauschen Sie die Kanäle daher in beiden Richtungen.
+Dieses Beispiel vertauscht die Kanalreihenfolge zwischen RGB und BGR in beiden Richtungen. Um die Gleitkommagenauigkeit zu erhalten, wenden Sie `cv2.cvtColor` direkt auf `float32`-Arrays an und lassen Sie die Skalierung und die Umwandlung in `uint8` weg.
 
 ```python
 import cv2

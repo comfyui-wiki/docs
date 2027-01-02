@@ -2,11 +2,11 @@
 title: "ComfyUI カスタムノード Python スニペット"
 description: "ComfyUI カスタムノードのコード例：画像の読み込みと保存、マスクの反転、マスク形状の変換、透明度レイヤーとしてのマスク、ノイズ生成。"
 sidebarTitle: "Python スニペット"
-translationSourceHash: 749fff13
+translationSourceHash: 608747e5
 translationFrom: custom-nodes/backend/snippets.mdx
 translationBlockHashes:
   "_intro": 55d773e9
-  "Images and Masks": 0b8c5381
+  "Images and Masks": 5c45f666
   "Noise": 3ff82f0c
 ---
 
@@ -43,6 +43,8 @@ for (batch_number, image) in enumerate(images):
 
 IMAGE は、0 から 1 の浮動小数点値を持つ RGB 画像のバッチです。反復処理すると、画像ごとに 1 つの `[H,W,C]` テンソルが得られます。
 
+PIL と OpenCV の例では、RGB の各チャンネルを 8 ビットに変換します。255 倍してから `uint8` に変換すると小数部分が切り捨てられるため、`0.5` は `127` になり、元の尺度に戻すと `127/255`（約 `0.498`）になります。どちらの逆変換も CPU 上の `torch.float32` テンソルを返します。
+
 ```python
 import numpy as np
 import torch
@@ -69,7 +71,7 @@ def pil_to_tensor(pil_images):
 
 ### 画像バッチと OpenCV の相互変換 {#convert-an-image-batch-to-and-from-opencv}
 
-OpenCV は BGR チャンネル順を使用するため、どちらの方向の変換でもチャンネルを入れ替えます。
+この例では、双方向の変換で RGB と BGR の順序を入れ替えます。浮動小数点の精度を保つには、`float32` 配列に直接 `cv2.cvtColor` を適用し、値のスケーリングと `uint8` への変換を省略してください。
 
 ```python
 import cv2

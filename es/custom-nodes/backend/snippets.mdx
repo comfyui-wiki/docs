@@ -2,11 +2,11 @@
 title: "Fragmentos de Python para nodos de ComfyUI"
 description: "Ejemplos de código para nodos personalizados de ComfyUI: cargar y guardar imágenes, invertir máscaras, convertir formas de máscara y crear ruido."
 sidebarTitle: "Fragmentos Python"
-translationSourceHash: 749fff13
+translationSourceHash: 608747e5
 translationFrom: custom-nodes/backend/snippets.mdx
 translationBlockHashes:
   "_intro": 55d773e9
-  "Images and Masks": 0b8c5381
+  "Images and Masks": 5c45f666
   "Noise": 3ff82f0c
 ---
 
@@ -42,6 +42,8 @@ for (batch_number, image) in enumerate(images):
 
 Un IMAGE es un lote de imágenes RGB con valores de punto flotante de 0 a 1. Al iterar sobre él, se obtiene un tensor `[H,W,C]` por imagen.
 
+Los ejemplos de PIL y OpenCV convierten los valores RGB a 8 bits por canal. Después de multiplicar por 255, la conversión a `uint8` descarta la parte fraccionaria, por lo que `0.5` pasa a ser `127` y al volver a la escala original queda en `127/255` (aproximadamente `0.498`). Ambas conversiones inversas devuelven un tensor `torch.float32` en la CPU.
+
 ```python
 import numpy as np
 import torch
@@ -68,7 +70,7 @@ def pil_to_tensor(pil_images):
 
 ### Convertir un lote de imágenes a OpenCV y viceversa {#convert-an-image-batch-to-and-from-opencv}
 
-OpenCV usa el orden de canales BGR, así que hay que intercambiar los canales en ambas direcciones.
+Este ejemplo cambia el orden de los canales entre RGB y BGR en ambos sentidos. Para conservar la precisión de punto flotante, aplica `cv2.cvtColor` directamente a los arreglos `float32` y omite tanto el cambio de escala como la conversión a `uint8`.
 
 ```python
 import cv2

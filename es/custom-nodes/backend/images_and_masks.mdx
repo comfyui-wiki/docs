@@ -2,11 +2,11 @@
 title: "Imágenes, latentes y máscaras"
 description: "Domina el manejo de datos en el backend de Comfy: tensores de PyTorch, conversiones PIL y latentes para imágenes y máscaras."
 sidebarTitle: "Imágenes, latentes y máscaras"
-translationSourceHash: b1938f90
+translationSourceHash: e8b177a6
 translationFrom: custom-nodes/backend/images_and_masks.mdx
 translationBlockHashes:
   "_intro": a35694e3
-  "Images": b9d91693
+  "Images": 4bc15031
   "Masks": 635973b1
   "Latents": 453f987a
 ---
@@ -21,11 +21,9 @@ La mayoría de los conceptos a continuación se ilustran en los [fragmentos de c
 
 ## Imágenes
 
-Un IMAGE es un `torch.Tensor` con forma `[B,H,W,C]`, `C=3`. Si vas a guardar o cargar imágenes, necesitarás
-convertir desde y hacia el formato `PIL.Image`; ¡consulta los fragmentos de código a continuación! Ten en cuenta que algunas operaciones de `pytorch`
-ofrecen (o esperan) `[B,C,H,W]`, conocido como 'channel first', por razones de eficiencia computacional. Solo ten cuidado.
+Un IMAGE es un `torch.Tensor` con los canales al final, `[B,H,W,C]`. Algunas operaciones de PyTorch requieren los canales antes de las dimensiones espaciales (`[B,C,H,W]`). Los ejemplos siguientes usan imágenes RGB (`C=3`) con valores de punto flotante de 0 a 1. Algunos nodos también generan imágenes RGBA (`C=4`). En estos ejemplos RGB se pierde el canal alfa al convertir la imagen de ida y vuelta.
 
-Los valores de los píxeles son números de punto flotante en el rango de 0 a 1, no enteros de 0 a 255, y los canales están en orden RGB. El tipo de dato suele ser `torch.float32`, o `torch.float16` cuando ComfyUI se ejecuta con `--fp16-intermediates`.
+`LoadImage` devuelve `torch.float32` de forma predeterminada y `torch.float16` con `--fp16-intermediates`. Otros nodos pueden elegir su propio tipo de dato.
 
 ### Trabajar con PIL.Image
 
@@ -38,9 +36,12 @@ Para procesar todas las imágenes de un lote, consulta [Convertir un lote de im�
 
 ### Trabajar con OpenCV
 
-OpenCV (`cv2`) usa arreglos `uint8` con los canales en orden BGR, así que debes convertir tanto el rango de valores como el orden de los canales. Consulta [Convertir un lote de imágenes a OpenCV y viceversa](./snippets#convert-an-image-batch-to-and-from-opencv).
+El ejemplo de OpenCV (`cv2`) convierte valores RGB de punto flotante en arreglos BGR de tipo `uint8`. OpenCV también admite imágenes de punto flotante. Si tu operación las acepta, puedes omitir la conversión a 8 bits.
+Consulta [Convertir un lote de imágenes a OpenCV y viceversa](./snippets#convert-an-image-batch-to-and-from-opencv).
 
-<Note>ComfyUI no instala OpenCV. Si tu nodo lo usa, agrega `opencv-python-headless` al archivo `requirements.txt` de tu nodo.</Note>
+<Note>
+  Las dependencias básicas de ComfyUI no incluyen OpenCV. Si tu nodo necesita OpenCV sin funciones de interfaz gráfica, agrega `opencv-python-headless` al archivo `requirements.txt` del nodo. Instala un solo paquete de OpenCV por entorno porque todas las variantes proporcionan `cv2`.
+</Note>
 
 ## Máscaras
 

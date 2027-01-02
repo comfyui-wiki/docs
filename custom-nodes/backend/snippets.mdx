@@ -36,6 +36,8 @@ for (batch_number, image) in enumerate(images):
 
 An IMAGE is a batch of RGB images with float values from 0 to 1. Iterating over it gives one `[H,W,C]` tensor per image.
 
+Both the PIL and OpenCV examples convert RGB values to 8 bits per channel. After scaling by 255, casting to `uint8` truncates the fractional part, so `0.5` becomes `127` and converts back to `127/255` (about `0.498`). Both reverse conversions return a `torch.float32` tensor on the CPU.
+
 ```python
 import numpy as np
 import torch
@@ -62,7 +64,7 @@ def pil_to_tensor(pil_images):
 
 ### Convert an image batch to and from OpenCV {#convert-an-image-batch-to-and-from-opencv}
 
-OpenCV uses BGR channel order, so swap the channels in each direction.
+This example swaps RGB and BGR in both directions. To preserve floating-point precision, use `cv2.cvtColor` on `float32` arrays and omit both the scaling and the cast to `uint8`.
 
 ```python
 import cv2

@@ -14,12 +14,9 @@ Most of the concepts below are illustrated in the [example code snippets](./snip
 
 ## Images
 
-An IMAGE is a `torch.Tensor` with shape `[B,H,W,C]`, `C=3`. If you are going to save or load images, you will 
-need to convert to and from `PIL.Image` format - see the code snippets below! Note that some `pytorch` operations
-offer (or expect) `[B,C,H,W]`, known as 'channel first', for reasons of computational efficiency. Just be careful.
+An IMAGE is a `torch.Tensor` with channels last, `[B,H,W,C]`. Some PyTorch operations expect channels first, `[B,C,H,W]`. The examples below assume RGB (`C=3`) with floating-point values from 0 to 1. Some nodes also produce RGBA (`C=4`). These RGB examples discard the alpha channel on a round trip.
 
-Pixel values are floats in the range 0 to 1, not integers from 0 to 255, and the channels are in RGB order. The dtype is normally
-`torch.float32`, or `torch.float16` when ComfyUI runs with `--fp16-intermediates`.
+`LoadImage` returns `torch.float32` by default and `torch.float16` with `--fp16-intermediates`. Other nodes can choose their own dtype.
 
 ### Working with PIL.Image
 
@@ -32,10 +29,12 @@ To process every image in a batch, see [Convert an image batch to and from PIL](
 
 ### Working with OpenCV
 
-OpenCV (`cv2`) uses `uint8` arrays in BGR channel order, so you need to convert both the value range and the channel order.
+The OpenCV (`cv2`) example converts RGB floats to `uint8` BGR arrays. OpenCV also supports floating-point images, so you can skip the 8-bit conversion if your operation accepts them.
 See [Convert an image batch to and from OpenCV](./snippets#convert-an-image-batch-to-and-from-opencv).
 
-<Note>ComfyUI does not install OpenCV. If your node uses it, add `opencv-python-headless` to your node's `requirements.txt`.</Note>
+<Note>
+  ComfyUI's core dependencies do not include OpenCV. For a node that needs OpenCV without GUI features, add `opencv-python-headless` to its `requirements.txt`. Use only one OpenCV package per environment because all variants provide `cv2`.
+</Note>
 
 ## Masks
 
