@@ -43,7 +43,7 @@ GITHUB_LINK_RE = re.compile(
 )
 MD_LINK_RE = re.compile(r"\]\(([^)\n]+)\)")
 # MDX components carry links in attributes too: <Card href="https://github.com/...">
-HREF_RE = re.compile(r"""href\s*=\s*["']([^"']+)["']""")
+HREF_RE = re.compile(r"""href\s*=\s*(?:"([^"]+)"|'([^']+)')""")
 # [text](url "title") carries an optional title after the destination.
 LINK_TITLE_RE = re.compile(r"""\s+(?:"[^"]*"|'[^']*')\s*$""")
 
@@ -69,7 +69,7 @@ def iter_links(path):
     with open(path, encoding="utf-8") as fh:
         for lineno, line in enumerate(fh, 1):
             destinations = [m.group(1) for m in MD_LINK_RE.finditer(line)]
-            destinations += [m.group(1) for m in HREF_RE.finditer(line)]
+            destinations += [m.group(1) or m.group(2) for m in HREF_RE.finditer(line)]
             for raw in destinations:
                 dest = clean_destination(raw)
                 if dest and "{" not in dest and "}" not in dest:
