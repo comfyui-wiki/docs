@@ -2,14 +2,14 @@
 title: "OpenAI Chat: ComfyUI 会話と画像理解"
 description: "ComfyUIのOpenAI Chatパートナーノードで会話と画像理解、モデルを切り替えて画像からプロンプトを生成"
 sidebarTitle: "チャット"
-translationSourceHash: ab659410
+translationSourceHash: 3035914b
 translationFrom: tutorials/partner-nodes/openai/chat.mdx
 translationBlockHashes:
   "_intro": c4bb9717
-  "What OpenAI Chat is good at": dc9efec1
-  "Models and node versions": 008c1c25
+  "What OpenAI Chat is good at": 23f439f7
+  "Models and node versions": 3d7de92a
   "OpenAI: ChatGPT {#api_openai_chat}": e01d987b
-  "Complete the workflow execution step by step": 752378f6
+  "Complete the workflow execution step by step": 1080d015
   "Additional Notes": e4a48088
 ---
 import ReqHint from "/snippets/ja/tutorials/partner-nodes/req-hint.mdx";
@@ -22,7 +22,7 @@ OpenAIは生成AIに特化した企業であり、強力な会話機能を提供
 
 - **インテリジェントな会話**: ComfyUI 内で直接 OpenAI の高度な言語モデルとやり取りできます
 - **画像理解**: AI が解釈して応答できるように画像を読み込みます
-- **タスク制御**: `OpenAI Chat Advanced Options` を調整して、画像の分析やプロンプトの生成など、特定のタスクを AI に実行させます
+- **タスク制御**: `OpenAI ChatGPT` ノードの `reasoning_effort`、`max_output_tokens`、`system_prompt` を調整して、画像の分析やプロンプトの生成など、特定のタスクを AI に実行させます
 - **モデル選択**: `OpenAI Chat` ノードからさまざまな OpenAI モデルを選択できます
 - **複数画像の入力**: 複数の画像に AI による解釈が必要な場合は、複数の画像をまとめてバッチ処理できます
 
@@ -31,9 +31,9 @@ OpenAIは生成AIに特化した企業であり、強力な会話機能を提供
 
 ## モデルとノードのバージョン
 
-デフォルトのモデルは `gpt-6.2-sol` です。`model` のドロップダウンには `gpt-6.2-astra` と GPT-6.x、GPT-5.5/5.6 系のモデルも並びます。`gpt-5`、`gpt-5-mini`、`gpt-5-nano`、`gpt-4.1`、`o3` などの古い選択肢は旧版ノードにのみ残っています。
+デフォルトのモデルは `gpt-6.2-sol` です。`model` のドロップダウンには `gpt-6.2-astra` と GPT-6.x、GPT-5.5/5.6 系のモデルも並びます。`gpt-5`、`gpt-5-mini`、`gpt-5-nano`、`gpt-4.1`、`o3` などの古い選択肢は旧版ノードにのみ残っていますが、`o3` は 2026 年 12 月 11 日で動作を停止し、`gpt-4.1` と `gpt-4.1-mini` は 2027 年 1 月 14 日に停止します。
 
-テンプレートは引き続き旧版の ChatGPT ノードと、別個の `OpenAI ChatGPT Advanced Options` ノードを組み合わせています。この 2 つのノードは非推奨です。保存済みのワークフローはそのまま動作しますが、新しいワークフローでは 1 つの **OpenAI ChatGPT** ノードに `prompt`、最大 16 枚の画像、任意のテキストまたは PDF ファイル、`reasoning_effort`、`max_output_tokens`、`seed`、`system_prompt` が揃います。
+テンプレート `api_openai_chat` は現在、`gpt-6.3-astra` を使う現行の **OpenAI ChatGPT** ノードを使用しています。以前の組み合わせである ChatGPT ノードと別個の `OpenAI ChatGPT Advanced Options` ノードは非推奨です。保存済みのワークフローはそのまま動作しますが、新しいワークフローでは 1 つの **OpenAI ChatGPT** ノードに `prompt`、最大 16 枚の画像、任意のテキストまたは PDF ファイル、`reasoning_effort`、`max_output_tokens`、`seed`、`system_prompt` が揃います。
 
 ## OpenAI: ChatGPT {#api_openai_chat}
 
@@ -74,7 +74,7 @@ OpenAIの高度な言語モデルを活用して、インテリジェントな�
 
 画像内の番号を参照して、基本的なテキストから画像へのワークフローの実行を完了できます：
 1. `Load Image` ノードで、AIに解釈させたい画像を読み込みます。
-2. (任意) 必要に応じて、`OpenAI Chat Advanced Options` の設定を変更して、AIに特定のタスクを実行させることができます。
+2. (任意) 必要に応じて、`OpenAI ChatGPT` ノードの `reasoning_effort`、`max_output_tokens`、`system_prompt` を変更して、AIに特定のタスクを実行させることができます。
 3. `OpenAI Chat` ノードでは、`Prompt` を変更して会話プロンプトを設定したり、`model` を変更して異なるモデルを選択したりできます。
 4. `Run` ボタンをクリックするか、ショートカットキー `Ctrl(cmd) + Enter` を押して会話を実行します。
 5. APIが結果を返すのを待った後、`Preview Any` ノードで、AIが返したコンテンツを確認できます。

@@ -2,12 +2,12 @@
 title: "HappyHorse 1.1 R2V mit Comfy Router verwenden"
 description: "Python-, TypeScript- und cURL-Snippets zum Aufrufen von wan/happyhorse-1.1-r2v über HTTP durch Comfy Router, zusammen mit den Anfragefeldern und der Form des Ergebnisses"
 sidebarTitle: "HappyHorse 1.1 R2V"
-translationSourceHash: 39822e92
+translationSourceHash: fe094cf7
 translationFrom: development/comfy-router/models/wan/happyhorse-1-1-r2v/code.mdx
 translationBlockHashes:
   "_intro": 320590bd
   "Quick start": 8eb3cc23
-  "Schema": 98828a21
+  "Schema": daa4f480
   "Examples": a91cb6b1
 ---
 
@@ -264,11 +264,11 @@ Abrechnung: Basierend auf der tatsächlich verwendeten Referenzdauer.
 </ParamField>
 
 <ParamField body="model" type="string">
-  Die ID des aufzurufenden Modells. Für diese Komponente gilt keine Einschränkung: Comfy Router füllt sie aus dem Pfadsegment `{model}` von `POST /v2/models/wan/{model}`, sodass ein Router-Aufrufer sie weglässt. Ein direkter v1-Aufruf an `POST /proxy/wan/api/v1/services/aigc/video-generation/video-synthesis` MUSS sie angeben, und das Enum der akzeptierten Schreibweisen befindet sich in der eigenen Komponente dieser Operation, `WanVideoGenerationRequest`.
+  Die ID des Modells, das aufgerufen werden soll. Auf dieser Komponente NICHT eingeschränkt: Comfy Router füllt sie aus dem Pfadsegment `{model}` von `POST /v2/models/wan/{model}`, daher lässt ein Router-Aufrufer sie weg.
 </ParamField>
 
 <ParamField body="parameters" type="object">
-  Videoverarbeitungsparameter. happywan und happywan-prime verwenden stattdessen `HappyWanGenerationRequestParameters` auf Comfy Router. Auf dieser Proxy-Route können sie auch reference_task_type, return_last_frame, output_format und ratio 21:9 senden, die dieser Proxy unverändert weiterleitet.
+  Videogenerierungsparameter für happyhorse-1.1-t2v und happyhorse-1.1-r2v: die Parameter von `WanVideoGenerationRequestParameters`, ergänzt um die vier weiteren Seitenverhältnisse, die diese beiden Modelle akzeptieren.
 </ParamField>
 
 <ParamField body="parameters.audio" type="boolean" default="true">
@@ -312,13 +312,9 @@ happywan-prime die Dauer weder -1 noch eine Ganzzahl in [2, 45] ist.
 </ParamField>
 
 <ParamField body="parameters.ratio" type="string">
-  Seitenverhältnis des generierten Videos. Nur für die Modelle wan2.7 und wan3.0.
-Bei wan2.7-Modellen wird es, falls nicht angegeben, anhand der Auflösungsstufe
-voreingestellt. Bei wan3.0-video empfiehlt adaptive (die Standardeinstellung)
-automatisch ein passendes Seitenverhältnis auf Grundlage der Proportionen und
-der Intention der Eingabemedien.
+  Seitenverhältnis des generierten Videos. Der Standardwert des Anbieters ist 16:9. Für diese beiden Modelle dokumentiert der Anbieter alle hier aufgeführten Werte außer adaptive.
 
-  Mögliche Werte: `adaptive`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`
+  Mögliche Werte: `adaptive`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `21:9`, `9:21`, `5:4`, `4:5`
 </ParamField>
 
 <ParamField body="parameters.resolution" type="string">

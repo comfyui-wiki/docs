@@ -339,14 +339,13 @@ Billing: Based on actual reference duration used.
 </ParamField>
 
 <ParamField body="model" type="string">
-  The ID of the model to call. NOT constrained on this component: Comfy Router fills it from the `{model}` path segment of `POST /v2/models/wan/{model}`, so a Router caller omits it. A direct v1 call to `POST /proxy/wan/api/v1/services/aigc/video-generation/video-synthesis` MUST supply it, and the enum of accepted spellings lives on that operation's own component, `WanVideoGenerationRequest`.
+  The ID of the model to call. NOT constrained on this component: Comfy Router fills it from the `{model}` path segment of `POST /v2/models/wan/{model}`, so a Router caller omits it.
 </ParamField>
 
 <ParamField body="parameters" type="object">
-  Video processing parameters. happywan and happywan-prime use
-`HappyWanGenerationRequestParameters` on Comfy Router instead. On this proxy route they
-may also send reference_task_type, return_last_frame, output_format and ratio 21:9,
-which this proxy forwards unchanged.
+  Video generation parameters for happyhorse-1.1-t2v and happyhorse-1.1-r2v: the
+parameters of `WanVideoGenerationRequestParameters`, with the four further aspect
+ratios these two models take.
 </ParamField>
 
 <ParamField body="parameters.audio" type="boolean" default="true">
@@ -393,12 +392,10 @@ or resolution.
 </ParamField>
 
 <ParamField body="parameters.ratio" type="string">
-  Aspect ratio of the generated video. For wan2.7 and wan3.0 models only.
-For wan2.7 models, defaults based on the resolution tier if not provided.
-For wan3.0-video, adaptive (the default) automatically recommends a suitable
-aspect ratio based on the input media proportions and intent.
+  Aspect ratio of the generated video. The provider defaults it to 16:9 and documents
+every value here except adaptive for these two models.
 
-  Possible values: `adaptive`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`
+  Possible values: `adaptive`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `21:9`, `9:21`, `5:4`, `4:5`
 </ParamField>
 
 <ParamField body="parameters.resolution" type="string">
