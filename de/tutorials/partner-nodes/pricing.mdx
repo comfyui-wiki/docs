@@ -3,7 +3,7 @@ title: "Preise für Partner-Nodes"
 description: "Preise für Partner-Nodes in Credits: alle Anbieter wie Anthropic, OpenAI, Kling und Luma, aufgeschlüsselt nach Modell, Token-Typ und Generierungstyp."
 sidebarTitle: "Preise"
 mode: "wide"
-translationSourceHash: 8e0e5ca8
+translationSourceHash: a8dd9257
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -47,7 +47,7 @@ translationBlockHashes:
   "Reve": 02eb39a9
   "Rodin 3D": 6db2ae40
   "Runway": bd14d7ff
-  "Sandbase": fa5364de
+  "Sandbase": e34d7f9f
   "Sonilo": 66cc2806
   "sync.so": 590402a9
   "Tencent": f7cc7998
@@ -2050,6 +2050,19 @@ Alle drei MAGI-2-Nodes rechnen pro Sekunde Ausgabe zum selben Satz ab. `duration
 | MAGI-2 Reference to Video | 24.14          |
 
 Ein 5-Sekunden-Lauf kostet 120.69 Credits und ein 30-Sekunden-Lauf 724.15, beide aus dem ungerundeten Satz berechnet.
+
+### Video: MAGI-2.5
+
+Alle drei MAGI-2.5-Nodes rechnen pro Sekunde Ausgabe zum selben Satz ab. `duration` reicht von 4 bis 30 Sekunden, die Ausgabe ist 1080p, und `generate_audio`, Referenzbilder sowie Referenzaudio ändern den Preis nicht.
+
+| Node                        | Bedingung                  | Credits / Sek. |
+| :-------------------------- | :------------------------- | :------------- |
+| MAGI-2.5 Text to Video      | N/A                        | 24.14          |
+| MAGI-2.5 Image to Video     | N/A                        | 24.14          |
+| MAGI-2.5 Reference to Video | Ausgabe                    | 24.14          |
+| MAGI-2.5 Reference to Video | Jede Sekunde Referenzvideo | 14.48          |
+
+**MAGI-2.5 Reference to Video** rechnet den Referenzvideo-Posten zusätzlich zur Ausgabe ab. Jeder Clip ist 2 bis 30 Sekunden lang, bis zu 10 Clips, und alle Clips zusammen bleiben innerhalb von 30 Sekunden, sodass Referenzvideos 28.97 bis 434.49 Credits hinzufügen. Ein 5-Sekunden-Lauf mit 10 Sekunden Referenzvideo kostet 265.52 Credits, berechnet aus den ungerundeten Sätzen.
 
 ## Sonilo
 

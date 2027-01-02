@@ -3,7 +3,7 @@ title: "Partner Node 価格"
 description: "Anthropic、OpenAI、Kling、Luma など全プロバイダーの Partner Node クレジット価格。モデル、トークン種別、生成種別ごとに分類。"
 sidebarTitle: "料金"
 mode: "wide"
-translationSourceHash: 8e0e5ca8
+translationSourceHash: a8dd9257
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -47,7 +47,7 @@ translationBlockHashes:
   "Reve": 02eb39a9
   "Rodin 3D": 6db2ae40
   "Runway": bd14d7ff
-  "Sandbase": fa5364de
+  "Sandbase": e34d7f9f
   "Sonilo": 66cc2806
   "sync.so": 590402a9
   "Tencent": f7cc7998
@@ -2051,6 +2051,19 @@ Gen4 Turbo：**5秒** または **10秒**。合計クレジット = **（クレ�
 | MAGI-2 Reference to Video | 24.14           |
 
 5 秒の生成は 120.69 クレジット、30 秒は 724.15 クレジットです。いずれも未丸めのレートで計算しています。
+
+### 動画: MAGI-2.5
+
+3 つの MAGI-2.5 ノードはいずれも出力の秒数で同じレートで課金されます。`duration` は 4〜30 秒、出力は 1080p で、`generate_audio`、参照画像、参照音声は料金に影響しません。
+
+| ノード                      | 条件              | クレジット / 秒 |
+| :-------------------------- | :---------------- | :-------------- |
+| MAGI-2.5 Text to Video      | N/A               | 24.14           |
+| MAGI-2.5 Image to Video     | N/A               | 24.14           |
+| MAGI-2.5 Reference to Video | 出力              | 24.14           |
+| MAGI-2.5 Reference to Video | 参照動画 1 秒ごと | 14.48           |
+
+**MAGI-2.5 Reference to Video** は出力の料金に加えて参照動画の料金を加算します。各クリップは 2〜30 秒、最大 10 本で、全体で 30 秒以内です。そのため参照動画の加算は 28.97〜434.49 クレジットになります。5 秒の生成に 10 秒の参照動画を付けた場合は 265.52 クレジットで、未丸めのレートで計算しています。
 
 ## Sonilo
 

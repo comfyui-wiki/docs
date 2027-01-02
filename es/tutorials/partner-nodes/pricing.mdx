@@ -3,7 +3,7 @@ title: "Precios de los Nodos asociados"
 description: "Precios en créditos de los Nodos asociados de cada proveedor (Anthropic, OpenAI, Kling, Luma), por modelo, tipo de token y tipo de generación."
 sidebarTitle: "Precios"
 mode: "wide"
-translationSourceHash: 8e0e5ca8
+translationSourceHash: a8dd9257
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -47,7 +47,7 @@ translationBlockHashes:
   "Reve": 02eb39a9
   "Rodin 3D": 6db2ae40
   "Runway": bd14d7ff
-  "Sandbase": fa5364de
+  "Sandbase": e34d7f9f
   "Sonilo": 66cc2806
   "sync.so": 590402a9
   "Tencent": f7cc7998
@@ -2050,6 +2050,19 @@ Los tres nodos MAGI-2 facturan por segundo de salida con la misma tarifa. `durat
 | MAGI-2 Reference to Video | 24.14          |
 
 Una generación de 5 segundos cuesta 120.69 créditos y una de 30 segundos 724.15, calculados con la tarifa sin redondear.
+
+### Video: MAGI-2.5
+
+Los tres nodos MAGI-2.5 facturan por segundo de salida con la misma tarifa. `duration` va de 4 a 30 segundos, la salida es 1080p y `generate_audio`, las imágenes de referencia y el audio de referencia no cambian el precio.
+
+| Nodo                        | Condición                           | Créditos / seg |
+| :-------------------------- | :---------------------------------- | :------------- |
+| MAGI-2.5 Text to Video      | N/A                                 | 24.14          |
+| MAGI-2.5 Image to Video     | N/A                                 | 24.14          |
+| MAGI-2.5 Reference to Video | Salida                              | 24.14          |
+| MAGI-2.5 Reference to Video | Cada segundo de vídeo de referencia | 14.48          |
+
+**MAGI-2.5 Reference to Video** suma el cargo por vídeo de referencia al cargo de salida. Cada vídeo dura de 2 a 30 segundos, hasta 10 vídeos, y todos juntos no superan 30 segundos, así que los vídeos de referencia añaden entre 28.97 y 434.49 créditos. Una ejecución de 5 segundos con 10 segundos de vídeo de referencia cuesta 265.52 créditos, calculados con las tarifas sin redondear.
 
 ## Sonilo
 

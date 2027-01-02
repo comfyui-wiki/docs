@@ -1991,6 +1991,19 @@ All three MAGI-2 nodes bill per second of output at the same rate. `duration` ru
 
 A 5 second run costs 120.69 credits and a 30 second run costs 724.15, both calculated from the unrounded rate.
 
+### Video: MAGI-2.5
+
+All three MAGI-2.5 nodes bill per second of output at the same rate. `duration` runs from 4 to 30 seconds, output is 1080p, and `generate_audio`, reference images and reference audio do not change the price.
+
+| Node                        | Condition                      | Credits / sec |
+| :-------------------------- | :----------------------------- | :------------ |
+| MAGI-2.5 Text to Video      | N/A                            | 24.14         |
+| MAGI-2.5 Image to Video     | N/A                            | 24.14         |
+| MAGI-2.5 Reference to Video | Output                         | 24.14         |
+| MAGI-2.5 Reference to Video | Each second of reference video | 14.48         |
+
+**MAGI-2.5 Reference to Video** adds the reference-video charge on top of the output charge. Each clip is 2 to 30 seconds, up to 10 clips, and all clips together stay within 30 seconds, so reference videos add 28.97 to 434.49 credits. A 5 second run with 10 seconds of reference video costs 265.52 credits, calculated from the unrounded rates.
+
 ## Sonilo
 
 Video to Music bills per second of input video, up to 6 minutes. Text to Music and Music 1.5 bill per second of audio: total credits = **(credits / sec) × `duration`**.

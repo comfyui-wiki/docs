@@ -3,7 +3,7 @@ title: "Partner Node 定价"
 description: "各提供商（包括 Anthropic、OpenAI、Kling 和 Luma）的 Partner Node 积分定价，按模型、Token 类型和生成类型细分。"
 sidebarTitle: "定价"
 mode: "wide"
-translationSourceHash: 8e0e5ca8
+translationSourceHash: a8dd9257
 translationFrom: tutorials/partner-nodes/pricing.mdx
 translationBlockHashes:
   "_intro": 64536036
@@ -47,7 +47,7 @@ translationBlockHashes:
   "Reve": 02eb39a9
   "Rodin 3D": 6db2ae40
   "Runway": bd14d7ff
-  "Sandbase": fa5364de
+  "Sandbase": e34d7f9f
   "Sonilo": 66cc2806
   "sync.so": 590402a9
   "Tencent": f7cc7998
@@ -2050,6 +2050,19 @@ Gen4 Turbo：**5s** 或 **10s**。总积分 = **(积分/秒) × `duration`**。
 | MAGI-2 Reference to Video | 24.14     |
 
 生成 5 秒需要 120.69 积分，30 秒需要 724.15 积分，均按未取整的费率计算。
+
+### 视频：MAGI-2.5
+
+三个 MAGI-2.5 节点都按输出秒数计费，费率相同。`duration` 为 4 到 30 秒，输出为 1080p，`generate_audio`、参考图像与参考音频都不影响价格。
+
+| 节点                        | 条件            | 积分 / 秒 |
+| :-------------------------- | :-------------- | :-------- |
+| MAGI-2.5 Text to Video      | N/A             | 24.14     |
+| MAGI-2.5 Image to Video     | N/A             | 24.14     |
+| MAGI-2.5 Reference to Video | 输出            | 24.14     |
+| MAGI-2.5 Reference to Video | 每 1 秒参考视频 | 14.48     |
+
+**MAGI-2.5 Reference to Video** 会在输出费用之上另加参考视频费用。每段参考视频 2 到 30 秒，最多 10 段，所有段合计不超过 30 秒，因此参考视频会增加 28.97 到 434.49 积分。生成 5 秒并带 10 秒参考视频需要 265.52 积分，按未取整的费率计算。
 
 ## Sonilo
 
