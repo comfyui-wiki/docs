@@ -2,14 +2,14 @@
 title: "FLUX Erase в ComfyUI: удаление объектов по маске"
 description: "Удаляйте объекты с фото в ComfyUI с помощью партнёрского узла FLUX Erase: нарисуйте маску и модель восстановит фон."
 sidebarTitle: "FLUX Erase"
-translationSourceHash: db875cab
+translationSourceHash: f1dfe154
 translationFrom: tutorials/partner-nodes/black-forest-labs/flux-erase.mdx
 translationBlockHashes:
   "_intro": 0235276c
   "What FLUX Erase is good at": 5d93dcc1
-  "Example output": db4d5351
+  "Example output": 2f4c40d3
   "Use it": ec2635b3
-  "FLUX Erase workflow {#api_flux_erase_image}": 322ba0e4
+  "FLUX Erase workflow {#api_flux_erase_image}": 786e9756
 ---
 import ReqHint from "/snippets/ru/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/ru/tutorials/update-reminder.mdx";
@@ -25,13 +25,13 @@ FLUX Erase является моделью удаления объектов о�
 
 ## Пример результата
 
-ДО: фотография молодого человека на городской улице.
+До: молодой человек стоит на переднем плане городской улицы, позади него видны машины и пешеходы.
 
-![ДО: молодой человек стоит на городской улице](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-2.webp)
+![До: молодой человек на городской улице, на заднем плане машины и пешеходы](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-2.webp)
 
-ПОСЛЕ: FLUX Erase удаляет его и восстанавливает улицу позади него.
+После: FLUX Erase удаляет машины и пешеходов на заднем плане и восстанавливает улицу за ними. Мужчина на переднем плане не был выделен маской и остался на изображении.
 
-![ПОСЛЕ: та же городская улица, но без мужчины](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp)
+![После: та же улица, мужчина остался, а машины и пешеходы на заднем плане удалены](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp)
 
 ## Использование
 
@@ -48,7 +48,7 @@ FLUX Erase является моделью удаления объектов о�
 
 Загрузите фото, нарисуйте маску поверх объекта, который хотите удалить, и запустите рабочий процесс. Шаблон передаёт изображение и маску в узел **Flux Erase Image** и сохраняет результат с помощью **Save Image**.
 
-<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp" alt="FLUX Erase workflow preview" />
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp" alt="Изображение после удаления машин и пешеходов на заднем плане с помощью FLUX Erase" />
 
 <CardGroup cols={2}>
   <Card title="Запустить в Comfy Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_flux_erase_image&utm_source=docs&utm_medium=referral&utm_campaign=flux-erase">

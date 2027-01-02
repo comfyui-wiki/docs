@@ -2,14 +2,14 @@
 title: "FLUX Erase: ComfyUI에서 마스크 기반 객체 제거"
 description: "ComfyUI에서 FLUX Erase 파트너 노드로 사진 속 객체를 제거하세요. 삭제할 부분에 마스크를 칠하면 모델이 배경을 재구성합니다."
 sidebarTitle: "FLUX Erase"
-translationSourceHash: db875cab
+translationSourceHash: f1dfe154
 translationFrom: tutorials/partner-nodes/black-forest-labs/flux-erase.mdx
 translationBlockHashes:
   "_intro": 0235276c
   "What FLUX Erase is good at": 5d93dcc1
-  "Example output": db4d5351
+  "Example output": 2f4c40d3
   "Use it": ec2635b3
-  "FLUX Erase workflow {#api_flux_erase_image}": 322ba0e4
+  "FLUX Erase workflow {#api_flux_erase_image}": 786e9756
 ---
 import ReqHint from "/snippets/ko/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/ko/tutorials/update-reminder.mdx";
@@ -25,13 +25,13 @@ FLUX Erase는 Black Forest Labs의 객체 제거 모델로, ComfyUI에서 파트
 
 ## 출력 예시
 
-이전: 도시 거리에 서 있는 젊은 남성의 사진.
+이전: 젊은 남성이 도시 거리의 앞쪽에 서 있고, 그 뒤로는 자동차와 보행자가 있습니다.
 
-![이전: 도시 거리에 서 있는 젊은 남성](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-2.webp)
+![이전: 배경에 자동차와 보행자가 있는 도시 거리에 선 젊은 남성](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-2.webp)
 
-이후: FLUX Erase가 그를 제거하고 그 뒤의 거리를 재구성합니다.
+이후: FLUX Erase가 배경의 자동차와 보행자를 제거하고 그 뒤의 거리를 재구성합니다. 앞쪽의 남성에게는 마스크를 칠하지 않았으므로 그대로 남아 있습니다.
 
-![이후: 남성이 지워진 같은 도시 거리](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp)
+![이후: 남성은 그대로 있고 배경의 자동차와 보행자가 제거된 같은 거리](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp)
 
 ## 사용하기
 
@@ -48,7 +48,7 @@ FLUX Erase는 Black Forest Labs의 객체 제거 모델로, ComfyUI에서 파트
 
 사진을 불러오고 제거할 객체 위에 마스크를 칠한 다음 실행합니다. 템플릿은 이미지와 마스크를 **Flux 이미지 지우기** 노드로 전달하고 **이미지 저장** 노드로 결과를 저장합니다.
 
-<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp" alt="FLUX Erase 워크플로 미리보기" />
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp" alt="FLUX Erase로 배경의 자동차와 보행자를 제거한 후의 이미지" />
 
 <CardGroup cols={2}>
   <Card title="Comfy Cloud에서 실행" icon="cloud" href="https://cloud.comfy.org/?template=api_flux_erase_image&utm_source=docs&utm_medium=referral&utm_campaign=flux-erase">

@@ -2,14 +2,14 @@
 title: "FLUX Erase: ComfyUI でのマスクベースのオブジェクト削除"
 description: "ComfyUI の FLUX Erase パートナーノードで写真からオブジェクトを削除します。削除したい部分にマスクを塗ると、モデルが背景を再構築します。"
 sidebarTitle: "FLUX Erase"
-translationSourceHash: db875cab
+translationSourceHash: f1dfe154
 translationFrom: tutorials/partner-nodes/black-forest-labs/flux-erase.mdx
 translationBlockHashes:
   "_intro": 0235276c
   "What FLUX Erase is good at": 5d93dcc1
-  "Example output": db4d5351
+  "Example output": 2f4c40d3
   "Use it": ec2635b3
-  "FLUX Erase workflow {#api_flux_erase_image}": 322ba0e4
+  "FLUX Erase workflow {#api_flux_erase_image}": 786e9756
 ---
 import ReqHint from "/snippets/ja/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/ja/tutorials/update-reminder.mdx";
@@ -25,13 +25,13 @@ FLUX Eraseは、Black Forest Labsのオブジェクト除去モデルで、Comfy
 
 ## 出力例
 
-前: 街の通りに立つ若い男性の写真。
+前：街の通りの手前に若い男性が立っており、背後には車や歩行者がいます。
 
-![前: 街の通りに立つ若い男性](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-2.webp)
+![前：背景に車や歩行者がいる街の通りに立つ若い男性](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-2.webp)
 
-後: FLUX Erase が彼を消し去り、背後の通りを再構築します。
+後：FLUX Erase が背景の車や歩行者を削除し、その背後の通りを再構築します。手前の男性にはマスクをかけていないため、そのまま残っています。
 
-![後: 男性が消された同じ街の通り](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp)
+![後：同じ通りで、男性は残り、背景の車や歩行者が削除された画像](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp)
 
 ## 使い方
 
@@ -48,7 +48,7 @@ FLUX Eraseは、Black Forest Labsのオブジェクト除去モデルで、Comfy
 
 写真を読み込み、削除したいオブジェクトの上にマスクを塗り、実行します。テンプレートは画像とマスクを **Flux 消去画像** ノードに渡し、**画像を保存** で結果を書き出します。
 
-<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp" alt="FLUX Erase ワークフローのプレビュー" />
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp" alt="FLUX Erase で背景の車や歩行者を削除した後の画像" />
 
 <CardGroup cols={2}>
   <Card title="Comfy Cloud で実行" icon="cloud" href="https://cloud.comfy.org/?template=api_flux_erase_image&utm_source=docs&utm_medium=referral&utm_campaign=flux-erase">

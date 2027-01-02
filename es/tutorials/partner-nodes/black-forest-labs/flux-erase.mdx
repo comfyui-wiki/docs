@@ -2,14 +2,14 @@
 title: "FLUX Erase en ComfyUI: Eliminación de objetos con máscaras"
 description: "Elimina objetos de tus fotos en ComfyUI con el nodo socio FLUX Erase: pinta una máscara sobre lo que quieres borrar y el modelo reconstruye el fondo."
 sidebarTitle: "FLUX Erase"
-translationSourceHash: db875cab
+translationSourceHash: f1dfe154
 translationFrom: tutorials/partner-nodes/black-forest-labs/flux-erase.mdx
 translationBlockHashes:
   "_intro": 0235276c
   "What FLUX Erase is good at": 5d93dcc1
-  "Example output": db4d5351
+  "Example output": 2f4c40d3
   "Use it": ec2635b3
-  "FLUX Erase workflow {#api_flux_erase_image}": 322ba0e4
+  "FLUX Erase workflow {#api_flux_erase_image}": 786e9756
 ---
 import ReqHint from "/snippets/es/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/es/tutorials/update-reminder.mdx";
@@ -25,13 +25,13 @@ FLUX Erase es el modelo de eliminación de objetos de Black Forest Labs, disponi
 
 ## Salida de ejemplo
 
-Antes: una foto de un hombre joven en una calle de la ciudad.
+Antes: un joven de pie en primer plano en una calle de la ciudad, con coches y peatones detrás de él.
 
-![Antes: un hombre joven de pie en una calle de la ciudad](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-2.webp)
+![Antes: un joven en una calle de la ciudad con coches y peatones al fondo](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-2.webp)
 
-Después: FLUX Erase lo elimina y reconstruye la calle detrás de él.
+Después: FLUX Erase elimina los coches y los peatones del fondo y reconstruye la calle que había detrás. El hombre del primer plano no estaba incluido en la máscara y se mantiene.
 
-![Después: la misma calle de la ciudad con el hombre eliminado](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp)
+![Después: la misma calle con el hombre conservado y sin los coches ni los peatones del fondo](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp)
 
 ## Usarlo
 
@@ -48,7 +48,7 @@ Esto se ejecuta en la misma cuenta de Comfy y se factura con los mismos crédito
 
 Carga una foto, pinta la máscara sobre el objeto que quieres eliminar y ejecuta el flujo. La plantilla pasa la imagen y la máscara al nodo **Flux Erase Image** y escribe el resultado con **Save Image**.
 
-<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp" alt="Vista previa del flujo de trabajo FLUX Erase" />
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp" alt="Imagen después de eliminar los coches y peatones del fondo con FLUX Erase" />
 
 <CardGroup cols={2}>
   <Card title="Ejecutar en Comfy Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_flux_erase_image&utm_source=docs&utm_medium=referral&utm_campaign=flux-erase">

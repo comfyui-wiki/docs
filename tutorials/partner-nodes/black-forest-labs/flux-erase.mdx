@@ -17,13 +17,13 @@ FLUX Erase is Black Forest Labs' object removal model, available in ComfyUI as a
 
 ## Example output
 
-Before: a photo of a young man on a city street.
+Before: a young man standing in the foreground of a city street, with cars and pedestrians behind him.
 
-![Before: a young man standing on a city street](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-2.webp)
+![Before: a young man on a city street with cars and pedestrians in the background](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-2.webp)
 
-After: FLUX Erase removes him and rebuilds the street behind him.
+After: FLUX Erase removes the cars and pedestrians in the background and rebuilds the street behind them. The foreground man was not masked and remains.
 
-![After: the same city street with the man erased](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp)
+![After: the same street with the man retained and the background cars and pedestrians removed](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp)
 
 ## Use it
 
@@ -40,7 +40,7 @@ This runs on the same Comfy account and is billed in the same credits as running
 
 Load a photo, paint the mask over the object you want removed, and run. The template passes the image and the mask to the **Flux Erase Image** node and writes the result with **Save Image**.
 
-<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp" alt="FLUX Erase workflow preview" />
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp" alt="Image after removing background cars and pedestrians with FLUX Erase" />
 
 <CardGroup cols={2}>
   <Card title="Run on Comfy Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_flux_erase_image&utm_source=docs&utm_medium=referral&utm_campaign=flux-erase">

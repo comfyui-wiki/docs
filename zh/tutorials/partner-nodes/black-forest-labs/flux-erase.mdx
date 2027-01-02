@@ -2,14 +2,14 @@
 title: "FLUX Erase：ComfyUI 中基于遮罩的对象移除"
 description: "使用 FLUX Erase 合作伙伴节点在 ComfyUI 中移除照片中的物体：在要删除的内容上涂抹遮罩，模型即可重建背景。"
 sidebarTitle: "FLUX Erase"
-translationSourceHash: db875cab
+translationSourceHash: f1dfe154
 translationFrom: tutorials/partner-nodes/black-forest-labs/flux-erase.mdx
 translationBlockHashes:
   "_intro": 0235276c
   "What FLUX Erase is good at": 5d93dcc1
-  "Example output": db4d5351
+  "Example output": 2f4c40d3
   "Use it": ec2635b3
-  "FLUX Erase workflow {#api_flux_erase_image}": 322ba0e4
+  "FLUX Erase workflow {#api_flux_erase_image}": 786e9756
 ---
 import ReqHint from "/snippets/zh/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/zh/tutorials/update-reminder.mdx";
@@ -25,13 +25,13 @@ FLUX Erase 是 Black Forest Labs 的对象移除模型，在 ComfyUI 中以合�
 
 ## 输出示例
 
-之前：一张年轻男子站在城市街道上的照片。
+之前：一位年轻男子站在城市街道的前景中，身后有汽车和行人。
 
-![之前：一位站在城市街道上的年轻男子](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-2.webp)
+![之前：城市街道上的年轻男子，背景中有汽车和行人](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-2.webp)
 
-之后：FLUX Erase 将他移除，并重建他身后的街道。
+之后：FLUX Erase 移除了背景中的汽车和行人，并重建了他们身后的街道。前景中的男子没有被遮罩覆盖，因此保留了下来。
 
-![之后：同一条城市街道，男子已被移除](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp)
+![之后：同一条街道，男子被保留，背景中的汽车和行人已被移除](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp)
 
 ## 使用
 
@@ -48,7 +48,7 @@ FLUX Erase 是 Black Forest Labs 的对象移除模型，在 ComfyUI 中以合�
 
 加载一张照片，在要移除的物体上涂抹遮罩，然后运行。该模板会把图像和遮罩传递给 **Flux 擦除图像** 节点，并用 **保存图像** 写出结果。
 
-<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp" alt="FLUX 擦除工作流预览" />
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp" alt="使用 FLUX Erase 移除背景汽车和行人后的图像" />
 
 <CardGroup cols={2}>
   <Card title="在 Comfy Cloud 上运行" icon="cloud" href="https://cloud.comfy.org/?template=api_flux_erase_image&utm_source=docs&utm_medium=referral&utm_campaign=flux-erase">
