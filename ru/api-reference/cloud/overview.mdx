@@ -1,13 +1,13 @@
 ---
 title: "Обзор Cloud API"
 description: "Справочник по Cloud API: программный запуск рабочих процессов ComfyUI на инфраструктуре Comfy Cloud."
-translationSourceHash: f3017a29
+translationSourceHash: 395434ea
 translationFrom: api-reference/cloud/overview.mdx
 translationBlockHashes:
   "_intro": a08d2499
   "What you can do": 168107a0
   "Endpoint categories": 2f334e21
-  "Authentication": 45c5e695
+  "Authentication": 85e5e55b
   "Next steps": fe45a165
 ---
 
@@ -62,7 +62,7 @@ curl -X GET "https://cloud.comfy.org/api/user" \
   -H "X-API-Key: $COMFY_API_KEY"
 ```
 
-Создайте ключ на [platform.comfy.org](https://platform.comfy.org): откройте **API Keys**, нажмите **+ New**, задайте имя и сгенерируйте ключ. Ключ показывается только один раз, поэтому скопируйте его сразу. Полная инструкция: [Получение API Key](/ru/development/api-development/getting-an-api-key).
+Создайте ключ на [platform.comfy.org](https://platform.comfy.org): откройте **API Keys**, нажмите **Новый API-ключ**, задайте имя и нажмите **Создать ключ**. Ключ показывается только один раз, поэтому скопируйте его сразу. Полная инструкция: [Получение API Key](/ru/development/api-development/getting-an-api-key).
 
 Отсутствующий или неверный ключ возвращает `401`. Ключ с неактивной подпиской возвращает `429`. Часть конечных точек открыта без ключа, например `GET /api/system_stats`, список шаблонов рабочих процессов и список глобальных подграфов.
 

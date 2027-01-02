@@ -1,13 +1,13 @@
 ---
 title: "Cloud API 概述"
 description: "Comfy Cloud API 参考：以编程方式在 Comfy Cloud 基础设施上运行 ComfyUI 工作流。"
-translationSourceHash: f3017a29
+translationSourceHash: 395434ea
 translationFrom: api-reference/cloud/overview.mdx
 translationBlockHashes:
   "_intro": a08d2499
   "What you can do": 168107a0
   "Endpoint categories": 2f334e21
-  "Authentication": 45c5e695
+  "Authentication": 85e5e55b
   "Next steps": fe45a165
 ---
 
@@ -62,7 +62,7 @@ curl -X GET "https://cloud.comfy.org/api/user" \
   -H "X-API-Key: $COMFY_API_KEY"
 ```
 
-在 [platform.comfy.org](https://platform.comfy.org) 创建密钥：打开 **API Keys**，点击 **+ New**，命名后生成。密钥只显示一次，请立即保存。完整步骤见[获取 API Key](/zh/development/api-development/getting-an-api-key)。
+在 [platform.comfy.org](https://platform.comfy.org) 创建密钥：打开 **API Keys**，点击 **新建 API 密钥**，命名后点击 **生成密钥**。密钥只显示一次，请立即保存。完整步骤见[获取 API Key](/zh/development/api-development/getting-an-api-key)。
 
 缺少或无效的密钥返回 `401`，订阅失效的密钥返回 `429`。少数端点无需密钥，例如 `GET /api/system_stats`、工作流模板列表和全局子图列表。
 

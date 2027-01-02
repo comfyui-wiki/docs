@@ -1,13 +1,13 @@
 ---
 title: "Descripción general de la API de Cloud"
 description: "Referencia de la API de Comfy Cloud: ejecuta flujos de trabajo de ComfyUI de forma programática en la infraestructura de Comfy Cloud."
-translationSourceHash: f3017a29
+translationSourceHash: 395434ea
 translationFrom: api-reference/cloud/overview.mdx
 translationBlockHashes:
   "_intro": a08d2499
   "What you can do": 168107a0
   "Endpoint categories": 2f334e21
-  "Authentication": 45c5e695
+  "Authentication": 85e5e55b
   "Next steps": fe45a165
 ---
 
@@ -62,7 +62,7 @@ curl -X GET "https://cloud.comfy.org/api/user" \
   -H "X-API-Key: $COMFY_API_KEY"
 ```
 
-Crea una clave en [platform.comfy.org](https://platform.comfy.org): abre **API Keys**, haz clic en **+ New**, ponle un nombre y genera la clave. Solo se muestra una vez, así que cópiala de inmediato. Consulta [Obtener una API Key](/es/development/api-development/getting-an-api-key) para el procedimiento completo.
+Crea una clave en [platform.comfy.org](https://platform.comfy.org): abre **API Keys**, haz clic en **Nueva clave API**, ponle un nombre y haz clic en **Generar clave**. Solo se muestra una vez, así que cópiala de inmediato. Consulta [Obtener una API Key](/es/development/api-development/getting-an-api-key) para el procedimiento completo.
 
 Una clave ausente o no válida devuelve `401`. Una clave con la suscripción inactiva devuelve `429`. Algunos endpoints son públicos y no necesitan clave, como `GET /api/system_stats`, la lista de plantillas de flujo de trabajo y la lista de subgrafos globales.
 
