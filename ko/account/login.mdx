@@ -2,15 +2,16 @@
 title: Comfy 계정에 로그인하세요
 sidebarTitle: 로그인
 description: "이메일, Google, GitHub 또는 싱글 사인온(SSO)으로 ComfyUI에 로그인합니다. Comfy Cloud와 로컬 앱을 지원하며, 자체 서버에서는 API Key 로그인도 사용할 수 있습니다."
-translationSourceHash: bc45a3f1
+translationSourceHash: 12be7fc2
 translationFrom: account/login.mdx
 translationBlockHashes:
   "_intro": 44dd4e2e
   "Supported login methods": 5155a1b8
   "Sign in with single sign-on (SSO)": 29672a3c
-  "Logging in on Comfy Cloud": dbed147d
+  "Logging in on Comfy Cloud": 75b8dae7
+  "Sign out of all devices": 3d0ed3e6
   "Logging in locally": 517b8d2d
-  "Forgot your password": 17e2e7df
+  "Forgot your password": 2d0ae6b8
   "Troubleshooting login issues": c6d9550e
   "Security tips": 51f3c4c0
 ---
@@ -45,15 +46,23 @@ SSO 계정은 아직 ComfyUI 데스크톱 앱에 로그인할 수 없습니다. 
 
 ## Comfy Cloud에서 로그인하기
 
-Comfy Cloud에서 ComfyUI를 위한 귀하의 Comfy 계정에 접근하려면:
+Comfy Cloud에서 ComfyUI용 Comfy 계정에 접근하려면:
 
-1. [Comfy Cloud](https://www.comfy.org)로 이동하세요
-2. **로그인** 또는 **가입**을 클릭하세요
-3. 원하는 로그인 방법을 선택하세요:
-   - **이메일**: 이메일 주소와 비밀번호를 입력한 후 **로그인**을 클릭하세요
-   - **구글**: 구글 로그인 버튼을 클릭하고 인증하세요
-   - **깃허브**: 깃허브 로그인 버튼을 클릭하고 인증하세요
-   - **SSO**: **SSO로 계속하기**를 클릭하세요(이메일을 먼저 입력하거나 바로 SSO로 진행 가능). 그런 다음 ID 공급자에서 로그인을 마칩니다
+1. [Comfy Cloud](https://cloud.comfy.org)를 엽니다. 로그인 페이지가 `cloud.comfy.org/cloud/login`에서 열립니다.
+2. 로그인 방법을 선택하세요.
+   - **구글**: **구글로 로그인**을 클릭하고 인증하세요
+   - **GitHub**: **Github로 로그인**을 클릭하고 인증하세요
+   - **SSO**: **SSO로 계속하기**를 클릭하고 ID 공급자에서 완료하세요
+   - **이메일**: **이메일로 계속하기**를 클릭하고 이메일 주소와 비밀번호를 입력한 후 **로그인**을 클릭하세요
+
+## 모든 기기에서 로그아웃
+
+공유되거나 분실한 컴퓨터처럼 더 이상 사용하지 않는 기기에서 로그인한 경우, 한 번에 모든 세션에서 로그아웃할 수 있습니다:
+
+1. **설정**을 열고 **사용자**를 선택합니다.
+2. **모든 기기에서 로그아웃**을 클릭합니다.
+
+Comfy Cloud는 현재 사용 중인 브라우저를 포함하여 계정에 로그인된 모든 세션을 종료하고 로그인 페이지로 돌아갑니다. 이 버튼은 브라우저를 통해 로그인할 때 Comfy Cloud에 표시되며, API 키로 로그인할 때는 표시되지 않습니다. 계속하기 전에 아직 저장하지 않은 작업이 있다면 저장하세요.
 
 ## 로컬에서 로그인하기
 
@@ -125,12 +134,13 @@ Comfy Cloud에서 ComfyUI를 위한 귀하의 Comfy 계정에 접근하려면:
 
 이메일 로그인 시 비밀번호를 기억하지 못한다면:
 
-1. 로그인 페이지에서 **비밀번호를 잊어버렸나요?** 링크를 클릭하세요
-2. 등록된 이메일 주소를 입력하세요
-3. 이메일을 확인해 비밀번호 재설정 안내를 확인하세요
-4. 이메일에 있는 재설정 링크를 클릭하세요
-5. 새 비밀번호를 생성하세요
-6. 새 비밀번호로 로그인하세요
+1. 로그인 페이지에서 **이메일로 계속하기**를 클릭하세요
+2. **비밀번호를 잊으셨나요?** 링크를 클릭하세요
+3. 등록된 이메일 주소를 입력하세요
+4. 이메일을 확인해 비밀번호 재설정 안내를 확인하세요
+5. 이메일에 있는 재설정 링크를 클릭하세요
+6. 새 비밀번호를 생성하세요
+7. 새 비밀번호로 로그인하세요
 
 ## 로그인 문제 해결하기
 

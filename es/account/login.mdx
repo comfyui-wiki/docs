@@ -2,18 +2,20 @@
 title: Inicia sesión en tu cuenta de Comfy
 sidebarTitle: Iniciar sesión
 description: "Inicia sesión en ComfyUI con correo, Google, GitHub o SSO, en Comfy Cloud o en la app local, con acceso por API Key en servidores propios."
-translationSourceHash: bc45a3f1
+translationSourceHash: 12be7fc2
 translationFrom: account/login.mdx
 translationBlockHashes:
   "_intro": 44dd4e2e
   "Supported login methods": 5155a1b8
   "Sign in with single sign-on (SSO)": 29672a3c
-  "Logging in on Comfy Cloud": dbed147d
+  "Logging in on Comfy Cloud": 75b8dae7
+  "Sign out of all devices": 3d0ed3e6
   "Logging in locally": 517b8d2d
-  "Forgot your password": 17e2e7df
+  "Forgot your password": 2d0ae6b8
   "Troubleshooting login issues": c6d9550e
   "Security tips": 51f3c4c0
 ---
+
 import GetApiKey from "/snippets/es/get-api-key.mdx"
 
 Tu cuenta de Comfy te da acceso a los [Nodos asociados (Partner Node)](/es/tutorials/partner-nodes/overview) y a las [suscripciones de nube](https://www.comfy.org/cloud), lo que te permite usar funciones y servicios premium en toda la plataforma de ComfyUI.
@@ -46,13 +48,21 @@ Las cuentas SSO aún no pueden iniciar sesión en la aplicación de escritorio d
 
 Para acceder a tu cuenta de Comfy para ComfyUI en Comfy Cloud:
 
-1. Ve a [Comfy Cloud](https://www.comfy.org)
-2. Haz clic en **Log in** o **Sign in**
-3. Elige tu método de inicio de sesión:
-   - **Correo electrónico**: Ingresa tu correo electrónico y tu contraseña, luego haz clic en **Log in**
-   - **Google**: Haz clic en el botón de inicio de sesión de Google y autentícate
-   - **GitHub**: Haz clic en el botón de inicio de sesión de GitHub y autentícate
-   - **SSO**: Haz clic en **Continuar con SSO** (puedes introducir el correo antes o ir directo a SSO) y termina en tu proveedor de identidad
+1. Abre [Comfy Cloud](https://cloud.comfy.org). La página de inicio de sesión se abre en `cloud.comfy.org/cloud/login`.
+2. Elige tu método de inicio de sesión:
+   - **Google**: Haz clic en **Iniciar sesión con Google** y autentícate
+   - **GitHub**: Haz clic en **Iniciar sesión con Github** y autentícate
+   - **SSO**: Haz clic en **Continuar con SSO** y finaliza en tu proveedor de identidad
+   - **Correo electrónico**: Haz clic en **Usar correo electrónico en su lugar**, ingresa tu correo electrónico y tu contraseña, luego haz clic en **Iniciar sesión**
+
+## Cerrar sesión en todos los dispositivos
+
+Si iniciaste sesión en un dispositivo que ya no usas, como una computadora compartida o perdida, puedes cerrar todas las sesiones a la vez:
+
+1. Abre **Configuraciones** y selecciona **Usuario**.
+2. Haz clic en **Cerrar sesión en todos los dispositivos**.
+
+Comfy Cloud cierra todas las sesiones iniciadas en tu cuenta, incluido el navegador que estás usando, y te lleva a la página de inicio de sesión. El botón aparece en Comfy Cloud cuando inicias sesión a través del navegador; no aparece cuando inicias sesión con una clave API. Guarda cualquier trabajo que aún no hayas guardado antes de continuar.
 
 ## Iniciar sesión de forma local
 
@@ -124,12 +134,13 @@ Consulta los siguientes pasos para solicitar y obtener una clave API:
 
 Si no recuerdas tu contraseña (para iniciar sesión con correo electrónico):
 
-1. Haz clic en el enlace **¿Olvidaste tu contraseña?** en la página de inicio de sesión
-2. Ingresa tu correo electrónico registrado
-3. Revisa tu correo electrónico para ver las instrucciones para reiniciar tu contraseña
-4. Haz clic en el enlace de reinicio en el correo electrónico
-5. Crea una nueva contraseña
-6. Inicia sesión con tu nueva contraseña
+1. En la página de inicio de sesión, haz clic en **Usar correo electrónico en su lugar**
+2. Haz clic en el enlace **¿Olvidaste tu contraseña?**
+3. Ingresa tu correo electrónico registrado
+4. Revisa tu correo electrónico para ver las instrucciones para reiniciar tu contraseña
+5. Haz clic en el enlace de reinicio en el correo electrónico
+6. Crea una nueva contraseña
+7. Inicia sesión con tu nueva contraseña
 
 ## Solución de problemas al iniciar sesión
 

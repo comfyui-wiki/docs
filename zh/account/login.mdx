@@ -2,15 +2,16 @@
 title: 登录您的 Comfy 账户
 sidebarTitle: 登录
 description: "使用邮箱、Google、GitHub 或单点登录（SSO）登录 ComfyUI，覆盖 Comfy Cloud 与本地应用，自托管服务器可用 API Key 登录。"
-translationSourceHash: bc45a3f1
+translationSourceHash: 12be7fc2
 translationFrom: account/login.mdx
 translationBlockHashes:
   "_intro": 44dd4e2e
   "Supported login methods": 5155a1b8
   "Sign in with single sign-on (SSO)": 29672a3c
-  "Logging in on Comfy Cloud": dbed147d
+  "Logging in on Comfy Cloud": 75b8dae7
+  "Sign out of all devices": 3d0ed3e6
   "Logging in locally": 517b8d2d
-  "Forgot your password": 17e2e7df
+  "Forgot your password": 2d0ae6b8
   "Troubleshooting login issues": c6d9550e
   "Security tips": 51f3c4c0
 ---
@@ -47,13 +48,21 @@ SSO 账户暂时无法登录 ComfyUI 桌面版，请改用浏览器。SSO 账户
 
 要在 Comfy Cloud 上访问您的 Comfy 账户以使用 ComfyUI：
 
-1. 访问 [Comfy Cloud](https://www.comfy.org)
-2. 点击**登录**或**登录**
-3. 选择您的登录方式：
-   - **电子邮件**：输入您的电子邮件地址和密码，然后点击**登录**
-   - **Google**：点击 Google 登录按钮并进行身份验证
-   - **GitHub**：点击 GitHub 登录按钮并进行身份验证
-   - **SSO**：点击**使用 SSO 继续**（可先输入邮箱，也可直接进入 SSO），然后在身份提供商处完成登录
+1. 打开 [Comfy Cloud](https://cloud.comfy.org)。登录页面将在 `cloud.comfy.org/cloud/login` 打开。
+2. 选择您的登录方式：
+   - **Google**：点击**使用Google登录**并进行身份验证
+   - **GitHub**：点击**使用Github登录**并进行身份验证
+   - **SSO**：点击**使用 SSO 继续**，并在您的身份提供商处完成登录
+   - **电子邮件**：点击**改用邮箱**，输入您的电子邮件地址和密码，然后点击**登录**
+
+## 退出所有设备
+
+如果您曾在不再使用的设备上登录过（例如共用或丢失的电脑），可以一次性退出所有会话：
+
+1. 打开**设置**并选择**用户**。
+2. 点击**退出所有设备**。
+
+Comfy Cloud 会结束所有登录到您账户的会话，包括您正在使用的浏览器，并把您带回登录页面。通过浏览器登录 Comfy Cloud 时会显示该按钮；使用 API Key 登录时则不显示。继续操作之前，请先保存所有尚未保存的工作。
 
 ## 在本地登录
 
@@ -123,14 +132,15 @@ SSO 账户暂时无法登录 ComfyUI 桌面版，请改用浏览器。SSO 账户
 
 ## 忘记密码
 
-如果您忘记了密码（针对电子邮件登录）：
+如果无法记起密码（适用于电子邮件登录）：
 
-1. 点击登录页面上的**忘记密码？**链接
-2. 输入您注册的电子邮件地址
-3. 检查您的电子邮件以获取密码重置说明
-4. 点击邮件中的重置链接
-5. 创建新密码
-6. 使用新密码登录
+1. 在登录页面点击**改用邮箱**
+2. 点击**忘记密码？**链接
+3. 输入您注册的电子邮件地址
+4. 检查您的电子邮件以获取密码重置说明
+5. 点击邮件中的重置链接
+6. 创建新密码
+7. 使用新密码登录
 
 ## 登录问题故障排除
 
