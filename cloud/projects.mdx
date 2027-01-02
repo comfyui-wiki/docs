@@ -55,6 +55,14 @@ Hover a project in the switcher and click the arrow that appears to open it on t
 
 ![The delete workflow dialog in a project, with the 30 day restore notice](/images/cloud/projects/delete-workflow.png)
 
+## Restrict runs in the default project
+
+By default, every workspace member can run workflows in the default project. With Projects turned on, owners and Workspace admins can turn off **Members can run in the default project** for the workspace. Members who are not owners or Workspace admins then cannot run workflows in the default project, while owners and Workspace admins still can.
+
+- A restricted member starts in the first project where they can queue runs. If they are not in any such project yet, they stay in the default project and the Run button explains that a workspace admin needs to add them to a project.
+- In the default project, the Run button is dimmed with the same explanation. If a run is refused anyway, Comfy Cloud shows a warning with a **Switch project** button.
+- The setting does not change who can view the default project's workflows, runs, or assets, and it does not affect running in any other project.
+
 ## FAQ
 
 <AccordionGroup>

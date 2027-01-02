@@ -3,7 +3,7 @@ title: "Proyectos de Comfy Cloud: cambiar y administrar proyectos en el editor"
 sidebarTitle: "Proyectos"
 description: "Cambia, crea y administra proyectos en Comfy Cloud: qué flujos de trabajo, ejecuciones y recursos contiene cada uno, roles de miembro y límites."
 icon: "folder"
-translationSourceHash: 79064a90
+translationSourceHash: d0b97421
 translationFrom: cloud/projects.mdx
 translationBlockHashes:
   "_intro": 63072e6f
@@ -12,6 +12,7 @@ translationBlockHashes:
   "Create a project": eda2ba4e
   "Manage a project": 45871888
   "What happens inside a project": a3faf3a9
+  "Restrict runs in the default project": e0642877
   "FAQ": 497e9f1a
 ---
 import CloudFeature from "/snippets/es/cloud-feature.mdx"
@@ -63,6 +64,14 @@ Pasa el cursor sobre un proyecto en el selector de proyectos y haz clic en la fl
 - Un proyecto es de solo lectura cuando está congelado y cuando el plan del espacio de trabajo ya no incluye proyectos. Puedes abrir el trabajo, pero no editarlo ni ejecutarlo.
 
 ![El diálogo de eliminar flujo de trabajo en un proyecto, con el aviso de restauración en 30 días](/images/cloud/projects/delete-workflow.png)
+
+## Restringir ejecuciones en el proyecto predeterminado
+
+Por defecto, todos los miembros del espacio de trabajo pueden ejecutar flujos de trabajo en el proyecto predeterminado. Con Projects activado, los propietarios y los administradores del espacio de trabajo pueden desactivar **Members can run in the default project** para el espacio de trabajo. Los miembros que no son propietarios ni administradores del espacio de trabajo ya no pueden ejecutar flujos de trabajo en el proyecto predeterminado, mientras que los propietarios y los administradores del espacio de trabajo sí pueden.
+
+- Un miembro restringido comienza en el primer proyecto en el que puede poner ejecuciones en cola. Si todavía no pertenece a ninguno de esos proyectos, permanece en el proyecto predeterminado y el botón Run explica que un administrador del espacio de trabajo debe agregarlo a un proyecto.
+- En el proyecto predeterminado, el botón Run aparece atenuado con la misma explicación. Si aun así Comfy Cloud rechaza una ejecución, muestra una advertencia con un botón **Switch project**.
+- Esta configuración no cambia quién puede ver los flujos de trabajo, las ejecuciones ni los recursos del proyecto predeterminado, y no afecta la ejecución en ningún otro proyecto.
 
 ## Preguntas frecuentes
 

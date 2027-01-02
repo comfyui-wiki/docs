@@ -3,7 +3,7 @@ title: "Comfy Cloud 项目：在编辑器中切换和管理项目"
 sidebarTitle: "项目"
 description: "在 Comfy Cloud 中切换、创建和管理项目：每个项目包含哪些工作流、运行和资产，成员角色，限制，以及项目不能做什么。"
 icon: "folder"
-translationSourceHash: 79064a90
+translationSourceHash: d0b97421
 translationFrom: cloud/projects.mdx
 translationBlockHashes:
   "_intro": 63072e6f
@@ -12,6 +12,7 @@ translationBlockHashes:
   "Create a project": eda2ba4e
   "Manage a project": 45871888
   "What happens inside a project": a3faf3a9
+  "Restrict runs in the default project": e0642877
   "FAQ": 497e9f1a
 ---
 import CloudFeature from "/snippets/zh/cloud-feature.mdx"
@@ -63,6 +64,14 @@ import CloudFeature from "/snippets/zh/cloud-feature.mdx"
 - 项目被冻结时，以及工作区方案不再包含项目时，项目为只读状态。你可以打开作品，但无法编辑或运行。
 
 ![项目中删除工作流的对话框，带有 30 天内可恢复的提示](/images/cloud/projects/delete-workflow.png)
+
+## 限制在默认项目中运行
+
+默认情况下，每个工作区成员都可以在默认项目中运行工作流。启用 Projects 后，所有者（owner）和工作区管理员可以为该工作区关闭 **Members can run in the default project**。此后，既不是所有者也不是工作区管理员的成员将无法在默认项目中运行工作流，而所有者与工作区管理员仍然可以。
+
+- 受限成员会从他们能够提交队列运行请求的第一个项目开始。如果他们尚未加入任何此类项目，则会留在默认项目，并且 Run 按钮会说明需要由工作区管理员将他们添加到某个项目中。
+- 在默认项目中，Run 按钮会变暗，并显示相同的说明。如果运行请求仍被拒绝，Comfy Cloud 会显示一条警告，其中包含一个 **Switch project** 按钮。
+- 该设置不会改变谁可以查看默认项目的工作流、运行记录或资产，也不会影响在其他任何项目中运行。
 
 ## 常见问题
 

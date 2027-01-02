@@ -3,7 +3,7 @@ title: "Comfy Cloud プロジェクト: エディターでのプロジェクト�
 sidebarTitle: "プロジェクト"
 description: "Comfy Cloud でプロジェクトを切り替え、作成、管理する方法: 各プロジェクトが保持するワークフロー、実行、アセット、メンバーのロール、制限、そしてプロジェクトでできないことを説明します。"
 icon: "folder"
-translationSourceHash: 79064a90
+translationSourceHash: d0b97421
 translationFrom: cloud/projects.mdx
 translationBlockHashes:
   "_intro": 63072e6f
@@ -12,6 +12,7 @@ translationBlockHashes:
   "Create a project": eda2ba4e
   "Manage a project": 45871888
   "What happens inside a project": a3faf3a9
+  "Restrict runs in the default project": e0642877
   "FAQ": 497e9f1a
 ---
 import CloudFeature from "/snippets/ja/cloud-feature.mdx"
@@ -63,6 +64,14 @@ import CloudFeature from "/snippets/ja/cloud-feature.mdx"
 - プロジェクトは、凍結されている場合、およびワークスペースのプランにプロジェクトが含まれなくなった場合に読み取り専用になります。作業内容を開くことはできますが、編集や実行はできません。
 
 ![プロジェクト内のワークフロー削除ダイアログ。30 日以内の復元に関する注意書きが表示されている](/images/cloud/projects/delete-workflow.png)
+
+## デフォルトプロジェクトでの実行を制限する
+
+デフォルトでは、すべてのワークスペースメンバーがデフォルトプロジェクトでワークフローを実行できます。Projects を有効にすると、オーナーとワークスペース管理者はワークスペースの **Members can run in the default project** をオフにできます。オーナーまたはワークスペース管理者ではないメンバーはデフォルトプロジェクトでワークフローを実行できなくなりますが、オーナーとワークスペース管理者は引き続き実行できます。
+
+- 制限ありメンバーは、実行をキューに登録できる最初のプロジェクトで開始します。まだそのようなプロジェクトに属していない場合はデフォルトプロジェクトに留まり、Run ボタンにはワークスペース管理者がプロジェクトに追加する必要がある旨が表示されます。
+- デフォルトプロジェクトでは、Run ボタンが淡色表示になり、同じ説明が表示されます。それでも実行が拒否された場合、Comfy Cloud は **Switch project** ボタン付きの警告を表示します。
+- この設定は、デフォルトプロジェクトのワークフロー、実行、アセットを閲覧できるユーザーを変更するものではなく、他のプロジェクトでの実行にも影響しません。
 
 ## FAQ
 
