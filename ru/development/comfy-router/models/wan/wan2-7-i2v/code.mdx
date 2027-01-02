@@ -2,12 +2,12 @@
 title: "Использовать Wan 2.7 I2V с Comfy Router"
 description: "Примеры на Python, TypeScript и cURL для вызова wan/wan2.7-i2v через HTTP в Comfy Router, поля запроса и форма результата"
 sidebarTitle: "Wan 2.7 I2V"
-translationSourceHash: e49ef5f9
+translationSourceHash: 6f21aa96
 translationFrom: development/comfy-router/models/wan/wan2-7-i2v/code.mdx
 translationBlockHashes:
   "_intro": d49c4d30
   "Quick start": 167fa44a
-  "Schema": a69725d5
+  "Schema": 1c39c982
   "Examples": 5ffd46d7
 ---
 
@@ -264,7 +264,7 @@ curl https://api.comfy.org/v2/models/wan/wan2.7-i2v/requests/$REQUEST_ID \
 </ParamField>
 
 <ParamField body="input.template" type="string">
-  Название шаблона видеоэффекта. Необязательно. Сейчас поддерживаются: squish, flying, карусель. При использовании параметр промпта игнорируется.
+  Название шаблона видеоэффекта. Необязательно. Сейчас поддерживаются: squish, flying, carousel. При использовании параметр промпта игнорируется.
 </ParamField>
 
 <ParamField body="model" type="string">
@@ -272,7 +272,7 @@ curl https://api.comfy.org/v2/models/wan/wan2.7-i2v/requests/$REQUEST_ID \
 </ParamField>
 
 <ParamField body="parameters" type="object">
-  Параметры обработки видео. happywan и happywan-prime вместо этого используют `HappyWanGenerationRequestParameters` в Comfy Router. На этом маршруте прокси они также могут отправить reference_task_type, return_last_frame, output_format и соотношение 21:9, которые этот прокси пересылает без изменений.
+  Параметры обработки видео. happywan и happywan-prime вместо этого используют `HappyWanGenerationRequestParameters` в Comfy Router. На этом маршруте прокси они также могут отправить reference_task_type, return_last_frame, output_format и соотношение 21:9, которые этот прокси пересылает без изменений. happyhorse-1.1-t2v и happyhorse-1.1-r2v используют `HappyHorse11GenerationRequestParameters` в Comfy Router. На этом маршруте прокси они также могут отправить соотношения 21:9, 9:21, 5:4 и 4:5, которые этот прокси пересылает без изменений.
 </ParamField>
 
 <ParamField body="parameters.audio" type="boolean" default="true">
@@ -316,10 +316,10 @@ happywan-prime также для длительности, отличной от
 </ParamField>
 
 <ParamField body="parameters.ratio" type="string">
-  Соотношение сторон сгенерированного видео. Только для моделей wan2.7 и wan3.0.
+  Соотношение сторон сгенерированного видео. Только для моделей wan2.7 и wan3.0, а также моделей HappyHorse для генерации видео из текста и видео по референсу.
 Для моделей wan2.7 значение по умолчанию определяется уровнем разрешения, если соотношение сторон не задано.
-Для wan3.0-video режим adaptive (по умолчанию) автоматически рекомендует подходящее
-соотношение сторон с учётом пропорций входного медиа и цели.
+Для моделей HappyHorse значение по умолчанию у провайдера: 16:9.
+Для wan3.0-video режим adaptive (по умолчанию) автоматически рекомендует подходящее соотношение сторон с учётом пропорций входного медиа и цели.
 
   Возможные значения: `adaptive`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`
 </ParamField>
