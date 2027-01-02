@@ -33,6 +33,7 @@
 
     ["development/comfy-router/", "router"],
     ["api-reference/router", "router"],
+    ["rankings/index", "router"],
 
     ["built-in-nodes/", "nodes"],
 
@@ -52,6 +53,7 @@
 
     ["index", "workflows"],
     ["get_started/", "workflows"],
+    ["whats-new/index", "workflows"],
     ["basic-concepts/", "workflows"],
     ["interface/", "workflows"],
     ["tutorials/", "workflows"]

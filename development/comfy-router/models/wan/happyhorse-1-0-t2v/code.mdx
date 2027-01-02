@@ -323,6 +323,9 @@ Billing: Based on actual reference duration used.
 `HappyWanGenerationRequestParameters` on Comfy Router instead. On this proxy route they
 may also send reference_task_type, return_last_frame, output_format and ratio 21:9,
 which this proxy forwards unchanged.
+happyhorse-1.1-t2v and happyhorse-1.1-r2v use
+`HappyHorse11GenerationRequestParameters` on Comfy Router. On this proxy route they may
+also send ratio 21:9, 9:21, 5:4 and 4:5, which this proxy forwards unchanged.
 </ParamField>
 
 <ParamField body="parameters.audio" type="boolean" default="true">
@@ -369,8 +372,10 @@ or resolution.
 </ParamField>
 
 <ParamField body="parameters.ratio" type="string">
-  Aspect ratio of the generated video. For wan2.7 and wan3.0 models only.
+  Aspect ratio of the generated video. For the wan2.7 and wan3.0 models and the
+HappyHorse text-to-video and reference-to-video models only.
 For wan2.7 models, defaults based on the resolution tier if not provided.
+For HappyHorse models, the provider defaults it to 16:9.
 For wan3.0-video, adaptive (the default) automatically recommends a suitable
 aspect ratio based on the input media proportions and intent.
 
