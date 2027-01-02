@@ -9,27 +9,27 @@ This page shows the screens you use in Comfy Desktop after first launch: **Home*
 
 ## Start from Home
 
-**Home** is the page Comfy Desktop opens on. To open ComfyUI from **Home**, click **Create** at the top of the **sidebar**. It opens the build named in its tooltip, and the arrow next to it (**Choose the build to open**) picks another build when you have more than one.
+**Home** is the page Comfy Desktop opens on. To open ComfyUI from **Home**, click **Open ComfyUI** at the top of the **sidebar**. It opens the build you used last, and the arrow next to it (**Choose the build to open**) picks another build when you have more than one.
+
+The first time you click **Open ComfyUI** while more than one build is available, a **Where should ComfyUI open?** dialog asks you to pick a build. Your pick applies from then on; to change it, use the arrow next to the button.
 
 **Home** shows, from top to bottom:
 
-- **Recently used**: the workflows you used last, each with the build it opens in. The row appears once you have used a workflow in the selected workspace.
-- **Templates**: example workflows from the Comfy template catalog. Click a card to open the template, or click **See all** to open the **Templates** page. A **Uses credits** badge means the template runs on a partner's servers instead of this computer.
-- **[Apps](/installation/desktop/usage/apps)**: a row of ready-made tools. Click **See all apps** to open the **Apps** page.
-- **[Builds](/installation/desktop/usage/instance-management)**: up to three of your builds, each as a card. Click a card to start the build, or to open the build when it's running. Click **All builds** to see all your builds. If you don't have a local build yet, the row ends with a **New build** tile. Click it to start one.
+- A heading that changes between visits and with the time of day, such as **Good morning. What will you make?**
+- A search box that finds templates, apps, recent work, and builds.
+- **Launch ComfyUI**: your builds as cards. Click a card to start the build, or to open it when it's running. The row ends with a **New build** tile; click it to start a new build.
+- **Discover**: a **Templates** row of example workflows from the Comfy catalog, with **Browse templates**, and an **[Apps](/installation/desktop/usage/apps)** row of ready-made tools, with **Browse apps**.
 
-A Comfy Cloud card shows **Log in to use** until you [log in](/installation/desktop/install#log-in-and-open-comfy-cloud).
+A Comfy Cloud card shows **Log in to use** until you [log in](/installation/desktop/install#log-in-and-open-comfy-cloud). Hold the pointer over a template card to see **Uses credits** when the template runs on a partner's servers instead of this computer.
 
-![Comfy Desktop Home, numbered: 1 the Create button at the top of the sidebar, 2 the TEMPLATES row, 3 the APPS row, 4 the BUILDS row, 5 the ComfyUI build card, 6 Settings at the bottom of the sidebar](/images/desktop/installation/comfy-desktop-landing-page.png)
+![Comfy Desktop Home, numbered: 1 the Open ComfyUI button at the top of the sidebar, 2 the Search box, 3 the Launch ComfyUI row, 4 the Templates row, 5 the Apps row, 6 Settings at the bottom of the sidebar](/images/desktop/installation/comfy-desktop-landing-page.png)
 
-1. **Create**: opens ComfyUI in the build named in its tooltip. The arrow next to it picks another build.
-2. **Templates**: example workflows from the Comfy catalog. **See all** opens the Templates page.
-3. **APPS**: a row of apps that give a result without a Workflow.
-4. **BUILDS**: your builds as cards. Click a card to start or open that build.
-5. **ComfyUI**: the local build installed on this computer.
+1. **Open ComfyUI**: opens ComfyUI in the build you used last. The arrow next to it picks another build.
+2. **Search**: finds templates, apps, recent work, and builds.
+3. **Launch ComfyUI**: your builds as cards. Click a card to start or open that build.
+4. **Templates**: example workflows from the Comfy catalog. **Browse templates** opens the Templates page.
+5. **Apps**: ready-made tools that give a result without a workflow. **Browse apps** opens the Apps page.
 6. **Settings**: settings that apply to the whole app.
-
-You're on **Home** when the page title reads **Welcome. Let's create!**
 
 ## Take the guided tour
 
@@ -47,11 +47,11 @@ To see the tour again, click the bell (**What's new**) in the **title bar**, the
 
 ## Find your way around the sidebar
 
-The **sidebar** on the left of the window is how you move between pages. **Create** at the top opens ComfyUI in your build; the entries below it open pages.
+The **sidebar** on the left of the window is how you move between pages. **Open ComfyUI** at the top opens ComfyUI in your build; the entries below it open pages.
 
-![Builds page in Comfy Desktop, numbered: 1 Create, 2 Home, 3 Templates, 4 Apps, 5 Recents, 6 Assets under the MY WORK heading, 7 Builds, 8 ComfyUI, 9 Comfy Cloud, with the build cards for ComfyUI and Comfy Cloud on the right](/images/desktop/installation/comfy-desktop-builds-sidebar.png)
+![Builds page in Comfy Desktop, numbered: 1 Open ComfyUI, 2 Home, 3 Templates, 4 Apps, 5 Recents, 6 Assets under the MY WORK heading, 7 Builds, 8 ComfyUI, 9 Comfy Cloud, with the build cards for ComfyUI and Comfy Cloud on the right](/images/desktop/installation/comfy-desktop-builds-sidebar.png)
 
-1. **Create**: opens ComfyUI in the build named in its tooltip. The arrow next to it picks another build.
+1. **Open ComfyUI**: opens ComfyUI in the build you used last. The arrow next to it picks another build.
 2. **Home**: the page Comfy Desktop opens on.
 3. **Templates**: the Comfy template catalog, with search, filters, and sort.
 4. **Apps**: the ready-made tools.
@@ -72,7 +72,7 @@ Each entry opens a page:
 | **Assets** | [**Assets**](/installation/desktop/usage/assets), where you browse what your builds and Comfy Cloud generated. |
 | **Builds** | All your builds. |
 
-Below **Builds**, the **sidebar** lists each build:
+Below **Builds**, the **sidebar** lists each build under **This computer** and **Cloud** group headings:
 
 - Click a build to open its build page.
 - Right-click a build for a menu of actions.
@@ -85,7 +85,8 @@ At the bottom of the **sidebar**:
 ![Bottom of the Comfy Desktop sidebar when logged in: Desktop settings, the Credits balance, and the Personal workspace with its menu button](/images/desktop/installation/comfy-desktop-signed-in-sidebar.png)
 
 - **Update Desktop** or **Restart to update**: appears at the bottom of the sidebar when an update needs you. **Update Desktop** shows while an update is available and **Automatically install Desktop updates** is off; click it, and then click **Download**. **Restart to update** shows once the update has downloaded; click it, and then click **Update & restart**. See [Update from the sidebar](/installation/desktop/usage/settings#update-from-the-sidebar).
-- **Settings**: opens the settings for Comfy Desktop. See [Comfy Desktop settings](/installation/desktop/usage/settings).
+- **What's new**: opens **Take the tour**. Once you log in, it moves into your workspace menu.
+- **Settings**: opens the settings for Comfy Desktop. See [Comfy Desktop settings](/installation/desktop/usage/settings). Once you log in, it moves into your workspace menu as **Desktop settings**.
 - **Credits**: your balance, once you log in. See [Check your Credits](#check-your-credits).
 - **Log in to Comfy**: the card you use to log in. Once you log in, your workspace takes its place. See [Log in and open Comfy Cloud](/installation/desktop/install#log-in-and-open-comfy-cloud).
 
@@ -120,7 +121,7 @@ On **Home**, **Menu** holds **Performance tests** and **Benchmarks**. In a windo
 - **Desktop settings**: opens the settings for Comfy Desktop.
 - **Reset zoom (N%)**: appears when you zoom in or out of ComfyUI. Select it to return to 100%.
 - **Close window**: closes this window.
-- **Quit Comfy Desktop**: quits Comfy Desktop.
+- **Quit Comfy**: quits Comfy Desktop.
 
 A window that runs ComfyUI also has a **Home** button on the left of the **title bar**. Click it to go back to **Home**.
 
@@ -133,14 +134,18 @@ Logging in lets you use Comfy Cloud and shows your Credits. To log in, follow [L
 Once you're logged in, your workspace replaces the **Log in to Comfy** card at the bottom of the **sidebar**. Click it for a menu:
 
 - Click the workspace name at the top to switch to another workspace. **Home** and the **sidebar** then list that workspace's builds.
-- **Workspace settings** and **Manage plan & credits** open in your browser.
+- The credits row shows your balance and opens billing in your browser.
+- **Workspace settings**, **Comfy Console**, and **API keys** open in your browser.
+- **Desktop settings** opens the settings for Comfy Desktop, and **What's new** holds **Take the tour**.
+- **Comfy MCP** opens the **Comfy MCP** dialog, which connects Comfy to Claude, Claude Code, ChatGPT, Codex, or another app that supports MCP. See [Comfy MCP](/agent-tools/mcp).
 - The menu also shows your email and **Log out**.
 
 ## Check your Credits
 
-**Credits** at the bottom of the **sidebar**, above your workspace, shows your balance. Hold the pointer over **Credits** to refresh the balance.
+**Credits** at the bottom of the **sidebar**, above your workspace, shows your balance.
 
-- To add Credits or change your plan, click **Credits**. The **Manage plan & credits** page for your workspace opens in your browser.
+- Click **Credits** to open a card with your plan and balance, and to refresh the balance.
+- **Billing settings** on the card opens billing for your workspace in your browser.
 
 ## Go further
 
@@ -170,7 +175,7 @@ Use these entries when a part of **Home** or the **sidebar** doesn't load.
     **Home** shows **Apps couldn't be loaded. Check your connection and try again.** Check your internet connection, and then click **Try again**.
   </Accordion>
   <Accordion title="Credits shows Unable to load balance">
-    Comfy Desktop can't read your balance. Hold the pointer over **Credits** to load it again.
+    Comfy Desktop can't read your balance. Click **Credits**, and then click **Try again**.
   </Accordion>
 </AccordionGroup>
 
