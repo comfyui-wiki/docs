@@ -1,0 +1,92 @@
+---
+title: "FLUX Erase: Mask-Based Object Removal in ComfyUI"
+description: "Remove objects from photos in ComfyUI with the FLUX Erase partner node: paint a mask over what to delete and the model rebuilds the background."
+sidebarTitle: "FLUX Erase"
+---
+import ReqHint from "/snippets/tutorials/partner-nodes/req-hint.mdx";
+import UpdateReminder from "/snippets/tutorials/update-reminder.mdx";
+
+FLUX Erase is Black Forest Labs' object removal model, available in ComfyUI as a partner node. You paint a mask over what you want gone, and the model deletes it and rebuilds the background behind it. No prompt is needed: the image and its mask are the whole input.
+
+## What FLUX Erase is good at
+
+- **No prompt**: the mask decides what is removed, so there is nothing to describe
+- **Background reconstruction**: fills the erased area with matching texture, lighting, and perspective
+- **Clean edges**: `dilate_pixels` grows the mask a little so hair, shadows, and soft boundaries are fully covered
+- **Everyday photo edits**: people, text, cables, logos, and shadows in photos up to about 1 megapixel
+
+## Example output
+
+Before: a young man standing in the foreground of a city street, with cars and pedestrians behind him.
+
+![Before: a young man on a city street with cars and pedestrians in the background](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-2.webp)
+
+After: FLUX Erase removes the cars and pedestrians in the background and rebuilds the street behind them. The foreground man was not masked and remains.
+
+![After: the same street with the man retained and the background cars and pedestrians removed](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp)
+
+## Use it
+
+<Card title="Call it from code" icon="code" href="/development/comfy-router/models/black-forest-labs/erase-v1/code">
+  Call it over HTTP through Comfy Router, with copy-paste Python, TypeScript and cURL snippets
+</Card>
+
+This runs on the same Comfy account and is billed in the same credits as running it in ComfyUI below. See [Partner Nodes pricing](/tutorials/partner-nodes/pricing) for per-model rates and [Concurrency limits](/tutorials/partner-nodes/concurrency-limits) for how many requests you can have in flight.
+
+<ReqHint/>
+<UpdateReminder/>
+
+## FLUX Erase workflow {#api_flux_erase_image}
+
+Load a photo, paint the mask over the object you want removed, and run. The template passes the image and the mask to the **Flux Erase Image** node and writes the result with **Save Image**.
+
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp" alt="Image after removing background cars and pedestrians with FLUX Erase" />
+
+<CardGroup cols={2}>
+  <Card title="Run on Comfy Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_flux_erase_image&utm_source=docs&utm_medium=referral&utm_campaign=flux-erase">
+    Open in Comfy Cloud
+  </Card>
+  <Card title="Download Workflow" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_flux_erase_image.json">
+    Download JSON or search "Object Removal: Flux" in Template Library
+  </Card>
+</CardGroup>
+
+<details className="prose" style={{marginBottom:"1rem"}}>
+<summary>Input materials</summary>
+
+Opening the template from Template Library loads this photo for you. If you import the downloaded JSON, download the image and select it in the **Load Image** node.
+
+<CardGroup cols={1}>
+  <Card title="Input Image: city_street_young_man.png" icon="image" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/city_street_young_man.png">
+    Sample street photo used by the template.
+  </Card>
+</CardGroup>
+</details>
+
+### Masking tips
+
+- Paint over the whole object, including its shadow or reflection, so no edge of it is left behind.
+- White removes and black keeps. The mask is resized to the image for you.
+- A tight mask can leave a halo around the removed area. Raise `dilate_pixels` until the edge is clean.
+
+### Node options
+
+| Option | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `image` | photo | required | At least 256x256 pixels; the alpha channel is removed before sending |
+| `mask` | mask | required | White removes, black keeps |
+| `dilate_pixels` | 0 to 25 | 10 | Expands the mask edge; 15 to 20 helps with fuzzy edges |
+| `seed` | 0 to 2147483647 | 0 | Optional seed for repeatable results |
+
+### Limits
+
+- The input image must be at least 256x256 pixels.
+- Best results are near 1 megapixel, with an aspect ratio between 1:2 and 2:1. Unusual sizes can look worse.
+- Billing is per run plus a per-megapixel charge above the first. See [Partner Nodes pricing](/tutorials/partner-nodes/pricing).
+
+### Get started
+
+1. Update ComfyUI to the latest version
+2. Go to Template Library and search for `Object Removal: Flux`
+3. Load a photo, then right-click the **Load Image** node and choose **Open in Mask Editor** to paint the mask
+4. Click **Run** and find the result in the **Assets** panel

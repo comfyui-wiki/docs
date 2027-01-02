@@ -1,0 +1,100 @@
+---
+title: "FLUX Erase en ComfyUI: Eliminación de objetos con máscaras"
+description: "Elimina objetos de tus fotos en ComfyUI con el nodo socio FLUX Erase: pinta una máscara sobre lo que quieres borrar y el modelo reconstruye el fondo."
+sidebarTitle: "FLUX Erase"
+translationSourceHash: f1dfe154
+translationFrom: tutorials/partner-nodes/black-forest-labs/flux-erase.mdx
+translationBlockHashes:
+  "_intro": 0235276c
+  "What FLUX Erase is good at": 5d93dcc1
+  "Example output": 2f4c40d3
+  "Use it": ec2635b3
+  "FLUX Erase workflow {#api_flux_erase_image}": 786e9756
+---
+import ReqHint from "/snippets/es/tutorials/partner-nodes/req-hint.mdx";
+import UpdateReminder from "/snippets/es/tutorials/update-reminder.mdx";
+
+FLUX Erase es el modelo de eliminación de objetos de Black Forest Labs, disponible en ComfyUI como nodo socio. Pintas una máscara sobre lo que quieres eliminar y el modelo lo borra y reconstruye el fondo detrás. No hace falta ningún prompt: la imagen y su máscara son toda la entrada.
+
+## En qué destaca FLUX Erase
+
+- **Sin prompt**: la máscara decide qué se elimina, así que no hay nada que describir
+- **Reconstrucción del fondo**: rellena el área borrada con textura, iluminación y perspectiva que coinciden
+- **Bordes limpios**: `dilate_pixels` expande un poco la máscara para que el cabello, las sombras y los límites difusos queden cubiertos por completo
+- **Ediciones de fotos cotidianas**: personas, texto, cables, logotipos y sombras en fotos de hasta aproximadamente 1 megapíxel
+
+## Salida de ejemplo
+
+Antes: un joven de pie en primer plano en una calle de la ciudad, con coches y peatones detrás de él.
+
+![Antes: un joven en una calle de la ciudad con coches y peatones al fondo](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-2.webp)
+
+Después: FLUX Erase elimina los coches y los peatones del fondo y reconstruye la calle que había detrás. El hombre del primer plano no estaba incluido en la máscara y se mantiene.
+
+![Después: la misma calle con el hombre conservado y sin los coches ni los peatones del fondo](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp)
+
+## Usarlo
+
+<Card title="Llamarlo desde código" icon="code" href="/es/development/comfy-router/models/black-forest-labs/erase-v1/code">
+  Llámalo por HTTP a través de Comfy Router, con fragmentos de Python, TypeScript y cURL listos para copiar y pegar
+</Card>
+
+Esto se ejecuta en la misma cuenta de Comfy y se factura con los mismos créditos que ejecutarlo en ComfyUI a continuación. Consulta [Créditos de Nodos de Socio](/es/tutorials/partner-nodes/pricing) para ver las tarifas por modelo y [Límites de concurrencia](/es/tutorials/partner-nodes/concurrency-limits) para saber cuántas solicitudes puedes tener en curso.
+
+<ReqHint/>
+<UpdateReminder/>
+
+## Flujo de trabajo FLUX Erase {#api_flux_erase_image}
+
+Carga una foto, pinta la máscara sobre el objeto que quieres eliminar y ejecuta el flujo. La plantilla pasa la imagen y la máscara al nodo **Flux Erase Image** y escribe el resultado con **Save Image**.
+
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp" alt="Imagen después de eliminar los coches y peatones del fondo con FLUX Erase" />
+
+<CardGroup cols={2}>
+  <Card title="Ejecutar en Comfy Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_flux_erase_image&utm_source=docs&utm_medium=referral&utm_campaign=flux-erase">
+    Abrir en Comfy Cloud
+  </Card>
+  <Card title="Descargar flujo de trabajo" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_flux_erase_image.json">
+    Descarga el JSON o busca "Object Removal: Flux" en la Biblioteca de plantillas
+  </Card>
+</CardGroup>
+
+<details className="prose" style={{marginBottom:"1rem"}}>
+<summary>Materiales de entrada</summary>
+
+Al abrir la plantilla desde la Biblioteca de plantillas, esta foto se carga automáticamente. Si importas el JSON descargado, descarga la imagen y selecciónala en el nodo **Load Image**.
+
+<CardGroup cols={1}>
+  <Card title="Imagen de entrada: city_street_young_man.png" icon="image" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/city_street_young_man.png">
+    Foto de calle de ejemplo que usa la plantilla.
+  </Card>
+</CardGroup>
+</details>
+
+### Consejos para la máscara
+
+- Pinta sobre todo el objeto, incluida su sombra o su reflejo, para que no quede ningún borde.
+- El blanco elimina y el negro conserva. La máscara se ajusta al tamaño de la imagen automáticamente.
+- Una máscara muy ajustada puede dejar un halo alrededor del área eliminada. Aumenta `dilate_pixels` hasta que el borde quede limpio.
+
+### Opciones del nodo
+
+| Opción | Valores | Valor predeterminado | Notas |
+| --- | --- | --- | --- |
+| `image` | foto | requerido | Al menos 256x256 píxeles; el canal alfa se elimina antes de enviar la imagen |
+| `mask` | máscara | requerido | El blanco elimina, el negro conserva |
+| `dilate_pixels` | 0 a 25 | 10 | Expande el borde de la máscara; 15 a 20 ayuda con bordes difusos |
+| `seed` | 0 a 2147483647 | 0 | Seed opcional para resultados repetibles |
+
+### Límites
+
+- La imagen de entrada debe tener al menos 256x256 píxeles.
+- Los mejores resultados se dan cerca de 1 megapíxel, con una relación de aspecto entre 1:2 y 2:1. Los tamaños inusuales pueden verse peor.
+- El cobro es por ejecución más un cargo por megapíxel a partir del primero. Consulta [Créditos de Nodos de Socio](/es/tutorials/partner-nodes/pricing).
+
+### Empezar
+
+1. Actualiza ComfyUI a la última versión
+2. Ve a la Biblioteca de plantillas y busca `Object Removal: Flux`
+3. Carga una foto, luego haz clic derecho en el nodo **Load Image** y elige **Open in Mask Editor** para pintar la máscara
+4. Haz clic en **Run** y busca el resultado en el panel **Assets**

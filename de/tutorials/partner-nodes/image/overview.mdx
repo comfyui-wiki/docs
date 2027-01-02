@@ -2,15 +2,16 @@
 title: "Bildmodelle in ComfyUI: Text zu Bild, Bearbeitung und Upscaling"
 description: "Gehostete Bildmodelle von Google, OpenAI, Qwen, ByteDance, Ideogram und Bria im Vergleich: Text zu Bild, Bearbeitung, Upscaling und Hintergrundentfernung."
 sidebarTitle: "Übersicht"
-translationSourceHash: 9aa683af
+translationSourceHash: 31eb8806
 translationFrom: tutorials/partner-nodes/image/overview.mdx
 translationBlockHashes:
   "_intro": adfd5245
-  "Browse image models": 0daa3f0c
+  "Browse image models": 8c2ade46
   "What you can do with image models": bea54d96
-  "Choosing a model by task": cd587591
+  "Choosing a model by task": de20cd2d
   "All image partners": 24129d32
 ---
+
 ComfyUI Partner-Nodes geben Ihnen Zugriff auf gehostete Bildmodelle von Anbietern wie Black Forest Labs, ByteDance, Google, Ideogram, OpenAI, Qwen, Recraft und Topaz, sodass Sie Bilder ohne lokale GPU generieren und bearbeiten können. Diese Seite hilft Ihnen, das richtige Modell für Text zu Bild, Bildbearbeitung, Upscaling oder Hintergrundentfernung auszuwählen.
 
 ## Bildmodelle durchsuchen
@@ -21,6 +22,9 @@ ComfyUI Partner-Nodes geben Ihnen Zugriff auf gehostete Bildmodelle von Anbieter
   </Card>
   <Card title="FLUX.1 Kontext" icon="image" href="/de/tutorials/partner-nodes/black-forest-labs/flux-1-kontext">
     Modernste Generierung mit starker Prompt-Treue und Multi-Bild-Kontext
+  </Card>
+  <Card title="FLUX Erase" icon="image" href="/de/tutorials/partner-nodes/black-forest-labs/flux-erase">
+    Objekte mit einer aufgemalten Maskierung aus Fotos entfernen
   </Card>
   <Card title="Beeble SwitchX" icon="image" href="/de/tutorials/partner-nodes/beeble/beeble-switchx">
     Bildgenerierung mit dem SwitchX-Node von Beeble
@@ -138,6 +142,7 @@ Diese Modelle sind darauf ausgelegt, vorhandene Bilder zu verändern:
 
 ### Hintergrundentfernung und Dienstprogramme
 
+- **FLUX Erase** (Black Forest Labs): Objekte und ihre Schatten mit einer aufgemalten Maskierung aus einem Foto entfernen
 - **Bria Background Removal** (Bria): Bildhintergründe sauber entfernen
 - **Bria Fibo / Bria Image Editing** (Bria): Dienstprogramme zum Bearbeiten und Wiederherstellen
 - **Topaz Image Enhance Wonder 3.5 / Bloom 2** (Topaz): Bildqualität hochskalieren und wiederherstellen

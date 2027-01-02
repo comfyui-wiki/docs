@@ -1,0 +1,100 @@
+---
+title: "FLUX Erase in ComfyUI: Maskenbasiertes Entfernen von Objekten"
+description: "Objekte aus Fotos in ComfyUI mit dem FLUX Erase Partner-Node entfernen: Maskierung über das zu Löschende malen, das Modell baut den Hintergrund neu auf."
+sidebarTitle: "FLUX Erase"
+translationSourceHash: f1dfe154
+translationFrom: tutorials/partner-nodes/black-forest-labs/flux-erase.mdx
+translationBlockHashes:
+  "_intro": 0235276c
+  "What FLUX Erase is good at": 5d93dcc1
+  "Example output": 2f4c40d3
+  "Use it": ec2635b3
+  "FLUX Erase workflow {#api_flux_erase_image}": 786e9756
+---
+import ReqHint from "/snippets/de/tutorials/partner-nodes/req-hint.mdx";
+import UpdateReminder from "/snippets/de/tutorials/update-reminder.mdx";
+
+FLUX Erase ist das Modell von Black Forest Labs zur Objektentfernung und in ComfyUI als Partner-Node verfügbar. Sie malen eine Maskierung über den Bereich, den Sie entfernen möchten, und das Modell löscht ihn und rekonstruiert den Hintergrund dahinter. Ein Prompt ist nicht erforderlich: Das Bild und seine Maskierung sind die gesamte Eingabe.
+
+## Wofür FLUX Erase geeignet ist
+
+- **Kein Prompt**: Die Maskierung bestimmt, was entfernt wird, sodass nichts beschrieben werden muss
+- **Hintergrundrekonstruktion**: füllt den entfernten Bereich mit passender Textur, Beleuchtung und Perspektive
+- **Saubere Kanten**: `dilate_pixels` erweitert die Maskierung etwas, sodass Haare, Schatten und weiche Übergänge vollständig abgedeckt sind
+- **Alltägliche Fotobearbeitung**: Personen, Text, Kabel, Logos und Schatten auf Fotos mit bis zu etwa 1 Megapixel
+
+## Beispielausgabe
+
+Vorher: Ein junger Mann steht im Vordergrund einer Stadtstraße, hinter ihm sind Autos und Fußgänger zu sehen.
+
+![Vorher: Ein junger Mann auf einer Stadtstraße mit Autos und Fußgängern im Hintergrund](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-2.webp)
+
+Nachher: FLUX Erase entfernt die Autos und Fußgänger im Hintergrund und baut die Straße dahinter neu auf. Der Mann im Vordergrund wurde nicht maskiert und bleibt erhalten.
+
+![Nachher: Dieselbe Straße mit dem erhaltenen Mann, ohne die Autos und Fußgänger im Hintergrund](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp)
+
+## Verwenden
+
+<Card title="Aus Code aufrufen" icon="code" href="/de/development/comfy-router/models/black-forest-labs/erase-v1/code">
+  Rufen Sie es über HTTP durch Comfy Router auf, mit Python-, TypeScript- und cURL-Snippets zum Kopieren und Einfügen
+</Card>
+
+Dies läuft über dasselbe Comfy-Konto und wird mit denselben Credits abgerechnet wie die Ausführung in ComfyUI weiter unten. Unter [Preise für Partner-Nodes](/de/tutorials/partner-nodes/pricing) finden Sie die Preise pro Modell, und unter [Parallelitätslimits](/de/tutorials/partner-nodes/concurrency-limits) erfahren Sie, wie viele Anfragen Sie gleichzeitig ausführen können.
+
+<ReqHint/>
+<UpdateReminder/>
+
+## FLUX Erase Workflow {#api_flux_erase_image}
+
+Laden Sie ein Foto, malen Sie die Maske über das Objekt, das entfernt werden soll, und starten Sie den Workflow. Die Vorlage übergibt das Bild und die Maske an den Node **Flux Erase Image** und schreibt das Ergebnis mit **Save Image**.
+
+<img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_flux_erase_image-1.webp" alt="Bild nach dem Entfernen der Autos und Fußgänger im Hintergrund mit FLUX Erase" />
+
+<CardGroup cols={2}>
+  <Card title="Auf Comfy Cloud ausführen" icon="cloud" href="https://cloud.comfy.org/?template=api_flux_erase_image&utm_source=docs&utm_medium=referral&utm_campaign=flux-erase">
+    In Comfy Cloud öffnen
+  </Card>
+  <Card title="Workflow herunterladen" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_flux_erase_image.json">
+    JSON herunterladen oder in der Template Library nach „Object Removal: Flux“ suchen
+  </Card>
+</CardGroup>
+
+<details className="prose" style={{marginBottom:"1rem"}}>
+<summary>Eingabematerialien</summary>
+
+Wenn Sie die Vorlage aus der Template Library öffnen, wird dieses Foto für Sie geladen. Wenn Sie die heruntergeladene JSON importieren, laden Sie das Bild herunter und wählen es im Node **Load Image** aus.
+
+<CardGroup cols={1}>
+  <Card title="Eingabebild: city_street_young_man.png" icon="image" href="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/city_street_young_man.png">
+    Beispiel-Straßenfoto, das die Vorlage verwendet.
+  </Card>
+</CardGroup>
+</details>
+
+### Tipps zum Maskieren
+
+- Malen Sie über das gesamte Objekt, einschließlich seines Schattens oder seiner Spiegelung, damit keine Kante davon zurückbleibt.
+- Weiß entfernt, Schwarz behält. Die Maske wird für Sie auf die Bildgröße angepasst.
+- Eine zu enge Maske kann einen Halo um den entfernten Bereich hinterlassen. Erhöhen Sie `dilate_pixels`, bis die Kante sauber ist.
+
+### Node-Optionen
+
+| Option | Werte | Standard | Hinweise |
+| --- | --- | --- | --- |
+| `image` | Foto | Erforderlich | Mindestens 256x256 Pixel; der Alphakanal wird vor dem Senden entfernt |
+| `mask` | Maske | Erforderlich | Weiß entfernt, Schwarz behält |
+| `dilate_pixels` | 0 bis 25 | 10 | Erweitert die Maskenkante; 15 bis 20 hilft bei unscharfen Kanten |
+| `seed` | 0 bis 2147483647 | 0 | Optionaler Seed für reproduzierbare Ergebnisse |
+
+### Einschränkungen
+
+- Das Eingabebild muss mindestens 256x256 Pixel groß sein.
+- Die besten Ergebnisse liegen nahe 1 Megapixel, mit einem Seitenverhältnis zwischen 1:2 und 2:1. Ungewöhnliche Größen können schlechter aussehen.
+- Die Abrechnung erfolgt pro Ausführung plus einer Abbuchung pro Megapixel über dem ersten hinaus. Siehe [Preise für Partner-Nodes](/de/tutorials/partner-nodes/pricing).
+
+### Loslegen
+
+1. ComfyUI auf die neueste Version aktualisieren
+2. Zur Template Library gehen und nach `Object Removal: Flux` suchen
+3. Ein Foto laden, dann mit Rechtsklick auf den Node **Load Image** und **Im Maskeneditor öffnen** die Maske malen
+4. Auf **Run** klicken und das Ergebnis im Panel **Assets** finden

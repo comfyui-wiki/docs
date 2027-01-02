@@ -2,15 +2,16 @@
 title: "Modelos de imagen en ComfyUI: texto a imagen, edición y ampliación"
 description: "Compara en ComfyUI los modelos de imagen de Google, OpenAI, Qwen, ByteDance, Ideogram y Bria: texto a imagen, edición, ampliación y eliminación de fondo."
 sidebarTitle: "Descripción"
-translationSourceHash: 9aa683af
+translationSourceHash: 31eb8806
 translationFrom: tutorials/partner-nodes/image/overview.mdx
 translationBlockHashes:
   "_intro": adfd5245
-  "Browse image models": 0daa3f0c
+  "Browse image models": 8c2ade46
   "What you can do with image models": bea54d96
-  "Choosing a model by task": cd587591
+  "Choosing a model by task": de20cd2d
   "All image partners": 24129d32
 ---
+
 Los Nodos asociados de ComfyUI te dan acceso a modelos de imagen alojados de proveedores como Black Forest Labs, ByteDance, Google, Ideogram, OpenAI, Qwen, Recraft y Topaz, para que puedas generar y editar imágenes sin una GPU local. Esta página te ayuda a elegir el modelo adecuado para texto a imagen, edición de imágenes, ampliación o eliminación de fondo.
 
 ## Explorar modelos de imagen
@@ -21,6 +22,9 @@ Los Nodos asociados de ComfyUI te dan acceso a modelos de imagen alojados de pro
   </Card>
   <Card title="FLUX.1 Kontext" icon="image" href="/es/tutorials/partner-nodes/black-forest-labs/flux-1-kontext">
     Generación de vanguardia con gran adherencia al prompt y contexto de múltiples imágenes
+  </Card>
+  <Card title="FLUX Erase" icon="image" href="/es/tutorials/partner-nodes/black-forest-labs/flux-erase">
+    Elimina objetos de las fotos con una máscara pintada
   </Card>
   <Card title="Beeble SwitchX" icon="image" href="/es/tutorials/partner-nodes/beeble/beeble-switchx">
     Generación de imágenes con el nodo SwitchX de Beeble
@@ -138,9 +142,10 @@ Estos modelos están diseñados para modificar imágenes existentes:
 
 ### Eliminación de fondo y utilidades
 
+- **FLUX Erase** (Black Forest Labs): elimina objetos y sus sombras de una foto con una máscara pintada
 - **Bria Background Removal** (Bria): elimina los fondos de las imágenes de forma limpia
 - **Bria Fibo / Bria Image Editing** (Bria): utilidades de edición y restauración
-- **Topaz Image Enhance Wonder 3.5 / Bloom 2** (Topaz): mejora y restaura la calidad de la imagen
+- **Topaz Image Enhance Wonder 3.5 / Bloom 2** (Topaz): aplica upscale y restaura la calidad de la imagen
 
 ### Velocidad y presupuesto
 
