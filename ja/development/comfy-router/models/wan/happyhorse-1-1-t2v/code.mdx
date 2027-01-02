@@ -2,12 +2,12 @@
 title: "Comfy Router で HappyHorse 1.1 T2V を使用する"
 description: "Comfy Router 経由で HTTP から wan/happyhorse-1.1-t2v を呼び出すための Python、TypeScript、cURL スニペットと、リクエストフィールドおよび結果の形状"
 sidebarTitle: "HappyHorse 1.1 T2V"
-translationSourceHash: 9a806252
+translationSourceHash: 09281c58
 translationFrom: development/comfy-router/models/wan/happyhorse-1-1-t2v/code.mdx
 translationBlockHashes:
   "_intro": f001b07c
   "Quick start": 125cfd7d
-  "Schema": c4fcfe33
+  "Schema": 9e23f6b0
   "Examples": 12f77722
 ---
 
@@ -242,11 +242,11 @@ curl https://api.comfy.org/v2/models/wan/happyhorse-1.1-t2v/requests/$REQUEST_ID
 </ParamField>
 
 <ParamField body="model" type="string">
-  呼び出すモデルの ID。このコンポーネントでは制約されません: Comfy Router が `POST /v2/models/wan/{model}` の `{model}` パスセグメントからこの値を設定するため、Router の呼び出し元はこれを省略します。`POST /proxy/wan/api/v1/services/aigc/video-generation/video-synthesis` への直接の v1 呼び出しでは必ず指定する必要があり、受け付けられる表記の列挙は、そのオペレーション自身のコンポーネント `WanVideoGenerationRequest` にあります。
+  呼び出すモデルの ID。このコンポーネントでは制約されません。Comfy Router が `POST /v2/models/wan/{model}` の `{model}` パスセグメントから設定するため、Router の呼び出し側はこの項目を省略します。
 </ParamField>
 
 <ParamField body="parameters" type="object">
-  ビデオ処理パラメータです。happywan と happywan-prime は代わりに Comfy Router 上の `HappyWanGenerationRequestParameters` を使用します。このプロキシルートでは、reference_task_type、return_last_frame、output_format、比率 21:9 も送信できます。これらはこのプロキシによって変更されずにそのまま転送されます。
+  happyhorse-1.1-t2v と happyhorse-1.1-r2v のビデオ生成パラメータです。`WanVideoGenerationRequestParameters` のパラメータに、この 2 つのモデルが受け付ける 4 つのアスペクト比を追加したものです。
 </ParamField>
 
 <ParamField body="parameters.audio" type="boolean" default="true">
@@ -287,12 +287,9 @@ curl https://api.comfy.org/v2/models/wan/happyhorse-1.1-t2v/requests/$REQUEST_ID
 </ParamField>
 
 <ParamField body="parameters.ratio" type="string">
-  生成されるビデオのアスペクト比。wan2.7 および wan3.0 モデル専用です。
-wan2.7 モデルでは、指定されていない場合、解像度ティアに基づいてデフォルトが決まります。
-wan3.0-video では、adaptive（デフォルト）が、入力メディアの比率と意図に基づいて適切な
-アスペクト比を自動的に推奨します。
+  生成されるビデオのアスペクト比。プロバイダーのデフォルトは 16:9 です。この 2 つのモデルについて、プロバイダーは adaptive を除くここにあるすべての値を文書化しています。
 
-  可能な値: `adaptive`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`
+  可能な値: `adaptive`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `21:9`, `9:21`, `5:4`, `4:5`
 </ParamField>
 
 <ParamField body="parameters.resolution" type="string">
