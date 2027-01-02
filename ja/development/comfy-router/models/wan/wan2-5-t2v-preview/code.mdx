@@ -2,12 +2,12 @@
 title: "Comfy Router で Wan 2.5 T2V Preview を使用する"
 description: "Comfy Router を介して HTTP 経由で wan/wan2.5-t2v-preview を呼び出すための Python、TypeScript、cURL スニペット、およびリクエストフィールドと結果の形状"
 sidebarTitle: "Wan 2.5 T2V Preview"
-translationSourceHash: daab8c63
+translationSourceHash: 053d63be
 translationFrom: development/comfy-router/models/wan/wan2-5-t2v-preview/code.mdx
 translationBlockHashes:
   "_intro": 111ed2f7
   "Quick start": d4fb170b
-  "Schema": 6ff7b865
+  "Schema": be5d815a
   "Examples": 12f77722
 ---
 
@@ -246,7 +246,7 @@ curl https://api.comfy.org/v2/models/wan/wan2.5-t2v-preview/requests/$REQUEST_ID
 </ParamField>
 
 <ParamField body="parameters" type="object">
-  ビデオ処理パラメータです。happywan と happywan-prime は代わりに Comfy Router 上の `HappyWanGenerationRequestParameters` を使用します。このプロキシルートでは、reference_task_type、return_last_frame、output_format、比率 21:9 も送信できます。これらはこのプロキシによって変更されずにそのまま転送されます。
+  ビデオ処理パラメータです。happywan と happywan-prime は代わりに Comfy Router 上の `HappyWanGenerationRequestParameters` を使用します。このプロキシルートでは、reference_task_type、return_last_frame、output_format、比率 21:9 も送信できます。これらはこのプロキシによって変更されずにそのまま転送されます。happyhorse-1.1-t2v と happyhorse-1.1-r2v は Comfy Router 上の `HappyHorse11GenerationRequestParameters` を使用します。このプロキシルートでは、比率 21:9、9:21、5:4、4:5 も送信できます。これらもこのプロキシによって変更されずにそのまま転送されます。
 </ParamField>
 
 <ParamField body="parameters.audio" type="boolean" default="true">
@@ -287,10 +287,10 @@ curl https://api.comfy.org/v2/models/wan/wan2.5-t2v-preview/requests/$REQUEST_ID
 </ParamField>
 
 <ParamField body="parameters.ratio" type="string">
-  生成されるビデオのアスペクト比。wan2.7 および wan3.0 モデル専用です。
+  生成されるビデオのアスペクト比。wan2.7 および wan3.0 モデルと、HappyHorse のテキストからビデオおよび参照からビデオのモデル専用です。
 wan2.7 モデルでは、指定されていない場合、解像度ティアに基づいてデフォルトが決まります。
-wan3.0-video では、adaptive（デフォルト）が、入力メディアの比率と意図に基づいて適切な
-アスペクト比を自動的に推奨します。
+HappyHorse モデルでは、プロバイダーのデフォルトは 16:9 です。
+wan3.0-video では、adaptive（デフォルト）が、入力メディアの比率と意図に基づいて適切なアスペクト比を自動的に推奨します。
 
   可能な値: `adaptive`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`
 </ParamField>

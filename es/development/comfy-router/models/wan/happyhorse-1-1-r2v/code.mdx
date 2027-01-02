@@ -2,12 +2,12 @@
 title: "Usa HappyHorse 1.1 R2V con Comfy Router"
 description: "Fragmentos de Python, TypeScript y cURL para llamar a wan/happyhorse-1.1-r2v por HTTP con Comfy Router, más los campos de la solicitud y la forma del resultado"
 sidebarTitle: "HappyHorse 1.1 R2V"
-translationSourceHash: 39822e92
+translationSourceHash: fe094cf7
 translationFrom: development/comfy-router/models/wan/happyhorse-1-1-r2v/code.mdx
 translationBlockHashes:
   "_intro": 320590bd
   "Quick start": 8eb3cc23
-  "Schema": 98828a21
+  "Schema": daa4f480
   "Examples": a91cb6b1
 ---
 
@@ -269,11 +269,11 @@ Facturación: según la duración de referencia real utilizada.
 </ParamField>
 
 <ParamField body="model" type="string">
-  El ID del modelo que se va a llamar. NO está restringido en este componente: Comfy Router lo completa a partir del segmento de ruta `{model}` de `POST /v2/models/wan/{model}`, por lo que quien llama mediante Router lo omite. Una llamada directa v1 a `POST /proxy/wan/api/v1/services/aigc/video-generation/video-synthesis` DEBE proporcionarlo, y el enum de variantes aceptadas se encuentra en el componente propio de esa operación, `WanVideoGenerationRequest`.
+  El ID del modelo que se va a llamar. NO está restringido en este componente: Comfy Router lo rellena a partir del segmento de ruta `{model}` de `POST /v2/models/wan/{model}`, así que quien llama al Router lo omite.
 </ParamField>
 
 <ParamField body="parameters" type="object">
-  Parámetros de procesamiento de video. happywan y happywan-prime usan `HappyWanGenerationRequestParameters` en Comfy Router en su lugar. En esta ruta de proxy también pueden enviar reference_task_type, return_last_frame, output_format y la relación 21:9, que este proxy reenvía sin cambios.
+  Parámetros de generación de video para happyhorse-1.1-t2v y happyhorse-1.1-r2v: los parámetros de `WanVideoGenerationRequestParameters`, con las cuatro relaciones de aspecto adicionales que aceptan estos dos modelos.
 </ParamField>
 
 <ParamField body="parameters.audio" type="boolean" default="true">
@@ -318,11 +318,9 @@ happywan y happywan-prime, la duración es distinta de -1 o no es un entero en [
 </ParamField>
 
 <ParamField body="parameters.ratio" type="string">
-  Relación de aspecto del video generado. Solo para los modelos wan2.7 y wan3.0.
-Para los modelos wan2.7, se usa un valor predeterminado según el nivel de resolución si no se proporciona.
-Para wan3.0-video, `adaptive` (el valor predeterminado) recomienda automáticamente una relación de aspecto adecuada según las proporciones del medio de entrada y la intención.
+  Relación de aspecto del video generado. El valor predeterminado del proveedor es 16:9, y su documentación incluye para estos dos modelos todos los valores que aparecen aquí excepto adaptive.
 
-  Posibles valores: `adaptive`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`
+  Posibles valores: `adaptive`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `21:9`, `9:21`, `5:4`, `4:5`
 </ParamField>
 
 <ParamField body="parameters.resolution" type="string">
