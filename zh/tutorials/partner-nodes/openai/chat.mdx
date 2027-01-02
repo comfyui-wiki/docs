@@ -2,14 +2,14 @@
 title: "OpenAI Chat：ComfyUI 对话与图像理解"
 description: "在 ComfyUI 中使用 OpenAI Chat 合作节点进行对话与图像理解，并可用不同模型从图像生成提示词"
 sidebarTitle: "Chat"
-translationSourceHash: ab659410
+translationSourceHash: 3035914b
 translationFrom: tutorials/partner-nodes/openai/chat.mdx
 translationBlockHashes:
   "_intro": c4bb9717
-  "What OpenAI Chat is good at": dc9efec1
-  "Models and node versions": 008c1c25
+  "What OpenAI Chat is good at": 23f439f7
+  "Models and node versions": 3d7de92a
   "OpenAI: ChatGPT {#api_openai_chat}": e01d987b
-  "Complete the workflow execution step by step": 752378f6
+  "Complete the workflow execution step by step": 1080d015
   "Additional Notes": e4a48088
 ---
 import ReqHint from "/snippets/zh/tutorials/partner-nodes/req-hint.mdx";
@@ -22,7 +22,7 @@ OpenAI 是一家专注于生成式 AI 的公司，提供强大的对话能力。
 
 - **智能对话**：直接在 ComfyUI 内与 OpenAI 的高级语言模型交流互动
 - **图像理解**：加载图像供 AI 解读并作出回应
-- **任务控制**：调整 `OpenAI Chat Advanced Options`，让 AI 执行特定任务，例如分析图像和生成提示词
+- **任务控制**：调整 `OpenAI ChatGPT` 节点上的 `reasoning_effort`、`max_output_tokens` 和 `system_prompt`，让 AI 执行特定任务，例如分析图像和生成提示词
 - **模型选择**：在 `OpenAI Chat` 节点中选择不同的 OpenAI 模型
 - **多图像输入**：当需要 AI 解读的图像不止一张时，可将多张图像一起批处理
 
@@ -31,9 +31,9 @@ OpenAI 是一家专注于生成式 AI 的公司，提供强大的对话能力。
 
 ## 模型与节点版本
 
-默认模型是 `gpt-6.2-sol`。`model` 下拉框还包含 `gpt-6.2-astra`，以及 GPT-6.x 和 GPT-5.5/5.6 系列模型。`gpt-5`、`gpt-5-mini`、`gpt-5-nano`、`gpt-4.1`、`o3` 等较早的选项只保留在旧版节点上。
+默认模型是 `gpt-6.2-sol`。`model` 下拉框还包含 `gpt-6.2-astra`，以及 GPT-6.x 和 GPT-5.5/5.6 系列模型。`gpt-5`、`gpt-5-mini`、`gpt-5-nano`、`gpt-4.1`、`o3` 等较早的选项只保留在旧版节点上，但 `o3` 已于 2026 年 12 月 11 日停止运行，`gpt-4.1` 和 `gpt-4.1-mini` 将于 2027 年 1 月 14 日停止。
 
-模板仍使用旧版 ChatGPT 节点，并搭配单独的 `OpenAI ChatGPT Advanced Options` 节点。这对节点已弃用：已保存的工作流可以继续运行，但新工作流会得到单个 **OpenAI ChatGPT** 节点，`prompt`、最多 16 张图片、可选的文本或 PDF 文件、`reasoning_effort`、`max_output_tokens`、`seed` 和 `system_prompt` 都在这个节点上。
+`api_openai_chat` 模板现在使用当前的 **OpenAI ChatGPT** 节点，模型为 `gpt-6.3-astra`。之前的组合（ChatGPT 节点加单独的 `OpenAI ChatGPT Advanced Options` 节点）已弃用：已保存的工作流可以继续运行，但新工作流会得到单个 **OpenAI ChatGPT** 节点，`prompt`、最多 16 张图片、可选的文本或 PDF 文件、`reasoning_effort`、`max_output_tokens`、`seed` 和 `system_prompt` 都在这个节点上。
 
 ## OpenAI：ChatGPT {#api_openai_chat}
 
@@ -74,7 +74,7 @@ OpenAI 是一家专注于生成式 AI 的公司，提供强大的对话能力。
 
 您可以参考图片中的编号，完成基础文生图工作流的执行：
 1. 在 `Load Image` 节点中，加载您需要 AI 解读的图像。
-2. （可选）如果需要，您可以修改 `OpenAI Chat Advanced Options` 中的设置，让 AI 执行特定任务。
+2. （可选）如果需要，您可以修改 `OpenAI ChatGPT` 节点上的 `reasoning_effort`、`max_output_tokens` 或 `system_prompt`，让 AI 执行特定任务。
 3. 在 `OpenAI Chat` 节点中，您可以修改 `Prompt` 来设置对话提示词，或修改 `model` 以选择不同的模型。
 4. 点击 `Run` 按钮，或使用快捷键 `Ctrl(cmd) + Enter` 来执行对话。
 5. 等待 API 返回结果之后，您可以在 `Preview Any` 节点中查看 AI 返回的相应内容。
