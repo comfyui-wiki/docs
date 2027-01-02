@@ -2,7 +2,7 @@
 title: "Hy3D 3.6：ComfyUI 中从文本、图像和多视图生成 3D"
 description: "使用 ComfyUI 中的腾讯 Hy3D 3.6 合作节点，从文本、单张图像或最多四个视图生成带纹理的 3D 模型，支持 PBR 贴图和 8K 纹理。"
 sidebarTitle: "Hy3D 3.6"
-translationSourceHash: 846579db
+translationSourceHash: 92e664a6
 translationFrom: tutorials/partner-nodes/hy3d/hy3d-3-6.mdx
 translationBlockHashes:
   "_intro": 7687c20b
@@ -10,6 +10,8 @@ translationBlockHashes:
   "Hy3D 3.6: Image to Model {#api_hunyuan3d_3_6_image_to_model}": 74b64936
   "Hy3D 3.6: Multiview to Model {#api_hunyuan3d_3_6_multiview_to_model}": ee5522e3
   "What to know": eca88870
+  "Hy3D Polygen Mesh 3.0 {#hy3d-polygen-mesh-3-0}": 00f960f1
+  "Hy3D UV 4.0 {#hy3d-uv-4-0}": 4d41e5dd
 ---
 import ReqHint from "/snippets/zh/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/zh/tutorials/update-reminder.mdx";
@@ -94,3 +96,22 @@ Hy3D 3.6 是腾讯的 3D 生成模型，在 ComfyUI 中通过合作节点使用�
 - **带纹理或纯几何**：将 `generate_type` 设为 `Normal` 会返回带纹理的网格。设为 `Geometry` 会返回不带纹理的 GLB，且运行速度更快。
 - **纹理选项**：使用 `Normal` 时，`texture_resolution` 可设置为 2k、4k 或 8k。`pbr` 还会返回金属度、粗糙度和法线贴图。`bake_lighting` 会将明暗烘焙到纹理中；请保持关闭，以便模型在其他 3D 应用中正确重新打光。
 - **面数**：`face_count` 是 1000 到 2,000,000 之间的近似目标值。实际结果可能与设置的数量不同。
+
+## Hy3D Polygen Mesh 3.0 {#hy3d-polygen-mesh-3-0}
+
+**Hy3D Polygen Mesh 3.0** 可按指定的多边形数量重建 3D 模型，获得干净的拓扑。它替代将于 2027-01-04 停止的 Smart Topology。该节点没有工作流模板；请从 `partner/3d/Tencent` 分类添加节点。
+
+- **输入**：GLB、OBJ 或 FBX，最多 2,000,000 个面和 150 MB
+- **输出**：GLB、OBJ 和 FBX。不保留纹理、UV 和绑定
+- **`polygon_type`**：`triangle` 或 `quadrilateral`。只有 OBJ 和 FBX 输出包含四边形；GLB 输出始终为三角形
+- **`face_count`**：100 到 60,000 个三角形的近似目标值。一个四边形计为两个三角形
+- **`keep_size`**（默认开启）：保留输入模型的大小和位置。关闭时会缩放到约 1 个单位并放在地面上。开启时会忽略 FBX 文件的单位，因此厘米单位的模型会放大 100 倍
+
+
+## Hy3D UV 4.0 {#hy3d-uv-4-0}
+
+**Hy3D UV 4.0** 可将 3D 模型展开为新的 UV 布局。它替代将于 2027-01-04 停止的 Model to UV。该节点没有工作流模板；请从 `partner/3d/Tencent` 分类添加节点。
+
+- **输入**：GLB、OBJ 或 FBX，最多 30,000 个三角形、少于 100 个独立部件，且不超过 60 MB
+- **输出**：OBJ、FBX 以及 UV 布局图（图像）。不保留纹理、材质、顶点色和绑定
+- **`auto_smoothing`**（默认关闭）：开启时夹角大于 30 度的边按硬边着色；关闭时整个模型为平滑着色

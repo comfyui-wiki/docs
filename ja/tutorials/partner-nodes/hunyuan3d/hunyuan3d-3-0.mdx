@@ -2,20 +2,20 @@
 title: "Hy3D 3.0: ComfyUI テキスト・画像・マルチビューからの3D生成"
 description: "ComfyUIのHy3D 3.0パートナーノードで3Dモデルを生成: テキスト・画像・マルチビュー入力に対応し、パーツ分解とUV展開も利用可能"
 sidebarTitle: "Hy3D 3.0（レガシー）"
-translationSourceHash: 7eab12e5
+translationSourceHash: 945af00b
 translationFrom: tutorials/partner-nodes/hunyuan3d/hunyuan3d-3-0.mdx
 translationBlockHashes:
-  "_intro": 43a1f84f
+  "_intro": 21c56fdf
   "What Hy3D 3.0 is good at": 031e9e9c
   "Getting started": 89d43bab
-  "Advanced features": 60f22e0a
+  "Advanced features": b67b149e
 ---
 
 import ReqHint from "/snippets/ja/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/ja/tutorials/update-reminder.mdx";
 
 <Warning>
-**提供終了予定**：レガシーな Hy3D 3.0 と 3.1 モデルは 2027-01-04（UTC）に停止します。本ページの `Hy3D: Text to Model` と `Hy3D: Image(s) to Model` ノードは両方のオプションが削除され、`Hy3D: Smart Topology` と `Hy3D: UV Unwrapping` ノードは同じ日に停止します。`Hy3D: 3D Parts Decomposition` は引き続き利用できます。代わりに [Hy3D 3.6](/ja/tutorials/partner-nodes/hy3d/hy3d-3-6) ノードを使用してください。
+**提供終了予定**：レガシーな Hy3D 3.0 と 3.1 モデルは 2027-01-04（UTC）に停止します。本ページの `Hy3D: Text to Model` と `Hy3D: Image(s) to Model` ノードは両方のオプションが削除され、`Hy3D: Smart Topology` と `Hy3D: UV Unwrapping` ノードは同じ日に停止します。`Hy3D: 3D Part` は引き続き利用できます。代わりに [Hy3D 3.6](/ja/tutorials/partner-nodes/hy3d/hy3d-3-6) ノードを使用してください。
 </Warning>
 
 
@@ -108,7 +108,7 @@ ComfyUI は現在、対応する Hy3D API をネイティブ統合しており�
 
 ### Hy3D: 3D パーツの分解 {#api_hunyuan3d_part}
 
-3D モデルをアップロードすると、自動的に構成パーツに分割され、再利用や編集に適した完全分解済みの 3D アセットが生成されます。
+3D モデルをアップロードしてパーツに分割します。このノードはライブラリでは **Hy3D: 3D Part** と呼ばれます。GLB または FBX を受け付け、パーツごとに色分けされたオブジェクトを持つ GLB を返します。元のテクスチャとリグは保持されません。
 
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_hunyuan3d_part-1.webp" alt="Hy3D: 3D パーツの分解ワークフローのプレビュー" />
 
@@ -123,7 +123,7 @@ ComfyUI は現在、対応する Hy3D API をネイティブ統合しており�
 
 ### Hy3D: UV アンラッピング {#api_hunyuan3d_model2uv}
 
-3D モデルをアップロードして UV アンラッピングを実行します。テクスチャリング用に最適化された UV レイアウトを持つ処理済みモデルを生成します。
+3D モデルをアップロードして UV アンラッピングを実行します。テクスチャリング用に最適化された UV レイアウトを持つ処理済みモデルを生成します。このノードは 2027-01-04 に停止します。[Hy3D UV 4.0](/ja/tutorials/partner-nodes/hy3d/hy3d-3-6#hy3d-uv-4-0) ノードに置き換えてください。
 
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_hunyuan3d_model2uv-1.webp" alt="Hy3D: UV アンラッピングワークフローのプレビュー" />
 
@@ -138,7 +138,7 @@ ComfyUI は現在、対応する Hy3D API をネイティブ統合しており�
 
 ### Hy3D: スマートトポロジー {#api_hunyuan3d_smart_topology}
 
-高ポリゴンの 3D モデルファイルをアップロードすると、指定した削減レベルでポリゴン数が削減され、トポロジーが最適化された 3D モデルが生成されます。
+高ポリゴンの 3D モデルファイルをアップロードすると、指定した削減レベルでポリゴン数が削減され、トポロジーが最適化された 3D モデルが生成されます。 Smart Topology は 2027-01-04 に停止します。[Hy3D Polygen Mesh 3.0](/ja/tutorials/partner-nodes/hy3d/hy3d-3-6#hy3d-polygen-mesh-3-0) ノードに置き換えてください。
 
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_hunyuan3d_smart_topology-1.webp" alt="Hy3D: スマートトポロジーワークフローのプレビュー" />
 

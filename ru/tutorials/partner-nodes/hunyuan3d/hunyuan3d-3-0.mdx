@@ -2,20 +2,20 @@
 title: "Hunyuan 3D 3.0 в ComfyUI: текст, изображения и несколько видов в 3D"
 description: "Создавайте 3D-модели в ComfyUI с партнёрским узлом Hunyuan 3D 3.0 из текста, изображений или нескольких видов, с разбиением на части и UV-развёрткой."
 sidebarTitle: "Hunyuan3D 3.0 (устарело)"
-translationSourceHash: 7eab12e5
+translationSourceHash: 945af00b
 translationFrom: tutorials/partner-nodes/hunyuan3d/hunyuan3d-3-0.mdx
 translationBlockHashes:
-  "_intro": 43a1f84f
+  "_intro": 21c56fdf
   "What Hy3D 3.0 is good at": 031e9e9c
   "Getting started": 89d43bab
-  "Advanced features": 60f22e0a
+  "Advanced features": b67b149e
 ---
 
 import ReqHint from "/snippets/ru/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/ru/tutorials/update-reminder.mdx";
 
 <Warning>
-**Скоро снимается с поддержки**: устаревшие модели Hy3D 3.0 и 3.1 прекращают работу 2027-01-04 (UTC). Узлы `Hy3D: Text to Model` и `Hy3D: Image(s) to Model` на этой странице лишаются обоих вариантов, а узлы `Hy3D: Smart Topology` и `Hy3D: UV Unwrapping` прекращают работу в тот же день; `Hy3D: 3D Parts Decomposition` продолжает работать. Вместо них используйте узлы [Hy3D 3.6](/ru/tutorials/partner-nodes/hy3d/hy3d-3-6).
+**Скоро снимается с поддержки**: устаревшие модели Hy3D 3.0 и 3.1 прекращают работу 2027-01-04 (UTC). Узлы `Hy3D: Text to Model` и `Hy3D: Image(s) to Model` на этой странице лишаются обоих вариантов, а узлы `Hy3D: Smart Topology` и `Hy3D: UV Unwrapping` прекращают работу в тот же день; `Hy3D: 3D Part` продолжает работать. Вместо них используйте узлы [Hy3D 3.6](/ru/tutorials/partner-nodes/hy3d/hy3d-3-6).
 </Warning>
 
 
@@ -108,7 +108,7 @@ ComfyUI теперь имеет нативную интеграцию с соо�
 
 ### Hy3D: Декомпозиция 3D-деталей {#api_hunyuan3d_part}
 
-Загрузите 3D-модель, чтобы автоматически разделить её на составные части и получить полностью разобранный 3D-ассет для повторного использования и редактирования.
+Загрузите 3D-модель, чтобы разделить её на части. В библиотеке узел называется **Hy3D: 3D Part**. Он принимает GLB или FBX и возвращает GLB с одним цветным объектом на каждую часть; исходные текстуры и риггинг не сохраняются.
 
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_hunyuan3d_part-1.webp" alt="Превью рабочего процесса Hy3D: 3D Parts Decomposition" />
 
@@ -123,7 +123,7 @@ ComfyUI теперь имеет нативную интеграцию с соо�
 
 ### Hy3D: UV-развёртка {#api_hunyuan3d_model2uv}
 
-Загрузите 3D-модель, чтобы выполнить UV-развёртку. Вы получите обработанную модель с оптимизированной UV-раскладкой для текстурирования.
+Загрузите 3D-модель, чтобы выполнить UV-развёртку. Вы получите обработанную модель с оптимизированной UV-раскладкой для текстурирования. Этот узел прекращает работу 2027-01-04. Вместо него используйте узел [Hy3D UV 4.0](/ru/tutorials/partner-nodes/hy3d/hy3d-3-6#hy3d-uv-4-0).
 
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_hunyuan3d_model2uv-1.webp" alt="Превью рабочего процесса Hy3D: UV Unwrapping" />
 
@@ -138,7 +138,7 @@ ComfyUI теперь имеет нативную интеграцию с соо�
 
 ### Hy3D: Умная топология {#api_hunyuan3d_smart_topology}
 
-Загрузите файл высокополигональной 3D-модели. Вы получите низкополигональную 3D-модель с оптимизированной топологией и заданным уровнем сокращения.
+Загрузите файл высокополигональной 3D-модели. Вы получите низкополигональную 3D-модель с оптимизированной топологией и заданным уровнем сокращения. Smart Topology прекращает работу 2027-01-04. Вместо него используйте узел [Hy3D Polygen Mesh 3.0](/ru/tutorials/partner-nodes/hy3d/hy3d-3-6#hy3d-polygen-mesh-3-0).
 
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_hunyuan3d_smart_topology-1.webp" alt="Превью рабочего процесса Hy3D: Smart Topology" />
 

@@ -2,20 +2,20 @@
 title: "Hy3D 3.0 in ComfyUI: Text, Bild und Multi-View zu 3D"
 description: "3D-Modelle in ComfyUI mit dem Hunyuan 3D 3.0 Partner-Node aus Text, Bildern oder mehreren Ansichten erzeugen, inklusive Teilezerlegung und UV-Unwrapping."
 sidebarTitle: "Hy3D 3.0 (Alt)"
-translationSourceHash: 7eab12e5
+translationSourceHash: 945af00b
 translationFrom: tutorials/partner-nodes/hunyuan3d/hunyuan3d-3-0.mdx
 translationBlockHashes:
-  "_intro": 43a1f84f
+  "_intro": 21c56fdf
   "What Hy3D 3.0 is good at": 031e9e9c
   "Getting started": 89d43bab
-  "Advanced features": 60f22e0a
+  "Advanced features": b67b149e
 ---
 
 import ReqHint from "/snippets/de/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/de/tutorials/update-reminder.mdx";
 
 <Warning>
-**Wird bald eingestellt**: Die älteren Modelle Hy3D 3.0 und 3.1 werden am 2027-01-04 (UTC) abgeschaltet. Die Nodes `Hy3D: Text to Model` und `Hy3D: Image(s) to Model` auf dieser Seite verlieren beide Optionen, und die Nodes `Hy3D: Smart Topology` und `Hy3D: UV Unwrapping` werden am selben Tag abgeschaltet; `Hy3D: 3D Parts Decomposition` bleibt verfügbar. Verwenden Sie stattdessen die [Hy3D 3.6](/de/tutorials/partner-nodes/hy3d/hy3d-3-6)-Nodes.
+**Wird bald eingestellt**: Die älteren Modelle Hy3D 3.0 und 3.1 werden am 2027-01-04 (UTC) abgeschaltet. Die Nodes `Hy3D: Text to Model` und `Hy3D: Image(s) to Model` auf dieser Seite verlieren beide Optionen, und die Nodes `Hy3D: Smart Topology` und `Hy3D: UV Unwrapping` werden am selben Tag abgeschaltet; `Hy3D: 3D Part` bleibt verfügbar. Verwenden Sie stattdessen die [Hy3D 3.6](/de/tutorials/partner-nodes/hy3d/hy3d-3-6)-Nodes.
 </Warning>
 
 
@@ -108,7 +108,7 @@ Nach der [ursprünglichen Integration von Hy3D 3.0](https://blog.comfy.org/p/hun
 
 ### Hy3D: Zerlegung in 3D-Teile {#api_hunyuan3d_part}
 
-Laden Sie ein 3D-Modell hoch, um es automatisch in seine Bestandteile zu segmentieren und ein vollständig zerlegtes 3D-Asset zur Wiederverwendung und Bearbeitung zu erzeugen.
+Laden Sie ein 3D-Modell hoch, um es in seine Teile zu zerlegen. Der Node heißt in der Bibliothek **Hy3D: 3D Part**. Er akzeptiert GLB oder FBX und liefert ein GLB mit einem farbigen Objekt pro Teil; ursprüngliche Texturen und Rigging bleiben nicht erhalten.
 
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_hunyuan3d_part-1.webp" alt="Vorschau des Workflows Hy3D: 3D Parts Decomposition" />
 
@@ -123,7 +123,7 @@ Laden Sie ein 3D-Modell hoch, um es automatisch in seine Bestandteile zu segment
 
 ### Hy3D: UV-Entfaltung {#api_hunyuan3d_model2uv}
 
-Laden Sie ein 3D-Modell hoch, um ein UV-Unwrapping durchzuführen. Erzeugen Sie ein verarbeitetes Modell mit optimiertem UV-Layout für die Texturierung.
+Laden Sie ein 3D-Modell hoch, um ein UV-Unwrapping durchzuführen. Erzeugen Sie ein verarbeitetes Modell mit optimiertem UV-Layout für die Texturierung. Dieser Node wird am 2027-01-04 abgeschaltet. Verwenden Sie stattdessen den Node [Hy3D UV 4.0](/de/tutorials/partner-nodes/hy3d/hy3d-3-6#hy3d-uv-4-0).
 
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_hunyuan3d_model2uv-1.webp" alt="Vorschau des Workflows Hy3D: UV Unwrapping" />
 
@@ -138,7 +138,7 @@ Laden Sie ein 3D-Modell hoch, um ein UV-Unwrapping durchzuführen. Erzeugen Sie 
 
 ### Hy3D: Intelligente Topologie {#api_hunyuan3d_smart_topology}
 
-Laden Sie eine 3D-Modell-Datei mit hoher Polygonzahl hoch. Erzeugen Sie ein 3D-Modell mit geringerer Polygonzahl und optimierter Topologie sowie einem festgelegten Reduktionsgrad.
+Laden Sie eine 3D-Modell-Datei mit hoher Polygonzahl hoch. Erzeugen Sie ein 3D-Modell mit geringerer Polygonzahl und optimierter Topologie sowie einem festgelegten Reduktionsgrad. Smart Topology wird am 2027-01-04 abgeschaltet. Verwenden Sie stattdessen den Node [Hy3D Polygen Mesh 3.0](/de/tutorials/partner-nodes/hy3d/hy3d-3-6#hy3d-polygen-mesh-3-0).
 
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_hunyuan3d_smart_topology-1.webp" alt="Vorschau des Workflows Hy3D: Smart Topology" />
 

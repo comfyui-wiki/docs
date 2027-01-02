@@ -2,7 +2,7 @@
 title: "Hy3D 3.6: ComfyUI에서 텍스트, 이미지, 다시점으로 3D 생성"
 description: "ComfyUI의 Tencent Hy3D 3.6 파트너 노드를 사용해 텍스트, 이미지 한 장 또는 최대 네 개의 뷰에서 PBR 맵과 8K 텍스처를 갖춘 텍스처 3D 모델을 생성합니다."
 sidebarTitle: "Hy3D 3.6"
-translationSourceHash: 846579db
+translationSourceHash: 92e664a6
 translationFrom: tutorials/partner-nodes/hy3d/hy3d-3-6.mdx
 translationBlockHashes:
   "_intro": 7687c20b
@@ -10,6 +10,8 @@ translationBlockHashes:
   "Hy3D 3.6: Image to Model {#api_hunyuan3d_3_6_image_to_model}": 74b64936
   "Hy3D 3.6: Multiview to Model {#api_hunyuan3d_3_6_multiview_to_model}": ee5522e3
   "What to know": eca88870
+  "Hy3D Polygen Mesh 3.0 {#hy3d-polygen-mesh-3-0}": 00f960f1
+  "Hy3D UV 4.0 {#hy3d-uv-4-0}": 4d41e5dd
 ---
 import ReqHint from "/snippets/ko/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/ko/tutorials/update-reminder.mdx";
@@ -94,3 +96,22 @@ Hy3D 3.6은 Tencent의 3D 생성 모델로, ComfyUI에서 파트너 노드를 �
 - **텍스처 또는 무텍스처**: `generate_type`을 `Normal`로 설정하면 텍스처가 있는 메시를 반환합니다. `Geometry`는 텍스처가 없는 GLB를 반환하며 더 빠르게 실행됩니다.
 - **텍스처 옵션**: `Normal`인 경우 `texture_resolution`은 2k, 4k 또는 8k로 설정합니다. `pbr`은 메탈, 러프니스, 노멀 맵도 반환합니다. `bake_lighting`은 셰이딩을 텍스처에 구워 넣습니다. 다른 3D 앱에서 모델에 조명을 올바르게 다시 적용하려면 이 옵션을 꺼 두세요.
 - **면 수**: `face_count`는 1000에서 2,000,000 사이의 대략적인 목표값입니다. 결과는 설정한 수와 다를 수 있습니다.
+
+## Hy3D Polygen Mesh 3.0 {#hy3d-polygen-mesh-3-0}
+
+**Hy3D Polygen Mesh 3.0**은 지정한 폴리곤 수로 깔끔한 토폴로지의 3D 모델을 다시 만듭니다. 2027-01-04에 중단되는 Smart Topology를 대체합니다. 워크플로 템플릿은 없으며 `partner/3d/Tencent` 카테고리에서 노드를 추가하세요.
+
+- **입력**: GLB, OBJ 또는 FBX, 최대 2,000,000면 및 150 MB
+- **출력**: GLB, OBJ 및 FBX. 텍스처, UV 및 리깅은 유지되지 않습니다
+- **`polygon_type`**: `triangle` 또는 `quadrilateral`. 쿼드를 포함하는 출력은 OBJ와 FBX뿐이며 GLB 출력은 항상 삼각형입니다
+- **`face_count`**: 100에서 60,000 삼각형 사이의 대략적인 목표값입니다. 쿼드는 2개의 삼각형으로 계산합니다
+- **`keep_size`**(기본값 켜짐): 입력 모델의 크기와 위치를 유지합니다. 끄면 약 1 단위로 크기가 조정되어 바닥에 놓입니다. 켜면 FBX 파일의 단위를 무시하므로 센티미터 단위 모델은 100배 커집니다
+
+
+## Hy3D UV 4.0 {#hy3d-uv-4-0}
+
+**Hy3D UV 4.0**은 3D 모델을 새 UV 레이아웃으로 언랩합니다. 2027-01-04에 중단되는 Model to UV를 대체합니다. 워크플로 템플릿은 없으며 `partner/3d/Tencent` 카테고리에서 노드를 추가하세요.
+
+- **입력**: GLB, OBJ 또는 FBX, 최대 30,000 삼각형, 100개 미만의 개별 파트, 60 MB
+- **출력**: OBJ, FBX 및 이미지 형태의 UV 레이아웃. 텍스처, 머티리얼, 버텍스 색상, 리깅은 유지되지 않습니다
+- **`auto_smoothing`**(기본값 꺼짐): 켜면 30도보다 날카로운 모서리를 하드 셰이딩합니다. 끄면 전체 모델을 부드럽게 셰이딩합니다

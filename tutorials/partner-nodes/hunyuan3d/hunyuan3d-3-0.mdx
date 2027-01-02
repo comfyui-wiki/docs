@@ -7,7 +7,7 @@ import ReqHint from "/snippets/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/tutorials/update-reminder.mdx";
 
 <Warning>
-**Retiring soon**: the legacy Hy3D 3.0 and 3.1 models stop on 2027-01-04 (UTC). On this page, `Hy3D: Text to Model` and `Hy3D: Image(s) to Model` lose both options, and `Hy3D: Smart Topology` and `Hy3D: UV Unwrapping` stop the same day; `Hy3D: 3D Parts Decomposition` stays available. Use the [Hy3D 3.6](/tutorials/partner-nodes/hy3d/hy3d-3-6) nodes instead.
+**Retiring soon**: the legacy Hy3D 3.0 and 3.1 models stop on 2027-01-04 (UTC). On this page, `Hy3D: Text to Model` and `Hy3D: Image(s) to Model` lose both options, and `Hy3D: Smart Topology` and `Hy3D: UV Unwrapping` stop the same day; `Hy3D: 3D Part` stays available. Use the [Hy3D 3.6](/tutorials/partner-nodes/hy3d/hy3d-3-6) nodes instead.
 </Warning>
 
 
@@ -100,7 +100,7 @@ Following the [initial Hy3D 3.0 integration](https://blog.comfy.org/p/hunyuan-3d
 
 ### Hy3D: 3D Parts Decomposition {#api_hunyuan3d_part}
 
-Upload a 3D model to automatically segment it into its constituent parts, generating a fully decomposed 3D asset for reuse and editing.
+Upload a 3D model to split it into its parts. The node is called **Hy3D: 3D Part** in the library; it accepts GLB or FBX and returns a GLB with one colored object per part. Original textures and rigging are not kept.
 
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_hunyuan3d_part-1.webp" alt="Hy3D: 3D Parts Decomposition workflow preview" />
 
@@ -115,7 +115,7 @@ Upload a 3D model to automatically segment it into its constituent parts, genera
 
 ### Hy3D: UV Unwrapping {#api_hunyuan3d_model2uv}
 
-Upload a 3D model to perform UV unwrapping. Generate a processed model with optimized UV layout for texturing.
+Upload a 3D model to perform UV unwrapping. Generate a processed model with optimized UV layout for texturing. This node stops on 2027-01-04. Use the [Hy3D UV 4.0](/tutorials/partner-nodes/hy3d/hy3d-3-6#hy3d-uv-4-0) node instead.
 
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_hunyuan3d_model2uv-1.webp" alt="Hy3D: UV Unwrapping workflow preview" />
 
@@ -130,7 +130,7 @@ Upload a 3D model to perform UV unwrapping. Generate a processed model with opti
 
 ### Hy3D: Smart Topology {#api_hunyuan3d_smart_topology}
 
-Upload a high-poly 3D model file. Generate a lower-polygon, topologically optimized 3D model with a specified reduction level.
+Upload a high-poly 3D model file. Generate a lower-polygon, topologically optimized 3D model with a specified reduction level. Smart Topology stops on 2027-01-04. Use the [Hy3D Polygen Mesh 3.0](/tutorials/partner-nodes/hy3d/hy3d-3-6#hy3d-polygen-mesh-3-0) node instead.
 
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_hunyuan3d_smart_topology-1.webp" alt="Hy3D: Smart Topology workflow preview" />
 
