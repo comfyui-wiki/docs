@@ -2,14 +2,14 @@
 title: "Музыка Pika и Pika SFX в ComfyUI: песни и звуковые эффекты с ИИ"
 description: "Создайте песню по промпту стиля и тексту, кавер трека или звуковые эффекты длительностью 1–20 секунд с помощью Музыки Pika и Pika SFX."
 sidebarTitle: "Музыка Pika и Pika SFX"
-translationSourceHash: ebd0cf37
+translationSourceHash: 202b4143
 translationFrom: tutorials/partner-nodes/pika/pika-audio.mdx
 translationBlockHashes:
-  "_intro": dc3cd241
+  "_intro": 0a631695
   "Get started": fd80ca7d
-  "Pika Music: text to music {#api_pika_music}": b6238bbc
+  "Pika Music: text to music {#api_pika_music}": a775dfeb
   "Pika Music: cover a song {#api_pika_music_cover}": 0793be8c
-  "Pika SFX: text to sound effects {#api_pika_sfx}": d4966763
+  "Pika SFX: text to sound effects {#api_pika_sfx}": 733714f9
   "Writing a music prompt": a24287f2
   "Lyrics and section tags": af8f7f9e
   "Writing a sound effect prompt": 20f01804
@@ -24,7 +24,7 @@ import UpdateReminder from "/snippets/ru/tutorials/update-reminder.mdx";
 
 Аудиоузлы Pika превращают текстовое описание в готовое аудио без локального GPU. **Pika Music** создаёт песню по промпту стиля и необязательному тексту, длиной от 10 до 360 секунд на ваш выбор, а также может сделать кавер загруженного трека в длине самого трека. **Pika SFX** возвращает один звуковой эффект длительностью от 1 до 20 секунд: для фоли, звуков интерфейса, райзеров и ударов в трейлерах.
 
-Ни один из узлов не скачивает веса. Оба возвращают один выход `AUDIO`, работают на вашем аккаунте Comfy и тарифицируются в кредитах по секундам сгенерированного аудио.
+Чтобы написать саундтрек для уже имеющегося видео, см. [Pika Soundtrack](/ru/tutorials/partner-nodes/pika/pika-soundtrack). Ни один из узлов не скачивает веса. Оба возвращают один выход `AUDIO`, работают на вашем аккаунте Comfy и тарифицируются в кредитах по секундам сгенерированного аудио.
 
 **Для чего нужны эти узлы**
 
@@ -49,6 +49,9 @@ import UpdateReminder from "/snippets/ru/tutorials/update-reminder.mdx";
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pika_music-1.webp" alt="Предпросмотр рабочего процесса «Музыка Pika: текст в музыку»" />
 
 <CardGroup cols={2}>
+  <Card title="Запустить в Comfy Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_pika_music&utm_source=comfy_docs&utm_medium=product&utm_campaign=pika-audio">
+    Открыть в Comfy Cloud
+  </Card>
   <Card title="Скачать рабочий процесс" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_pika_music.json">
     Скачайте JSON или найдите «Pika Music» в Библиотеке шаблонов
   </Card>
@@ -75,6 +78,9 @@ import UpdateReminder from "/snippets/ru/tutorials/update-reminder.mdx";
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pika_sfx-1.webp" alt="Предпросмотр рабочего процесса Pika SFX для создания звукового эффекта из текста" />
 
 <CardGroup cols={2}>
+  <Card title="Запустить в Comfy Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_pika_sfx&utm_source=comfy_docs&utm_medium=product&utm_campaign=pika-audio">
+    Открыть в Comfy Cloud
+  </Card>
   <Card title="Скачать рабочий процесс" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_pika_sfx.json">
     Скачать JSON или найти «Pika SFX» в Библиотеке шаблонов
   </Card>
