@@ -2,12 +2,12 @@
 title: "配合 Comfy Router 使用 HappyHorse 1.1 T2V"
 description: "通过 Comfy Router 以 HTTP 调用 wan/happyhorse-1.1-t2v 的 Python、TypeScript 和 cURL 代码片段，以及请求字段和结果形状"
 sidebarTitle: "HappyHorse 1.1 T2V"
-translationSourceHash: 9a806252
+translationSourceHash: 09281c58
 translationFrom: development/comfy-router/models/wan/happyhorse-1-1-t2v/code.mdx
 translationBlockHashes:
   "_intro": f001b07c
   "Quick start": 125cfd7d
-  "Schema": c4fcfe33
+  "Schema": 9e23f6b0
   "Examples": 12f77722
 ---
 
@@ -242,11 +242,11 @@ curl https://api.comfy.org/v2/models/wan/happyhorse-1.1-t2v/requests/$REQUEST_ID
 </ParamField>
 
 <ParamField body="model" type="string">
-  要调用的模型 ID。此组件不对其加以约束：Comfy Router 会从 `POST /v2/models/wan/{model}` 的 `{model}` 路径段中填充它，因此 Router 调用方会省略该字段。直接对 `POST /proxy/wan/api/v1/services/aigc/video-generation/video-synthesis` 发起 v1 调用时，则必须提供该字段；可接受的拼写枚举定义在该操作自身的组件 `WanVideoGenerationRequest` 上。
+  要调用的模型的 ID。此组件上不对此作约束：Comfy Router 会从 `POST /v2/models/wan/{model}` 的 `{model}` 路径段中填充它，因此 Router 调用方会省略它。
 </ParamField>
 
 <ParamField body="parameters" type="object">
-  视频处理参数。happywan 和 happywan-prime 则改用 Comfy Router 上的 `HappyWanGenerationRequestParameters`。在这条代理路由上，它们还可以发送 reference_task_type、return_last_frame、output_format 和 ratio 21:9，本代理会将这些内容原样转发。
+  happyhorse-1.1-t2v 和 happyhorse-1.1-r2v 的视频生成参数：在 `WanVideoGenerationRequestParameters` 的参数基础上，增加这两个模型支持的另外四种宽高比。
 </ParamField>
 
 <ParamField body="parameters.audio" type="boolean" default="true">
@@ -287,12 +287,9 @@ curl https://api.comfy.org/v2/models/wan/happyhorse-1.1-t2v/requests/$REQUEST_ID
 </ParamField>
 
 <ParamField body="parameters.ratio" type="string">
-  已生成视频的宽高比。仅适用于 wan2.7 和 wan3.0 模型。
-对于 wan2.7 模型，如果未提供，则根据分辨率档位使用默认值。
-对于 wan3.0-video，adaptive（默认值）会根据输入媒体的比例和意图自动推荐
-合适的宽高比。
+  生成视频的宽高比。提供商的默认值为 16:9，并且其文档为这两个模型列出了此处除 adaptive 之外的所有值。
 
-  可能的值： `adaptive`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`
+  可能的值： `adaptive`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `21:9`, `9:21`, `5:4`, `4:5`
 </ParamField>
 
 <ParamField body="parameters.resolution" type="string">
