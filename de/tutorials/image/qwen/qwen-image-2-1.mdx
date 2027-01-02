@@ -2,7 +2,7 @@
 title: "Qwen-Image-2.1 in ComfyUI: Text zu Bild, Bearbeitung und 2K-Ausgabe"
 description: "Ein Qwen-Image-2.1 Checkpoint deckt Text zu Bild und Instruktionsbearbeitung in ComfyUI ab, mit nativer 2K-Ausgabe, Alphakanälen und bis zu 16 Referenzbildern."
 sidebarTitle: "Qwen-Image-2.1"
-translationSourceHash: 00beffa8
+translationSourceHash: d44ed701
 translationFrom: tutorials/image/qwen/qwen-image-2-1.mdx
 translationBlockHashes:
   "_intro": 1aac4055
@@ -12,6 +12,7 @@ translationBlockHashes:
   "VAE decoding artifacts": 8c94f042
   "Faster sampling with the Turbo LoRA": 7c22e331
   "Faster sampling with the Lightning LoRA": fa73c3a1
+  "Faster sampling with the DMD2 LoRAs": 3d024304
   "Alpha channel output": d52c962c
 ---
 
@@ -293,6 +294,22 @@ Die Basis-Workflows führen das Sampling mit 25 Schritten durch. [Qwen-Image-2.1
 Die LoRA läuft mit `cfg` 1 und einem Vier-Schritt-Zeitplan. Ihre Karte führt ein Raster mit `1.0, 0.75, 0.5, 0.25` auf. Dies ist das Raster vor der exponentiellen Zeitverschiebung, mit der der Zeitplan aufgebaut wird, nicht die Werte, mit denen der Sampler arbeitet. Die Sampling-Einstellungen von ComfyUI für Qwen-Image-2.1 enthalten dieselbe Verschiebung, abgestimmt auf 1024x1024, sodass `steps` 4 zusammen mit `euler` und `simple` aus der Vorlage den destillierten Zeitplan dort reproduziert: etwa `1.0, 0.857, 0.667, 0.4`. Setzen Sie `steps` am Subgraph-Node Qwen Image 2.1 auf 4 und belassen Sie den Scheduler so, wie er ausgeliefert wird.
 
 Ein Node `ManualSigmas` ist als experimentell gekennzeichnet und reicht seine Werte unverändert weiter, sodass ein manuell erstellter Zeitplan von den verschobenen Werten ausgehen muss. ComfyUI stimmt seine Verschiebung auf 1024x1024 ab, daher wird die Übereinstimmung bei anderen Ausgabegrößen schwächer.
+
+## Schnelleres Sampling mit den DMD2-LoRAs
+
+[linoyts/Qwen-Image-2.1-DMD2-2steps](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-2steps) ist eine inoffizielle 2-Schritt-DMD2-Destillations-LoRA für den Basis-Checkpoint, und [linoyts/Qwen-Image-2.1-DMD2-1step](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-1step) ist eine 1-Schritt-Vorschau mit zwei Adaptern. Beide Repositories stehen unter der nicht kommerziellen Qwen Research License.
+
+| Adapter | Datei | Zeitplan |
+| --- | --- | --- |
+| 2 Schritte, V1.5 | [pytorch_lora_weights_v1_5.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-2steps/blob/main/pytorch_lora_weights_v1_5.safetensors) | 2 Schritte, sigmas `1.0, 0.5, 0` |
+| 2 Schritte, erste Version | [pytorch_lora_weights.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-2steps/blob/main/pytorch_lora_weights.safetensors) | 2 Schritte, sigmas `1.0, 0.5, 0` |
+| 1-Schritt-Vorschau | [qwen21_1step_dual_critic.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-1step/blob/main/qwen21_1step_dual_critic.safetensors), [qwen21_1step_dual_critic_warmstart.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-1step/blob/main/qwen21_1step_dual_critic_warmstart.safetensors) | 1 Schritt, sigmas `1.0, 0` |
+
+Laden Sie die Datei nach `ComfyUI/models/loras/` herunter und laden Sie sie mit einem `LoraLoaderModelOnly`-Node auf der Modell-Leitung, die den Sampler speist.
+
+Beide Adapter laufen mit `cfg` 1 und dem `euler`-Sampler. Die Karten trainieren mit festen sigmas ohne Auflösungsverschiebung, daher reproduziert der `simple`-Scheduler der Basis-Templates ihren Zeitplan nicht. Nutzen Sie den benutzerdefinierten Sampling-Pfad der Turbo-Templates: `ManualSigmas` mit `1.0, 0.5, 0` für 2 Schritte oder `1.0, 0` für 1 Schritt, `KSamplerSelect` auf `euler` und `CFGGuider` auf `cfg` 1 setzen.
+
+V1.5 ist die neuere 2-Schritt-Version mit besserer Prompt-Treue und Bearbeitungstreue als die erste Version. Der 2-Schritt-Adapter eignet sich für kleine Bearbeitungen; für realistische Bilder und größere Bearbeitungen bleiben Sie beim 25-Schritt-Basismodell. Die 1-Schritt-Vorschau ist experimentell; nutzen Sie sie nur für einfache Prompts.
 
 ## Ausgabe des Alpha-Kanals
 

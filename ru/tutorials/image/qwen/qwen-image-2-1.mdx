@@ -2,7 +2,7 @@
 title: "Qwen-Image-2.1 в ComfyUI: текст в изображение, редактирование и вывод в 2K"
 description: "Чекпойнт Qwen-Image-2.1 в ComfyUI: текст в изображение, редактирование по инструкции, нативный вывод в 2K, альфа-канал и до 16 исходных изображений."
 sidebarTitle: "Qwen-Image-2.1"
-translationSourceHash: 00beffa8
+translationSourceHash: d44ed701
 translationFrom: tutorials/image/qwen/qwen-image-2-1.mdx
 translationBlockHashes:
   "_intro": 1aac4055
@@ -12,6 +12,7 @@ translationBlockHashes:
   "VAE decoding artifacts": 8c94f042
   "Faster sampling with the Turbo LoRA": 7c22e331
   "Faster sampling with the Lightning LoRA": fa73c3a1
+  "Faster sampling with the DMD2 LoRAs": 3d024304
   "Alpha channel output": d52c962c
 ---
 
@@ -293,6 +294,22 @@ Turbo LoRA для базового чекпойнта выполняет выб�
 LoRA работает при `cfg` 1 с расписанием из четырёх шагов. В её карточке приведена сетка `1.0, 0.75, 0.5, 0.25`. Это сетка до экспоненциального сдвига времени, с которым строится расписание, а не значения, на которых работает сэмплер. Настройки выборки Qwen-Image-2.1 в ComfyUI используют тот же сдвиг, подобранный для 1024x1024, поэтому `steps` 4 с `euler` и `simple` из шаблона воспроизводят дистиллированное расписание в этом случае: примерно `1.0, 0.857, 0.667, 0.4`. Установите `steps` равным 4 на узле подграфа Qwen Image 2.1 и оставьте планировщик в том виде, в каком он поставляется.
 
 Узел `ManualSigmas` помечен как экспериментальный и передаёт свои числа без изменений, поэтому написанное вручную расписание должно начинаться со сдвинутых значений. ComfyUI подбирает свой сдвиг для 1024x1024, поэтому при других размерах вывода соответствие становится менее точным.
+
+## Ускоренная выборка с LoRA DMD2
+
+[linoyts/Qwen-Image-2.1-DMD2-2steps](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-2steps) это неофициальная дистиллированная LoRA DMD2 на 2 шага для базового чекпойнта, а [linoyts/Qwen-Image-2.1-DMD2-1step](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-1step) это одношаговая предварительная версия с двумя адаптерами. Оба репозитория распространяются под некоммерческой лицензией Qwen Research License.
+
+| Адаптер | Файл | Расписание |
+| --- | --- | --- |
+| 2 шага, V1.5 | [pytorch_lora_weights_v1_5.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-2steps/blob/main/pytorch_lora_weights_v1_5.safetensors) | 2 шага, sigmas `1.0, 0.5, 0` |
+| 2 шага, первая версия | [pytorch_lora_weights.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-2steps/blob/main/pytorch_lora_weights.safetensors) | 2 шага, sigmas `1.0, 0.5, 0` |
+| Одношаговая предварительная версия | [qwen21_1step_dual_critic.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-1step/blob/main/qwen21_1step_dual_critic.safetensors), [qwen21_1step_dual_critic_warmstart.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-1step/blob/main/qwen21_1step_dual_critic_warmstart.safetensors) | 1 шаг, sigmas `1.0, 0` |
+
+Скачайте файл в `ComfyUI/models/loras/` и загрузите его с помощью узла `LoraLoaderModelOnly` на линии модели, которая идёт к сэмплеру.
+
+Оба адаптера работают при `cfg` 1 и сэмплере `euler`. В карточках обучение идёт на фиксированных sigmas без сдвига по разрешению, поэтому планировщик `simple` базового шаблона не воспроизводит их расписание. Используйте пользовательскую схему выборки из шаблонов Turbo: `ManualSigmas` со значением `1.0, 0.5, 0` для 2 шагов или `1.0, 0` для 1 шага, `KSamplerSelect` на `euler` и `CFGGuider` на `cfg` 1.
+
+V1.5 это более новая версия на 2 шага с лучшим следованием промпту и точностью редактирования, чем у первой версии. Адаптер на 2 шага подходит для небольших правок; для реалистичных изображений и крупных правок используйте базовую модель на 25 шагов. Одношаговая предварительная версия экспериментальная, используйте её только для простых промптов.
 
 ## Вывод альфа-канала
 

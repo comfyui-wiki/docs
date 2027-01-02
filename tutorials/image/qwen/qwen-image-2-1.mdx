@@ -283,6 +283,22 @@ The LoRA runs at `cfg` 1 with a four-step schedule. Its card lists a `1.0, 0.75,
 
 A `ManualSigmas` node is marked experimental and passes its numbers through unchanged, so a hand-written schedule has to start from the shifted values. ComfyUI fits its shift at 1024x1024, so the match loosens at other output sizes.
 
+## Faster sampling with the DMD2 LoRAs
+
+[linoyts/Qwen-Image-2.1-DMD2-2steps](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-2steps) is an unofficial 2-step DMD2 distillation LoRA for the base checkpoint, and [linoyts/Qwen-Image-2.1-DMD2-1step](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-1step) is a 1-step preview with two adapters. Both repositories are released under the non-commercial Qwen Research License.
+
+| Adapter | File | Schedule |
+| --- | --- | --- |
+| 2-step, V1.5 | [pytorch_lora_weights_v1_5.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-2steps/blob/main/pytorch_lora_weights_v1_5.safetensors) | 2 steps, sigmas `1.0, 0.5, 0` |
+| 2-step, initial release | [pytorch_lora_weights.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-2steps/blob/main/pytorch_lora_weights.safetensors) | 2 steps, sigmas `1.0, 0.5, 0` |
+| 1-step preview | [qwen21_1step_dual_critic.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-1step/blob/main/qwen21_1step_dual_critic.safetensors), [qwen21_1step_dual_critic_warmstart.safetensors](https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-1step/blob/main/qwen21_1step_dual_critic_warmstart.safetensors) | 1 step, sigmas `1.0, 0` |
+
+Download the file into `ComfyUI/models/loras/` and load it with a `LoraLoaderModelOnly` node on the model line that feeds the sampler.
+
+Both adapters run at `cfg` 1 with the `euler` sampler. The cards train on fixed sigmas with no resolution shift, so the base template's `simple` scheduler does not reproduce their schedule. Use the custom sampling path from the Turbo templates: `ManualSigmas` set to `1.0, 0.5, 0` for 2 steps or `1.0, 0` for 1 step, `KSamplerSelect` at `euler`, and `CFGGuider` set to `cfg` 1.
+
+The V1.5 file is the newer 2-step release, with improved prompt adherence and edit fidelity over the first release. The 2-step adapter holds up for small edits; for realistic images and larger edits, stay on the 25-step base model. The 1-step preview is an experiment, so keep it to simple prompts.
+
 ## Alpha channel output
 
 The Qwen-Image-2.1 VAE decodes four channels, so a decoded image carries alpha as well as RGB. The background removal workflow depends on this: the transparent background is generated into the alpha channel rather than cut out afterwards.

@@ -2,11 +2,11 @@
 title: "ACE Music V1 Flash in ComfyUI: Text zu Musik"
 description: "Erzeugen Sie mit ACE Music V1 Flash komplette Songs bis zu 10 Minuten in ComfyUI, aus Beschreibung und optionalem Songtext, in 48 kHz Stereo und 30 Sprachen."
 sidebarTitle: "ACE Music V1 Flash"
-translationSourceHash: f5830baa
+translationSourceHash: 6650ef93
 translationFrom: tutorials/audio/ace-music/ace-music-v1-flash.mdx
 translationBlockHashes:
   "_intro": 09959f53
-  "ACE Music V1 Flash workflow": 0c8392e1
+  "ACE Music V1 Flash workflow": 987eefcc
   "ACE Music V1 Flash + YuE2: Text to Music {#audio_ace_music_flash_yue2}": f2d2dea8
   "ACE Music V1 Flash + YuE2: Music Cover {#audio_ace_music_flash_cover}": 9316c62b
   "Model downloads": c88bfdf0
@@ -48,6 +48,8 @@ Füllen Sie vier Eingänge aus:
 Caption und Lyrics sind zusammen auf 4096 Zeichen begrenzt.
 
 Der Node **ACE Music Flash Generate ABC** schreibt die Partitur und einen YAML-Plan (bpm, key, metre, language) und übergibt beides an **ACE Music Flash Generate Music**. Um ohne Partitur zu laufen, trennen Sie die Verbindungen `abc` und `plan` zu Generate Music und setzen dessen `plan_mode` auf `generate`; dann entscheidet `generate missing ABC`, ob er eine eigene Partitur schreibt (`true`) oder ohne läuft (`false`, am schnellsten). Lassen Sie `plan_mode` auf `use supplied plan`, solange die Plan-Verbindung besteht. Umgehen Sie den ABC-Node nicht mit `Ctrl+B`: Beim Umgehen wird sein Caption-Eingang auf beide Textausgänge weitergeleitet, sodass Generate Music das Caption nicht als Plan lesen kann und fehlschlägt.
+
+Die Nodes **ACE Music Flash Generate ABC** und **ACE Music Flash Generate Music** haben jeweils eine erweiterte Option `loop_depth` (Standard **2**, Bereich 1–20), die festlegt, wie oft jedes Token die mittleren 8 Schichten des Modells durchläuft. Erhöhen Sie den Wert auf **4–6**, wenn Sie komplexere und abwechslungsreichere Musik möchten. Die Ausgabe konvergiert schnell; höhere Werte verlängern daher vor allem die Generierungszeit.
 
 Dieser Graph unterstützt weder Referenz-Audio noch Voice Clone, Gesang im Timbre eines Referenztracks, Section Repaint, Prefix Retake, Streaming, Stems oder Transkription.
 

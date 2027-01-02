@@ -2,11 +2,11 @@
 title: "ACE Music V1 Flash en ComfyUI: texto a música"
 description: "Genera canciones de hasta 10 minutos en ComfyUI con ACE Music V1 Flash, desde un caption y letras opcionales, en estéreo a 48 kHz y 30 idiomas."
 sidebarTitle: "ACE Music V1 Flash"
-translationSourceHash: f5830baa
+translationSourceHash: 6650ef93
 translationFrom: tutorials/audio/ace-music/ace-music-v1-flash.mdx
 translationBlockHashes:
   "_intro": 09959f53
-  "ACE Music V1 Flash workflow": 0c8392e1
+  "ACE Music V1 Flash workflow": 987eefcc
   "ACE Music V1 Flash + YuE2: Text to Music {#audio_ace_music_flash_yue2}": f2d2dea8
   "ACE Music V1 Flash + YuE2: Music Cover {#audio_ace_music_flash_cover}": 9316c62b
   "Model downloads": c88bfdf0
@@ -48,6 +48,8 @@ Completa cuatro entradas:
 El caption y la letra juntos están limitados a 4096 caracteres.
 
 El nodo **ACE Music Flash Generate ABC** escribe la partitura y un plan YAML (bpm, tonalidad, compás, idioma) y pasa ambos a **ACE Music Flash Generate Music**. Para ejecutar sin la partitura, desconecta los enlaces `abc` y `plan` de Generate Music y pon su `plan_mode` en `generate`; entonces `generate missing ABC` decide si escribe su propia partitura (`true`) o se ejecuta sin ninguna (`false`, la opción más rápida). Mantén `plan_mode` en `use supplied plan` mientras el enlace del plan esté conectado. No omitas el nodo ABC con `Ctrl+B`: la omisión reenvía su entrada caption a las dos salidas de texto, así que Generate Music falla al leer el caption como plan.
+
+Los nodos **ACE Music Flash Generate ABC** y **ACE Music Flash Generate Music** tienen cada uno una opción avanzada `loop_depth` (valor predeterminado **2**, rango 1–20) que fija cuántas veces pasa cada token por las 8 capas centrales del modelo. Súbelo a **4–6** si quieres música más compleja y variada. La salida converge rápido, así que subir más allá de eso sobre todo añade tiempo de generación.
 
 Este gráfico no admite audio de referencia ni clonación de voz, cantar con el timbre de una pista de referencia, repintado de secciones, retoma de prefijo, streaming, stems ni transcripción.
 

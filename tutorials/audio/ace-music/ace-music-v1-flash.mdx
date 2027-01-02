@@ -40,6 +40,8 @@ Caption and lyrics together are capped at 4096 characters.
 
 The **ACE Music Flash Generate ABC** node writes the score and a YAML plan (bpm, key, metre, language) and passes both to **ACE Music Flash Generate Music**. To run without the score, disconnect the `abc` and `plan` links into Generate Music and set its `plan_mode` to `generate`; `generate missing ABC` then decides whether it writes its own score (`true`) or runs without one (`false`, fastest). Keep `plan_mode` on `use supplied plan` while the plan link is connected. Do not bypass the ABC node with `Ctrl+B`: bypass forwards its caption input into both text outputs, so Generate Music fails to read the caption as a plan.
 
+**ACE Music Flash Generate ABC** and **ACE Music Flash Generate Music** each have an advanced `loop_depth` option (default **2**, range 1–20) that sets how many times each token passes through the model's middle 8 layers. Raise it to **4–6** for more complex, varied music. The output converges quickly, so extra passes past that mostly add generation time.
+
 This graph does not support reference audio or voice clone, singing in the timbre of a reference track, section repaint, prefix retake, streaming, stems, or transcription.
 
 ## ACE Music V1 Flash + YuE2: Text to Music {#audio_ace_music_flash_yue2}

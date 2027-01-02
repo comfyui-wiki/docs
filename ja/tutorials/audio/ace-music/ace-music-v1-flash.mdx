@@ -2,11 +2,11 @@
 title: "ACE Music V1 Flash: ComfyUI テキストから音楽を生成"
 description: "ACE Music V1 Flash を使えば、キャプションと任意の歌詞から、最大 10 分の完成された楽曲を 48 kHz ステレオ、30 言語で ComfyUI 内で生成できます。"
 sidebarTitle: "ACE Music V1 Flash"
-translationSourceHash: f5830baa
+translationSourceHash: 6650ef93
 translationFrom: tutorials/audio/ace-music/ace-music-v1-flash.mdx
 translationBlockHashes:
   "_intro": 09959f53
-  "ACE Music V1 Flash workflow": 0c8392e1
+  "ACE Music V1 Flash workflow": 987eefcc
   "ACE Music V1 Flash + YuE2: Text to Music {#audio_ace_music_flash_yue2}": f2d2dea8
   "ACE Music V1 Flash + YuE2: Music Cover {#audio_ace_music_flash_cover}": 9316c62b
   "Model downloads": c88bfdf0
@@ -48,6 +48,8 @@ ACE Music V1 Flashは、ローカル推論向けのACEのオープンウェイ�
 キャプションと歌詞は合わせて 4096 文字までです。
 
 **ACE Music Flash Generate ABC** ノードはスコアと YAML プラン（bpm、キー、拍子、言語）を書き出し、その両方を **ACE Music Flash Generate Music** に渡します。スコアなしで実行するには、Generate Music の `abc` と `plan` のリンクを外し、`plan_mode` を `generate` にします。このとき `generate missing ABC` が、自分でスコアを書く（`true`）か、スコアなしで実行する（`false`、最速）かを決めます。プランのリンクがつながっている間は `plan_mode` を `use supplied plan` のままにします。ABC ノードを `Ctrl+B` でバイパスしないでください。バイパスは caption 入力を 2 つのテキスト出力へ転送するため、Generate Music は caption をプランとして読もうとして失敗します。
+
+**ACE Music Flash Generate ABC** と **ACE Music Flash Generate Music** ノードにはそれぞれ詳細設定 `loop_depth`（デフォルト **2**、範囲 1〜20）があり、各トークンがモデル中央の 8 層を通過する回数を設定します。音楽をより複雑で変化に富んだものにしたい場合は **4–6** に上げてください。出力はすぐに収束するため、それ以上に増やすと主に生成時間が長くなるだけです。
 
 このグラフは、リファレンスオーディオやボイスクローン、リファレンストラックの音色で歌うこと、セクションのリペイント、プレフィックスのリテイク、ストリーミング、ステム、文字起こしをサポートしていません。
 
