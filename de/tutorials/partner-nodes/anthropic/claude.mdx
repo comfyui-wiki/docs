@@ -2,14 +2,14 @@
 title: "Anthropic Claude in ComfyUI: Chat- und Bildanalyse-Workflows"
 description: "Nutzen Sie den Anthropic-Claude-Partner-Node in ComfyUI für Chat und Bildanalyse mit den Modellfamilien Opus, Sonnet, Haiku und Fable."
 sidebarTitle: "Claude"
-translationSourceHash: b7d99cc9
+translationSourceHash: 8fa79f91
 translationFrom: tutorials/partner-nodes/anthropic/claude.mdx
 translationBlockHashes:
   "_intro": 7cf219b3
   "What Anthropic Claude is good at": c5015b51
-  "Supported Models": 1e60d337
-  "Claude Opus 5.6 Image Analysis Workflow {#api_anthropic_claude}": 27d8ff48
-  "Claude Fable 5.1 Workflow {#api_anthropic_claude_fable5_1}": 3a8ad25e
+  "Supported Models": 7b9e0464
+  "Claude Opus 5.6 Image Analysis Workflow {#api_anthropic_claude}": a275c308
+  "Claude Fable 5.1 Workflow {#api_anthropic_claude_fable5_1}": 267d236b
   "Claude Sonnet 5.6 Image to Prompt Workflow {#api_anthropic_claude_sonnet5}": 5dedc540
 ---
 import ReqHint from "/snippets/de/tutorials/partner-nodes/req-hint.mdx";
@@ -29,14 +29,14 @@ Anthropic Claude ist eine Familie leistungsstarker KI-Modelle, die für starkes 
 
 | Modell | Stärken |
 |-------|-----------|
-| **Opus 5.6** | Anthropics neuestes Flaggschiff, im Dezember 2026 zum Node hinzugefügt. Thinking ist immer aktiviert, und `temperature` ist nicht verfügbar. |
-| **Sonnet 5.6** | Anthropics neuestes Modell der Mittelklasse, im Dezember 2026 zum Node hinzugefügt. Thinking ist immer aktiviert, und `temperature` ist nicht verfügbar. |
-| **Opus 5.5** | Anthropics vorheriges Flaggschiff und der Nachfolger von Opus 5. Entwickelt für anspruchsvolles Reasoning, Coding und langfristige agentische Arbeit, und günstiger bepreist als Opus 5. Thinking ist immer aktiviert, und `temperature` ist nicht verfügbar. |
-| **Opus 5** | Anthropics früheres Flaggschiff, veröffentlicht am 24. Juli 2026. Zum halben Preis von Claude Fable 5.1, mit vergleichbarer Leistung bei Coding- und Wissensarbeits-Aufgaben. |
+| **Opus 5.6** | Anthropics neuestes Flaggschiff. Thinking ist immer aktiviert, und `temperature` ist nicht verfügbar. |
+| **Opus 5.5** | Das Flaggschiff vor Opus 5.6 und der Nachfolger von Opus 5. Entwickelt für anspruchsvolles Reasoning, Coding und langfristige agentische Arbeit, und günstiger bepreist als Opus 5. Thinking ist immer aktiviert, und `temperature` ist nicht verfügbar. |
+| **Opus 5** | Anthropics vorheriges Flaggschiff, veröffentlicht am 24. Juli 2026. Zum halben Preis von Claude Fable 5.1, mit vergleichbarer Leistung bei Coding- und Wissensarbeits-Aufgaben. |
 | **Fable 5.2** | Anthropics neuestes Fable-Modell, veröffentlicht am 9. November 2026. Verbessert Fable 5.1 bei Coding, Reasoning und Vision, erzeugt Ausgaben bis zu 30 % schneller und kostet weniger pro Token. Thinking ist immer aktiviert, und `temperature` ist nicht verfügbar. |
 | **Fable 5.1** | Anthropics erweitertes Reasoning-Modell, veröffentlicht am 1. September 2026. Ein Update für Fable 5 mit geringeren Kosten für agentische Workloads und weniger False Positives. Thinking ist immer aktiviert, und `temperature` ist nicht verfügbar. |
 | **Fable 5** | Frühere Fable-Version, zum gleichen Preis wie Fable 5.1 abgerechnet. Thinking ist immer aktiviert, und `temperature` ist nicht verfügbar. |
-| **Sonnet 5.5** | Anthropics vorheriges Modell der Mittelklasse und die zweite Veröffentlichung der Claude 5.5-Familie. Ein Upgrade gegenüber Sonnet 5 zum gleichen Preis, mit einem 1M-Kontextfenster. Thinking ist adaptiv, und `temperature` ist nicht verfügbar. |
+| **Sonnet 5.6** | Anthropics neuestes Modell der Mittelklasse. Thinking ist immer aktiviert, und `temperature` ist nicht verfügbar. |
+| **Sonnet 5.5** | Das Modell der Mittelklasse vor Sonnet 5.6 und die zweite Veröffentlichung der Claude 5.5-Familie. Ein Upgrade gegenüber Sonnet 5 zum gleichen Preis, mit einem 1M-Kontextfenster. Thinking ist adaptiv, und `temperature` ist nicht verfügbar. |
 | **Sonnet 5** | Anthropics Modell der Mittelklasse, veröffentlicht am 30. Juni 2026. Entwickelt für autonome, agentische Aufgaben zu einem niedrigeren Preis als die Opus-Reihe. `temperature` ist nicht verfügbar. |
 | **Opus 4.8** | Flaggschiff der vorherigen Generation mit starker Allround-Leistung. |
 | **Opus 4.7** | Anthropics leistungsfähigstes Modell. Sprunghafte Verbesserung bei agentischem Coding, komplexem Reasoning und nuancierter Analyse. 1M-Kontextfenster. Wissensstand: Jan. 2026. |
@@ -82,7 +82,7 @@ Die Vorlage enthält einen Prompt, der Komposition, Beleuchtung und Farbe des an
 
 ### Zusätzliche Hinweise
 
-- Passen Sie `max_tokens` (bis zu 64.000) und `temperature` (0,0 bis 1,0) in den erweiterten Optionen des Nodes an. `temperature` wird bei Opus 5.6, Opus 5.5, Opus 5, Opus 4.8, Fable 5.2, Fable 5.1, Fable 5, Sonnet 5.6, Sonnet 5.5 und Sonnet 5 nicht angeboten und wird bei Opus 4.7 oder wenn `reasoning_effort` gesetzt ist ignoriert
+- Passen Sie `max_tokens` (bis zu 64000, Standardwert 32768) und `temperature` (0.0 bis 1.0) in den erweiterten Optionen des Nodes an. `temperature` wird bei den Modellen Opus 5.x, Fable, Sonnet 5.x und Opus 4.8 nicht angeboten; `Opus 4.7` ignoriert sie, ebenso jedes Modell bei aktiviertem Thinking
 - Der Parameter `seed` steuert, ob der Node erneut ausgeführt wird: Die Ergebnisse sind unabhängig vom Seed-Wert nicht deterministisch
 
 ## Claude Fable 5.1 Workflow {#api_anthropic_claude_fable5_1}
@@ -109,7 +109,7 @@ Führen Sie Claude Fable 5.1, Anthropics fortschrittliches Reasoning-Modell, dir
 Beachten Sie die nummerierten Schritte in der Workflow-Abbildung:
 
 1. Laden Sie im Node `Load Image` das Bild, das die KI interpretieren soll (optional: überspringen bei reinen Textanfragen)
-2. Ändern Sie im Node `Anthropic Claude` den `prompt`, um Ihren Konversations-Prompt festzulegen. Das Modell ist auf `Fable 5.1` mit einem `max_tokens`-Limit von 32768 voreingestellt
+2. Ändern Sie im Node `Anthropic Claude` den `prompt`, um Ihren Konversations-Prompt festzulegen. Das Modell ist auf `Fable 5.1` mit einem `max_tokens`-Standardwert von 32768 voreingestellt
 3. Klicken Sie auf `Run` oder drücken Sie `Ctrl(cmd) + Enter`, um die Konversation auszuführen
 4. Nachdem die API Ergebnisse zurückgegeben hat, sehen Sie sich die KI-Antwort im Node `Preview Any` an
 
