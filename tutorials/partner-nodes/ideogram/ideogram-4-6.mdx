@@ -19,9 +19,14 @@ Generate an image from a text prompt at a 1K, 2K, or 4K canvas.
 
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_ideogram_v4_6_t2i-1.webp" alt="Ideogram 4.6 text to image workflow preview" />
 
-<Card title="Download Workflow" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_ideogram_v4_6_t2i.json">
-  Download JSON or search "Ideogram 4.6: Text to Image" in Template Library
-</Card>
+<CardGroup cols={2}>
+  <Card title="Run on Comfy Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_ideogram_v4_6_t2i&utm_source=comfy_docs&utm_medium=product&utm_campaign=ideogram-4-6">
+    Open in Comfy Cloud
+  </Card>
+  <Card title="Download Workflow" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_ideogram_v4_6_t2i.json">
+    Download JSON or search "Ideogram 4.6: Text to Image" in Template Library
+  </Card>
+</CardGroup>
 
 ![Ideogram 4.6 text to image example output](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_ideogram_v4_6_t2i.png)
 
@@ -45,9 +50,14 @@ Edit or combine up to five images with one instruction. `image_1` is the image b
 
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_ideogram_v4_6_image_edit-1.webp" alt="Ideogram 4.6 image edit workflow preview" />
 
-<Card title="Download Workflow" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_ideogram_v4_6_image_edit.json">
-  Download JSON or search "Ideogram 4.6: Image Edit" in Template Library
-</Card>
+<CardGroup cols={2}>
+  <Card title="Run on Comfy Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_ideogram_v4_6_image_edit&utm_source=comfy_docs&utm_medium=product&utm_campaign=ideogram-4-6">
+    Open in Comfy Cloud
+  </Card>
+  <Card title="Download Workflow" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_ideogram_v4_6_image_edit.json">
+    Download JSON or search "Ideogram 4.6: Image Edit" in Template Library
+  </Card>
+</CardGroup>
 
 **Input material**
 
@@ -77,9 +87,14 @@ Change only what the prompt asks for. Untouched pixels stay identical, and the o
 
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_ideogram_v4_6_precise_image_edit-1.webp" alt="Ideogram 4.6 precise edit workflow preview" />
 
-<Card title="Download Workflow" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_ideogram_v4_6_precise_image_edit.json">
-  Download JSON or search "Ideogram 4.6 Precise Edit" in Template Library
-</Card>
+<CardGroup cols={2}>
+  <Card title="Run on Comfy Cloud" icon="cloud" href="https://cloud.comfy.org/?template=api_ideogram_v4_6_precise_image_edit&utm_source=comfy_docs&utm_medium=product&utm_campaign=ideogram-4-6">
+    Open in Comfy Cloud
+  </Card>
+  <Card title="Download Workflow" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_ideogram_v4_6_precise_image_edit.json">
+    Download JSON or search "Ideogram 4.6 Precise Edit" in Template Library
+  </Card>
+</CardGroup>
 
 **Input material**
 
@@ -102,6 +117,23 @@ Set `context_window` to edit one region at native resolution:
 A region can be up to 8192 pixels per side and about 16.7 MP, and at most 6:1. With a region, `image_1` itself can be up to 8192x8192 pixels at any aspect ratio, and pixels outside the region are copied through unchanged.
 
 Use it for product recolors, material swaps, and touch-ups that must leave the lighting, background, and framing of the rest of the photo alone.
+
+## Layerize
+
+Split a flat image into a background and separate transparent layers. **Ideogram Layerize** has no workflow template; add the node from the `partner/image/Ideogram` category.
+
+| Input | Values | Effect |
+| --- | --- | --- |
+| `image` | one image | The image to split. Transparency is ignored |
+| `prompt` | up to 2048 characters, optional | What to separate. Leave empty to separate everything. Add `at most 10 layers` to limit the layer count and the price. Asking only for something that is not in the image fails |
+| `resolution` | `auto` (default), `1K`, `2K` | `auto` keeps the input size, scales small images up to about 1 megapixel and large ones down to 2048 pixels on the long side |
+| `seed` | integer | Controls whether the node re-runs. Results are non-deterministic regardless of seed |
+
+The node outputs `background` (the image with separated objects removed), `layers` (transparent layers from bottom to top, each cropped to its own size), and `layer_stack` (the background and layers at their original positions, ready for **Create Layered Image**).
+
+<Note>
+If separation fails on a very detailed image, add `at most 30 layers` to the prompt and try again.
+</Note>
 
 ## Get started
 

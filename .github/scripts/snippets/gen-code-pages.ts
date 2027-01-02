@@ -324,11 +324,14 @@ function tsResultType(path: string): string {
   return t;
 }
 
+const uploadedImage = Symbol("uploadedImage");
+
 /** JSON value -> Python literal, multi-line, at the given indent. */
 function pyLiteral(v: unknown, indent: number, files: FileInput[], topKey?: string): string {
   const pad = " ".repeat(indent);
   const f = topKey !== undefined ? files.find((x) => x.key === topKey) : undefined;
   if (f) return f.varName;
+  if (v === uploadedImage) return 'os.environ["COMFY_IMAGE_URL"]';
   if (v === null) return "None";
   if (typeof v === "boolean") return v ? "True" : "False";
   if (typeof v === "number" || typeof v === "string") return JSON.stringify(v);
@@ -345,6 +348,7 @@ function tsLiteral(v: unknown, indent: number, files: FileInput[], topKey?: stri
   const pad = " ".repeat(indent);
   const f = topKey !== undefined ? files.find((x) => x.key === topKey) : undefined;
   if (f) return camel(f.varName);
+  if (v === uploadedImage) return "process.env.COMFY_IMAGE_URL!";
   if (v === null || typeof v !== "object") return JSON.stringify(v);
   if (Array.isArray(v)) {
     if (v.every((x) => typeof x !== "object" || x === null)) return `[${v.map((x) => tsLiteral(x, indent, files)).join(", ")}]`;
@@ -406,6 +410,7 @@ function curlSnippet(model: string, example: Record<string, unknown>, files: Fil
   const esc = (v: unknown) => JSON.stringify(v).replace(/[\\$`"]/g, (c) => `\\${c}`);
   const entries = Object.entries(example).map(([k, v]) => {
     const f = files.find((x) => x.key === k);
+    if (v === uploadedImage) return `${esc(k)}: \\"$COMFY_IMAGE_URL\\"`;
     const value = f ? `\\"$${shellVar(f.varName)}\\"` : esc(v);
     return `${esc(k)}: ${value}`;
   });
@@ -440,7 +445,7 @@ function pythonQueueSnippet(model: string, example: Record<string, unknown>, fil
     .join("\n");
   const show = resultPath ? `print("${label}:", result${pyPath(resultPath)})` : "print(result)";
   return `import asyncio
-${files.length ? "import base64\n" : ""}from comfy_sdk import AsyncComfy
+${example.image_url === uploadedImage ? "import os\n" : ""}${files.length ? "import base64\n" : ""}from comfy_sdk import AsyncComfy
 ${reads ? `\n${reads}\n` : ""}
 # Reads COMFY_API_KEY from the environment.
 # Each submit() call mints its own Idempotency-Key and reuses it for automatic retries.
@@ -509,6 +514,7 @@ function curlQueueSnippet(model: string, example: Record<string, unknown>, files
   const esc = (v: unknown) => JSON.stringify(v).replace(/[\\$`"]/g, (c) => `\\${c}`);
   const entries = Object.entries(example).map(([k, v]) => {
     const f = files.find((x) => x.key === k);
+    if (v === uploadedImage) return `${esc(k)}: \\"$COMFY_IMAGE_URL\\"`;
     const value = f ? `\\"$${shellVar(f.varName)}\\"` : esc(v);
     return `${esc(k)}: ${value}`;
   });
@@ -1474,9 +1480,23 @@ function queueNotice(): { imports: string; body: string } {
  * a provider retiring a model; delete the entry and regen once it no longer applies.
  */
 const XAI_IMAGE_QUALITY_RETIREMENT = "xAI retired `grok-imagine-image-quality` on Nov 2, 2026. Requests are now served by `grok-imagine-image-2.0` at low quality. See [xAI's migration notice](https://docs.x.ai/developers/migration/imagine-image-quality-nov-2).";
+/**
+ * Tencent retires the three Hunyuan 3D models on 2027-01-03 16:00 UTC, as their
+ * router-schemas request descriptions state; the retired-model error names the
+ * successor. Their pages render only request properties, so the notice lives here.
+ */
+const tencent3dRetirement = (model: string, successor: string, page?: string) =>
+  page
+    ? `Tencent retires \`${model}\` on January 3, 2027 at 16:00 UTC. From that time Comfy Router refuses every call to it. The successor is [${successor}](/${page}/code).`
+    : `Tencent retires \`${model}\` on January 3, 2027 at 16:00 UTC. From that time Comfy Router refuses every call to it. The successor is ${successor}.`;
 export const MODEL_NOTICES: Record<string, string> = {
   "xai/grok-imagine-image-pro": `xAI retired \`grok-imagine-image-pro\` on [May 15, 2026](https://docs.x.ai/developers/migration/may-15-retirement), and routed its requests to \`grok-imagine-image-quality\`. ${XAI_IMAGE_QUALITY_RETIREMENT}`,
   "xai/grok-imagine-image-quality": XAI_IMAGE_QUALITY_RETIREMENT,
+  "tencent/hunyuan-3d-uv": tencent3dRetirement("tencent/hunyuan-3d-uv", "Hy 3D Uv 4.0", "development/comfy-router/models/tencent/hy-3d-uv-4-0"),
+  "tencent/hunyuan-3d-smart-topology": tencent3dRetirement("tencent/hunyuan-3d-smart-topology", "Hy 3D Polygen Mesh 3.0", "development/comfy-router/models/tencent/hy-3d-polygen-mesh-3-0"),
+  // The successor is Hy3D Texture 3.6, which has no Router page; hy-3d-3.6 accepts only
+  // text or image inputs, not the 3d input texture editing needs.
+  "tencent/hunyuan-3d-texture-edit": tencent3dRetirement("tencent/hunyuan-3d-texture-edit", "Hy3D Texture 3.6"),
 };
 
 /** The notices for every model a page documents, each once, as `<Warning>` blocks. */
@@ -1630,7 +1650,7 @@ function derivedSnippets(model: string, example?: unknown, queuedOnly = false): 
   if (!body) return "";
   const pyBody = Object.entries(body).map(([k, v]) => `            ${JSON.stringify(k)}: ${pyLiteral(v, 12, [], k)},`).join("\n");
   const tsBody = Object.entries(body).map(([k, v]) => `  ${/^[a-zA-Z_$][\w$]*$/.test(k) ? k : JSON.stringify(k)}: ${tsLiteral(v, 2, [], k)},`).join("\n");
-  const python = `from comfy_sdk import Comfy
+  const python = `${body.image_url === uploadedImage ? "import os\n" : ""}from comfy_sdk import Comfy
 
 # Reads COMFY_API_KEY from the environment.
 # The SDK automatically creates an idempotency key and reuses it for automatic retries.
@@ -1680,9 +1700,50 @@ function responseExampleForModel(model: string, example: unknown): unknown {
   return sample;
 }
 
+function tatamiUpload(): string {
+  const instructions = prose("Save your texture as `brick.png` and install Requests with `python3 -m pip install requests`. Run this upload once, then run one example below in the same shell. Keep the signed URL in `COMFY_IMAGE_URL` private.");
+  return `${instructions}
+
+\`\`\`bash
+COMFY_IMAGE_URL=$(python3 - <<'PYTHON'
+import os
+from pathlib import Path
+
+import requests
+
+path = Path("brick.png")
+slot = requests.post(
+    "${BASE_URL}/customers/storage",
+    headers={"X-API-Key": os.environ["COMFY_API_KEY"]},
+    json={
+        "file_name": path.name,
+        "size": path.stat().st_size,
+        "content_type": "image/png",
+        "write_once": True,
+    },
+    timeout=30,
+)
+slot.raise_for_status()
+upload = slot.json()
+with path.open("rb") as source:
+    response = requests.put(
+        upload["upload_url"], headers=upload["required_headers"], data=source, timeout=120
+    )
+    response.raise_for_status()
+print(upload["download_url"])
+PYTHON
+) && export COMFY_IMAGE_URL
+\`\`\`
+
+`;
+}
+
 export function renderDerivedPage(model: string, s: ModelSchema): string {
   const provider = providerLabel(providerOf(model));
-  const requestExample = bodyExample(s.inputExample);
+  const example = bodyExample(s.inputExample);
+  const upload = model === "comfy-cloud/comfy-tatami-image-to-material" && typeof example?.image_url === "string";
+  const requestExample = upload ? { ...example, image_url: uploadedImage } : example;
+  const inputExample = upload ? { ...example, image_url: "<download_url>" } : s.inputExample;
   const loc = isLocalized();
   const c = loc ? chrome() : null;
   const setupOut = (() => {
@@ -1739,7 +1800,7 @@ export function renderDerivedPage(model: string, s: ModelSchema): string {
   const inputH = loc ? c!.inputSection : "Input";
   const outputH = loc ? c!.outputSection : "Output";
   const examples = s.inputExample !== undefined || s.outputExample !== undefined
-    ? `\n\n## ${examplesH}\n${s.inputExample !== undefined ? `\n### ${inputH}\n\n\`\`\`json\n${JSON.stringify(s.inputExample, null, 2)}\n\`\`\`\n` : ""}${s.outputExample !== undefined ? `\n### ${outputH}\n\n${outputExampleBlock}\n` : ""}`
+    ? `\n\n## ${examplesH}\n${s.inputExample !== undefined ? `\n### ${inputH}\n\n\`\`\`json\n${JSON.stringify(inputExample, null, 2)}\n\`\`\`\n` : ""}${s.outputExample !== undefined ? `\n### ${outputH}\n\n${outputExampleBlock}\n` : ""}`
     : "";
   // Say WHY there is no snippet, not just that there isn't one. A model whose
   // input schema is unauthored has no documented fields on this page either, so
@@ -1813,7 +1874,7 @@ ${idLine}
 
 ${epLine}
 
-${requestSetup}${serving ? `\n\n${serving}` : ""}
+${upload ? tatamiUpload() : ""}${requestSetup}${serving ? `\n\n${serving}` : ""}
 
 ## ${schemaH}
 
@@ -2233,7 +2294,24 @@ export function modelPageRedirects(existing: Redirect[], live: Iterable<string>,
 export function renderDocsJson(nav: NavGroup, pages: { live: Iterable<string>; pruned: Iterable<PrunedPage> }): string {
   const raw = readFileSync(join(ROOT, DOCS_JSON), "utf8");
   const doc = JSON.parse(raw);
-  doc.redirects = modelPageRedirects(Array.isArray(doc.redirects) ? doc.redirects : [], pages.live, pages.pruned);
+  const pruned = [...pages.pruned];
+  const live = new Set(pages.live);
+  doc.redirects = modelPageRedirects(Array.isArray(doc.redirects) ? doc.redirects : [], live, pruned);
+  const retired = pruned.map((entry) => typeof entry === "string" ? entry : entry.page).filter((page) => !live.has(page));
+  for (const { language, tabs } of doc.navigation.languages) {
+    if (language === "en" || !retired.length) continue;
+    const remove = new Set(retired.map((page) => `${language}/${page}`));
+    function keepPage(page: string | NavGroup): boolean {
+      if (typeof page === "string") return !remove.has(page);
+      page.pages = page.pages.filter(keepPage);
+      return page.pages.length > 0;
+    }
+    for (const tab of tabs ?? []) {
+      for (const group of tab.pages ?? []) {
+        if (group.pages?.includes(`${language}/${MODELS_DIR}`)) group.pages = group.pages.filter(keepPage);
+      }
+    }
+  }
   const en = doc.navigation?.languages?.find((l: any) => l.language === "en");
   if (!en) throw new Error(`${DOCS_JSON}: no \`en\` language in navigation.languages`);
   const routerTab = en.tabs?.find((t: { tab?: string }) => t.tab === "Comfy Router");

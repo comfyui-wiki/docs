@@ -2,14 +2,14 @@
 title: "Pika Music と Pika SFX: ComfyUI AI 楽曲とサウンドエフェクト"
 description: "Pika Music と Pika SFX ノードで、スタイルプロンプトと歌詞から楽曲を生成し、既存トラックをカバーし、1〜20 秒のサウンドエフェクトを作成します。"
 sidebarTitle: "Pika Music & SFX"
-translationSourceHash: ebd0cf37
+translationSourceHash: 202b4143
 translationFrom: tutorials/partner-nodes/pika/pika-audio.mdx
 translationBlockHashes:
-  "_intro": dc3cd241
+  "_intro": 0a631695
   "Get started": fd80ca7d
-  "Pika Music: text to music {#api_pika_music}": b6238bbc
+  "Pika Music: text to music {#api_pika_music}": a775dfeb
   "Pika Music: cover a song {#api_pika_music_cover}": 0793be8c
-  "Pika SFX: text to sound effects {#api_pika_sfx}": d4966763
+  "Pika SFX: text to sound effects {#api_pika_sfx}": 733714f9
   "Writing a music prompt": a24287f2
   "Lyrics and section tags": af8f7f9e
   "Writing a sound effect prompt": 20f01804
@@ -24,14 +24,14 @@ import UpdateReminder from "/snippets/ja/tutorials/update-reminder.mdx";
 
 Pika のオーディオノードは、ローカル GPU なしでテキストの説明から完成したオーディオを作り出します。**Pika Music** はスタイルプロンプトと任意の歌詞から、10〜360 秒の範囲で選んだ長さの楽曲を書き出し、アップロードしたトラックをその曲本来の長さでカバーすることもできます。**Pika SFX** は 1〜20 秒の単一のサウンドエフェクトを返し、フォーリー、UI の効果音、ライザー、トレーラーのヒット音に使えます。
 
-どちらのノードも重みをダウンロードしません。出力は `AUDIO` 1 本だけで、Comfy アカウント上で実行され、生成されたオーディオの秒数に応じてクレジットで課金されます。
+すでにお持ちのビデオにサウンドトラックを付けたい場合は、[Pika Soundtrack](/ja/tutorials/partner-nodes/pika/pika-soundtrack) を参照してください。どちらのノードも重みをダウンロードしません。出力は `AUDIO` 1 本だけで、Comfy アカウント上で実行され、生成されたオーディオの秒数に応じてクレジットで課金されます。
 
 **このノードで作れるもの**
 
-- 動画編集の尺にそのまま合わせた楽曲、ジングル、インストゥルメンタルの下地用トラック
+- ビデオ編集の尺にそのまま合わせた楽曲、ジングル、インストゥルメンタルの下地用トラック
 - 書き上げた歌詞を歌にすること。言葉を変えずにスタイルだけ差し替えられます
 - 手持ちのトラックの作り直し: ジャンルもテンポも変えて、下にあるのは同じ曲
-- 完成した映像のためのフォーリー、インパクト、ホイッシュ、ルームトーン、ゲームイベント用の効果音
+- 完成したビデオのためのフォーリー、インパクト、ホイッシュ、ルームトーン、ゲームイベント用の効果音
 
 <ReqHint/>
 <UpdateReminder/>
@@ -49,6 +49,9 @@ Pika のオーディオノードは、ローカル GPU なしでテキストの�
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pika_music-1.webp" alt="Pika Music text to music workflow preview" />
 
 <CardGroup cols={2}>
+  <Card title="Comfy Cloud で実行" icon="cloud" href="https://cloud.comfy.org/?template=api_pika_music&utm_source=comfy_docs&utm_medium=product&utm_campaign=pika-audio">
+    Comfy Cloud で開く
+  </Card>
   <Card title="ワークフローをダウンロード" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_pika_music.json">
     JSON をダウンロードするか、テンプレートライブラリで「Pika Music」を検索してください
   </Card>
@@ -75,6 +78,9 @@ Pika のオーディオノードは、ローカル GPU なしでテキストの�
 <img src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pika_sfx-1.webp" alt="Pika SFX text to sound effect workflow preview" />
 
 <CardGroup cols={2}>
+  <Card title="Comfy Cloud で実行" icon="cloud" href="https://cloud.comfy.org/?template=api_pika_sfx&utm_source=comfy_docs&utm_medium=product&utm_campaign=pika-audio">
+    Comfy Cloud で開く
+  </Card>
   <Card title="ワークフローをダウンロード" icon="download" href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_pika_sfx.json">
     JSON をダウンロードするか、テンプレートライブラリで「Pika SFX」を検索してください
   </Card>

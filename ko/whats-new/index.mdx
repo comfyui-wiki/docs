@@ -3,9 +3,17 @@ title: "Comfy의 새로운 기능"
 description: "매주 docs.comfy.org에 추가되는 새 가이드와 업데이트된 가이드를 ComfyUI, Comfy Desktop, Comfy Cloud, Comfy Router별로 정리했습니다."
 icon: "sparkles"
 rss: true
-translationSourceHash: 93019474
+translationSourceHash: 11102d3e
 translationFrom: whats-new/index.mdx
 translationBlockHashes:
+  "Dec 20, 2026 · Router": 68e44cab
+  "Dec 20, 2026 · Desktop": 7a373aac
+  "Dec 20, 2026 · ComfyUI": 08f12148
+  "Dec 20, 2026 · Cloud": 112e5c80
+  "Dec 13, 2026 · Router": a2bcb8db
+  "Dec 13, 2026 · Desktop": e18fe8ff
+  "Dec 13, 2026 · ComfyUI": c0391140
+  "Dec 13, 2026 · Cloud": 63390bec
   "Dec 6, 2026 · Router": 0debf078
   "Dec 6, 2026 · ComfyUI": c762a665
   "Nov 29, 2026 · Router": 6df89869
@@ -16,7 +24,7 @@ translationBlockHashes:
   "Nov 22, 2026 · Desktop": e8273f61
   "Nov 22, 2026 · ComfyUI": 46c42393
   "Nov 22, 2026 · Cloud": 41c4e95a
-  "Nov 15, 2026 · Router": 95a156df
+  "Nov 15, 2026 · Router": 8a9528a0
   "Nov 15, 2026 · Desktop": fc4ebfa4
   "Nov 15, 2026 · ComfyUI": b38e7181
   "Nov 15, 2026 · Cloud": 0e7ca4de
@@ -34,6 +42,171 @@ translationBlockHashes:
 목차의 태그로 한 제품만 표시할 수 있습니다. 새 호는 `https://docs.comfy.org/whats-new/rss.xml`의 RSS 피드로 구독하세요.
 
 {/* 이 줄 아래에 호를 최신순으로 추가합니다. 제품별로 매주 하나의 Update 블록을 사용하고, 그 주의 일요일과 제품 이름을 라벨로 붙입니다(예: "Nov 22, 2026 · Desktop"). */}
+
+<Update label="Dec 20, 2026 · ComfyUI" description="2026년 12월 20일부터 26일까지의 주간" tags={["ComfyUI"]}>
+
+**ComfyUI 사용**
+
+* **업데이트 됨**: [에셋](/ko/interface/assets). Comfy Cloud에서는 이미지 로드 노드를 통해 업로드한 이미지가 가져옴 아래에 표시되며, 다른 워크플로에서 바로 재사용할 수 있습니다.
+* **업데이트 됨**: [작업 기록](/ko/interface/job-history). `--max-concurrent-workflows`를 1보다 높게 설정해 실행한 로컬 설치는 실행 중인 워크플로가 파트너 노드에서 대기하는 동안 다음 대기 중인 워크플로를 시작합니다.
+
+**파트너 노드**
+
+* **신규**: [Creatify Boreal-H3](/ko/tutorials/partner-nodes/creatify/boreal-h3). 텍스트, 첫 프레임과 마지막 프레임, 또는 최대 12개의 레퍼런스로 사운드가 포함된 15초 동영상 광고를 최대 2K 해상도로 생성합니다.
+* **신규**: [Gemini 3.8 Flash TTS](/ko/tutorials/partner-nodes/google/gemini-3-8-flash-tts). 대본을 음성 또는 2인 대화로 변환하며, 스타일 지시문과 인라인 사운드 태그를 지원합니다.
+* **신규**: [Gemini Decision](/ko/tutorials/partner-nodes/google/gemini-decision), [HeyGen Decision 1](/ko/tutorials/partner-nodes/heygen/heygen-decision-1) 및 [TypeSafe Jev](/ko/tutorials/partner-nodes/typesafe/typesafe-jev). 예/아니오 질문을 하거나, 입력을 점수로 매기거나 분류하거나, 최적의 이미지를 선택한 다음 그 답에 따라 워크플로를 분기합니다.
+* **신규**: [Gemini Helium](/ko/tutorials/partner-nodes/google/gemini-helium). 타임코드가 포함된 샷 로그, 사고 단계, 장시간 동영상 모드로 동영상과 오디오를 분석합니다.
+* **신규**: [Meshy Edit Model](/ko/tutorials/partner-nodes/meshy/meshy-edit-model) 및 [Meshy Video to Motion](/ko/tutorials/partner-nodes/meshy/meshy-video-to-motion). 한 문장으로 3D 모델을 변형하거나, 2~60초 분량의 인물 동영상을 재사용 가능한 3D 애니메이션으로 변환합니다.
+* **신규**: [MOSS Image](/ko/tutorials/partner-nodes/moss/moss-image). 프롬프트로, 또는 각 객체와 텍스트 줄을 배치하는 레이아웃 박스를 그려서 1K 또는 2K로 이미지를 생성합니다.
+* **신규**: [Muse Image 2.0](/ko/tutorials/partner-nodes/meta/muse-image-2) 및 [Muse Video 2.0](/ko/tutorials/partner-nodes/meta/muse-video-2). 약 2.5메가픽셀 해상도로 이미지를 생성하고 편집하며, 오디오가 포함된 최대 30초 동영상을 생성, 편집 또는 연장합니다.
+* **신규**: [Pika Soundtrack](/ko/tutorials/partner-nodes/pika/pika-soundtrack). 최대 10분 분량의 동영상 오디오를 앰비언스, 음향 효과, 음악으로 교체합니다.
+* **신규**: [Quiver Arrow 2.5](/ko/tutorials/partner-nodes/quiver/quiver-arrow-2-5). 텍스트나 이미지에서 편집 가능한 SVG를 생성하고, 하나의 스타일 브리프로 최대 9개의 아이콘 세트를 만듭니다.
+* **신규**: [Rodin 3D Rigging](/ko/tutorials/partner-nodes/rodin/rigging) 및 [Rodin 3D Smart Low-Poly](/ko/tutorials/partner-nodes/rodin/polygen). 3D 캐릭터에 기본 제공 애니메이션으로 자동 리깅을 적용하고, 객체를 지정한 삼각형 예산에 맞는 로우폴리 메시로 재구성합니다.
+* **신규**: [Seed3D 3.0](/ko/tutorials/3d/seed3d-3-0). 한 객체의 사진들을 3D 프린팅용 무텍스처 메시나 4K 및 8K PBR 맵이 적용된 텍스처 모델로 변환합니다.
+* **신규**: [Topaz Hyperion 3](/ko/tutorials/partner-nodes/topaz/hyperion-3), [Starlight 2.7](/ko/tutorials/partner-nodes/topaz/video-enhance-starlight-2-7) 및 [Starlight Fast 3](/ko/tutorials/partner-nodes/topaz/video-enhance-starlight-fast-3). SDR 동영상을 10비트 HDR로 변환하고, 선명도 제어 사용 여부와 관계없이 동영상을 1080p 또는 4K로 업스케일합니다.
+* **신규**: [Viggle Video Remix](/ko/tutorials/partner-nodes/viggle/viggle-remix). 최대 90초 분량의 클립 주인공을 한 장의 이미지에 있는 캐릭터로 교체하며, 투명 배경 내보내기를 선택할 수 있습니다.
+* **업데이트 됨**: [ElevenLabs TTS](/ko/tutorials/partner-nodes/elevenlabs/eleven-multilingual-v2) 및 [ElevenLabs 텍스트 → 대화](/ko/tutorials/partner-nodes/elevenlabs/text-to-dialogue). Eleven v4와 v4 Turbo가 모델 목록에 추가되었으며, 음성과 4턴 대화를 위한 새 템플릿이 제공됩니다.
+* **업데이트 됨**: [Gemini](/ko/tutorials/partner-nodes/google/gemini). Google Gemini 템플릿이 이제 Gemini Helium으로 동영상과 해당 오디오 트랙을 분석합니다.
+* **업데이트 됨**: [Ideogram 4.6](/ko/tutorials/partner-nodes/ideogram/ideogram-4-6). 새로운 Layerize 노드가 평면 이미지를 배경과 분리된 투명 레이어로 나눕니다.
+* **업데이트 됨**: [Nano Banana 3](/ko/tutorials/partner-nodes/google/nano-banana-3). 새 템플릿이 레이어 이름이 프롬프트에 지정되는 레이어형 SVG를 반환합니다.
+* **업데이트 됨**: [Nano Banana Pro](/ko/tutorials/partner-nodes/google/nano-banana-pro). 새 템플릿이 캐릭터 사진 한 장을 360 턴어라운드 시트로, 건물 사진을 블루프린트와 미니어처 스케일 모델로 변환합니다.
+* **업데이트 됨**: [파트너 모델 지원 중단](/ko/tutorials/partner-nodes/deprecations) 및 [Hy3D 3.0 (레거시)](/ko/tutorials/partner-nodes/hunyuan3d/hunyuan3d-3-0). Hy3D 3.0과 3.1은 2027년 1월 4일에 지원이 종료되므로 저장해 둔 워크플로를 Hy3D 3.6으로 옮기세요.
+* **업데이트 됨**: [파트너 노드 가격](/ko/tutorials/partner-nodes/pricing). Seedance 2.5와 2.6, Seed3D 3.0, Nano Banana 3 Upscale, Kling 4.5, PixVerse V7 요금이 추가되었습니다.
+* **업데이트 됨**: [Seedance 2.5](/ko/tutorials/partner-nodes/bytedance/seedance-2-5) 및 [Seedance 2.6](/ko/tutorials/partner-nodes/bytedance/seedance-2-6). 새로운 Video Extend 템플릿이 클립을 연장하며, Seedance 2.6은 더 빠르고 저렴한 Flash 등급을 추가했습니다.
+* **업데이트 됨**: [Topaz Labs](/ko/tutorials/partner-nodes/topaz/overview) 및 [Starlight Precise 2.5](/ko/tutorials/partner-nodes/topaz/video-enhance-starlight-precise-2-5). Topaz Video Enhance 노드가 이제 Starlight 2.7, Starlight Fast 3, Astra 2를 제공하며, Starlight Precise 2.5는 레거시 노드로 이동했습니다.
+
+**오픈 모델**
+
+* **신규**: [Comfy Tatami](/ko/tutorials/3d/comfy-tatami). 텍스처 사진이나 텍스트 프롬프트를 베이스컬러, 노멀(normal), 높이, 러프니스, 앰비언트 오클루전 맵으로 변환합니다.
+* **신규**: [Direct3D-V3](/ko/tutorials/3d/direct3d-v3). 거친 3D 메시를 세 단계로 다듬어 표면 디테일을 추가하며, 최대 1536 해상도를 지원합니다.
+* **신규**: [Kandinsky ImageSR 2.0](/ko/tutorials/utility/kandinsky-imagesr-2-0). 프롬프트 없이 이미지를 한 번에 최대 4배까지 업스케일하며, VRAM 한도 내에서 유지하도록 타일링을 지원합니다.
+* **신규**: [NetaYume Lumina](/ko/tutorials/image/netayume/netayume-lumina). Apache 2.0 체크포인트 하나로 Danbooru 태그에서 애니메이션 이미지를 생성합니다.
+* **신규**: [Wan 2.1 ID-V2V](/ko/tutorials/video/wan/wan2-1-id-v2v). 클립의 첫 프레임을 편집하면 모델이 장면의 스타일을 바꾸면서도 인물들의 정체성과 움직임은 유지합니다.
+* **업데이트 됨**: [ACE Music V1 Flash](/ko/tutorials/audio/ace-music/ace-music-v1-flash). 두 개의 새로운 템플릿이 모델을 YuE2와 함께 사용해 새로운 노래와 커버용 오디오를 렌더링합니다.
+* **업데이트 됨**: [Boogu-Image-0.1](/ko/tutorials/image/boogu/boogu-image-0.1), [Ideogram 4.0](/ko/tutorials/image/ideogram/ideogram-v4), [Krea 2](/ko/tutorials/image/krea/krea-2), [Qwen-Image-Edit-2511](/ko/tutorials/image/qwen/qwen-image-edit-2511), [SCAIL-2](/ko/tutorials/video/zai/scail2), [Z-Image](/ko/tutorials/image/z-image/z-image) 및 [Z-Image-Turbo](/ko/tutorials/image/z-image/z-image-turbo). 새로운 템플릿이 Int8 Convrot 체크포인트를 실행합니다.
+* **업데이트 됨**: [LTX-2.3](/ko/tutorials/video/ltx/ltx-2-3). 새로운 IC-LoRA 템플릿은 클립이 캐릭터, 소품, 장소가 담긴 레퍼런스 시트와 일관성을 유지하도록 합니다.
+* **업데이트 됨**: [MiniMax H3](/ko/tutorials/video/minimax/minimax-h3-native). 새로운 Character Swap 템플릿은 클립 속 연기자를 초상화 속 캐릭터로 교체합니다.
+* **업데이트 됨**: [Wan Animate 2](/ko/tutorials/video/wan/wan-animate-2). 증류 템플릿이 증류된 Int8 체크포인트에서 동일한 모션 전송을 실행합니다.
+
+</Update>
+
+<Update label="Dec 20, 2026 · Desktop" description="2026년 12월 20일부터 26일 주간" tags={["Comfy Desktop"]}>
+
+* **업데이트 됨**: [Comfy Desktop 앱](/ko/installation/desktop/usage/apps). Apps 페이지에서 원하는 앱을 요청하고, ComfyUI 사용 방법에 관한 짧은 양식을 작성하세요.
+* **업데이트 됨**: [실패한 빌드 수정](/ko/installation/desktop/usage/build-troubleshooting). 설치가 중지되면 대화 상자에 실패한 단계가 표시되며, 다시 시도하거나 Comfy Cloud로 전환하거나 빌드를 잊거나 삭제할 수 있습니다.
+* **업데이트 됨**: [Comfy Desktop 둘러보기](/ko/installation/desktop/usage/overview). Comfy Desktop 1.3.0은 저장된 워크플로와 앱을 위한 최근 항목 페이지를 추가하고 설정을 사이드바 하단으로 옮깁니다.
+
+</Update>
+
+<Update label="Dec 20, 2026 · Cloud" description="2026년 12월 20일부터 26일까지 주간" tags={["Comfy Cloud"]}>
+
+* **업데이트 됨**: [Comfy Agent](/ko/agent-tools/in-app-agent). Comfy Cloud에서 Agent는 웹에서 사실을 검색하고 공개 참조 이미지를 워크플로로 가져오며, Comfy Desktop에는 이제 모델 선택기가 있습니다.
+* **업데이트 됨**: [Comfy MCP](/ko/agent-tools/mcp). Cursor는 이제 OAuth로 Comfy Cloud에 로그인하므로 더 이상 API 키가 필요하지 않습니다.
+* **업데이트 됨**: [모델 가져오기](/ko/cloud/import-models). 파일 이름을 변경하지 않고 모델 정보 패널에서 가져온 모델의 이름을 바꿀 수 있습니다.
+* **업데이트 됨**: [배포 관리](/ko/development/serverless/overview). Builder는 같은 파일의 기존 업로드를 재사용하므로 `deduplicated`를 확인하고 `true`이면 업로드를 건너뜁니다.
+
+</Update>
+
+<Update label="Dec 20, 2026 · Router" description="2026년 12월 20일부터 26일까지 주간 업데이트" tags={["Comfy Router"]}>
+
+**Comfy Router 신규 모델**
+
+* **Anthropic**: [Claude Opus 5.6](/ko/development/comfy-router/models/anthropic/claude-opus-5-6/code) 및 [Claude Sonnet 5.6](/ko/development/comfy-router/models/anthropic/claude-sonnet-5-6/code)
+* **Black Forest Labs**: [Video Upscale V2](/ko/development/comfy-router/models/black-forest-labs/video-upscale-v2/code)
+* **BytePlus**: [Dreamina Seedance 2.6 Flash 261215](/ko/development/comfy-router/models/byteplus/dreamina-seedance-2-6-flash-261215/code)
+* **Comfy Cloud**: [Comfy Tatami Image To Material](/ko/development/comfy-router/models/comfy-cloud/comfy-tatami-image-to-material/code) 및 [Comfy Tatami Text To Material](/ko/development/comfy-router/models/comfy-cloud/comfy-tatami-text-to-material/code)
+* **Ideogram**: [Ideogram 4.6 Layerize](/ko/development/comfy-router/models/ideogram/ideogram-4-6-layerize/code)
+* **Pruna**: [P Video 2 Pro Lipsync](/ko/development/comfy-router/models/pruna/p-video-2-pro-lipsync/code) 및 [P Video 2 Pro Replace](/ko/development/comfy-router/models/pruna/p-video-2-pro-replace/code)
+* **Tencent**: [Hy 3D Polygen Mesh 3.0](/ko/development/comfy-router/models/tencent/hy-3d-polygen-mesh-3-0/code)
+* **Videorebirth**: [Bach 1.0 Pro](/ko/development/comfy-router/models/videorebirth/bach-1-0-pro/code), [Bach 1.0 Pro Ads](/ko/development/comfy-router/models/videorebirth/bach-1-0-pro-ads/code) 및 [Bach 1.0 Pro Film](/ko/development/comfy-router/models/videorebirth/bach-1-0-pro-film/code)
+
+**Comfy Router에서 제거됨**
+
+* GPT Image 1.5
+
+</Update>
+
+<Update label="Dec 13, 2026 · ComfyUI" description="2026년 12월 13일부터 19일까지의 주" tags={["ComfyUI"]}>
+
+**ComfyUI 사용하기**
+
+* **신규**: [시작 화면](/ko/interface/start-screen). 새 빈 탭이 빠른 작업, 워크플로와 템플릿 검색, 최근 작업을 표시합니다.
+* **업데이트 됨**: [캔버스 컨트롤](/ko/interface/canvas-controls) 및 [LiteGraph 설정](/ko/interface/settings/lite-graph). 복구 메뉴에서 경유점 노드 하나 또는 전체를 연결 경유점으로 변환하거나 자동 변환을 켤 수 있습니다.
+* **업데이트 됨**: [Comfy 메뉴](/ko/interface/comfy-menu). 이제 왼쪽 상단의 Comfy 로고에서 메뉴가 열리며, Comfy Cloud와 Comfy Desktop에는 홈으로 돌아가기 항목이 추가됩니다.
+* **업데이트 됨**: [Comfy 설정](/ko/interface/settings/comfy). 사용 가능한 모델 중 정확히 하나가 같은 파일 이름이나 다른 양자화를 가질 때 누락된 모델을 자동으로 대체하는 새 설정이 추가되었습니다.
+* **업데이트 됨**: [오른쪽 사이드 패널](/ko/interface/right-side-panel). 노드 메뉴에서 또는 전체 선택에 대해, 설치된 커스텀 노드를 같은 역할을 하는 코어 노드로 교체합니다.
+
+**파트너 노드**
+
+* **신규**: [Kling 4.5 Preview](/ko/tutorials/partner-nodes/kling/kling-4-5-preview). 텍스트나 프레임으로 3~45초의 멀티샷 비디오를 네이티브 오디오와 함께 생성하며, 480p로 초안을 만들고 1080p로 완성합니다.
+* **신규**: [Meshy 7.5](/ko/tutorials/partner-nodes/meshy/meshy-7-5). 텍스트, 이미지 한 장 또는 여러 이미지로 텍스처가 있는 3D 모델을 생성하며, Ultra Mode는 2k 또는 4k를 지원합니다.
+* **신규**: [PixVerse V7](/ko/tutorials/partner-nodes/pixverse/pixverse-v7). 텍스트, 이미지 또는 레퍼런스로 최대 2K의 최대 60초 비디오를 네이티브 오디오와 함께 생성합니다.
+* **신규**: [Recast Pro](/ko/tutorials/partner-nodes/fal/recast-pro). 5~45초 클립에 있는 한 명 또는 두 명의 사람이나 동물을 사진 속 캐릭터로 교체하며, 움직임과 오디오를 유지합니다.
+* **신규**: [Seedance 2.6](/ko/tutorials/partner-nodes/bytedance/seedance-2-6). 멀티모달 레퍼런스로 동기화된 오디오와 네이티브 4K 출력이 포함된 30초 클립을 생성하고 기존 비디오를 편집합니다.
+* **신규**: [VEED Fabric 2.0](/ko/tutorials/partner-nodes/veed/veed-fabric-2). 사진과 오디오 트랙으로 인물 사진 한 장을 최대 5분의 립싱크 발화로 애니메이트합니다.
+* **신규**: [Viggle Remake](/ko/tutorials/partner-nodes/viggle/viggle-remake). 5~60초 클립의 사람들을 이미지 속 캐릭터로 교체하며, 세 가지 모드가 있습니다.
+* **업데이트 됨**: [Fish Audio](/ko/tutorials/partner-nodes/fishaudio/fish-audio) 및 [파트너 모델 지원 중단](/ko/tutorials/partner-nodes/deprecations). `s3-pro`가 이제 대표 텍스트 음성 변환 모델이며, `s1`은 2026년 12월 31일에 종료되므로 저장된 워크플로에서 `s3-pro`를 선택하세요.
+* **업데이트 됨**: [FLUX Video Upscale](/ko/tutorials/partner-nodes/black-forest-labs/flux-video-upscale). 바로 사용할 수 있는 템플릿으로 클립을 1.5x~3x 또는 목표 해상도로 업스케일합니다.
+* **업데이트 됨**: [LTX Video VFX](/ko/tutorials/partner-nodes/lightricks/ltx-video-vfx). 새로운 Layout to Render 및 합성 노드가 대략적인 3D 레이아웃을 완성된 샷으로 만들고 배치된 요소를 플레이트에 합성합니다.
+* **업데이트 됨**: [Meshy 7](/ko/tutorials/partner-nodes/meshy/meshy-7). 노드에서 이제 Meshy 7.5를 제공하며, 새로운 Edit Model, Rigging Check, Video to Motion 노드는 이미 만든 모델에 대해 작동합니다.
+* **업데이트 됨**: [Nano Banana 3](/ko/tutorials/partner-nodes/google/nano-banana-3). 페인팅한 마스크로 편집 범위를 제한하고, 새로운 Upscale 노드나 템플릿으로 이미지를 2K, 4K 또는 8K로 업스케일합니다.
+* **업데이트 됨**: [파트너 노드 가격](/ko/tutorials/partner-nodes/pricing). FLUX 3.1 Image and Video, Seed TTS 3.0, Gemini 오디오, Nano Banana 3, HappyWan 요금이 추가되었습니다.
+
+**오픈 모델**
+
+* **신규**: [ACE Music V1 Flash](/ko/tutorials/audio/ace-music/ace-music-v1-flash). 캡션과 선택적 가사로 최대 10분의 완성된 곡을 48 kHz 스테레오, 30개 언어로 생성합니다.
+
+**커스텀 노드 및 도구**
+
+* **업데이트 됨**: [연결 콜백 마이그레이션](/ko/custom-nodes/js/connection-callbacks-migration). 서브그래프 정의 내에서 절대 해석될 수 없는 연결은 이제 서브그래프가 로드될 때 삭제됩니다.
+
+</Update>
+
+<Update label="Dec 13, 2026 · Desktop" description="2026년 12월 13일~19일 주간" tags={["Comfy Desktop"]}>
+
+* **업데이트 됨**: [빌드](/ko/installation/desktop/usage/instance-management) 및 [실패한 빌드 수정](/ko/installation/desktop/usage/build-troubleshooting). NVIDIA 드라이버가 ComfyUI 또는 빌드의 PyTorch에 비해 너무 오래된 경우 Comfy Desktop이 경고하고, 드라이버 또는 PyTorch 전환 링크를 제공합니다.
+* **업데이트 됨**: [Comfy Desktop 앱](/ko/installation/desktop/usage/apps). HappyWan Video Generator, Character Swap, Extend Video와 같이 바로 사용할 수 있는 앱을 나열합니다.
+* **업데이트 됨**: [다운로드](/ko/installation/desktop/usage/downloads). 모델 다운로드는 드라이브 공간이 부족해지면 일시 중지되고, 공간을 확보하면 다시 시작됩니다.
+* **업데이트 됨**: [Comfy Desktop 둘러보기](/ko/installation/desktop/usage/overview). 사이드바 상단의 생성은 빌드에서 ComfyUI를 열고, 홈은 최근 워크플로, 템플릿, 앱을 보여 주며, 첫 실행 시 가이드 투어가 진행됩니다.
+
+</Update>
+
+<Update label="Dec 13, 2026 · Cloud" description="2026년 12월 13일~19일 주간" tags={["Comfy Cloud"]}>
+
+* **신규**: [프로젝트](/ko/cloud/projects). 클라우드 편집기에서 프로젝트를 전환, 생성, 관리할 수 있으며, 멤버에게는 프로젝트 관리자, 편집자, 뷰어 역할이 있습니다.
+* **업데이트 됨**: [Comfy Agent](/ko/agent-tools/in-app-agent). 검색 결과가 없는 경우, 실패한 다운로드, 실패한 작업 등 ComfyUI에서 에이전트에게 묻기를 제공하는 모든 위치를 나열하고, 프롬프트에 추가 메뉴를 표시합니다.
+* **업데이트 됨**: [Comfy Agent 데이터 및 개인정보 보호](/ko/agent-tools/in-app-agent-data-privacy). 다이어그램은 에이전트가 수신하는 항목, 워크플로가 실행되는 위치, Comfy Cloud 및 로컬 설치에서 데이터가 저장되는 위치를 보여줍니다.
+* **업데이트 됨**: [Comfy Agent 스킬](/ko/agent-tools/in-app-agent-skills). 스킬 버튼 또는 스킬 하위 메뉴에서 스킬을 첨부할 수 있으며, 하위 메뉴에는 사용자 자신의 스킬이 Comfy 스킬과 별도로 표시됩니다.
+* **업데이트 됨**: [Comfy CLI](/ko/agent-tools/cli). comfy-cli 1.30.0에서는 `luma`, `luma-i2v`, `kling-extend` 모델이 지원 종료되었고, Moonvalley 모델은 더 이상 실행되지 않습니다.
+* **업데이트 됨**: [Comfy Cloud](/ko/get_started/cloud). 새로 작성된 개요에서 Comfy Cloud를 로컬 설치와 비교하고, 관리형 RTX PRO 6000 GPU 및 사전 설치된 모델을 설명합니다.
+* **업데이트 됨**: [Comfy MCP](/ko/agent-tools/mcp). comfy-mcp 0.13.0 이상에서는 에이전트가 ComfyUI를 설치하고 실행할 수 있습니다.
+* **업데이트 됨**: [Comfy Teams](/ko/cloud/enterprise/overview) 및 [워크스페이스](/ko/cloud/workspace). 팀과 엔터프라이즈 기능을 비교하고, 공유 프로젝트의 출력을 볼 수 있는 새로운 워크스페이스 관리자 역할을 부여합니다.
+* **업데이트 됨**: [Comfy Cloud 배포 관리](/ko/development/serverless/overview). 열린 캔버스가 GPU를 계속 실행하는지, 컴퓨트가 절전될 때 무엇이 유지되는지, Build 업데이트가 작업을 중단하는지에 답합니다.
+* **업데이트 됨**: [사용량 및 한도](/ko/development/deploy/cloud-usage). 팀 워크스페이스는 25개의 동시 워크플로를 공유하며, 클라우드 편집기의 작업은 한도에 포함되고, 새로운 팁은 GPU 시간을 절약하는 데 도움이 됩니다.
+
+</Update>
+
+<Update label="Dec 13, 2026 · Router" description="2026년 12월 13일~19일 주간" tags={["Comfy Router"]}>
+
+**Comfy Router의 새로운 모델**
+
+* **BytePlus**: [Dreamina Seedance 2.6 261215](/ko/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code), [Seed 3D 3.0](/ko/development/comfy-router/models/byteplus/seed3d-3-0/code), [Waffle Cone 3D](/ko/development/comfy-router/models/byteplus/waffle-cone-3d/code)
+* **fal**: [Recast Pro](/ko/development/comfy-router/models/fal/recast-pro/code)
+* **Gemini Decisions**: [Gemini Decision 2](/ko/development/comfy-router/models/gemini-decisions/gemini-decision-2/code)
+* **Google**: [Gemini Helium](/ko/development/comfy-router/models/google/gemini-helium/code)
+* **Hi3d**: [Embroidery](/ko/development/comfy-router/models/hi3d/embroidery/code), [Hi3dv3.0](/ko/development/comfy-router/models/hi3d/hi3dv3-0/code), [Multicolor](/ko/development/comfy-router/models/hi3d/multicolor/code), [Relief](/ko/development/comfy-router/models/hi3d/relief/code), [Split](/ko/development/comfy-router/models/hi3d/split/code)
+* **Kling**: [Kling 4.5 Preview](/ko/development/comfy-router/models/kling/kling-4-5-preview/code)
+* **LTX**: [LTX Video Layout To Render](/ko/development/comfy-router/models/ltx/ltx-video-layout-to-render/code)
+* **Meshy**: [Meshy T3 Preview](/ko/development/comfy-router/models/meshy/meshy-t3-preview/code), [Meshy T3 Preview Image To 3D](/ko/development/comfy-router/models/meshy/meshy-t3-preview-image-to-3d/code)
+* **Meta**: [Muse Image 2.0](/ko/development/comfy-router/models/meta/muse-image-2-0/code), [Muse Video 2.0](/ko/development/comfy-router/models/meta/muse-video-2-0/code)
+* **Moss**: [Moss Image Base 1.0](/ko/development/comfy-router/models/moss/moss-image-base-1-0/code), [Moss Image Sft 1.0](/ko/development/comfy-router/models/moss/moss-image-sft-1-0/code)
+* **OpenAI**: [GPT 6.3 Astra](/ko/development/comfy-router/models/openai/gpt-6-3-astra/code)
+* **Pixverse**: [V7](/ko/development/comfy-router/models/pixverse/v7/code)
+* **Quiver**: [Arrow 2.5](/ko/development/comfy-router/models/quiver/arrow-2-5/code), [Arrow 2.5 Edit SVG](/ko/development/comfy-router/models/quiver/arrow-2-5-edit-svg/code), [Arrow 2.5 Icon Edit](/ko/development/comfy-router/models/quiver/arrow-2-5-icon-edit/code), [Arrow 2.5 Icon Set](/ko/development/comfy-router/models/quiver/arrow-2-5-icon-set/code), [Arrow 2.5 Image To SVG](/ko/development/comfy-router/models/quiver/arrow-2-5-image-to-svg/code), [Arrow 2.5 Telos](/ko/development/comfy-router/models/quiver/arrow-2-5-telos/code), [Arrow 2.5 Telos Edit SVG](/ko/development/comfy-router/models/quiver/arrow-2-5-telos-edit-svg/code), [Arrow 2.5 Telos Icon Edit](/ko/development/comfy-router/models/quiver/arrow-2-5-telos-icon-edit/code), [Arrow 2.5 Telos Icon Set](/ko/development/comfy-router/models/quiver/arrow-2-5-telos-icon-set/code), [Arrow 2.5 Telos Image To SVG](/ko/development/comfy-router/models/quiver/arrow-2-5-telos-image-to-svg/code)
+* **Tripo**: [V3.5 20261108 Image To Model](/ko/development/comfy-router/models/tripo/v3-5-20261108-image-to-model/code), [V3.5 20261108 Multiview To Model](/ko/development/comfy-router/models/tripo/v3-5-20261108-multiview-to-model/code), [V3.5 20261108 Text To Model](/ko/development/comfy-router/models/tripo/v3-5-20261108-text-to-model/code)
+* **Veed**: [Fabric 2.0](/ko/development/comfy-router/models/veed/fabric-2-0/code)
+
+</Update>
 
 <Update label="Dec 6, 2026 · ComfyUI" description="2026년 12월 6일~12일 주간" tags={["ComfyUI"]}>
 
@@ -291,13 +464,14 @@ translationBlockHashes:
 * **Freepik**: [AI Image Relight](/ko/development/comfy-router/models/freepik/ai-image-relight/code) 및 [AI Image Style Transfer](/ko/development/comfy-router/models/freepik/ai-image-style-transfer/code)
 * **Google**: [Gemini 4 Neon](/ko/development/comfy-router/models/google/gemini-4-neon/code)
 * **Ideogram**: [Ideogram 4.6](/ko/development/comfy-router/models/ideogram/ideogram-4-6/code)
-* **Kelly**: [Kelly Kling 4.0](/development/comfy-router/models/kelly/kelly-kling-4-0/code), [Kelly Seedance 2.0](/development/comfy-router/models/kelly/kelly-seedance-2-0/code), [Kelly Seedance 2.0 Fast](/development/comfy-router/models/kelly/kelly-seedance-2-0-fast/code) 및 [Kelly Seedance 2.5](/development/comfy-router/models/kelly/kelly-seedance-2-5/code)
+* **Kelly**: Kelly Kling 4.0, Kelly Seedance 2.0, Kelly Seedance 2.0 Fast 및 Kelly Seedance 2.5(이후 서비스 종료)
 * **Kling**: [Kling Image 4.0](/ko/development/comfy-router/models/kling/kling-image-4-0/code) 및 [Kling Long Image 4.0](/ko/development/comfy-router/models/kling/kling-long-image-4-0/code)
 * **Typesafe**: [Jev 1.13.0](/ko/development/comfy-router/models/typesafe/jev-1-13-0/code) 및 [Jev 1.14.0](/ko/development/comfy-router/models/typesafe/jev-1-14-0/code)
 
 **Comfy Router에서 제거됨**
 
 * Luma Photon 1, Luma Photon Flash 1, Moonvalley Image To Video, Moonvalley Text To Video 및 Moonvalley Video To Video
+
 </Update>
 
 <Update label="Nov 8, 2026 · ComfyUI" description="2026년 11월 8일~14일 주간" tags={["ComfyUI"]}>
@@ -414,7 +588,9 @@ translationBlockHashes:
 * **신규**: [위젯 시스템 마이그레이션](/ko/custom-nodes/js/widgets-migration). 스토어 기반 위젯 값을 다룹니다. 고유한 위젯 이름, undefined가 되는 node.widgets, 위젯 이름 바꾸기, addCustomWidget, Agent setValue 호출 등입니다.
 * **업데이트 됨**: [정보 패널 배지](/ko/custom-nodes/js/javascript_about_panel_badges). 배지 아이콘은 이제 PrimeIcons 대신 icon-[lucide--name] 형식의 Lucide 클래스를 사용합니다.
 * **업데이트 됨**: [설정 API](/ko/custom-nodes/js/javascript_settings). Setting attrs가 이제 ComfyUI 프런트엔드 컴포넌트에 props를 전달하며, showButtons 같은 기존 PrimeVue props를 이전하는 방법을 안내합니다.
-</Update><Update label="Nov 1, 2026 · Desktop" description="2026년 11월 1일~7일 주간" tags={["Comfy Desktop"]}>
+</Update>
+
+<Update label="Nov 1, 2026 · Desktop" description="2026년 11월 1일~7일 주간" tags={["Comfy Desktop"]}>
 
 * **업데이트 됨**: [macOS용 Comfy Desktop](/ko/installation/desktop/macos). 업데이트 이후 앱이 스타일이 적용되지 않은 채 표시되거나 응답하지 않으면 reset 스크립트를 실행하고, 버그 신고를 위해 app.log의 위치를 확인하세요.
 * **업데이트 됨**: [성능 테스트](/ko/installation/desktop/usage/performance-tests). 모달리티별로 예제 워크플로를 선택하면 Comfy Desktop이 해당 모델을 다운로드하며, 이제 워밍업 실행 횟수를 0으로 설정할 수 있습니다.
@@ -427,4 +603,3 @@ translationBlockHashes:
 * **OpenAI**: [GPT 6.1 Sol](/ko/development/comfy-router/models/openai/gpt-6-1-sol/code) 및 [GPT 6.1 Terra](/ko/development/comfy-router/models/openai/gpt-6-1-terra/code)
 * **Pika**: [Pika Music](/ko/development/comfy-router/models/pika/pika-music/code) 및 [Pika Soundtrack](/ko/development/comfy-router/models/pika/pika-soundtrack/code)
 </Update>
-
