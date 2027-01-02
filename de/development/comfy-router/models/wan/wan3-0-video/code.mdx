@@ -2,13 +2,13 @@
 title: "Wan 3.0 Video mit Comfy Router verwenden"
 description: "Python-, TypeScript- und cURL-Snippets für den HTTP-Aufruf von wan/wan3.0-video über Comfy Router, dazu die Anfragefelder und die Form des Ergebnisses"
 sidebarTitle: "Wan 3.0 Video"
-translationSourceHash: a150b0b3
+translationSourceHash: e7b7a096
 translationFrom: development/comfy-router/models/wan/wan3-0-video/code.mdx
 translationBlockHashes:
   "_intro": 352f7edf
   "Quick start": a6cbe623
   "Serving providers": 33137a5a
-  "Schema": 74e85e32
+  "Schema": d5a664ed
   "Examples": 5ffd46d7
 ---
 
@@ -280,7 +280,7 @@ Abrechnung: Basierend auf der tatsächlich verwendeten Referenzdauer.
 </ParamField>
 
 <ParamField body="parameters" type="object">
-  Videoverarbeitungsparameter. happywan und happywan-prime verwenden stattdessen `HappyWanGenerationRequestParameters` auf Comfy Router. Auf dieser Proxy-Route können sie auch reference_task_type, return_last_frame, output_format und ratio 21:9 senden, die dieser Proxy unverändert weiterleitet.
+  Videoverarbeitungsparameter. happywan und happywan-prime verwenden stattdessen `HappyWanGenerationRequestParameters` auf Comfy Router. Auf dieser Proxy-Route können sie auch reference_task_type, return_last_frame, output_format und ratio 21:9 senden, die dieser Proxy unverändert weiterleitet. happyhorse-1.1-t2v und happyhorse-1.1-r2v verwenden `HappyHorse11GenerationRequestParameters` auf Comfy Router. Auf dieser Proxy-Route können sie auch ratio 21:9, 9:21, 5:4 und 4:5 senden, die dieser Proxy unverändert weiterleitet.
 </ParamField>
 
 <ParamField body="parameters.audio" type="boolean" default="true">
@@ -324,11 +324,10 @@ happywan-prime die Dauer weder -1 noch eine Ganzzahl in [2, 45] ist.
 </ParamField>
 
 <ParamField body="parameters.ratio" type="string">
-  Seitenverhältnis des generierten Videos. Nur für die Modelle wan2.7 und wan3.0.
-Bei wan2.7-Modellen wird es, falls nicht angegeben, anhand der Auflösungsstufe
-voreingestellt. Bei wan3.0-video empfiehlt adaptive (die Standardeinstellung)
-automatisch ein passendes Seitenverhältnis auf Grundlage der Proportionen und
-der Intention der Eingabemedien.
+  Seitenverhältnis des generierten Videos. Nur für die Modelle wan2.7 und wan3.0 sowie die HappyHorse-Modelle für Text-zu-Video und Referenz-zu-Video.
+Bei wan2.7-Modellen wird es, falls nicht angegeben, anhand der Auflösungsstufe voreingestellt.
+Bei HappyHorse-Modellen ist der Standardwert des Anbieters 16:9.
+Bei wan3.0-video empfiehlt adaptive (die Standardeinstellung) automatisch ein passendes Seitenverhältnis auf Grundlage der Proportionen und der Intention der Eingabemedien.
 
   Mögliche Werte: `adaptive`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`
 </ParamField>
