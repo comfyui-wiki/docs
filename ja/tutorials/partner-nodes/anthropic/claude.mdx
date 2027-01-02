@@ -13,7 +13,6 @@ translationBlockHashes:
   "Claude Sonnet 5.6 Image to Prompt Workflow {#api_anthropic_claude_sonnet5}": 5dedc540
 ---
 
-
 import ReqHint from "/snippets/ja/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/ja/tutorials/update-reminder.mdx";
 
@@ -84,12 +83,12 @@ Claude Opus 5.6 で画像を分析し、結果を `Preview Any` で確認しま�
 
 ### 補足
 
-- ノードの高度な機能で `max_tokens`（最大 64000）と `temperature`（0.0〜1.0）を調整できます。`temperature` は Opus 5.6、Opus 5.5、Opus 5、Opus 4.8、Fable 5.2、Fable 5.1、Fable 5、Sonnet 5.6、Sonnet 5.5、Sonnet 5 では提供されず、Opus 4.7 や `reasoning_effort` を設定した場合は無視されます
+- ノードの高度なオプションで `max_tokens`（最大 64000）と `temperature`（0.0〜1.0）を調整できます。`temperature` は Opus 5.6、Opus 5.5、Opus 5、Opus 4.8、Fable 5.2、Fable 5.1、Fable 5、Sonnet 5.6、Sonnet 5.5、Sonnet 5 では提供されず、Opus 4.7 や `reasoning_effort` を設定した場合は無視されます
 - `seed` パラメータはノードを再実行するかどうかを制御します。シード値に関係なく、結果は非決定的です
 
 ## Claude Fable 5.1 ワークフロー {#api_anthropic_claude_fable5_1}
 
-Anthropic の高度な推論モデルである Claude Fable 5.1 をワークフロー内で直接実行し、長時間にわたる複数ステップの問題に取り組みます。Fable 5.1 は常に思考を有効にして動作し、`temperature` を調整する項目は提供されていません。
+Anthropic の高度な推論モデルである Claude Fable 5.1 をワークフロー内で直接実行し、長時間にわたる複数ステップの問題に取り組みます。Fable 5.1 は常に thinking を有効にして実行され、`temperature` を調整する項目は提供されていません。
 
 ![Claude Fable 5.1 ワークフローのプレビュー](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_anthropic_claude_fable5_1-1.webp)
 

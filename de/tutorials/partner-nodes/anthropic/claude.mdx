@@ -12,7 +12,6 @@ translationBlockHashes:
   "Claude Fable 5.1 Workflow {#api_anthropic_claude_fable5_1}": 3a8ad25e
   "Claude Sonnet 5.6 Image to Prompt Workflow {#api_anthropic_claude_sonnet5}": 5dedc540
 ---
-
 import ReqHint from "/snippets/de/tutorials/partner-nodes/req-hint.mdx";
 import UpdateReminder from "/snippets/de/tutorials/update-reminder.mdx";
 
@@ -83,7 +82,7 @@ Die Vorlage enthält einen Prompt, der Komposition, Beleuchtung und Farbe des an
 
 ### Zusätzliche Hinweise
 
-- Passen Sie `max_tokens` (bis zu 64.000) und `temperature` (0,0 bis 1,0) in den erweiterten Optionen des Nodes an. `temperature` wird bei Opus 5.6, Opus 5.5, Opus 5, Opus 4.8, Fable 5.2, Fable 5.1, Fable 5, Sonnet 5.6, Sonnet 5.5 und Sonnet 5 nicht angeboten und bei Opus 4.7 ignoriert oder wenn `reasoning_effort` gesetzt ist
+- Passen Sie `max_tokens` (bis zu 64.000) und `temperature` (0,0 bis 1,0) in den erweiterten Optionen des Nodes an. `temperature` wird bei Opus 5.6, Opus 5.5, Opus 5, Opus 4.8, Fable 5.2, Fable 5.1, Fable 5, Sonnet 5.6, Sonnet 5.5 und Sonnet 5 nicht angeboten und wird bei Opus 4.7 oder wenn `reasoning_effort` gesetzt ist ignoriert
 - Der Parameter `seed` steuert, ob der Node erneut ausgeführt wird: Die Ergebnisse sind unabhängig vom Seed-Wert nicht deterministisch
 
 ## Claude Fable 5.1 Workflow {#api_anthropic_claude_fable5_1}
