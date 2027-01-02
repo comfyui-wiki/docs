@@ -2,7 +2,7 @@
 title: "Comfy Cloud ワークフロー: リンクで共有する"
 description: "Comfy Cloud ワークフローの共有リンクを作成し、編集後にリンクを更新する方法、リンクで公開される素材を説明します。"
 sidebarTitle: "ワークフローの共有"
-translationSourceHash: 49ee9df3
+translationSourceHash: 087a92a1
 translationFrom: cloud/share-workflow.mdx
 ---
 
@@ -25,7 +25,9 @@ Comfy Cloud では、共有可能なリンクを生成することで、ワー�
     Comfy Cloud で共有したいワークフローを作成し、完成させます。
   </Step>
   <Step title="共有ボタンをクリック">
-    ワークフローページの右上隅にある **Share** ボタンをクリックします。
+    ワークフローページの右上隅にある **共有** ボタンをクリックします。
+
+    ダイアログには 2 つのタブがあります。**共有** はワークフローへのリンクを作成し、**公開** は Comfy Workflows に公開します。公開については、[ワークフローの公開](/ja/cloud/publish-workflow) を参照してください。
 
     ![ワークフローツールバーの共有ボタン](/images/cloud/sahre_workflow/share_workflow_01.png)
   </Step>
@@ -35,7 +37,9 @@ Comfy Cloud では、共有可能なリンクを生成することで、ワー�
     ![共有前にワークフローを保存](/images/cloud/sahre_workflow/share_workflow_02_save_workflow.png)
   </Step>
   <Step title="共有リンクの作成">
-    保存後、**Create a link** をクリックして共有リンクを生成します。このリンクには、ワークフロー、その入力と出力、およびグラフで使用される素材が含まれます。
+    ワークフローがプライベートなモデルやメディアファイルを使用している場合、ダイアログにはまず **ワークフローにはプライベートモデルやメディアファイルが含まれています** という通知が表示され、それらがメディアファイルとモデルに分けて一覧表示されます。続けるには **これらのメディアアイテムが公開されることを理解しました** にチェックを入れてください。ボックスにチェックを入れるまで **リンクを作成** は使用できません。
+
+    **リンクを作成** をクリックして共有リンクを生成します。このリンクには、ワークフロー、その入力と出力、およびグラフで使用される素材が含まれます。
 
     ![共有リンクを作成](/images/cloud/sahre_workflow/share_workflow_03_create_link.png)
   </Step>
@@ -51,7 +55,7 @@ Comfy Cloud では、共有可能なリンクを生成することで、ワー�
 すでに共有されているワークフローに変更を加えた場合：
 
 1. 更新されたワークフローを保存します。
-2. **Share** ボタンを再度クリックします。
+2. **共有** ボタンを再度クリックします。
 3. **Update** を選択して、既存の共有リンクを最新の変更内容で更新します。
 
 ![既存の共有リンクを更新](/images/cloud/sahre_workflow/share_workflow_05_update_link.png)

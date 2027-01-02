@@ -3,7 +3,7 @@ title: "系统要求：ComfyUI 支持的系统、Python 与 GPU"
 description: "运行 ComfyUI 所需的软硬件条件：支持的操作系统、推荐的 Python 版本、浏览器版本，以及 NVIDIA、AMD、Intel、Apple 各自的 GPU 后端。"
 sidebarTitle: "系统要求"
 icon: "computer"
-translationSourceHash: ba47ece7
+translationSourceHash: 410c8a8a
 translationFrom: installation/system_requirements.mdx
 ---
 
@@ -38,8 +38,8 @@ import DockerNotice from "/snippets/zh/install/docker-notice.mdx"
 
 ### 支持的硬件
 
-- **NVIDIA 显卡** - 安装稳定版 PyTorch（CUDA 13.0）：`pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu130`
-- **AMD 显卡（Linux）** - ROCm 7.2 稳定版或 nightly 版
+- **NVIDIA 显卡** - 安装稳定版 PyTorch（CUDA 13.5）：`pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu135`
+- **AMD 显卡（Linux）** - ROCm 10.2 稳定版或 nightly 版
 - **AMD 显卡（Windows）** - 通过 AMD 多架构 PyTorch 软件包使用 ROCm 10.0。支持 RDNA 2、RDNA 3、RDNA 3.5 和 RDNA 4，无需单独安装 HIP SDK
 - **Intel 显卡** - Arc 系列，原生支持 PyTorch torch.xpu
 - **Apple Silicon** - M1/M2/M3/M4 系列，支持 Metal 加速

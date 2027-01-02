@@ -2,12 +2,12 @@
 title: "Usa HappyHorse 1.0 Video Edit con Comfy Router"
 description: "Fragmentos de Python, TypeScript y cURL para llamar a wan/happyhorse-1.0-video-edit vía Comfy Router, con los campos de la solicitud y la forma del resultado"
 sidebarTitle: "HappyHorse 1.0 Video Edit"
-translationSourceHash: 52d6368a
+translationSourceHash: 8d37389a
 translationFrom: development/comfy-router/models/wan/happyhorse-1-0-video-edit/code.mdx
 translationBlockHashes:
   "_intro": 3a4cf59c
   "Quick start": 140976d2
-  "Schema": 27412242
+  "Schema": 51f92a03
   "Examples": a41df668
 ---
 
@@ -269,7 +269,7 @@ Facturación: según la duración de referencia real utilizada.
 </ParamField>
 
 <ParamField body="parameters" type="object">
-  Parámetros de procesamiento de video. happywan y happywan-prime usan `HappyWanGenerationRequestParameters` en Comfy Router en su lugar. En esta ruta de proxy también pueden enviar reference_task_type, return_last_frame, output_format y la relación 21:9, que este proxy reenvía sin cambios.
+  Parámetros de procesamiento de video. happywan y happywan-prime usan `HappyWanGenerationRequestParameters` en Comfy Router en su lugar. En esta ruta de proxy también pueden enviar reference_task_type, return_last_frame, output_format y la relación 21:9, que este proxy reenvía sin cambios. happyhorse-1.1-t2v y happyhorse-1.1-r2v usan `HappyHorse11GenerationRequestParameters` en Comfy Router. En esta ruta de proxy también pueden enviar las relaciones 21:9, 9:21, 5:4 y 4:5, que este proxy reenvía sin cambios.
 </ParamField>
 
 <ParamField body="parameters.audio" type="boolean" default="true">
@@ -314,9 +314,10 @@ happywan y happywan-prime, la duración es distinta de -1 o no es un entero en [
 </ParamField>
 
 <ParamField body="parameters.ratio" type="string">
-  Relación de aspecto del video generado. Solo para los modelos wan2.7 y wan3.0.
+  Relación de aspecto del video generado. Solo para los modelos wan2.7 y wan3.0 y los modelos HappyHorse de texto a video y de referencia a video.
 Para los modelos wan2.7, se usa un valor predeterminado según el nivel de resolución si no se proporciona.
-Para wan3.0-video, `adaptive` (el valor predeterminado) recomienda automáticamente una relación de aspecto adecuada según las proporciones del medio de entrada y la intención.
+Para los modelos HappyHorse, el valor predeterminado del proveedor es 16:9.
+Para wan3.0-video, adaptive (el valor predeterminado) recomienda automáticamente una relación de aspecto adecuada según las proporciones del medio de entrada y la intención.
 
   Posibles valores: `adaptive`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`
 </ParamField>

@@ -3,15 +3,15 @@ title: "Cómo solucionar problemas de ComfyUI"
 description: "Guía de solución de problemas de ComfyUI: descarta primero los nodos personalizados, corrige fallos comunes del núcleo y reporta errores con detalle."
 icon: "lightbulb"
 sidebarTitle: "Descripción general"
-translationSourceHash: 5074fad2
+translationSourceHash: 10250944
 translationFrom: troubleshooting/overview.mdx
 translationBlockHashes:
   "_intro": d5cccf02
   "Common Issues & Quick Fixes": 46db49b1
-  "Installation-Specific Issues": 41835e37
+  "Installation-Specific Issues": 56343c66
   "Model-Related Issues": 1fececea
   "Network & API Issues": 995f7fb7
-  "Hardware-Specific Issues": 9fff24fb
+  "Hardware-Specific Issues": 07523fd5
   "Frequently Asked Questions": fd33d2d3
   "Getting Help & Reporting Bugs": fcd87672
   "Community Resources": 1f81eee3
@@ -140,11 +140,11 @@ python -m pip install --upgrade pip
 # Install dependencies
 pip install -r requirements.txt
 
-# For NVIDIA GPUs (CUDA 13.0)
-pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu130
+# For NVIDIA GPUs (CUDA 13.5)
+pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu135
 
-# For AMD GPUs (Linux only - ROCm 7.2)
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm7.2
+# For AMD GPUs (Linux only - ROCm 10.2)
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm10.2
 ```
 
 ### Problemas específicos de Linux
@@ -272,11 +272,11 @@ pip install -r requirements.txt
 # First uninstall torch
 pip uninstall torch
 
-# Install stable PyTorch with CUDA 13.0
-pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu130
+# Install stable PyTorch with CUDA 13.5
+pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu135
 
 # For nightly builds (might have performance improvements)
-pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/cu132
+pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/cu135
 
 # Verify CUDA support
 python -c "import torch; print(torch.cuda.is_available())"
@@ -322,11 +322,11 @@ el indicador no se conserva durante la inicialización de CUDA. La opción de in
 
 **Soporte de ROCm (solo Linux):**
 ```bash
-# Install stable ROCm PyTorch (7.2 at the time of writing)
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm7.2
+# Install stable ROCm PyTorch (10.2 at the time of writing)
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm10.2
 
-# For nightly builds (ROCm 7.2 at the time of writing, which might have performance improvements)
-pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/rocm7.2
+# For nightly builds (ROCm 10.2 at the time of writing, which might have performance improvements)
+pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/rocm10.2
 ```
 
 **GPU AMD no compatibles:**

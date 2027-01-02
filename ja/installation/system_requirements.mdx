@@ -3,7 +3,7 @@ title: "システム要件: ComfyUI の対応 OS、Python、GPU"
 description: "ComfyUI を動かすために必要なもの: 対応 OS、推奨される Python バージョン、ブラウザのバージョン、そして NVIDIA、AMD、Intel、Apple 各社の GPU バックエンド。"
 sidebarTitle: "システム要件"
 icon: "computer"
-translationSourceHash: ba47ece7
+translationSourceHash: 410c8a8a
 translationFrom: installation/system_requirements.mdx
 ---
 
@@ -38,8 +38,8 @@ import DockerNotice from "/snippets/ja/install/docker-notice.mdx"
 
 ### サポートされているハードウェア
 
-- **NVIDIA GPU** - CUDA 13.0 で安定版 PyTorch をインストールします：`pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu130`
-- **AMD GPU (Linux)** - ROCm 7.2 安定版または nightly 版
+- **NVIDIA GPU** - CUDA 13.5 で安定版 PyTorch をインストールします：`pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu135`
+- **AMD GPU (Linux)** - ROCm 10.2 安定版または nightly 版
 - **AMD GPU (Windows)** - AMD のマルチアーキテクチャ PyTorch パッケージによる ROCm 10.0。RDNA 2、RDNA 3、RDNA 3.5、RDNA 4 をサポートし、別途 HIP SDK のインストールは不要です
 - **Intel GPU** - ネイティブ PyTorch torch.xpu サポートを備えた Arc シリーズ
 - **Apple Silicon** - Metal 加速を備えた M1/M2/M3/M4 シリーズ
